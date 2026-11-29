@@ -4,239 +4,239 @@
    Facts: docs/excavation-cp/BUILD-SPEC.md §7 (1926.651(a), (b), (d), (i)).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm3', num: 3, title: 'Before the bucket: utilities, traffic and the street', minutes: 35,
+  id: 'm3', num: 3, title: 'Antes del cucharón: servicios públicos, tráfico y la calle', minutes: 35,
   build: 'Rise + Storyline',
-  tagline: 'The marks on the pavement are a guess. Your job is to turn them into a fact.',
+  tagline: 'Las marcas en el pavimento son un cálculo. Tu trabajo es convertirlas en un hecho.',
   objectives: [
-    'Confirm utility locates before opening an excavation: ticket called in, every utility responded, marks current and readable.',
-    'Determine the exact location of a line by safe and acceptable means (hand digging, vacuum excavation) before machine digging nearby, and protect or support it once exposed.',
-    'Plan street work: high-visibility garments in traffic, no undermined pavement or structures without support, surface encumbrances removed or supported.'
+    'Confirmar la localización de servicios públicos antes de abrir una excavación: ticket hecho, respuesta de cada compañía de servicios, marcas vigentes y legibles.',
+    'Determinar la ubicación exacta de una línea con medios seguros y aceptables (excavación a mano, excavación por vacío) antes de excavar con máquina cerca, y protegerla o sostenerla una vez descubierta.',
+    'Planear el trabajo en la calle: ropa de alta visibilidad en el tráfico, nada de pavimento ni estructuras socavadas sin soporte, obstáculos de superficie retirados o sostenidos.'
   ],
   citations: ['1926.651(a)', '1926.651(b)(1)–(4)', '1926.651(d)', '1926.651(i)(1)–(3)', 'APWA uniform color code', 'State one-call (811) law'],
-  jobAids: [{ title: 'Utility locate checklist', file: 'jobaids/utility-locate-checklist.html', pdf: 'jobaids/pdf/utility-locate-checklist.pdf',
-              desc: 'Ticket, responses, marks, tolerance zone, exposing and supporting lines, and what to do if you hit one.' }],
+  jobAids: [{ title: 'Lista de verificación de localización de servicios públicos', file: 'jobaids/utility-locate-checklist.html', pdf: 'jobaids/pdf/utility-locate-checklist.pdf',
+              desc: 'Ticket, respuestas, marcas, zona de tolerancia, cómo descubrir y sostener líneas, y qué hacer si golpeas una.' }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: 'm3-l1', title: '811 and the locate ticket', minutes: 12, blocks: [
-      { type: 'hero', kicker: 'Module 3 · Before the bucket', title: 'Utilities, traffic and the street',
-        text: `Saturday is the tie-in under Riverside Avenue. Eleven feet down, a city main, one weekend of lane closure. Everything that goes wrong out there starts before the first bucket.`,
-        narration: `Module three. Saturday is the tie-in under Riverside Avenue. Eleven feet down to a city main, and one weekend of lane closure. Almost everything that goes wrong out there starts before the first bucket of dirt comes out.`,
-        sb: { visual: 'Street work photo: excavator in a lane closure, cones, crew in hi-vis.', search: 'street excavation lane closure excavator workers hi-vis', build: 'Rise banner block.' } },
+    { id: 'm3-l1', title: 'El 811 y el ticket de localización', minutes: 12, blocks: [
+      { type: 'hero', kicker: 'Módulo 3 · Antes del cucharón', title: 'Servicios públicos, tráfico y la calle',
+        text: `El sábado es la conexión bajo Riverside Avenue. Once pies de profundidad, una tubería principal de la ciudad, un fin de semana de cierre de carril. Todo lo que sale mal ahí afuera empieza antes del primer cucharón.`,
+        narration: `Módulo tres. El sábado es la conexión bajo Riverside Avenue. Once pies hasta una tubería principal de la ciudad, y un solo fin de semana de cierre de carril. Casi todo lo que sale mal ahí afuera empieza antes de que salga el primer cucharón de tierra.`,
+        sb: { visual: 'Foto de trabajo en la calle: excavadora dentro de un cierre de carril, conos, cuadrilla con ropa de alta visibilidad.', search: 'street excavation lane closure excavator workers hi-vis', build: 'Rise: bloque Banner.' } },
 
       { type: 'poll', id: 'm3-poll-ticket',
-        question: `Be honest. On your last three digs, did you personally look at the locate ticket and check every utility had responded?`,
+        question: `Sé honesto. En tus últimas tres excavaciones, ¿miraste tú mismo el ticket de localización y revisaste que cada compañía de servicios hubiera respondido?`,
         options: [
-          { label: 'Every time', pct: 22 },
-          { label: 'Sometimes', pct: 34 },
-          { label: 'I trusted the paint', pct: 31 },
-          { label: 'Somebody else handles that', pct: 13 }
+          { label: 'Cada vez', pct: 22 },
+          { label: 'A veces', pct: 34 },
+          { label: 'Confié en la pintura', pct: 31 },
+          { label: 'De eso se encarga otro', pct: 13 }
         ],
-        note: `Scripted peer results for this course. Paint on the ground tells you somebody came out. It doesn't tell you everybody did.`,
-        narration: `Pick the answer that's true, not the one that sounds good. Nobody sees it but you.`,
-        sb: { visual: 'Four large tap targets; bars animate after choice.', search: 'utility locate paint marks', build: 'Storyline freeform pick-one, no scoring; results layer with static bars (22/34/31/13).' } },
+        note: `Resultados de compañeros preparados para este curso. La pintura en el piso te dice que alguien vino. No te dice que vinieron todos.`,
+        narration: `Escoge la respuesta que es cierta, no la que suena bien. Nadie la ve más que tú.`,
+        sb: { visual: 'Cuatro botones grandes; las barras se animan después de elegir.', search: 'utility locate paint marks', build: 'Storyline de forma libre, elegir una, sin puntaje; capa de resultados con barras fijas (22/34/31/13).' } },
 
       { type: 'quote', speaker: 'tasha', mood: 'serious',
-        text: `My first week as competent person, I walked up to a trench where the yellow marks stopped at the curb. Gas company had marked their service. The main in the street? Nobody had looked at the ticket.`,
-        narration: `My first week as competent person, I walked up to a trench where the yellow marks stopped at the curb. The gas company had marked their service. The main out in the street? Nobody had looked at the ticket.` },
+        text: `Mi primera semana como persona competente, llegué a una zanja donde las marcas amarillas se acababan en la banqueta. La compañía de gas había marcado su acometida. ¿La tubería principal en la calle? Nadie había revisado el ticket.`,
+        narration: `Mi primera semana como persona competente, llegué a una zanja donde las marcas amarillas se acababan en la banqueta. La compañía de gas había marcado su acometida. ¿La tubería principal en la calle? Nadie había revisado el ticket.` },
 
-      { type: 'process', title: 'The locate, step by step',
+      { type: 'process', title: 'La localización, paso a paso',
         steps: [
-          { title: 'Call or click 811 first', body: `Before you open the ground, the estimated location of every underground line has to be known. That starts with a ticket. Mark the dig area in white so locators know where you mean.` },
-          { title: 'Wait your state\'s wait time', body: `Your state's one-call law sets how long utilities get to respond. Federal OSHA says contact them within the established local response times.` },
-          { title: 'Check every response', body: `Look at the ticket status, not just the paint. Every utility listed should show marked, clear, or a note. A missing response means you don't know yet.` },
-          { title: 'Read the marks', body: `Color tells you what, paint and flags tell you where-ish, and offsets or notes tell you what's odd. Faded or washed out? Ask for a remark.` },
-          { title: 'Plan the tolerance zone', body: `Your state sets a tolerance zone on each side of the marks, often 18 to 24 inches. Inside it, no machine digging until the line is exposed.` }
+          { title: 'Primero llama o entra al 811', body: `Antes de abrir el terreno, tiene que saberse la ubicación aproximada de cada línea subterránea. Eso empieza con un ticket. Marca el área de excavación en blanco para que los localizadores sepan dónde vas a excavar.` },
+          { title: 'Espera el tiempo que fija tu estado', body: `La ley de llamada única de tu estado fija cuánto tiempo tienen las compañías para responder. OSHA federal dice que hay que contactarlas dentro de los tiempos de respuesta locales establecidos.` },
+          { title: 'Revisa cada respuesta', body: `Mira el estado del ticket, no nada más la pintura. Cada compañía en la lista debe aparecer como marcado, libre, o con una nota. Una respuesta que falta quiere decir que todavía no sabes.` },
+          { title: 'Lee las marcas', body: `El color te dice qué es, la pintura y las banderitas te dicen dónde, más o menos, y las distancias o notas te dicen lo que es raro. ¿Despintadas o lavadas? Pide que vuelvan a marcar.` },
+          { title: 'Planea la zona de tolerancia', body: `Tu estado fija una zona de tolerancia a cada lado de las marcas, muchas veces de 18 a 24 pulgadas. Adentro de ella, nada de excavar con máquina hasta que la línea esté descubierta.` }
         ],
-        narration: `Here's the locate, step by step. Ticket first, with the dig area marked in white. Wait your state's wait time. Then check that every utility on the ticket actually responded. Read the marks, and plan your tolerance zone before the machine shows up.`,
-        sb: { visual: 'Five step cards with icons: phone, clock, checklist, paint can, ruler.', search: 'call before you dig 811 utility marking', build: 'Rise Process block, 5 steps.' } },
+        narration: `Aquí está la localización, paso a paso. Primero el ticket, con el área de excavación marcada en blanco. Espera el tiempo que fija tu estado. Luego revisa que cada compañía del ticket de verdad haya respondido. Lee las marcas, y planea tu zona de tolerancia antes de que llegue la máquina.`,
+        sb: { visual: 'Cinco tarjetas de pasos con íconos: teléfono, reloj, lista de verificación, bote de pintura, regla.', search: 'call before you dig 811 utility marking', build: 'Rise: bloque Process, 5 pasos.' } },
 
-      { type: 'callout', variant: 'receipt', title: 'The receipt', cite: '1926.651(b)(1)–(2)',
-        body: `Before you open an excavation, find the estimated location of underground installations. Contact the utilities within established local response times. If they can't respond within 24 hours (unless your state allows longer), or can't find the exact location, you may proceed only with caution, using detection equipment or other acceptable means.`,
-        narration: `Here's the receipt. Before you open an excavation, find the estimated location of every underground line, and contact the utilities within the local response times. If they can't respond in twenty-four hours, or can't find the exact location, you can proceed only with caution and with detection equipment or other acceptable means.` },
+      { type: 'callout', variant: 'receipt', title: 'El comprobante', cite: '1926.651(b)(1)–(2)',
+        body: `Antes de abrir una excavación, determina la ubicación aproximada de las instalaciones subterráneas. Contacta a las compañías de servicios dentro de los tiempos de respuesta locales establecidos. Si no pueden responder en 24 horas (a menos que tu estado permita más), o no pueden encontrar la ubicación exacta, solo puedes seguir con precaución, usando equipo de detección u otros medios aceptables.`,
+        narration: `Aquí está el comprobante. Antes de abrir una excavación, determina la ubicación aproximada de cada línea subterránea, y contacta a las compañías de servicios dentro de los tiempos de respuesta locales. Si no pueden responder en veinticuatro horas, o no pueden encontrar la ubicación exacta, solo puedes seguir con precaución y con equipo de detección u otros medios aceptables.` },
 
-      { type: 'table', title: 'Paint colors: what the marks mean',
-        headers: ['Color', 'What\'s under there'],
+      { type: 'table', title: 'Colores de pintura: qué quieren decir las marcas',
+        headers: ['Color', 'Qué hay ahí abajo'],
         rows: [
-          ['Red', 'Electric power lines, cables, conduit'],
-          ['Yellow', 'Gas, oil, steam, petroleum'],
-          ['Orange', 'Communications, alarm, signal lines, cable TV'],
-          ['Blue', 'Potable water'],
-          ['Green', 'Sewers and drain lines'],
-          ['Purple', 'Reclaimed water, irrigation, slurry'],
-          ['Pink', 'Temporary survey markings'],
-          ['White', 'Proposed excavation (you mark this)']
+          ['Rojo', 'Líneas eléctricas, cables, ductos'],
+          ['Amarillo', 'Gas, petróleo, vapor, combustibles'],
+          ['Naranja', 'Comunicaciones, alarmas, líneas de señal, televisión por cable'],
+          ['Azul', 'Agua potable'],
+          ['Verde', 'Alcantarillado y líneas de drenaje'],
+          ['Morado', 'Agua tratada, riego, lodos'],
+          ['Rosa', 'Marcas temporales de topografía'],
+          ['Blanco', 'Excavación propuesta (esto lo marcas tú)']
         ],
-        note: 'APWA uniform color code, used by 811 centers nationwide.',
-        narration: `The colors are the same everywhere. Red is electric. Yellow is gas, oil and steam. Orange is communications. Blue is drinking water. Green is sewer and drain. Purple is reclaimed water. Pink is survey. And white is you: the proposed dig.`,
-        sb: { visual: 'Table with a color swatch in each row.', search: 'utility marking color code paint flags', build: 'Rise table or labeled graphic with colored swatches.' } },
+        note: 'Código de colores uniforme de la APWA, usado por los centros 811 en todo el país.',
+        narration: `Los colores son iguales en todas partes. Rojo es eléctrico. Amarillo es gas, petróleo y vapor. Naranja es comunicaciones. Azul es agua potable. Verde es alcantarillado y drenaje. Morado es agua tratada. Rosa es topografía. Y blanco eres tú: la excavación propuesta.`,
+        sb: { visual: 'Tabla con una muestra de color en cada fila.', search: 'utility marking color code paint flags', build: 'Rise: tabla o gráfico con etiquetas y muestras de color.' } },
 
 
       { type: 'labeled', src: 'assets/art/m3-street-section.svg',
-        alt: 'Cross-section under Riverside Avenue: orange communications and red electric conduits near the surface, a yellow gas line with a hatched tolerance zone, a blue water main, a green sanitary main 11 feet down, groundwater about 9 feet, and the proposed trench outlined in white.',
+        alt: 'Corte transversal bajo Riverside Avenue: ductos naranjas de comunicaciones y rojos de electricidad cerca de la superficie, una línea de gas amarilla con su zona de tolerancia rayada, una tubería principal de agua azul, un colector sanitario verde a 11 pies de profundidad, agua subterránea a unos 9 pies, y la zanja propuesta delineada en blanco.',
         markers: [
-          { x: 35.6, y: 41, title: 'Gas main and its tolerance zone', body: `The hatched box is the tolerance zone. Inside it the bucket stops. The line gets found by hand or by vacuum.` },
-          { x: 21.6, y: 33.3, title: 'Communications', body: `Shallow, cheap to replace, expensive to explain. Fiber cuts shut down whole blocks.` },
-          { x: 72.8, y: 36.9, title: 'Electric duct bank', body: `Contact can kill through the bucket and the ground around the machine. Treat it like live wire, because it is.` },
-          { x: 65, y: 50, title: 'Water main', body: `A break floods the trench and washes out the walls you're counting on.` },
-          { x: 50, y: 82, title: 'Sanitary main, 11 ft', body: `Where we tie in. A live sewer: think about the air before anyone goes down (Module 4).` },
-          { x: 92, y: 72, title: 'Groundwater, about 9 ft', body: `Water in the bottom changes the soil and the plan. Module 5 covers why.` },
-          { x: 50, y: 45, title: 'Our trench', body: `Eleven feet deep, in old fill and sand, under traffic. Every line it crosses has to be exposed, protected and supported.` }
+          { x: 35.6, y: 41, title: 'Línea principal de gas y su zona de tolerancia', body: `El recuadro rayado es la zona de tolerancia. Adentro, el cucharón se detiene. La línea se encuentra a mano o con vacío.` },
+          { x: 21.6, y: 33.3, title: 'Comunicaciones', body: `Poco profundas, baratas de reemplazar, caras de explicar. Un corte de fibra deja sin servicio cuadras enteras.` },
+          { x: 72.8, y: 36.9, title: 'Banco de ductos eléctricos', body: `El contacto puede matar a través del cucharón y del suelo alrededor de la máquina. Trátalo como cable vivo, porque lo es.` },
+          { x: 65, y: 50, title: 'Tubería principal de agua', body: `Una ruptura inunda la zanja y lava las paredes con las que cuentas.` },
+          { x: 50, y: 82, title: 'Colector sanitario, 11 pies', body: `Donde hacemos la conexión. Un drenaje activo: piensa en el aire antes de que alguien baje (Módulo 4).` },
+          { x: 92, y: 72, title: 'Agua subterránea, a unos 9 pies', body: `El agua en el fondo cambia el suelo y el plan. El Módulo 5 explica por qué.` },
+          { x: 50, y: 45, title: 'Nuestra zanja', body: `Once pies de profundidad, en relleno viejo y arena, bajo el tráfico. Cada línea que cruza tiene que descubrirse, protegerse y sostenerse.` }
         ],
-        caption: 'Tap each marker. This is what the paint on Riverside Avenue is pointing at.',
-        narration: `Tap through the street. The gas main and its tolerance zone. The communications and electric lines up shallow. The water main. The sanitary main eleven feet down, where we tie in. Groundwater at about nine feet. And our trench, crossing all of it.`,
-        sb: { visual: 'Custom SVG cross-section assets/art/m3-street-section.svg with 7 markers.', search: 'underground utilities cross section street', build: 'Rise Labeled Graphic, 7 markers.' } },
+        caption: 'Toca cada marcador. Esto es lo que señala la pintura en Riverside Avenue.',
+        narration: `Recorre la calle tocando cada punto. La línea principal de gas y su zona de tolerancia. Las líneas de comunicaciones y eléctricas, arriba, poco profundas. La tubería principal de agua. El colector sanitario a once pies, donde hacemos la conexión. El agua subterránea a unos nueve pies. Y nuestra zanja, cruzando todo eso.`,
+        sb: { visual: 'Corte transversal SVG a la medida assets/art/m3-street-section.svg con 7 marcadores.', search: 'underground utilities cross section street', build: 'Rise: Labeled Graphic, 7 marcadores.' } },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check', input: true,
-        body: `Pull up the ticket for the next dig you've got. Which utilities are listed? Has every one responded? Write down any that haven't.`,
-        narration: `Pull up the ticket for your next dig. Which utilities are listed, and has every one of them responded? Write down any that haven't.` },
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo', input: true,
+        body: `Abre el ticket de tu próxima excavación. ¿Qué compañías de servicios aparecen? ¿Respondió cada una? Anota las que no.`,
+        narration: `Abre el ticket de tu próxima excavación. ¿Qué compañías de servicios aparecen, y respondió cada una? Anota las que no.` },
 
-      { type: 'continue', label: 'Continue to lesson 2' }
+      { type: 'continue', label: 'Sigue a la lección 2' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm3-l2', title: 'Exposing a line safely', minutes: 12, blocks: [
-      { type: 'text', heading: 'Decide first: Saturday, 7:20 a.m.',
-        body: `Wes has the lane closed and the saw cut done. Rain overnight washed half the yellow paint off the asphalt. The gas main runs right across our trench line. Make the call.`,
-        narration: `Saturday, seven twenty. Wes has the lane closed and the saw cut done. Overnight rain washed half the yellow paint off the asphalt, and the gas main runs right across our trench. Make the call.` },
+    { id: 'm3-l2', title: 'Cómo descubrir una línea sin riesgo', minutes: 12, blocks: [
+      { type: 'text', heading: 'Decide primero: sábado, 7:20 a. m.',
+        body: `Wes tiene el carril cerrado y el corte con sierra listo. La lluvia de anoche borró la mitad de la pintura amarilla del asfalto. La línea principal de gas cruza justo por donde va nuestra zanja. Tú decides.`,
+        narration: `Sábado, siete y veinte. Wes tiene el carril cerrado y el corte con sierra listo. La lluvia de anoche borró la mitad de la pintura amarilla del asfalto, y la línea principal de gas cruza justo nuestra zanja. Tú decides.` },
 
-      { type: 'scenario', id: 'm3-gasline', title: 'The faded yellow line',
-        intro: `Riverside Avenue tie-in. The gas main crosses the trench line about 3 ft down, according to the ticket. The marks are faded.`,
+      { type: 'scenario', id: 'm3-gasline', title: 'La línea amarilla despintada',
+        intro: `Conexión en Riverside Avenue. Según el ticket, la línea principal de gas cruza el trazo de la zanja a unos 3 pies de profundidad. Las marcas están despintadas.`,
         start: 'wes',
         nodes: {
-          wes: { speaker: 'wes', text: `"Paint's mostly gone but I know right where that gas is. Saw it on the ticket. I'll feather the bucket and take it slow."`,
+          wes: { speaker: 'wes', text: `"Ya casi no hay pintura, pero yo sé exactamente dónde está ese gas. Lo vi en el ticket. Voy a ir rascando suavecito con el cucharón, despacio."`,
             choices: [
-              { text: 'Stop machine digging inside the tolerance zone. Find the line by hand or vacuum first.', next: 'marco', tone: 'good', fb: 'The exact location gets found by safe means before the bucket gets close.', cite: '1926.651(b)(3)' },
-              { text: 'Let him dig slowly with a spotter watching for the line.', next: 'end_spotter', tone: 'ok', fb: 'A spotter sees the line after the bucket finds it.' },
-              { text: 'The ticket shows where it is. Go ahead and dig.', next: 'end_strike', tone: 'bad', fb: 'The ticket is an estimate, and the marks you were relying on are gone.' }
+              { text: 'Parar la excavación con máquina dentro de la zona de tolerancia. Primero encontrar la línea a mano o con vacío.', next: 'marco', tone: 'good', fb: 'La ubicación exacta se encuentra con medios seguros antes de que el cucharón se acerque.', cite: '1926.651(b)(3)' },
+              { text: 'Dejarlo excavar despacio con un observador pendiente de la línea.', next: 'end_spotter', tone: 'ok', fb: 'Un observador ve la línea después de que el cucharón la encuentra.' },
+              { text: 'El ticket dice dónde está. Adelante, excava.', next: 'end_strike', tone: 'bad', fb: 'El ticket es un cálculo aproximado, y las marcas en las que confiabas ya no están.' }
             ] },
-          marco: { speaker: 'marco', text: `"If you call for a remark we lose half the morning. The city gives us this lane for one weekend, Tasha."`,
+          marco: { speaker: 'marco', text: `"Si pides que vuelvan a marcar perdemos media mañana. La ciudad nos da este carril un solo fin de semana, Tasha."`,
             choices: [
-              { text: 'Request the remark, and meanwhile pothole the gas main with the vac truck so we know exactly where it is.', next: 'end_good', tone: 'good', fb: 'Both at once: the remark covers you, the pothole gets you digging.', cite: '1926.651(b)(2)–(3)' },
-              { text: 'Start digging the end of the trench that\'s nowhere near the marks while we wait.', next: 'end_partial', tone: 'ok', fb: 'Reasonable, but it only buys time. The line still has to be found.' },
-              { text: 'Okay. Wes, take it slow and watch for yellow.', next: 'end_strike', tone: 'bad', fb: 'You had the right call and handed it back to the bucket.' }
+              { text: 'Pedir que vuelvan a marcar y, mientras tanto, hacer un sondeo de la línea principal de gas con el camión de vacío para saber exactamente dónde está.', next: 'end_good', tone: 'good', fb: 'Las dos cosas a la vez: la nueva marca te cubre, el sondeo te deja seguir excavando.', cite: '1926.651(b)(2)–(3)' },
+              { text: 'Empezar a excavar el extremo de la zanja que está lejos de las marcas mientras esperamos.', next: 'end_partial', tone: 'ok', fb: 'Razonable, pero solo gana tiempo. La línea todavía hay que encontrarla.' },
+              { text: 'Está bien. Wes, despacio y fíjate si sale algo amarillo.', next: 'end_strike', tone: 'bad', fb: 'Tenías la decisión correcta y se la devolviste al cucharón.' }
             ] },
-          end_good: { end: true, outcome: 'good', title: 'Found it, 14 inches off the mark',
-            text: `The vac truck finds the main 14 inches east of where the old paint was, and shallower than the ticket said. Nina's crew supports it with a strap to a beam across the trench. The bucket never touches it. You lose 40 minutes, not the weekend.`,
+          end_good: { end: true, outcome: 'good', title: 'Encontrada, a 14 pulgadas de la marca',
+            text: `El camión de vacío encuentra la línea principal a 14 pulgadas al este de donde estaba la pintura vieja, y menos honda de lo que decía el ticket. La cuadrilla de Nina la sostiene con una correa a una viga atravesada sobre la zanja. El cucharón nunca la toca. Pierdes 40 minutos, no el fin de semana.`,
             cite: '1926.651(b)(3)–(4)' },
-          end_partial: { end: true, outcome: 'ok', title: 'Time bought, problem kept',
-            text: `The crew gets 20 feet of trench open at the far end. Then they hit the zone and stop anyway. You still need the exact location. You've just moved the decision to 10 a.m., when everyone's more tired and more behind.`,
+          end_partial: { end: true, outcome: 'ok', title: 'Ganaste tiempo, el problema sigue',
+            text: `La cuadrilla abre 20 pies de zanja en el otro extremo. Luego llegan a la zona y se paran de todos modos. Todavía necesitas la ubicación exacta. Nada más pasaste la decisión a las 10 a. m., cuando todos están más cansados y más atrasados.`,
             cite: '1926.651(b)(3)' },
-          end_spotter: { end: true, outcome: 'bad', title: 'The spotter saw it second',
-            text: `The bucket teeth catch the coating and dent the pipe. No leak, but the gas company shuts the block down for inspection. Three hours gone, and the lane permit clock kept running. A spotter isn't a way to find a line. Hand tools and vacuum are.`,
+          end_spotter: { end: true, outcome: 'bad', title: 'El observador la vio después',
+            text: `Los dientes del cucharón agarran el recubrimiento y abollan el tubo. No hay fuga, pero la compañía de gas cierra la cuadra para inspeccionar. Tres horas perdidas, y el reloj del permiso del carril siguió corriendo. Un observador no es una forma de encontrar una línea. Las herramientas de mano y el vacío sí.`,
             cite: '1926.651(b)(3)' },
-          end_strike: { end: true, outcome: 'bad', title: 'Gas in the street',
-            text: `The main was 14 inches off the old mark. The bucket hooks it. Gas blowing, everybody out and upwind, engines off, 911 and the gas company called. Nobody's hurt. The street's closed till evening and the permit window is gone.`,
+          end_strike: { end: true, outcome: 'bad', title: 'Gas en la calle',
+            text: `La línea principal estaba a 14 pulgadas de la marca vieja. El cucharón la engancha. Sale gas, todos afuera y contra el viento, motores apagados, llamada al 911 y a la compañía de gas. Nadie sale herido. La calle queda cerrada hasta la tarde y se pierde la ventana del permiso.`,
             cite: '1926.651(b)(3)–(4)' }
         },
-        narration: `The gas main crosses our trench, and the marks are faded. Wes says he knows where it is. Make the call.`,
-        sb: { visual: 'Riverside Ave lane closure; Wes in the cab, faded yellow paint on asphalt; Marco on the curb.', search: 'excavator street utility marking gas line', build: 'Storyline branching: 2 decision slides, 4 end slides; outcome banner color by tone; replay resets to first node.' } },
+        narration: `La línea principal de gas cruza nuestra zanja, y las marcas están despintadas. Wes dice que sabe dónde está. Tú decides.`,
+        sb: { visual: 'Cierre de carril en Riverside Ave; Wes en la cabina, pintura amarilla despintada en el asfalto; Marco en la banqueta.', search: 'excavator street utility marking gas line', build: 'Ramificación en Storyline: 2 diapositivas de decisión, 4 diapositivas finales; color del letrero de resultado según el tono; repetir regresa al primer nodo.' } },
 
-      { type: 'sequence', id: 'm3-expose', title: 'Exposing the gas main',
-        prompt: `Put the steps in order, from the moment the machine reaches the tolerance zone.`,
+      { type: 'sequence', id: 'm3-expose', title: 'Cómo descubrir la línea principal de gas',
+        prompt: `Pon los pasos en orden, desde el momento en que la máquina llega a la zona de tolerancia.`,
         items: [
-          `Stop machine digging at the edge of the tolerance zone`,
-          `Confirm the marks against the ticket; request a remark if they're unclear`,
-          `Expose the line by hand digging or vacuum excavation until you can see it`,
-          `Mark the exposed line's real position and depth so the operator can see it`,
-          `Support or protect the exposed line so it can't sag, get hit or get stepped on`,
-          `Resume machine digging, keeping the bucket clear of the exposed line`
+          `Parar la excavación con máquina en el borde de la zona de tolerancia`,
+          `Comparar las marcas con el ticket; pedir que vuelvan a marcar si no están claras`,
+          `Descubrir la línea excavando a mano o con excavación por vacío hasta que se vea`,
+          `Marcar la posición y profundidad reales de la línea descubierta para que el operador las vea`,
+          `Sostener o proteger la línea descubierta para que no se cuelgue, no la golpeen y no la pisen`,
+          `Seguir excavando con máquina, manteniendo el cucharón lejos de la línea descubierta`
         ],
-        fb: `Stop, confirm, expose by safe means, mark, support, then dig. The bucket is the last tool that gets near a line, not the first. <cite>1926.651(b)(3)–(4)</cite>`,
-        narration: `Put the steps in order, starting from the moment the machine reaches the tolerance zone.`,
-        sb: { visual: 'Six step cards with drag handles over a faded street section.', search: 'vacuum excavation utility potholing', build: 'Storyline sequence drag-and-drop (6 items), 2 attempts, feedback layer shows correct order.' } },
+        fb: `Parar, confirmar, descubrir con medios seguros, marcar, sostener y luego excavar. El cucharón es la última herramienta que se acerca a una línea, no la primera. <cite>1926.651(b)(3)–(4)</cite>`,
+        narration: `Pon los pasos en orden, empezando desde el momento en que la máquina llega a la zona de tolerancia.`,
+        sb: { visual: 'Seis tarjetas de pasos con agarraderas para arrastrar, sobre un corte de calle desvanecido.', search: 'vacuum excavation utility potholing', build: 'Storyline: secuencia de arrastrar y soltar (6 elementos), 2 intentos, la capa de retroalimentación muestra el orden correcto.' } },
 
 
-      { type: 'cards', title: 'Myth or field truth?', mode: 'myth',
+      { type: 'cards', title: '¿Mito o verdad de campo?', mode: 'myth',
         cards: [
-          { front: `"The locator's mark is right on top of the line."`, back: `The mark is an estimate. Lines drift, bend and sit deeper or shallower than you think. That's why the tolerance zone exists.`, verdict: 'myth', cite: '1926.651(b)(3)' },
-          { front: `"Once it's exposed, the line is safe."`, back: `An exposed line can sag, crack under its own weight, or get hit by the next swing. Support it, protect it, and keep it visible.`, verdict: 'myth', cite: '1926.651(b)(4)' },
-          { front: `"If I hit a gas line, evacuate first, then call."`, back: `Field truth. People out and upwind, no ignition sources, then 911 and the gas company. Never try to crimp or patch it yourself.`, verdict: 'truth' }
+          { front: `"La marca del localizador está justo encima de la línea."`, back: `La marca es un cálculo aproximado. Las líneas se desvían, se doblan y están más hondas o más arriba de lo que crees. Para eso existe la zona de tolerancia.`, verdict: 'myth', cite: '1926.651(b)(3)' },
+          { front: `"Una vez descubierta, la línea ya está segura."`, back: `Una línea descubierta se puede colgar, rajar con su propio peso, o recibir el golpe del siguiente giro. Sostenla, protégela y mantenla a la vista.`, verdict: 'myth', cite: '1926.651(b)(4)' },
+          { front: `"Si golpeo una línea de gas, primero evacuo y luego llamo."`, back: `Verdad de campo. La gente afuera y contra el viento, nada que haga chispa, luego el 911 y la compañía de gas. Nunca trates de prensarla o parcharla tú mismo.`, verdict: 'truth' }
         ],
-        narration: `Three things crews say about utilities. Flip each card and decide: myth, or field truth?`,
-        sb: { visual: 'Three flip cards, myth/truth badge on the back.', build: 'Rise Flashcards block, 3 cards.' } },
+        narration: `Tres cosas que dicen las cuadrillas sobre los servicios públicos. Voltea cada tarjeta y decide: ¿mito o verdad de campo?`,
+        sb: { visual: 'Tres tarjetas que se voltean, con insignia de mito/verdad atrás.', build: 'Rise: bloque Flashcards, 3 tarjetas.' } },
 
-      { type: 'callout', variant: 'warning', title: 'If you hit a line',
-        body: `Gas: stop, everyone out and upwind, engines off, no sparks, call 911 and the utility. Electric: operator stays in the cab unless there's fire; everyone else keeps clear of the machine. Report every nick, even a scraped coating.`,
-        narration: `If you hit a line. Gas: stop, everyone out and upwind, engines off, call nine one one and the utility. Electric: the operator stays in the cab unless there's a fire, and everyone else stays clear of the machine. Report every nick, even a scraped coating.` },
+      { type: 'callout', variant: 'warning', title: 'Si golpeas una línea',
+        body: `Gas: para, todos afuera y contra el viento, motores apagados, nada de chispas, llama al 911 y a la compañía. Eléctrica: el operador se queda en la cabina a menos que haya fuego; todos los demás lejos de la máquina. Reporta cada raspón, aunque solo sea el recubrimiento.`,
+        narration: `Si golpeas una línea. Gas: para, todos afuera y contra el viento, motores apagados, llama al nueve uno uno y a la compañía. Eléctrica: el operador se queda en la cabina a menos que haya fuego, y todos los demás se mantienen lejos de la máquina. Reporta cada raspón, aunque solo sea el recubrimiento.` },
 
       { type: 'continue' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm3-l3', title: 'The street: traffic, pavement, neighbors', minutes: 11, blocks: [
-      { type: 'dialogue', title: 'At the curb, 6:45 a.m.',
+    { id: 'm3-l3', title: 'La calle: tráfico, pavimento, vecinos', minutes: 11, blocks: [
+      { type: 'dialogue', title: 'En la banqueta, 6:45 a. m.',
         lines: [
-          { speaker: 'nina', text: `Saw cut's at 12 feet wide. We're going 11 deep. The asphalt's going to hang over the edge once we're down.` },
-          { speaker: 'tasha', text: `Then we cut it back or support it. Nobody works under an asphalt shelf.` },
-          { speaker: 'nina', text: `And Dee's flagging in a gray hoodie.` },
-          { speaker: 'tasha', text: `Not in that lane she isn't. Vest on before she steps off the curb.` }
+          { speaker: 'nina', text: `El corte con sierra es de 12 pies de ancho. Vamos a bajar 11. El asfalto va a quedar colgando sobre el borde cuando estemos abajo.` },
+          { speaker: 'tasha', text: `Entonces lo cortamos más atrás o lo sostenemos. Nadie trabaja debajo de una ceja de asfalto.` },
+          { speaker: 'nina', text: `Y Dee está de banderera con una sudadera gris.` },
+          { speaker: 'tasha', text: `En ese carril no. Chaleco puesto antes de que se baje de la banqueta.` }
         ],
-        narration: `Saw cut's at twelve feet wide. We're going eleven deep. The asphalt's going to hang over the edge once we're down. Then we cut it back or support it. Nobody works under an asphalt shelf. And Dee's flagging in a gray hoodie. Not in that lane she isn't. Vest on before she steps off the curb.`,
-        sb: { visual: 'Nina and Tasha at the curb, saw-cut lines on asphalt, cones.', search: 'construction workers street pavement saw cut', build: 'Storyline dialogue slide, click to advance.' } },
+        narration: `El corte con sierra es de doce pies de ancho. Vamos a bajar once. El asfalto va a quedar colgando sobre el borde cuando estemos abajo. Entonces lo cortamos más atrás o lo sostenemos. Nadie trabaja debajo de una ceja de asfalto. Y Dee está de banderera con una sudadera gris. En ese carril no. Chaleco puesto antes de que se baje de la banqueta.`,
+        sb: { visual: 'Nina y Tasha en la banqueta, líneas de corte con sierra en el asfalto, conos.', search: 'construction workers street pavement saw cut', build: 'Diapositiva de diálogo en Storyline, clic para avanzar.' } },
 
-      { type: 'sort', id: 'm3-street', title: 'Street work: what fixes it?',
-        prompt: `Each of these is on Riverside Avenue Saturday morning. Tap an item, then tap the fix that fits.`,
+      { type: 'sort', id: 'm3-street', title: 'Trabajo en la calle: ¿qué lo arregla?',
+        prompt: `Todo esto está en Riverside Avenue el sábado en la mañana. Toca un elemento y luego toca el arreglo que le queda.`,
         buckets: [
-          { id: 'traffic', label: 'Traffic control and hi-vis', hint: 'People exposed to cars' },
-          { id: 'support', label: 'Support or remove it', hint: 'Pavement, structures, encumbrances' },
-          { id: 'utility', label: 'Expose, support, protect', hint: 'Underground lines' }
+          { id: 'traffic', label: 'Control de tráfico y alta visibilidad', hint: 'Gente expuesta a los carros' },
+          { id: 'support', label: 'Sostenerlo o quitarlo', hint: 'Pavimento, estructuras, obstáculos' },
+          { id: 'utility', label: 'Descubrir, sostener, proteger', hint: 'Líneas subterráneas' }
         ],
         items: [
-          { text: 'Dee flagging the lane closure in a gray hoodie', bucket: 'traffic', fb: 'Anyone exposed to public traffic wears a warning vest or other high-visibility garment. <cite>1926.651(d)</cite>' },
-          { text: 'Asphalt slab overhanging the trench edge after the walls ravel', bucket: 'support', fb: 'Pavement can\'t be undermined unless it\'s supported. Cut it back or support it. <cite>1926.651(i)(3)</cite>' },
-          { text: 'Utility pole guy wire anchored 4 ft from the trench line', bucket: 'support', fb: 'A surface encumbrance that creates a hazard gets removed or supported before you dig. <cite>1926.651(a)</cite>' },
-          { text: 'Storefront wall footing 6 ft from the cut, trench going deeper than the footing', bucket: 'support', fb: 'Shoring, bracing or underpinning, or an engineer\'s OK, before you dig below the footing. <cite>1926.651(i)(1)–(2)</cite>' },
-          { text: 'Water service crossing the trench, now hanging in the air', bucket: 'utility', fb: 'Exposed lines are protected, supported or removed while the trench is open. <cite>1926.651(b)(4)</cite>' },
-          { text: 'Pipe layer stepping into the live lane to grab a fitting off the truck', bucket: 'traffic', fb: 'Keep the work inside the closure, with a vest on. Move the truck, not the person. <cite>1926.651(d)</cite>' },
-          { text: 'Fiber duct found 10 inches off its mark', bucket: 'utility', fb: 'Mark its real position, protect it, and tell the operator. <cite>1926.651(b)(3)–(4)</cite>' }
+          { text: 'Dee de banderera en el cierre de carril con una sudadera gris', bucket: 'traffic', fb: 'Toda persona expuesta al tráfico público usa chaleco de advertencia u otra ropa de alta visibilidad. <cite>1926.651(d)</cite>' },
+          { text: 'Losa de asfalto colgando sobre el borde de la zanja después de que se desmoronan las paredes', bucket: 'support', fb: 'El pavimento no se puede socavar a menos que esté sostenido. Córtalo más atrás o sostenlo. <cite>1926.651(i)(3)</cite>' },
+          { text: 'Cable tensor de un poste anclado a 4 pies del trazo de la zanja', bucket: 'support', fb: 'Un obstáculo de superficie que crea un peligro se quita o se sostiene antes de excavar. <cite>1926.651(a)</cite>' },
+          { text: 'Zapata del muro de una tienda a 6 pies del corte, con la zanja bajando más que la zapata', bucket: 'support', fb: 'Apuntalamiento, arriostramiento o recalce, o el visto bueno de un ingeniero, antes de excavar debajo de la zapata. <cite>1926.651(i)(1)–(2)</cite>' },
+          { text: 'Toma de agua que cruza la zanja, ahora colgando en el aire', bucket: 'utility', fb: 'Las líneas descubiertas se protegen, se sostienen o se retiran mientras la zanja está abierta. <cite>1926.651(b)(4)</cite>' },
+          { text: 'Tubero que se mete al carril con tráfico para agarrar un accesorio del camión', bucket: 'traffic', fb: 'El trabajo se queda dentro del cierre, con chaleco puesto. Mueve el camión, no a la persona. <cite>1926.651(d)</cite>' },
+          { text: 'Ducto de fibra encontrado a 10 pulgadas de su marca', bucket: 'utility', fb: 'Marca su posición real, protégelo y avísale al operador. <cite>1926.651(b)(3)–(4)</cite>' }
         ],
-        narration: `Each of these is on Riverside Avenue Saturday morning. Tap an item, then tap the fix that fits.`,
-        sb: { visual: 'Seven text cards, three bucket targets with icons: cone, shoring post, pipe.', build: 'Storyline drag-and-drop; per-item feedback; Rise alt: Sorting activity.' } },
+        narration: `Todo esto está en Riverside Avenue el sábado en la mañana. Toca un elemento y luego toca el arreglo que le queda.`,
+        sb: { visual: 'Siete tarjetas de texto, tres destinos con íconos: cono, poste de apuntalamiento, tubo.', build: 'Storyline arrastrar y soltar; retroalimentación por elemento; alternativa en Rise: actividad Sorting.' } },
 
-      { type: 'art', src: 'assets/art/scene-street.svg', alt: 'Riverside Avenue tie-in: trench box in the street, lane closure, flagger, dump truck and an exposed gas line.', caption: 'In the street, the hazards come from above, beside and below the trench.' },
+      { type: 'art', src: 'assets/art/scene-street.svg', alt: 'Conexión en Riverside Avenue: caja de zanja en la calle, cierre de carril, banderero, camión de volteo y una línea de gas descubierta.', caption: 'En la calle, los peligros vienen de arriba, de los lados y de abajo de la zanja.' },
 
-      { type: 'accordion', title: 'Before the saw cut: the street checklist',
+      { type: 'accordion', title: 'Antes del corte con sierra: la lista de la calle',
         items: [
-          { title: 'Traffic', body: `Lane closure set up to the permit. Everyone in the road in a vest. Trucks loaded inside the closure. <cite>1926.651(d)</cite>` },
-          { title: 'Pavement and sidewalks', body: `Cut wider than the trench will open, or plan to support the edges. Nobody under an overhang. <cite>1926.651(i)(3)</cite>` },
-          { title: 'Buildings, walls, poles', body: `Anything close enough to lean in gets supported, or an engineer says it's far enough. <cite>1926.651(a); (i)</cite>` },
-          { title: 'Utilities', body: `Ticket current, every response in, marks readable, vac truck lined up for the crossings. <cite>1926.651(b)</cite>` }
+          { title: 'Tráfico', body: `Cierre de carril instalado según el permiso. Todos los que están en el camino, con chaleco. Los camiones se cargan dentro del cierre. <cite>1926.651(d)</cite>` },
+          { title: 'Pavimento y banquetas', body: `Corta más ancho de lo que se va a abrir la zanja, o planea sostener las orillas. Nadie debajo de una ceja. <cite>1926.651(i)(3)</cite>` },
+          { title: 'Edificios, muros, postes', body: `Todo lo que esté tan cerca que se pueda venir encima se sostiene, o un ingeniero dice que está suficientemente lejos. <cite>1926.651(a); (i)</cite>` },
+          { title: 'Servicios públicos', body: `Ticket vigente, todas las respuestas recibidas, marcas legibles, camión de vacío listo para los cruces. <cite>1926.651(b)</cite>` }
         ],
-        narration: `Before the saw cut, walk four things. Traffic. Pavement and sidewalks. Anything nearby that could lean in: buildings, walls, poles. And the utilities.`,
-        sb: { build: 'Rise accordion, 4 items.' } },
+        narration: `Antes del corte con sierra, revisa cuatro cosas. El tráfico. El pavimento y las banquetas. Todo lo cercano que se pueda venir encima: edificios, muros, postes. Y los servicios públicos.`,
+        sb: { build: 'Rise: Accordion, 4 elementos.' } },
 
 
-      { type: 'download', title: 'Utility locate checklist', file: 'jobaids/utility-locate-checklist.html', pdf: 'jobaids/pdf/utility-locate-checklist.pdf',
-        desc: 'Ticket and responses, marks and colors, tolerance zone, exposing and supporting lines, and the line-strike response. One page.',
-        sb: { build: 'Rise attachment / button linking to the PDF.' } },
+      { type: 'download', title: 'Lista de verificación de localización de servicios públicos', file: 'jobaids/utility-locate-checklist.html', pdf: 'jobaids/pdf/utility-locate-checklist.pdf',
+        desc: 'Ticket y respuestas, marcas y colores, zona de tolerancia, cómo descubrir y sostener líneas, y qué hacer si golpeas una. Una página.',
+        sb: { build: 'Rise: adjunto / botón que enlaza al PDF.' } },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Before your next dig, open the ticket yourself. Check every utility's response, walk the marks, and line up how you'll expose each crossing. If anything's missing, the bucket waits.`,
-        narration: `Monday. Before your next dig, open the ticket yourself. Check every utility's response, walk the marks, and plan how you'll expose each crossing. If anything is missing, the bucket waits.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Antes de tu próxima excavación, abre el ticket tú mismo. Revisa la respuesta de cada compañía, recorre las marcas, y planea cómo vas a descubrir cada cruce. Si falta algo, el cucharón espera.`,
+        narration: `Para el lunes. Antes de tu próxima excavación, abre el ticket tú mismo. Revisa la respuesta de cada compañía, recorre las marcas, y planea cómo vas a descubrir cada cruce. Si falta algo, el cucharón espera.` }
     ]}
   ],
 
-  kc: { title: 'Knowledge check: before the bucket', questions: [
-    { id: 'm3-kc1', question: `The ticket shows the water and electric utilities marked, but the gas utility hasn't responded. Wes is ready to dig. What do you do?`, options: [
-      { text: 'Hold the dig in that area until gas responds, or follow up and use detection equipment and safe exposure if they can\'t', correct: true, fb: 'Right. Missing response = unknown location.' },
-      { text: 'Dig: no gas marks means no gas', correct: false, fb: 'No marks can mean nobody came out. Check the response, not the paint.' },
-      { text: 'Dig carefully with a spotter', correct: false, fb: 'A spotter doesn\'t locate a line.' }],
-      explain: 'Utilities are contacted and asked to locate before excavation; if they can\'t respond within 24 hours or can\'t locate, proceed only with caution and detection equipment.', cite: '1926.651(b)(2)' },
-    { id: 'm3-kc2', question: `As the excavation approaches a marked line, how must its exact location be found?`, options: [
-      { text: 'By safe and acceptable means, such as hand digging or vacuum excavation', correct: true, fb: 'Right.' },
-      { text: 'By the operator feeling for it with the bucket', correct: false, fb: 'The bucket is how lines get hit.' },
-      { text: 'By measuring from the paint mark', correct: false, fb: 'The mark is an estimate.' }],
-      explain: 'Exact location is determined by safe and acceptable means as the excavation approaches the estimated location.', cite: '1926.651(b)(3)' },
-    { id: 'm3-kc3', question: `What color marks a gas line?`, options: [
-      { text: 'Yellow', correct: true, fb: 'Right: gas, oil, steam, petroleum.' },
-      { text: 'Orange', correct: false, fb: 'Orange is communications.' },
-      { text: 'Red', correct: false, fb: 'Red is electric.' }],
-      explain: 'APWA uniform color code: yellow is gas, oil, steam and petroleum.', cite: 'APWA color code' },
-    { id: 'm3-kc4', question: `Dee will flag the lane closure next to the trench. What does she need?`, options: [
-      { text: 'A warning vest or other high-visibility garment', correct: true, fb: 'Right.' },
-      { text: 'Nothing extra if cones are out', correct: false, fb: 'Cones don\'t make a person visible.' },
-      { text: 'Only a hard hat', correct: false, fb: 'Anyone exposed to public traffic wears hi-vis.' }],
-      explain: 'Employees exposed to public vehicular traffic wear warning vests or other high-visibility garments.', cite: '1926.651(d)' }
+  kc: { title: 'Repaso de conocimientos: antes del cucharón', questions: [
+    { id: 'm3-kc1', question: `El ticket muestra marcadas las compañías de agua y electricidad, pero la de gas no ha respondido. Wes está listo para excavar. ¿Qué haces?`, options: [
+      { text: 'Detener la excavación en esa área hasta que responda la de gas, o darle seguimiento y usar equipo de detección y un descubrimiento seguro si no pueden venir', correct: true, fb: 'Correcto. Respuesta que falta = ubicación desconocida.' },
+      { text: 'Excavar: si no hay marcas de gas, no hay gas', correct: false, fb: 'Sin marcas puede querer decir que nadie vino. Revisa la respuesta, no la pintura.' },
+      { text: 'Excavar con cuidado con un observador', correct: false, fb: 'Un observador no localiza una línea.' }],
+      explain: 'Se contacta a las compañías de servicios y se les pide localizar antes de excavar; si no pueden responder en 24 horas o no pueden localizar, solo se sigue con precaución y con equipo de detección.', cite: '1926.651(b)(2)' },
+    { id: 'm3-kc2', question: `Cuando la excavación se acerca a una línea marcada, ¿cómo se tiene que encontrar su ubicación exacta?`, options: [
+      { text: 'Con medios seguros y aceptables, como excavación a mano o excavación por vacío', correct: true, fb: 'Correcto.' },
+      { text: 'Con el operador tanteando con el cucharón', correct: false, fb: 'Con el cucharón es como se golpean las líneas.' },
+      { text: 'Midiendo desde la marca de pintura', correct: false, fb: 'La marca es un cálculo aproximado.' }],
+      explain: 'La ubicación exacta se determina con medios seguros y aceptables a medida que la excavación se acerca a la ubicación aproximada.', cite: '1926.651(b)(3)' },
+    { id: 'm3-kc3', question: `¿De qué color se marca una línea de gas?`, options: [
+      { text: 'Amarillo', correct: true, fb: 'Correcto: gas, petróleo, vapor, combustibles.' },
+      { text: 'Naranja', correct: false, fb: 'Naranja es comunicaciones.' },
+      { text: 'Rojo', correct: false, fb: 'Rojo es eléctrico.' }],
+      explain: 'Código de colores uniforme de la APWA: amarillo es gas, petróleo, vapor y combustibles.', cite: 'APWA color code' },
+    { id: 'm3-kc4', question: `Dee va a hacer de banderera en el cierre de carril junto a la zanja. ¿Qué necesita?`, options: [
+      { text: 'Un chaleco de advertencia u otra ropa de alta visibilidad', correct: true, fb: 'Correcto.' },
+      { text: 'Nada extra si ya pusieron conos', correct: false, fb: 'Los conos no hacen visible a una persona.' },
+      { text: 'Solo un casco', correct: false, fb: 'Toda persona expuesta al tráfico público usa ropa de alta visibilidad.' }],
+      explain: 'Los trabajadores expuestos al tráfico vehicular público usan chalecos de advertencia u otra ropa de alta visibilidad.', cite: '1926.651(d)' }
   ]}
 });
