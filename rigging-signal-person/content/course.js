@@ -73,7 +73,7 @@
                carries: 'Schedule, owner and money pressure. Responds to the right argument.',
                hat: 'white', look: 'collared shirt, radio, glasses' },
       safety:{ id: 'safety', name: 'Jordan', role: 'Safety manager',
-               carries: 'Runs the practical evaluations and signs the field evaluation form.', hat: 'blue', look: 'tablet' },
+               carries: 'Signs your field verification. Backs the stop when it matters.', hat: 'blue', look: 'tablet' },
       bev:   { id: 'bev',   name: 'Bev',   role: 'Crane operator, 24 years in the seat',
                carries: 'Calm, exact, and the final word on whether the hook moves. Stops for anyone\'s stop signal.',
                hat: 'white',

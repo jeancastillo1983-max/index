@@ -47,12 +47,12 @@ COURSE.addModule({
       { type: 'text', heading: 'What goes wrong on a lift',
         body: [`Loads rarely drop because the crane is weak. They drop because the weight was a guess, the angle was flat, the sling was cut, two people signaled, or someone stood under it.`,
                `Every one of those can be caught on the ground, before the hook moves. That's your job now.`],
-        narration: `When a pick goes bad, it's almost never the crane that decided it. A guessed weight. A flat angle. A cut sling. Two voices on the radio. Somebody under the load. All of it is catchable on the ground, and catching it is now your job.` },
+        narration: `When a pick goes bad, it's rarely the crane. It's a guessed weight, a flat angle, a cut sling, or somebody underneath. All of it is catchable on the ground.` },
 
       { type: 'text', heading: 'Why the competent person matters on a lift',
         body: [`Each day before use, a <b>competent person designated by the employer</b> inspects every sling and its fastenings, and pulls damaged ones out of service immediately. <cite>1926.251(a)(6)</cite>`,
                `You also see the hazards that are coming, not just the ones in front of you, and you're authorized to fix them fast. <cite>1926.32(f)</cite>`],
-        narration: `Two things make you different from the rest of the crew. You do the daily sling inspection the rule assigns to a designated competent person. And you're expected to see what's coming, and authorized to fix it before anybody gets hurt.` },
+        narration: `Two things set you apart. You do the daily sling inspection. And you see what's coming, with the authority to fix it first.` },
 
       { type: 'callout', variant: 'field-check', title: 'Field check',
         body: `Think of the last pick on your job. Who inspected the slings that morning? Who knew the weight? Who would have stopped it, and did they know they could?`,
@@ -85,7 +85,7 @@ COURSE.addModule({
       { type: 'text', heading: 'Riverside, lift season',
         body: [`Steel is topping out. Next come roof steel, a 6,800 lb rooftop unit, curtain-wall panels on every floor, and rebar bundles every morning.`,
                `A 90-ton mobile crane on the east lot. A 13.8 kV line along River Road. Two weeks behind.`],
-        narration: `Riverside Medical Office is in lift season. Roof steel, a sixty-eight-hundred-pound rooftop unit, curtain-wall panels, rebar every morning. One ninety-ton crane, a power line along River Road, and we're two weeks behind.` },
+        narration: `Riverside is in lift season. Roof steel, a rooftop unit, curtain wall, rebar. One crane, a power line on River Road, and two weeks behind.` },
 
       { type: 'charintro', characters: ['tasha', 'ray', 'dee', 'marco', 'safety', 'bev', 'andre', 'nico'],
         narration: `Meet the crew. Ray, foreman. Dee, our apprentice on the tag lines. Marco, superintendent. Jordan, safety manager, who signs my field verification. Bev in the crane seat. Andre, our qualified signal person. And Nico, connecting steel up top.`,
@@ -102,7 +102,7 @@ COURSE.addModule({
           { title: '3. Authority from your employer', body: `The company authorizes you to take prompt corrective measures: tag out gear, change the plan, stop the pick. <cite>1926.32(f)</cite>` },
           { title: 'What it doesn\'t make you', body: `Not a signal person: that takes a qualified evaluator's tests. <cite>1926.1428(a)</cite> Not automatically a qualified rigger: the employer judges that separately. <cite>1926.1401</cite>` }
         ],
-        narration: `Three steps. You learn it here. Jordan verifies it on live lifts and signs. The company gives you the authority to act. And remember what it doesn't make you: a signal person, or automatically a qualified rigger.`,
+        narration: `Three steps. Learn it here. Jordan verifies it on live lifts. The company gives you authority. And it doesn't make you a signal person or a qualified rigger.`,
         sb: { build: 'Rise: Process block, 4 steps, icon per step.' } },
 
       { type: 'coursemap',
@@ -117,12 +117,12 @@ COURSE.addModule({
           { title: 'Field verification', body: `Eight items on live lifts, signed by your safety manager. The printable sign-off sheet is in the capstone module.` },
           { title: 'What the certificate means', body: `It says you finished the knowledge part. It does <b>not</b> designate you. The signed field verification and your employer's grant of authority do.` }
         ],
-        narration: `Open these when you want details. Read the last one twice. The certificate is the knowledge half. The field verification and your employer's authority finish the job.` },
+        narration: `Open these when you want details. Read the last one twice.` },
 
       { type: 'callout', variant: 'warning', title: 'The certificate is not the designation',
         body: `You're the competent person when two things are true: you can identify existing and predictable hazards, and your employer has authorized you to correct them promptly. This course builds the first. The field verification and your employer grant the second.`,
         cite: '1926.32(f)',
-        narration: `I'll say it once more because people get it wrong. Passing a course doesn't make you competent. Seeing the hazards, and having the authority to fix them, does.` },
+        narration: `Passing a course doesn't make you competent. Seeing the hazards, and having the authority to fix them, does.` },
 
       { type: 'reflect', id: 'm0-reflect-pick',
         prompt: `What's one pick on your job right now you'd want to run differently once you're the competent person?`,
@@ -131,7 +131,7 @@ COURSE.addModule({
 
       { type: 'callout', variant: 'monday', title: 'Before Monday',
         body: `Ask your safety manager three things: who signs your field verification, what you'll be authorized to stop or tag out, and who on the crew is a qualified rigger for which tasks. Write the answers down.`,
-        narration: `Before Monday, ask your safety manager three questions. Who signs my field verification? What exactly can I stop or tag out? And who's a qualified rigger for which tasks? You'll need all three by Module 7.` }
+        narration: `Before Monday, ask your safety manager three questions. Who signs my field verification? What can I stop or tag out? And who's a qualified rigger for what?` }
     ] }
   ]
 });
