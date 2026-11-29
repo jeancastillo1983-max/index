@@ -100,6 +100,22 @@
        Shared by the player (engine.js) and the audio build (tools/list-clips.js) so both agree. */
     NARRATOR: 'tasha',
     speechText: function (text) { return strip(Array.isArray(text) ? text.join(' ') : text).replace(/\s+/g, ' ').trim(); },
+    /* Sentence split shared by captions, the TTS fallback and the audio build (tools/list-clips.js), so caption
+       timings line up with recorded sentences. Does not split inside 1926.502, a.m./p.m., e.g., U.S., ft., No. … */
+    sentences: function (text) {
+      var t = FP.speechText(text), out = [], start = 0, m;
+      var re = /[.!?]+["”’)\]]*(\s+)(?=["“‘(\[]?[A-Z0-9])/g;
+      var ABBR = /(?:\b(?:a\.m|p\.m|e\.g|i\.e|U\.S|No|Mr|Ms|Mrs|Dr|St|vs|approx|Fig|Inc|Co|Jr|Sr)|\b[A-Z])\.$/;
+      while ((m = re.exec(t))) {
+        var endPunct = m.index + m[0].length - m[1].length;
+        var piece = t.slice(start, endPunct);
+        if (ABBR.test(piece)) continue;
+        if (piece.trim()) out.push(piece.trim());
+        start = m.index + m[0].length;
+      }
+      if (t.slice(start).trim()) out.push(t.slice(start).trim());
+      return out.length ? out : (t ? [t] : []);
+    },
     clipKey: function (who, text) {
       var s = (who || 'tasha') + '|' + FP.speechText(text), h = 0x811c9dc5;
       for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }

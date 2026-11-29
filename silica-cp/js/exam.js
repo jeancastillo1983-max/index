@@ -131,7 +131,7 @@
     }
     if (!eng.examUnlocked()) {
       var left = eng.modules().filter(function (m) { return !eng.moduleDone(m); });
-      col.appendChild(card('lock', 'Finish the modules first.', h('div', null, h('p', null, 'The final assessment opens after Module 9. Still to go:'),
+      col.appendChild(card('lock', 'Finish the modules first.', h('div', null, h('p', null, 'The final assessment opens after the last module. Still to go:'),
         h('ul', { class: 'plain-list' }, left.map(function (m) { return h('li', null, h('a', { href: '#' + m.id }, 'Module ' + m.num + ': ' + m.title)); })))));
       return;
     }
@@ -282,13 +282,25 @@
       var regions = (q.regions ? sc.hazards.concat(sc.decoys || []).filter(function (r) { return q.regions.indexOf(r.id) > -1; }) : sc.hazards.concat(sc.decoys || []));
       regions = regions.slice().sort(function (a, b) { return (a.y + a.h / 2) - (b.y + b.h / 2) || (a.x - b.x); });
       var stage = h('div', { class: 'hs-stage exam-hs' }, h('img', { src: sc.src, alt: sc.title || 'Jobsite scene' }));
+      // Numbers sit just off the spot's upper-left corner (not on top of the hazard). They flip to the other
+      // side near the picture's edges and nudge apart when two would overlap. A dashed outline shows a picked spot.
+      var placed = [];
       regions.forEach(function (r, i) {
         var on = !!A[qi][r.id];
-        var mk = h('button', { class: 'lg-marker hs-pick' + (on ? ' is-active' : ''), style: { left: (r.x + r.w / 2) + '%', top: (r.y + r.h / 2) + '%' }, 'aria-pressed': String(on), 'aria-label': 'Spot ' + (i + 1) }, String(i + 1));
-        mk.addEventListener('click', function () { A[qi][r.id] = !A[qi][r.id]; var v = !!A[qi][r.id]; mk.classList.toggle('is-active', v); mk.setAttribute('aria-pressed', String(v)); });
+        var right = r.x < 4, below = r.y < 6;
+        var px = right ? r.x + r.w : r.x, py = below ? r.y + r.h : r.y;
+        var tx = right ? '-30%' : '-70%', ty = below ? '-30%' : '-70%';
+        for (var k = 0; k < placed.length; k++) {
+          if (Math.abs(placed[k][0] - px) < 3.2 && Math.abs(placed[k][1] - py) < 5.5) { px += right ? 3.4 : -3.4; k = -1; }
+        }
+        placed.push([px, py]);
+        var zone = h('span', { class: 'hs-pick-zone' + (on ? ' is-active' : ''), 'aria-hidden': 'true', style: { left: r.x + '%', top: r.y + '%', width: r.w + '%', height: r.h + '%' } });
+        var mk = h('button', { class: 'lg-marker hs-pick' + (on ? ' is-active' : ''), style: { left: px + '%', top: py + '%', '--mk-t': 'translate(' + tx + ', ' + ty + ')' }, 'aria-pressed': String(on), 'aria-label': 'Spot ' + (i + 1) }, String(i + 1));
+        mk.addEventListener('click', function () { A[qi][r.id] = !A[qi][r.id]; var v = !!A[qi][r.id]; mk.classList.toggle('is-active', v); zone.classList.toggle('is-active', v); mk.setAttribute('aria-pressed', String(v)); });
+        stage.appendChild(zone);
         stage.appendChild(mk);
       });
-      box.appendChild(h('p', { class: 'hint' }, 'Select every numbered spot that matches the question. Select again to clear.'));
+      box.appendChild(h('p', { class: 'hint' }, 'Select every numbered spot that matches the question (each number sits just off the corner of its spot). Select again to clear.'));
       box.appendChild(stage);
     }
     return box;
