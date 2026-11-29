@@ -218,7 +218,7 @@ COURSE.addModule({
                 fb: `Twelve minutes of waiting with the ground controls ten steps away.` }
             ] },
           climb: { end: true, outcome: 'bad', title: 'Two people at height',
-            text: `Marco pulls you back before you're three feet up the boom. Climbing a boom is never the plan. The ground controls are. Replay it.`, cite: '1926.453(b)(2)(iv)' },
+            text: `Marco pulls you back before you're three feet up the boom. Climbing a boom is never the plan. The ground controls are. Replay it.`, cite: 'ANSI/SAIA A92.22' },
           endgood: { end: true, outcome: 'good', title: 'Down in five minutes',
             text: `Voice and radio in a minute, the platform out from under the steel and on the ground by minute 5, EMS at the gate. It worked because Dee saw the ground station at 6:40.`, cite: 'ANSI/SAIA A92.22' },
           endfine: { end: true, outcome: 'ok', title: 'Fast rescue, bad finish',
