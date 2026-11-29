@@ -55,8 +55,8 @@ COURSE.addModule({
             fb: 'Sin etiqueta, no hay clasificación. No puedes probar que aguanta al trabajador más sus herramientas. Etiquétala; pide una etiqueta de reemplazo al fabricante.' },
           { text: 'Escalera de madera pintada de azul sólido, los dos largueros', art: 'assets/art/equip-ladder-paint.svg', bucket: 'out',
             fb: 'La pintura opaca esconde grietas y madera podrida. A las de madera solo se les ponen etiquetas en una cara. Etiquétala. 1926.1053(a)(12).' },
-          { text: 'Escalera de tijera de 8 pies: lodo de tablaroca pegado en tres peldaños, por lo demás en buen estado', art: 'assets/art/equip-ladder-mud.svg', bucket: 'in',
-            fb: 'Esta es la trampa. El lodo es un peligro de resbalón, no un defecto. Ráspalo y vuelve a servicio. 1926.1053(b)(2).' },
+          { text: 'Escalera de tijera de 8 pies: pasta de tablaroca pegado en tres peldaños, por lo demás en buen estado', art: 'assets/art/equip-ladder-mud.svg', bucket: 'in',
+            fb: 'Esta es la trampa. La pasta es un peligro de resbalón, no un defecto. Ráspalo y vuelve a servicio. 1926.1053(b)(2).' },
           { text: 'Escalera de extensión de aluminio: uniones de los peldaños blancas y picadas por la corrosión', art: 'assets/art/equip-ladder-corroded.svg', bucket: 'out',
             fb: 'Las piezas corroídas están en la lista de defectos. Las uniones picadas fallan con carga. Etiquétala. 1926.1053(b)(16).' }
         ],
@@ -64,8 +64,8 @@ COURSE.addModule({
         sb: { visual: 'Diez ilustraciones de escaleras (assets/art/equip-*.svg, 400×300) como tarjetas; dos destinos con estilo de rack y de bote de etiquetas rojas.', search: 'ladder inspection damaged rung', build: 'Storyline arrastrar y soltar: 10 elementos, 2 destinos (En servicio / Etiquetar y retirar); capa de retroalimentación por elemento con cita. Alternativa en Rise: actividad de clasificación.' } },
 
       { type: 'callout', variant: 'note', title: 'La que engañó a casi todos',
-        body: 'El lodo en los peldaños. Se ve peor que todas y es la única fea que regresa al rack, después de rasparla. La pintada se ve mejor que todas y es la que esconde grietas.',
-        narration: 'La que engañó a casi todos: la del lodo. Se ve peor que todas y es la única fea que regresa al rack, después de rasparla. La escalera de madera pintada se ve mejor que todas, y es la que esconde las grietas.' },
+        body: 'La pasta en los peldaños. Se ve peor que todas y es la única fea que regresa al rack, después de rasparla. La pintada se ve mejor que todas y es la que esconde grietas.',
+        narration: 'La que engañó a casi todos: la de la pasta. Se ve peor que todas y es la única fea que regresa al rack, después de rasparla. La escalera de madera pintada se ve mejor que todas, y es la que esconde las grietas.' },
 
       { type: 'dialogue', title: 'Ray y el larguero rajado',
         lines: [
@@ -79,9 +79,9 @@ COURSE.addModule({
 
       { type: 'process', title: 'Etiquetar y retirar: cuatro pasos, ahorita',
         steps: [
-          { title: '1. Márcala', body: 'Ponle la etiqueta "No usar" o márcala para que cualquiera vea que está defectuosa. En el minuto que la encuentras, no a la hora del descanso.' },
+          { title: '1. Márcala', body: 'Ponle la etiqueta "No usar" o márcala para que cualquiera vea que está defectuosa. En el minuto que la encuentras, no a la hora del receso.' },
           { title: '2. Retírala', body: 'Fuera del rack, fuera del piso, fuera del alcance. Una escalera etiquetada recargada junto a la puerta termina prestada.' },
-          { title: '3. Avísale a la PC', body: 'La persona competente la anota y decide: reparar o destruir. Las cuadrillas necesitan una de reemplazo antes de las 7:00.' },
+          { title: '3. Avísale a la persona competente', body: 'La persona competente la anota y decide: reparar o destruir. Las cuadrillas necesitan una de reemplazo antes de las 7:00.' },
           { title: '4. Repárala bien o destrúyela', body: 'Una reparación tiene que devolverle su diseño original. Si las piezas del fabricante no lo logran, córtala para que nunca regrese.' }
         ],
         narration: 'Etiquetar y retirar son cuatro pasos, y se hacen ahorita. Márcala. Retírala fuera del alcance. Avísale a la persona competente. Luego repárala a su diseño original con piezas del fabricante, o destrúyela para que nunca se cuele de vuelta al rack.',
@@ -102,8 +102,8 @@ COURSE.addModule({
           { cells: ['10/30/2026', 'Ext. E-05, 20 pies, aluminio', 'Tasha (PC)', 'Pasa', 'Asignada a electricidad, tableros del nivel 4'],
             error: { text: 'Escalera buena, trabajo equivocado. Cerca de partes energizadas expuestas, los largueros tienen que ser no conductores. Cámbiala por una de fibra de vidrio.', cite: '1926.1053(b)(12)' } },
           { cells: ['10/30/2026', 'Tijera S-11, 10 pies', 'Tasha (PC)', 'Pasa', 'De vuelta en servicio después de que la atropelló la plataforma de tijera'],
-            error: { text: 'Después de algo así, la PC la inspecciona antes de que regrese. Un "Pasa" sin hallazgos anotados no demuestra que se revisó.', cite: '1926.1053(b)(15)' } },
-          { cells: ['10/30/2026', 'Tijera S-12, 6 pies', 'Tasha (PC)', 'Pasa', 'Se limpió el lodo de los peldaños'] }
+            error: { text: 'Después de algo así, la persona competente la inspecciona antes de que regrese. Un "Pasa" sin hallazgos anotados no demuestra que se revisó.', cite: '1926.1053(b)(15)' } },
+          { cells: ['10/30/2026', 'Tijera S-12, 6 pies', 'Tasha (PC)', 'Pasa', 'Se limpió la pasta de los peldaños'] }
         ],
         findCount: 3,
         narration: 'Este es el registro de escaleras de Riverside de la última inspección periódica. Tres entradas tienen un problema. Toca cada fila que tú no firmarías.',
@@ -167,7 +167,7 @@ COURSE.addModule({
 
       { type: 'accordion', title: 'Los cinco temas, en palabras sencillas',
         items: [
-          { title: '1. Los peligros de caída de aquí', body: 'Nuestras escaleras fijas, nuestras escaleras de mano, nuestras aberturas: las bandejas de la escalera 2, el mezanine, la escotilla del techo. Nada genérico.' },
+          { title: '1. Los peligros de caída de aquí', body: 'Nuestras escaleras fijas, nuestras escaleras de mano, nuestras aberturas: las bandejas de la escalera 2, el entrepiso, la escotilla del techo. Nada genérico.' },
           { title: '2. La protección contra caídas que usamos', body: 'Cómo se ponen, se mantienen y se quitan las barandas de escalera, los barandales de los descansos y el barandal de la escotilla, y quién lo hace.' },
           { title: '3. Armar, usar, colocar, cargar', body: 'Escoger la escalera, 1:4, 3 pies por encima, asegurada, apoyo parejo, de frente, siempre una mano, nada que te quite el equilibrio.' },
           { title: '4. Clasificación de carga', body: 'La clasificación de carga cubre tu peso, tu EPP, tus herramientas y tu material. Tipo I o mejor en nuestras obras; Tipo IA si cargas material.' },
@@ -190,19 +190,19 @@ COURSE.addModule({
                 fb: 'Mantuviste a Ray de tu lado y la capacitación fue de verdad. Diez minutos valen más que una firma.' },
               { text: 'Firmas la hoja por los dos; ya los corregirás en el piso después.', next: 'c2x', tone: 'bad', score: 0, area: 'Capacitación', cite: '1926.1060(a)(1)',
                 fb: 'Una hoja firmada sin capacitación es un registro de nada. Y Jules empezó hoy.' },
-              { text: 'Les das la tarjeta de bolsillo para que la lean en el descanso.', next: 'c2', tone: 'ok', score: 4, area: 'Capacitación', cite: '1926.1060(a)(1)',
+              { text: 'Les das la tarjeta de bolsillo para que la lean en el receso.', next: 'c2', tone: 'ok', score: 4, area: 'Capacitación', cite: '1926.1060(a)(1)',
                 fb: 'La tarjeta ayuda. Pero no es capacitación de una persona competente.' }
             ] },
           c2x: { speaker: 'tasha',
             text: '8:15. Jules está parado en la tapa superior de una escalera de tijera de 6 pies en el nivel 2, estirándose por un alambre de colgar. Nadie le dijo a Jules que el escalón de arriba no se pisa. ¿Y ahora?',
             choices: [
               { text: 'Bajas a Jules, la cambias por una de 8 pies y das los diez minutos ahorita, ahí mismo.', next: 'c3', tone: 'ok', score: 5, area: 'Capacitación', cite: '1926.1053(b)(13)',
-                fb: 'Buena recuperación. La capacitación sí se dio, una hora y un casi accidente tarde.' },
+                fb: 'Buena recuperación. La capacitación sí se dio, una hora tarde y después de un casi accidente.' },
               { text: 'Le gritas que tenga cuidado y sigues caminando.', next: 'c3', tone: 'bad', score: 0, area: 'Capacitación', cite: '1926.1053(b)(13)',
                 fb: '"Ten cuidado" no corrige nada. Bájalo y consigue la escalera correcta.' }
             ] },
           c2: { speaker: 'tasha',
-            text: 'Le das a Jules una escalera de extensión de 20 pies para el mezanine. ¿Qué le pides a Jules que te muestre?',
+            text: 'Le das a Jules una escalera de extensión de 20 pies para el entrepiso. ¿Qué le pides a Jules que te muestre?',
             choices: [
               { text: 'Que la ponga a 1:4, largueros 3 pies por encima del descanso, amarre arriba, revise las zapatas y suba de frente con una mano siempre puesta.', next: 'c3', tone: 'good', score: 10, area: 'Uso y colocación', cite: '1926.1053(b)(1); (b)(5)(i)',
                 fb: 'Verlos hacerlo es como sabes. Colocación, amarre y subida en una sola demostración.' },
@@ -225,13 +225,13 @@ COURSE.addModule({
             text: 'Dos semanas después, la cuadrilla de Nate pasa a trabajar en la escalera 2 y empieza a usar una escalera de plataforma con ruedas. Jules otra vez está en el escalón de arriba de una escalera de tijera. ¿Qué haces?',
             choices: [
               { text: 'Volver a capacitar: equipo nuevo, área nueva, y Jules te demostró que la lección no se le quedó. Actualizas el registro.', next: 'endgood', tone: 'good', score: 10, area: 'Volver a capacitar', cite: '1926.1060(b)',
-                fb: 'Correcto. Vuelve a capacitar cuando haga falta para que el conocimiento se mantenga. El equipo nuevo y un error en la práctica son los dos motivos.' },
+                fb: 'Correcto. Vuelve a capacitar cuando haga falta para que el conocimiento se mantenga. Tanto el equipo nuevo como un error en la práctica son motivos para hacerlo.' },
               { text: 'Levantarle un reporte a Jules; ya estaba capacitado.', next: 'endok', tone: 'ok', score: 3, area: 'Volver a capacitar', cite: '1926.1060(b)',
                 fb: 'La disciplina no enseña. Volver a capacitar es obligatorio cuando demuestran que lo necesitan.' },
               { text: 'Nada. La capacitación se da una sola vez.', next: 'endbad', tone: 'bad', score: 0, area: 'Volver a capacitar', cite: '1926.1060(b)',
                 fb: 'Volver a capacitar es parte de la regla, no un extra.' }
             ] },
-          endgood: { end: true, outcome: 'good', title: 'Capacitados, demostrado y registrado.',
+          endgood: { end: true, outcome: 'good', title: 'Capacitados, con demostración y registro.',
             text: 'Diez minutos el lunes, una demostración y volver a capacitar cuando hubo un error. Revisa tu tabla de puntos y luego llena el registro de capacitación de verdad.', cite: '1926.1060' },
           endok: { end: true, outcome: 'ok', title: 'Capacitados, casi.',
             text: 'La charla se dio, pero quedó un hueco abierto. Revisa en la tabla de puntos las decisiones que te costaron.', cite: '1926.1060' },
@@ -278,12 +278,12 @@ COURSE.addModule({
         sb: { visual: 'Vista previa de la tarjeta con los colores de la marca, el texto del participante, nombre y fecha; se descarga como PNG.', build: 'Storyline: entrada de texto → variable Commitment; la capa de la tarjeta la muestra. Alternativa en Rise: entrada de texto + descarga de plantilla.' } },
 
       { type: 'callout', variant: 'monday', title: 'Para el lunes',
-        body: 'Imprime la inspección antes de usarla y cuélgala en el rack de escaleras. Capataces: den la charla de diez minutos en la reunión de las 6:30, vean a cada persona armar una escalera y llenen el registro de capacitación.',
-        narration: 'Para el lunes: imprime la inspección antes de usarla y cuélgala en el rack de escaleras. Capataces: den la charla de diez minutos en la reunión de arranque, vean a cada persona armar una, y llenen el registro.' },
+        body: 'Imprime la hoja de inspección antes de usar y cuélgala en el rack de escaleras. Capataces: den la charla de diez minutos en la reunión de las 6:30, vean a cada persona armar una escalera y llenen el registro de capacitación.',
+        narration: 'Para el lunes: imprime la hoja de inspección antes de usar y cuélgala en el rack de escaleras. Capataces: den la charla de diez minutos en la reunión de arranque, vean a cada persona armar una, y llenen el registro.' },
 
       { type: 'download', title: 'Inspección de la escalera antes de usarla + etiquetado', desc: 'Cuándo retirar escaleras de tijera y de extensión, los cuatro pasos para etiquetar y el registro periódico de la persona competente.',
         file: 'jobaids/ladder-pre-use-inspection.html', pdf: 'jobaids/pdf/ladder-pre-use-inspection.pdf',
-        narration: 'Descarga la inspección de la escalera antes de usarla.' },
+        narration: 'Descarga la hoja de inspección de la escalera antes de usarla.' },
       { type: 'download', title: 'Charla de escaleras + registro de capacitación', desc: 'Capataces: una charla de 10 minutos que cubre los cinco temas de 1926.1060, el registro de capacitación y cuándo volver a capacitar.',
         file: 'jobaids/ladder-talk-training-record.html', pdf: 'jobaids/pdf/ladder-talk-training-record.pdf',
         narration: 'Capataces, descarguen el guion de la charla y el registro de capacitación.' },
@@ -306,11 +306,11 @@ COURSE.addModule({
         ],
         explain: 'Las escaleras portátiles con defectos estructurales se marcan o etiquetan "No usar" de inmediato y se retiran de servicio hasta que se reparen a su diseño original.',
         cite: '1926.1053(b)(16); (b)(18)' },
-      { id: 'm4-kc2', question: 'Una escalera de tijera tiene lodo de tablaroca seco en tres peldaños y ningún otro daño. ¿Cuál es la decisión?',
+      { id: 'm4-kc2', question: 'Una escalera de tijera tiene pasta de tablaroca seco en tres peldaños y ningún otro daño. ¿Cuál es la decisión?',
         options: [
-          { text: 'Etiquetarla: está defectuosa', correct: false, fb: 'El lodo no es un defecto estructural. Es un peligro de resbalón que se puede quitar.' },
+          { text: 'Etiquetarla: está defectuosa', correct: false, fb: 'La pasta no es un defecto estructural. Es un peligro de resbalón que se puede quitar.' },
           { text: 'Limpiar los peldaños, y se queda en servicio', correct: true, fb: 'Correcto. Las escaleras se mantienen libres de peligros de resbalón.' },
-          { text: 'Usarla así; el lodo agarra mejor', correct: false, fb: 'El lodo seco se descarapela y se pone resbaloso. Límpiala.' }
+          { text: 'Usarla así; la pasta agarra mejor', correct: false, fb: 'La pasta seca se descarapela y se pone resbaloso. Límpiala.' }
         ],
         explain: 'Las escaleras se mantienen libres de aceite, grasa y otros peligros de resbalón. Límpiala y déjala en servicio.',
         cite: '1926.1053(b)(2)' },

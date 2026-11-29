@@ -23,7 +23,7 @@ COURSE.addModule({
       { type: 'hero', kicker: 'Módulo 1 · Para subir', title: 'Escaleras de mano y escaleras fijas',
         text: `Setenta y cinco minutos sobre lo que todos los oficios de esta obra usan todos los días, y en lo que casi nadie piensa.`,
         media: 'img_course_hero',
-        narration: `Bienvenido otra vez a Riverside. Soy Tasha, la persona competente de esta obra. Las escaleras son lo más común en la obra. Justo por eso lastiman a la gente. Vamos a pasar setenta y cinco minutos viéndolas como si nunca hubiéramos visto una.`,
+        narration: `Qué bueno verte otra vez en Riverside. Soy Tasha, la persona competente de esta obra. Las escaleras son lo más común en la obra. Justo por eso lastiman a la gente. Vamos a pasar setenta y cinco minutos viéndolas como si nunca hubiéramos visto una.`,
         sb: { visual: 'Foto a toda la pantalla: acabados interiores, trabajador en una escalera de tijera junto a la retícula del plafón, con todo su EPP.', search: 'construction worker stepladder ceiling drywall hard hat', build: 'Rise: página de portada + bloque Banner con imagen superpuesta.' } },
 
       { type: 'charintro', characters: ['tasha', 'ray', 'dee', 'marco', 'nate', 'rosa'],
@@ -65,17 +65,17 @@ COURSE.addModule({
           ask: { speaker: 'nate', text: `Son nada más veinte. La regla es veinticinco, ¿no? Con una escalera estamos bien.`,
             choices: [
               { text: `Veinte es menos de 25, pero van a subir y bajar al mismo tiempo. Eso es tráfico en dos sentidos: necesitamos una escalera de doble listón o una segunda escalera.`, next: 'good', tone: 'good', fb: `Correcto. Son dos condiciones, no una: 25 personas, o tráfico en dos sentidos al mismo tiempo.`, cite: '1926.1051(a)(2)' },
-              { text: `Tiene razón, el número es 25. Una escalera está bien mientras se turnen.`, next: 'ok', tone: 'ok', fb: `Te acordaste de la mitad de la regla. Lo de "turnarse" dura hasta el descanso.` },
+              { text: `Tiene razón, el número es 25. Una escalera está bien mientras se turnen.`, next: 'ok', tone: 'ok', fb: `Te acordaste de la mitad de la regla. Lo de "turnarse" dura hasta el receso.` },
               { text: `Diles que se pasen el material de mano en mano para que suban menos.`, next: 'bad', tone: 'bad', fb: `Pasar cargas por una escalera es otro problema. La pregunta del acceso sigue abierta.` }
             ] },
           good: { end: true, outcome: 'good', title: 'Segunda escalera a las 7:15',
             text: `Nate saca una segunda escalera de extensión de la caja de herramientas y la pone en el otro extremo del entrepiso. Se sube por una, se baja por la otra. Diez minutos, y nadie se queda esperando abajo con las manos llenas.`,
             cite: '1926.1051(a)(2)' },
-          ok: { end: true, outcome: 'ok', title: '9:30, descanso del café',
+          ok: { end: true, outcome: 'ok', title: '9:30, hora del café',
             text: `Catorce personas quieren bajar al mismo tiempo mientras dos electricistas todavía suben con tubo conduit. Alguien se columpia por fuera del larguero para pasar. Esta vez nadie se cae. La regla dice 25 <em>o</em> tráfico en dos sentidos.`,
             cite: '1926.1051(a)(2)' },
           bad: { end: true, outcome: 'bad', title: 'Sigue una escalera, ahora con cargas',
-            text: `Suben menos, pero ahora hay gente inclinándose fuera de la escalera para pasar cajas. A la hora del descanso la escalera igual tiene tráfico en los dos sentidos. Arregla primero el acceso: una segunda escalera o una escalera de doble listón.`,
+            text: `Suben menos, pero ahora hay gente inclinándose fuera de la escalera para pasar cajas. A la hora del receso la escalera igual tiene tráfico en los dos sentidos. Arregla primero el acceso: una segunda escalera o una escalera de doble listón.`,
             cite: '1926.1051(a)(2); 1926.1053(b)(22)' }
         },
         narration: `Veinte personas, una escalera, un entrepiso de ocho pies, y una mañana en que van a estar subiendo y bajando al mismo tiempo. Toma la decisión antes de que te diga la regla.`,
@@ -129,7 +129,7 @@ COURSE.addModule({
         ],
         items: [
           { text: 'Desnivel del andén de carga, 24 pulgadas, sin escalera', bucket: 'need', fb: 'Más de 19 pulgadas. Pon una escalera portátil de escalones o una escalera de mano; la gente baja tablaroca de ese andén.' },
-          { text: 'Bordillo en la base del generador, 16 pulgadas', bucket: 'no', fb: 'Menos de 19 pulgadas. No es punto de acceso de la Subparte X, aunque igual te conviene un escalón.' },
+          { text: 'Borde de concreto en la base del generador, 16 pulgadas', bucket: 'no', fb: 'Menos de 19 pulgadas. No es punto de acceso de la Subparte X, aunque igual te conviene un escalón.' },
           { text: 'Plataforma del entrepiso del nivel 2, a 8 pies de altura', bucket: 'need', fb: 'Claro. Y con 20 personas usándola, dos escaleras o una de doble listón.' },
           { text: 'Fosa del elevador, 5 pies de profundidad', bucket: 'need', fb: 'Un desnivel de 5 pies. La fosa lleva una escalera para el acceso.' },
           { text: 'Plataforma de carga de 30 pulgadas con una rampa construida hasta ella', bucket: 'no', fb: 'La rampa es una de las alternativas de la lista. No se requiere escalera.' },

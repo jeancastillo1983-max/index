@@ -69,11 +69,11 @@ COURSE.addModule({
       { type: 'text', heading: 'Uno hacia afuera por cada cuatro hacia arriba',
         body: ['Una escalera recargada va más o menos a 1:4. Por cada 4 pies de <b>largo de trabajo</b>, la base va 1 pie hacia afuera del punto de apoyo superior. Eso es más o menos 75 grados. <cite>1926.1053(b)(5)(i)</cite>',
                'El largo de trabajo se mide a lo largo de la escalera, desde la base hasta donde se apoya arriba. No es el largo total de la escalera.'],
-        narration: 'Una escalera recargada va más o menos a uno a cuatro. Por cada cuatro pies de largo de trabajo, la base va un pie hacia afuera del punto de apoyo superior. Eso es como setenta y cinco grados. El largo de trabajo se mide a lo largo de la escalera, desde la base hasta donde se apoya arriba. No es el largo que trae impreso la etiqueta.' },
+        narration: 'Una escalera recargada va más o menos en una proporción de uno a cuatro. Por cada cuatro pies de largo de trabajo, la base va un pie hacia afuera del punto de apoyo superior. Eso es como setenta y cinco grados. El largo de trabajo se mide a lo largo de la escalera, desde la base hasta donde se apoya arriba. No es el largo que trae impreso la etiqueta.' },
 
-      { type: 'match', id: 'm3-match-setup', title: 'Arma la escalera del mezanine',
+      { type: 'match', id: 'm3-match-setup', title: 'Arma la escalera del entrepiso',
         src: 'assets/art/m3-ladder-setup.svg',
-        alt: 'Vista de lado de una escalera de extensión recargada en el borde del mezanine del nivel 2: la base en el piso, la parte de arriba apoyada en el borde de la plataforma con los largueros sobresaliendo, un amarre arriba, y el área alrededor de la base y de la parte de arriba.',
+        alt: 'Vista de lado de una escalera de extensión recargada en el borde del entrepiso del nivel 2: la base en el piso, la parte de arriba apoyada en el borde de la plataforma con los largueros sobresaliendo, un amarre arriba, y el área alrededor de la base y de la parte de arriba.',
         targets: [
           { id: 't-ratio', x: 30, y: 92 },
           { id: 't-length', x: 46, y: 48 },
@@ -86,7 +86,7 @@ COURSE.addModule({
           { text: '1 pie afuera por cada 4 pies arriba', target: 't-ratio', fb: 'La base va hacia afuera más o menos una cuarta parte del largo de trabajo. 1926.1053(b)(5)(i).' },
           { text: 'Largo de trabajo: de la base al apoyo superior', target: 't-length', fb: 'Se mide a lo largo de los largueros, desde la base hasta el punto donde se apoya arriba. Ese es el número que divides entre 4.' },
           { text: '≥ 3 pies por encima del descanso', target: 't-ext', fb: 'Los largueros sobresalen por lo menos 3 pies del descanso para que tengas de dónde agarrarte al subirte y bajarte. 1926.1053(b)(1).' },
-          { text: 'Amarrada arriba / agarradera', target: 't-tie', fb: 'Asegurada para que no se resbale ni se patee hacia afuera. Si los largueros no alcanzan 3 pies por encima, la parte de arriba se asegura a un soporte rígido y le pones una agarradera. 1926.1053(b)(1).' },
+          { text: 'Amarrada arriba / agarradera', target: 't-tie', fb: 'Asegurada para que no se resbale ni se le corra la base. Si los largueros no alcanzan 3 pies por encima, la parte de arriba se asegura a un soporte rígido y le pones una agarradera. 1926.1053(b)(1).' },
           { text: 'Zapatas niveladas, firmes y antiderrapantes', target: 't-foot', fb: 'Base firme y nivelada, o asegurada para que no se mueva. Las zapatas no reemplazan el cuidado al colocarla. 1926.1053(b)(6)–(7).' },
           { text: 'Área despejada arriba y abajo', target: 't-clear', fb: 'Nada de cables, recortes ni cubetas alrededor de la base o de la parte de arriba. 1926.1053(b)(9).' }
         ],
@@ -94,11 +94,11 @@ COURSE.addModule({
         sb: { visual: 'assets/art/m3-ladder-setup.svg, estilo plano; seis zonas invisibles para soltar.', search: 'extension ladder setup angle diagram', build: 'Storyline: arrastrar y soltar con 6 etiquetas y 6 zonas en las posiciones % indicadas, ajuste al centro, un elemento por zona, botón Enviar; capa de retroalimentación por etiqueta con cita.' } },
 
       { type: 'mcq', id: 'm3-base-16',
-        question: 'La escalera se apoya en el borde del mezanine. El largo de trabajo, de la base al apoyo superior, es de 16 pies. ¿Qué tan afuera va la base?',
+        question: 'La escalera se apoya en el borde del entrepiso. El largo de trabajo, de la base al apoyo superior, es de 16 pies. ¿Qué tan afuera va la base?',
         options: [
           { text: '2 pies', correct: false, fb: 'Muy parada. 16 ÷ 4 = 4. A 2 pies la escalera se puede ir para atrás cuando te inclinas.' },
           { text: '4 pies', correct: true, fb: 'Correcto. 16 ÷ 4 = 4 pies hacia afuera.' },
-          { text: '6 pies', correct: false, fb: 'Muy acostada. A 6 pies la base se puede patear hacia afuera y los largueros cargan más esfuerzo.' }],
+          { text: '6 pies', correct: false, fb: 'Muy acostada. A 6 pies la base se puede correr hacia afuera y los largueros cargan más esfuerzo.' }],
         explain: 'Distancia de la base = largo de trabajo ÷ 4.', cite: '1926.1053(b)(5)(i)',
         narration: 'Cuentas rápidas. Dieciséis pies de largo de trabajo. ¿Qué tan afuera va la base?' },
 
@@ -112,13 +112,13 @@ COURSE.addModule({
         narration: 'Veinte pies de largo de trabajo. ¿Dónde va la base?' },
 
       { type: 'mcq', id: 'm3-ext-length',
-        question: 'El mezanine está a 12 pies de altura. Dee agarra una escalera de extensión que llega justo a 12 pies con el ángulo correcto. ¿Qué está mal?',
+        question: 'El entrepiso está a 12 pies de altura. Dee agarra una escalera de extensión que llega justo a 12 pies con el ángulo correcto. ¿Qué está mal?',
         options: [
           { text: 'Nada. Llega al descanso.', correct: false, fb: 'Llegar no es suficiente. Bajarse de una escalera que termina en el borde es como la gente se cae.' },
           { text: 'Está corta: los largueros tienen que sobresalir por lo menos 3 pies por encima del descanso, o la parte de arriba debe ir asegurada con una agarradera', correct: true, fb: 'Correcto. Necesita unos 15 pies de largo de trabajo hasta arriba, o la parte de arriba asegurada y una agarradera.' },
           { text: 'Está muy larga para una altura de 12 pies', correct: false, fb: 'Más larga está bien. Corta es el problema.' }],
         explain: 'Escaleras portátiles para llegar a un descanso superior: largueros por lo menos 3 pies por encima del descanso, o la parte de arriba asegurada a un soporte rígido con un dispositivo para agarrarse.', cite: '1926.1053(b)(1)',
-        narration: 'El mezanine está a doce pies de altura. Dee agarra una escalera de extensión que llega justo a doce pies. ¿Qué está mal?' },
+        narration: 'El entrepiso está a doce pies de altura. Dee agarra una escalera de extensión que llega justo a doce pies. ¿Qué está mal?' },
 
       { type: 'process', title: 'Armado de la escalera de extensión, cinco pasos',
         steps: [
@@ -216,7 +216,7 @@ COURSE.addModule({
             ] },
           good: { end: true, outcome: 'good', title: 'Jalón limpio',
             text: 'Escalera de fibra de vidrio, altura correcta, puerta bloqueada. Rosa hace el jalón, y el inspector ve un armado sin nada que anotar.', cite: '1926.1053(b)(8), (b)(12), (b)(13)' },
-          ok: { end: true, outcome: 'ok', title: 'Te salió bien de suerte',
+          ok: { end: true, outcome: 'ok', title: 'Te salvaste de suerte',
             text: 'No pasó nada. Pero el armado tenía una puerta abierta a un mal día. La próxima vez: no conductora, con la altura suficiente y la puerta controlada.' },
           bad: { end: true, outcome: 'bad', title: 'Alto',
             text: 'Una escalera conductora junto a un tablero abierto y energizado es el tipo de armado que acaba con una carrera. Largueros no conductores en cualquier lugar donde la escalera o quien sube pueda tocar partes energizadas expuestas.', cite: '1926.1053(b)(12)' }
@@ -245,7 +245,7 @@ COURSE.addModule({
         narration: 'La regla dice tres cosas. De frente a la escalera al subir y al bajar. Por lo menos una mano agarrada. Y no cargar nada que te pueda quitar el equilibrio. Tres puntos de contacto es la costumbre que te mantiene dentro de las tres. Las herramientas van en el cinturón o suben con una cuerda.' },
 
       { type: 'sequence', id: 'm3-seq-climb', title: 'Pon la subida en orden',
-        prompt: 'Dee necesita llevar una caja de conexiones al mezanine. Pon sus pasos en el orden correcto.',
+        prompt: 'Dee necesita llevar una caja de conexiones al entrepiso. Pon sus pasos en el orden correcto.',
         items: [
           'Revisar el armado: ángulo, 3 pies por encima del descanso, amarrada, zapatas niveladas',
           'Enganchar la caja a una cuerda o poner las conexiones en una bolsa',
@@ -281,9 +281,9 @@ COURSE.addModule({
       { text: '6 pies', correct: true, fb: 'Correcto. Una cuarta parte del largo de trabajo.' },
       { text: '8 pies', correct: false, fb: 'Muy acostada. 24 ÷ 4 = 6 pies.' }],
       explain: 'Escaleras que no se sostienen solas: la distancia horizontal del apoyo superior a la base es más o menos una cuarta parte del largo de trabajo.', cite: '1926.1053(b)(5)(i)' },
-    { id: 'm3-kc2', question: 'La escalera de extensión al mezanine no alcanza a sobresalir 3 pies por encima del descanso. ¿Qué la hace aceptable?', options: [
+    { id: 'm3-kc2', question: 'La escalera de extensión al entrepiso no alcanza a sobresalir 3 pies por encima del descanso. ¿Qué la hace aceptable?', options: [
       { text: 'Un segundo trabajador deteniendo la base', correct: false, fb: 'Detener la base ayuda abajo. No te da de dónde agarrarte arriba.' },
-      { text: 'Asegurar la parte de arriba a un soporte rígido y poner una agarradera, como un pasamanos de agarre', correct: true, fb: 'Correcto. Esa es la alternativa que da la regla.' },
+      { text: 'Asegurar la parte de arriba a un soporte rígido y poner una agarradera, como una barra para agarrarse', correct: true, fb: 'Correcto. Esa es la alternativa que da la regla.' },
       { text: 'Ponerla un poco más parada', correct: false, fb: 'Más parada no resuelve el bajarse arriba.' }],
       explain: 'Largueros por lo menos 3 pies por encima del descanso, o la parte de arriba asegurada a un soporte rígido con un dispositivo para agarrarse.', cite: '1926.1053(b)(1)' },
     { id: 'm3-kc3', question: '¿Cuáles de estos usos de la escalera de tijera están permitidos? Selecciona todos los que apliquen.', multi: true, options: [
@@ -292,7 +292,7 @@ COURSE.addModule({
       { text: 'Parado en la tapa superior con un compañero deteniéndola', correct: false, fb: 'La tapa y el último peldaño nunca son peldaños. (b)(13).' },
       { text: 'Escalera de tijera de fibra de vidrio junto a un tablero energizado', correct: true, fb: 'Largueros no conductores cerca de partes energizadas expuestas. (b)(12).' }],
       explain: 'Abierta y trabada, abajo del último peldaño, no conductora cerca de la electricidad.', cite: '1926.1053(b)(4), (b)(12), (b)(13)' },
-    { id: 'm3-kc4', question: 'Dee necesita llevar una caja de conexiones al mezanine. ¿Cuál es la forma correcta?', options: [
+    { id: 'm3-kc4', question: 'Dee necesita llevar una caja de conexiones al entrepiso. ¿Cuál es la forma correcta?', options: [
       { text: 'Cargarla en una mano y subir con la otra', correct: false, fb: 'Una mano es el mínimo, y la caja todavía le puede quitar el equilibrio.' },
       { text: 'Subir de frente a la escalera con las manos libres, y luego subir la caja con una cuerda', correct: true, fb: 'Correcto. De frente, manos en la escalera, la carga por separado.' },
       { text: 'Subir de espaldas a la escalera para ver dónde pone la caja', correct: false, fb: 'Siempre de frente a la escalera al subir y al bajar.' }],

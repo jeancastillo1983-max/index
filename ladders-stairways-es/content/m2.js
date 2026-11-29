@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Module 2 — Escaleras fijas: barandas, descansos y escaleras de bandeja (15 min)
+   Module 2 — Escaleras fijas: barandas, descansos y escaleras de bandejas (15 min)
    Spanish edition of ladders-stairways/content/m2.js. Same ids, structure and answer keys.
    Voice: Tasha (lead hand, competent person), first person, peer to peer ("tú").
    Facts: docs/ladders-stairways/BUILD-SPEC.md §7 (1926.1051, 1926.1052).
    ========================================================================== */
 COURSE.addModule({
-  id: "m2", num: 2, title: "Escaleras fijas: barandas, descansos y escaleras de bandeja", minutes: 15,
+  id: "m2", num: 2, title: "Escaleras fijas: barandas, descansos y escaleras de bandejas", minutes: 15,
   build: "Storyline + Rise",
   tagline: "Una escalera en construcción es un peligro de caída con escalones.",
   hero: "img_m2_hero",
@@ -21,7 +21,7 @@ COURSE.addModule({
   lessons: [
     /* ------------------------------------------------------------------ */
     { id: "m2-l1", title: "Primero decide: la Escalera 2 a las 6:40", minutes: 5, blocks: [
-      { type: "hero", kicker: "Módulo 2 · Escaleras fijas", title: "Barandas, descansos y escaleras de bandeja",
+      { type: "hero", kicker: "Módulo 2 · Escaleras fijas", title: "Barandas, descansos y escaleras de bandejas",
         text: "La Escalera 2 es el atajo al nivel 3. También son bandejas de acero que todavía no tienen concreto. La primera decisión es tuya.",
         media: "img_m2_hero",
         narration: "Módulo dos. La Escalera 2 es el atajo que todos quieren para llegar al nivel 3. También son bandejas de acero que todavía no tienen concreto. Antes de que te explique nada, la primera decisión es tuya.",
@@ -47,11 +47,11 @@ COURSE.addModule({
           n2b: { speaker: "dee",
             text: "A medio camino, la bota de Dee se atora en el borde de una bandeja. Suelta el manojo y busca una baranda que no existe en el lado derecho. Alcanza la del lado izquierdo. Los postes se resbalan escaleras abajo.",
             choices: [
-              { text: "Bajo a Dee, cierro la escalera y arreglo las bandejas y la baranda antes de que alguien más la use.", next: "end_ok", tone: "ok", fb: "Es la solución correcta, pero llegó un casi accidente tarde. La escalera debió cerrarse antes de que ella pisara." , cite: "1926.1052(b)(1)" },
+              { text: "Bajo a Dee, cierro la escalera y arreglo las bandejas y la baranda antes de que alguien más la use.", next: "end_ok", tone: "ok", fb: "Es la solución correcta, pero llegó tarde: ya hubo un casi accidente. La escalera debió cerrarse antes de que ella pisara." , cite: "1926.1052(b)(1)" },
               { text: "Le ayudo a levantar los postes y a terminar de subirlos.", next: "end_tape", tone: "bad", fb: "No cambió nada. El siguiente que suba tiene las mismas bandejas y la misma baranda que falta." }
             ] },
           end_good: { end: true, outcome: "good", title: "La Escalera 2, cerrada hasta que esté lista",
-            text: "Quince minutos y una hoja de triplay cortada en escalones. La baranda vuelve a su lugar antes del descanso. Dee usa la Escalera 1. Nadie tuvo que estar a punto de caerse primero.", cite: "1926.1052(b)(1); 1926.1052(c)(1)" },
+            text: "Quince minutos y una hoja de triplay cortada en escalones. La baranda vuelve a su lugar antes del receso. Dee usa la Escalera 1. Nadie tuvo que estar a punto de caerse primero.", cite: "1926.1052(b)(1); 1926.1052(c)(1)" },
           end_ok: { end: true, outcome: "ok", title: "Arreglada, después de un casi accidente",
             text: "Dee está bien. La escalera se cierra y se arregla. Pero hizo falta un manojo tirado para hacer lo que una revisada de dos minutos pudo haber hecho a las 6:40." },
           end_tape: { end: true, outcome: "bad", title: "Como si nada",
@@ -152,8 +152,8 @@ COURSE.addModule({
         text: "El concreto entra la semana que viene. Todo el mundo ha pisado esas bandejas desde el martes. Nadie se ha lastimado.",
         narration: "El concreto entra la semana que viene. Todo el mundo ha pisado esas bandejas desde el martes. Nadie se ha lastimado." },
       { type: "quote", speaker: "tasha", mood: "calm",
-        text: "Nadie se ha lastimado todavía, Ray. Con una hoja de triplay y una sierra tenemos escalones antes del descanso. Entonces es una escalera y no una trampa.",
-        narration: "Nadie se ha lastimado todavía, Ray. Con una hoja de triplay y una sierra tenemos escalones antes del descanso. Entonces es una escalera y no una trampa." },
+        text: "Nadie se ha lastimado todavía, Ray. Con una hoja de triplay y una sierra tenemos escalones antes del receso. Entonces es una escalera y no una trampa.",
+        narration: "Nadie se ha lastimado todavía, Ray. Con una hoja de triplay y una sierra tenemos escalones antes del receso. Entonces es una escalera y no una trampa." },
 
       { type: "image", media: "img_pan_stairs", size: "wide", caption: "Escalera de bandejas de acero antes del relleno de concreto. Cada bandeja es un borde donde se atora una bota hasta que se rellena o se le ponen escalones sólidos." },
 
