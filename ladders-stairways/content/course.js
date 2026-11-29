@@ -21,6 +21,10 @@
       disclaimer: 'Riverside Medical Office and every character in this course are fictional composites. No real incident or company is named.',
       filePrefix: 'Ladders-Stairways',
       examMinutes: 10,
+      program: 'Field safety program',
+      durationLabel: '75 min',
+      homeFacts: [['75 min', 'self-paced, 4 modules + exam'], ['15–20 min', 'per module, bookmarked'], ['80% + 100%', 'overall + critical items'], ['Field check', 'set up, inspect, climb']],
+      fieldNote: 'Passing the exam is the knowledge half. A competent person watches you set up, inspect and climb a ladder on site and signs the field half.',
       fieldVerification: [
         ['Picks the right ladder for a real task: type, length, duty rating and material (nonconductive near energized parts)', 'Module 1'],
         ['Walks a stairway and identifies missing stair rails, handrails, landing guardrails and unfilled pan stairs', 'Module 2'],

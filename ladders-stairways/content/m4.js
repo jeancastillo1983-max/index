@@ -52,7 +52,7 @@ COURSE.addModule({
             fb: 'A stepladder needs a working spreader or locking device. If it won\'t lock, it folds. 1926.1053(a)(8).' },
           { text: '10 ft stepladder: duty label worn off, nobody knows the rating', art: 'assets/art/equip-ladder-no-label.svg', bucket: 'out',
             fb: 'No label, no rating. You can\'t prove it holds the worker plus tools. Tag it out; ask the maker for a replacement label.' },
-          { text: 'Wood ladder painted solid orange, both rails', art: 'assets/art/equip-ladder-paint.svg', bucket: 'out',
+          { text: 'Wood ladder painted solid blue, both rails', art: 'assets/art/equip-ladder-paint.svg', bucket: 'out',
             fb: 'Opaque paint hides cracks and rot. Wood ladders get labels on one face only. Tag it out. 1926.1053(a)(12).' },
           { text: '8 ft stepladder: drywall mud caked on three steps, otherwise sound', art: 'assets/art/equip-ladder-mud.svg', bucket: 'in',
             fb: 'Trick one. Mud is a slipping hazard, not a defect. Scrape it clean, then it goes back in service. 1926.1053(b)(2).' },

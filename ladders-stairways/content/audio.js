@@ -2,6 +2,7 @@
    clipKey → [file, seconds, [sentence start times]]. Do not edit by hand; edit content or voices.json and rebuild. */
 COURSE.addAudio({
   "0033c21a": ["assets/audio/0033c21a-80cd11.mp3", 11.35, [0.0, 1.31, 5.11, 8.6]],
+  "01b4ee1a": ["assets/audio/01b4ee1a-80cd11.mp3", 7.32, [0.0, 2.91]],
   "033b9665": ["assets/audio/033b9665-80cd11.mp3", 5.3, [0.0, 2.31, 4.11]],
   "045e82b3": ["assets/audio/045e82b3-80cd11.mp3", 17.39, [0.0, 1.93, 4.92, 15.47]],
   "079be6b2": ["assets/audio/079be6b2-80cd11.mp3", 8.11, [0.0, 1.37, 4.88, 6.55]],
@@ -14,6 +15,7 @@ COURSE.addAudio({
   "11d090c3": ["assets/audio/11d090c3-80cd11.mp3", 12.87, [0.0, 1.88, 5.09, 9.64, 11.23]],
   "13fb54e7": ["assets/audio/13fb54e7-80cd11.mp3", 17.38, [0.0, 1.63, 3.13, 4.71, 6.32, 11.92, 15.87]],
   "15360427": ["assets/audio/15360427-80cd11.mp3", 3.63, [0.0]],
+  "15fe6bfd": ["assets/audio/15fe6bfd-80cd11.mp3", 5.68, [0.0, 1.54]],
   "197f598e": ["assets/audio/197f598e-80cd11.mp3", 11.4, [0.0, 1.71, 4.43, 6.38, 8.82]],
   "1b68c226": ["assets/audio/1b68c226-80cd11.mp3", 3.43, [0.0]],
   "1e31da6f": ["assets/audio/1e31da6f-80cd11.mp3", 3.38, [0.0, 1.99]],
@@ -70,6 +72,7 @@ COURSE.addAudio({
   "75df9031": ["assets/audio/75df9031-80cd11.mp3", 6.09, [0.0, 2.27]],
   "776b12d4": ["assets/audio/776b12d4-80cd11.mp3", 2.91, [0.0, 1.69]],
   "7890e858": ["assets/audio/7890e858-80cd11.mp3", 13.84, [0.0, 1.39, 3.7, 5.37, 7.13, 9.19]],
+  "790c9bd0": ["assets/audio/790c9bd0-80cd11.mp3", 11.64, [0.0, 4.51, 8.8]],
   "7a62989c": ["assets/audio/7a62989c-9466f1.mp3", 4.53, [0.0, 1.69]],
   "7dfbd5ec": ["assets/audio/7dfbd5ec-80cd11.mp3", 2.26, [0.0]],
   "7e24fea5": ["assets/audio/7e24fea5-80cd11.mp3", 5.26, [0.0, 1.16, 3.73]],
