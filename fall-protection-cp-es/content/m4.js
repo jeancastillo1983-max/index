@@ -3,265 +3,265 @@
    Voice: Tasha, first person. Decide first, then the standard behind it.
    ========================================================================== */
 COURSE.addModule({
-  id: "m4", num: 4, title: "Picking the right system", minutes: 45,
+  id: "m4", num: 4, title: "Escoger el sistema correcto", minutes: 45,
   build: "Storyline",
-  tagline: "The best fall protection is the one nobody has to remember to use.",
+  tagline: "La mejor protección contra caídas es la que nadie tiene que acordarse de usar.",
   hero: "img_m4_hero",
   objectives: [
-    "Apply the hierarchy: eliminate, guard (passive), restrain, arrest, administrative.",
-    "Select a compliant system for a task and explain why: guardrails, covers, safety nets, personal fall arrest, travel restraint, positioning, warning lines, safety monitoring and controlled access zones.",
-    "State the key specs: guardrail top rail 42 in ± 3 in with a 200 lb load, covers that hold twice the load and are secured and marked, safety nets within 30 ft.",
-    "Explain when a written fall protection plan is allowed and who must prepare it."
+    "Aplicar la jerarquía: eliminar, proteger (pasivo), restringir, detener, administrativo.",
+    "Escoger un sistema que cumpla para una tarea y explicar por qué: barandales, cubiertas, redes de seguridad, sistema personal de detención de caídas, restricción de desplazamiento, posicionamiento, líneas de advertencia, monitoreo de seguridad y zonas de acceso controlado.",
+    "Decir las especificaciones clave: riel superior del barandal a 42 pulg. ± 3 pulg. con una carga de 200 lb, cubiertas que aguantan el doble de la carga y están aseguradas y marcadas, redes de seguridad a no más de 30 pies.",
+    "Explicar cuándo se permite un plan escrito de protección contra caídas y quién lo tiene que preparar."
   ],
   citations: ["1926.502(b)", "1926.502(c)", "1926.502(e)", "1926.502(f)", "1926.502(g)", "1926.502(h)", "1926.502(i)", "1926.502(j)", "1926.502(k)", "1926.501(b)(10)", "ANSI/ASSP A10.32", "ANSI/ASSP Z359.2 hierarchy"],
-  jobAids: [{ title: "System selection guide", file: "jobaids/system-selection-guide.html", pdf: "jobaids/pdf/system-selection-guide.pdf",
-              desc: "The hierarchy as a decision flow, plus the numbers for guardrails, covers, nets, warning lines and monitors." }],
+  jobAids: [{ title: "Guía para escoger el sistema", file: "jobaids/system-selection-guide.html", pdf: "jobaids/pdf/system-selection-guide.pdf",
+              desc: "La jerarquía como diagrama de decisión, más los números para barandales, cubiertas, redes, líneas de advertencia y monitores." }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: "m4-l1", title: "Decide first: rail or tie-off?", minutes: 9, blocks: [
-      { type: "hero", kicker: "Module 4 · Picking the right system", title: "Rail or tie-off?",
-        text: "Marco has a request about the east edge. Make the call before I explain anything.",
+    { id: "m4-l1", title: "Decide primero: ¿barandal o amarrarse?", minutes: 9, blocks: [
+      { type: "hero", kicker: "Módulo 4 · Escoger el sistema correcto", title: "¿Barandal o amarrarse?",
+        text: "Marco tiene una petición sobre el borde este. Decide tú antes de que yo explique nada.",
         media: "img_m4_hero",
-        narration: "Module four. Marco has a request about the east edge. Make the call before I explain anything.",
-        sb: { visual: "Photo: building perimeter with guardrail, curtain wall going in.", search: "construction perimeter guardrail building edge" } },
+        narration: "Módulo cuatro. Marco tiene una petición sobre el borde este. Decide tú antes de que yo explique nada.",
+        sb: { visual: "Foto: perímetro del edificio con barandal, muro cortina en instalación.", search: "construction perimeter guardrail building edge" } },
 
-      { type: "scenario", id: "m4-sc-eastedge", title: "The east edge",
-        intro: "Thursday the curtain wall crew starts on the east side, Levels 2 through 4, for about three weeks. The perimeter cable is in their way.",
+      { type: "scenario", id: "m4-sc-eastedge", title: "El borde este",
+        intro: "El jueves la cuadrilla del muro cortina empieza en el lado este, niveles 2 al 4, por unas tres semanas. El cable perimetral les estorba.",
         start: "ask",
         nodes: {
-          ask: { speaker: "marco", text: "Curtain wall starts Thursday. Can we pull the cable on the east side and just tie those guys off? Rail's in their way and we can't lose another day.",
+          ask: { speaker: "marco", text: "El muro cortina arranca el jueves. ¿Podemos quitar el cable del lado este y nada más amarrar a esos muchachos? El barandal les estorba y no podemos perder otro día.",
             choices: [
-              { text: "Keep the rail. They drop one span at a time, tie off while it's open, and put it back before they move.", next: "push", tone: "good", fb: "Passive protection stays up for everyone else on the floor." },
-              { text: "Pull it. Everyone on the curtain wall crew wears PFAS tied to the beam above.", next: "end_pfas", tone: "ok", fb: "Compliant for the people clipped in. What about everyone else?" },
-              { text: "Pull it and post a safety monitor on the edge.", next: "end_monitor", tone: "bad", fb: "Monitoring alone isn't an option on a deck edge." }
+              { text: "El barandal se queda. Quitan un tramo a la vez, se amarran mientras está abierto y lo vuelven a poner antes de moverse.", next: "push", tone: "good", fb: "La protección pasiva sigue puesta para todos los demás en el piso." },
+              { text: "Quítalo. Toda la cuadrilla del muro cortina usa PFAS amarrado a la viga de arriba.", next: "end_pfas", tone: "ok", fb: "Cumple para los que están amarrados. ¿Y todos los demás?" },
+              { text: "Quítalo y pon un monitor de seguridad en el borde.", next: "end_monitor", tone: "bad", fb: "El monitoreo solo no es opción en el borde de una losa." }
             ] },
-          push: { speaker: "marco", text: "That's going to slow them down. Dropping and resetting a span every time?",
+          push: { speaker: "marco", text: "Eso los va a atrasar. ¿Quitar y volver a poner un tramo cada vez?",
             choices: [
-              { text: "About ten minutes a span. A fall on this edge stops the whole job for a week, maybe more.", next: "end_good", tone: "good", fb: "You answered with his number: schedule." },
-              { text: "Fine. Pull it, but tell them to be careful.", next: "end_pfas", tone: "bad", fb: "You had the right call and gave it away." }
+              { text: "Como diez minutos por tramo. Una caída en este borde para toda la obra una semana, o más.", next: "end_good", tone: "good", fb: "Le contestaste con su número: el calendario." },
+              { text: "Está bien. Quítalo, pero diles que tengan cuidado.", next: "end_pfas", tone: "bad", fb: "Tenías la decisión correcta y la regalaste." }
             ] },
-          end_good: { end: true, outcome: "good", title: "Rail stays up",
-            text: "The crew grumbles for a day, then gets fast at it. Two weeks later Dee is hanging drywall ten feet from that edge, backing up with a sheet, and never knows she was protected. That's the point.",
+          end_good: { end: true, outcome: "good", title: "El barandal se queda",
+            text: "La cuadrilla se queja un día y luego le agarra la onda. Dos semanas después Dee está colgando tablaroca a diez pies de ese borde, se echa para atrás con una hoja y nunca se entera de que estaba protegida. De eso se trata.",
             cite: "1926.501(b)(1); 1926.502(b)" },
-          end_pfas: { end: true, outcome: "ok", title: "Compliant for some, exposed for most",
-            text: "The curtain wall crew clips in. But the drywallers, the electrician and Dee all walk near that edge too, and none of them are tied off. You traded a system that protects everyone for one that only protects the people who remember to use it.",
+          end_pfas: { end: true, outcome: "ok", title: "Cumple para algunos, expuestos casi todos",
+            text: "La cuadrilla del muro cortina se amarra. Pero los de tablaroca, el electricista y Dee también caminan cerca de ese borde, y ninguno está amarrado. Cambiaste un sistema que protege a todos por uno que solo protege a quien se acuerda de usarlo.",
             cite: "1926.501(b)(1)" },
-          end_monitor: { end: true, outcome: "bad", title: "Not a legal option",
-            text: "A safety monitor alone is only allowed for roofing work on low-slope roofs 50 feet wide or less, or inside a written fall protection plan for leading edge, precast or residential work. A curtain wall edge on a deck is neither.",
+          end_monitor: { end: true, outcome: "bad", title: "No es una opción legal",
+            text: "Un monitor de seguridad solo se permite por sí solo en trabajos de techado en techos de poca pendiente de 50 pies de ancho o menos, o dentro de un plan escrito de protección contra caídas para borde de avance, prefabricados de concreto o construcción residencial. Un borde de muro cortina en una losa no es ninguno de esos.",
             cite: "1926.501(b)(10); 1926.502(h); 1926.502(k)" }
         },
-        narration: "Thursday the curtain wall crew starts on the east side. The cable is in their way. Marco wants to pull it and tie them off. Make the call.",
-        sb: { visual: "Marco and Tasha on the Level 3 deck, east edge, cable rail behind them.", search: "construction superintendent radio; construction perimeter cable",
-              build: "Storyline branching: slide per node, 3 choices on 'ask', 2 on 'push'. Variable Path (text). End slides show outcome banner color by tone. Replay button resets to 'ask'." } },
+        narration: "El jueves la cuadrilla del muro cortina empieza en el lado este. El cable les estorba. Marco quiere quitarlo y amarrarlos. Tú decides.",
+        sb: { visual: "Marco y Tasha en la losa del nivel 3, borde este, barandal de cable detrás de ellos.", search: "construction superintendent radio; construction perimeter cable",
+              build: "Ramificación en Storyline: una diapositiva por nodo, 3 opciones en 'ask', 2 en 'push'. Variable Path (texto). Las diapositivas finales muestran el color del banner según tone. El botón Repetir regresa a 'ask'." } },
 
-      { type: "pyramid", title: "The hierarchy: work down only when you have to",
+      { type: "pyramid", title: "La jerarquía: baja solo cuando no haya de otra",
         levels: [
-          { title: "Eliminate", body: "Do the work from the ground or a lift. Build it at grade and fly it. No edge, no fall." },
-          { title: "Guard (passive)", body: "Guardrails, covers, nets. They protect everybody, every minute, without anyone doing anything." },
-          { title: "Restrain", body: "Travel restraint: a lanyard short enough that you can't reach the edge. You can't fall if you can't get there." },
-          { title: "Arrest", body: "PFAS stops a fall that's already happening. It needs a rated anchor, the right clearance, inspection and a rescue plan." },
-          { title: "Administrative", body: "Warning lines, monitors, controlled access zones, training. They depend on people paying attention." }
+          { title: "Eliminar", body: "Haz el trabajo desde el suelo o desde una plataforma elevadora. Ármalo a nivel de piso y súbelo con la grúa. Sin borde, no hay caída." },
+          { title: "Proteger (pasivo)", body: "Barandales, cubiertas, redes. Protegen a todos, todo el tiempo, sin que nadie tenga que hacer nada." },
+          { title: "Restringir", body: "Restricción de desplazamiento: una eslinga tan corta que no alcanzas el borde. No te puedes caer si no puedes llegar." },
+          { title: "Detener", body: "El PFAS detiene una caída que ya está pasando. Necesita un anclaje certificado, la distancia libre correcta, inspección y un plan de rescate." },
+          { title: "Administrativo", body: "Líneas de advertencia, monitores, zonas de acceso controlado, capacitación. Dependen de que la gente ponga atención." }
         ],
-        narration: "Here's the hierarchy. Eliminate first. Then guard, which is passive: rails, covers, nets. Then restrain. Then arrest. Then administrative controls, which depend on people paying attention. Work down the list only when you have to.",
-        sb: { visual: "Inverted pyramid built in shapes, most effective at top, steel-navy to orange gradient.", build: "Rise process or labeled graphic; Storyline: 5 shape layers revealed on click." } },
+        narration: "Esta es la jerarquía. Primero, eliminar. Luego proteger, que es pasivo: barandales, cubiertas, redes. Luego restringir. Luego detener. Luego los controles administrativos, que dependen de que la gente ponga atención. Baja en la lista solo cuando no haya de otra.",
+        sb: { visual: "Pirámide invertida hecha con formas, lo más efectivo arriba, degradado de azul marino acero a naranja.", build: "Proceso de Rise o gráfico con etiquetas; Storyline: 5 capas de formas que aparecen al hacer clic." } },
 
       { type: "quote", speaker: "dee", mood: "calm",
-        text: "Honestly? I unclip to move all the time. Everybody does. A rail doesn't care if I forget.",
-        narration: "Honestly? I unclip to move all the time. Everybody does. A rail doesn't care if I forget." },
+        text: "¿La verdad? Me desamarro para moverme todo el tiempo. Todos lo hacen. Al barandal no le importa si se me olvida.",
+        narration: "¿La verdad? Me desamarro para moverme todo el tiempo. Todos lo hacen. Al barandal no le importa si se me olvida." },
 
-      { type: "callout", variant: "note", title: "Why passive beats personal",
-        body: "A harness only works if someone puts it on right, picks a real anchor, has the clearance, and stays clipped. A guardrail works for the apprentice, the electrician and the guy who's late and in a hurry.",
-        narration: "A harness only works if someone puts it on right, picks a real anchor, has the clearance and stays clipped. A guardrail works for everybody." },
-
-      { type: "continue" }
-    ]},
-
-    /* ------------------------------------------------------------------ */
-    { id: "m4-l2", title: "Six tasks at Riverside", minutes: 14, blocks: [
-      { type: "text", heading: "Six tasks. Pick the system.",
-        body: "Each one is real Riverside work this week. Pick what you'd put in place. You'll see how it plays out.",
-        narration: "Six tasks, all real Riverside work this week. Pick what you'd put in place, and you'll see how it plays out." },
-
-      { type: "scenario", id: "m4-task1", title: "Task 1 · The chase opening",
-        start: "q",
-        nodes: {
-          q: { speaker: "tasha", media: "img_hole_cover", text: "A 3 × 2 ft chase opening on Level 3, right next to the pump line. The plumbers won't need it for two weeks. What goes on it?",
-            choices: [
-              { text: "A plywood cover that holds twice the load, cleated so it can't slide, painted COVER", next: "good", tone: "good", fb: "Passive, cheap, done in ten minutes." },
-              { text: "Two cones and a loop of caution tape", next: "bad", tone: "bad", fb: "Tape is a sign, not protection." },
-              { text: "Tell anyone working near it to tie off", next: "ok", tone: "ok", fb: "You just turned a passive fix into a personal one." }
-            ] },
-          good: { end: true, outcome: "good", title: "Ten minutes, two weeks of protection", text: "Nobody thinks about that hole again until the plumbers pull the cover and put it back. Good covers make problems disappear.", cite: "1926.502(i)(2)–(4)" },
-          bad: { end: true, outcome: "bad", title: "9:40 a.m.", text: "A laborer backs up dragging hose and steps right through the tape. He catches himself on the rebar with one leg in the hole. Bruised, shaken, and the pour stops for 30 minutes.", cite: "1926.501(b)(4)(i)" },
-          ok: { end: true, outcome: "ok", title: "Who's tied off to what?", text: "Two people clip to rebar, which isn't a rated anchor. The rest don't bother. A cover would have protected all of them without anyone doing anything.", cite: "1926.501(b)(4)(i); 1926.502(d)(15)" }
-        },
-        narration: "Task one. A three by two chase opening next to the pump line. What goes on it?",
-        sb: { build: "Storyline branching, 1 decision, 3 outcome layers. Reuse template for tasks 1–6." } },
-
-      { type: "scenario", id: "m4-task2", title: "Task 2 · Running membrane on the roof",
-        start: "q",
-        nodes: {
-          q: { speaker: "tasha", media: "img_roof_work", text: "Six roofers running TPO on the main roof. It's low-slope, 180 by 96 feet. They'll be near every edge at some point this week. What's the setup?",
-            choices: [
-              { text: "Warning line at least 6 ft from the edges. Anyone working between the line and the edge uses PFAS or a dedicated safety monitor.", next: "good", tone: "good", fb: "The standard combo for low-slope roofing." },
-              { text: "A safety monitor watching the whole crew. No line needed.", next: "bad", tone: "bad", fb: "Check the roof width." },
-              { text: "Everybody in harnesses on temporary roof anchors, all day", next: "ok", tone: "ok", fb: "Compliant if the anchors are rated. Practical? Watch." }
-            ] },
-          good: { end: true, outcome: "good", title: "The field is protected", text: "Most of the roof is inside the line, so most of the work needs nothing extra. Edge work gets PFAS or a monitor whose only job is watching.", cite: "1926.501(b)(10); 1926.502(f)" },
-          bad: { end: true, outcome: "bad", title: "Too wide for monitoring alone", text: "A safety monitor by itself is only allowed on low-slope roofs 50 feet wide or less. This roof is 96. You need a warning line plus PFAS, nets, guardrail or a monitor for the edge work.", cite: "1926.501(b)(10)" },
-          ok: { end: true, outcome: "ok", title: "Legal, tangled, and abandoned by lunch", text: "Six lifelines dragging across fresh seams. By noon half the crew has unclipped to move rolls. A warning line protects the field without anyone clipping in.", cite: "1926.501(b)(10)" }
-        },
-        narration: "Task two. Six roofers on a low-slope roof, one hundred eighty by ninety-six feet. What's the setup?" },
-
-      { type: "scenario", id: "m4-task3", title: "Task 3 · Tying rebar up the core wall",
-        start: "q",
-        nodes: {
-          q: { speaker: "tasha", media: "img_rebar", text: "An ironworker is tying rebar on the elevator core wall, 12 feet up the face of the mat. What protects him?",
-            choices: [
-              { text: "A positioning device: two hooks on the mat, set so he can't free fall more than 2 feet", next: "good", tone: "good", fb: "Right system for working on the face of rebar." },
-              { text: "A 6-ft shock-absorbing lanyard clipped to the mat at his feet", next: "bad", tone: "bad", fb: "Do the math on that free fall." },
-              { text: "Nothing. He climbs the mat and holds on.", next: "worse", tone: "bad", fb: "Holding on is not a system." }
-            ] },
-          good: { end: true, outcome: "good", title: "Hands free, can't fall far", text: "Positioning lets him lean back and use both hands. Free fall is limited to 2 feet, anchored to something that holds twice the impact load or 3,000 pounds.", cite: "1926.501(b)(5); 1926.502(e)" },
-          bad: { end: true, outcome: "bad", title: "He hits the deck", text: "Clipped at his feet, he'd free fall about 11 feet before the lanyard even starts working. At 12 feet up, he reaches the deck first.", cite: "1926.502(d)(16)(iii)" },
-          worse: { end: true, outcome: "bad", title: "Grip is not protection", text: "Formwork and rebar faces at 6 feet or more need PFAS, nets or positioning devices. A tired hand at 3 p.m. is how this goes wrong.", cite: "1926.501(b)(5)" }
-        },
-        narration: "Task three. An ironworker tying rebar twelve feet up the face of the core wall. What protects him?" },
-
-      { type: "scenario", id: "m4-task4", title: "Task 4 · Flashing the skylight",
-        start: "q",
-        nodes: {
-          q: { speaker: "tasha", media: "img_skylight", text: "The flashing crew needs the screen off the east skylight for about three hours. What do you set up?",
-            choices: [
-              { text: "PFAS to a rated roof anchor for the two people at the curb, and the screen goes back the same shift", next: "good", tone: "good", fb: "Protection follows the exposure." },
-              { text: "Pull the screen. They know it's there.", next: "bad", tone: "bad", fb: "Knowing a hole is there doesn't stop you falling in it." },
-              { text: "Lay a sheet of plywood loosely on top when they take breaks", next: "ok", tone: "ok", fb: "Half a cover." }
-            ] },
-          good: { end: true, outcome: "good", title: "Three hours, zero exposure", text: "The crew is clipped while the hole is open, and the screen goes back before anyone else walks the roof.", cite: "1926.501(b)(4)(i); 1926.502(d)" },
-          bad: { end: true, outcome: "bad", title: "Kneeling at an open hole", text: "They spend three hours kneeling at the edge of a 40-foot drop to the atrium floor. One backward step to reach a tool is all it takes.", cite: "1926.501(b)(4)(i)" },
-          ok: { end: true, outcome: "ok", title: "Not secured, not marked", text: "Loose plywood slides, gets borrowed, and isn't marked. A cover has to hold twice the load, stay put, and say COVER or HOLE.", cite: "1926.502(i)(3)–(4)" }
-        },
-        narration: "Task four. The flashing crew needs the skylight screen off for three hours." },
-
-      { type: "scenario", id: "m4-task5", title: "Task 5 · Window openings on Level 2",
-        start: "q",
-        nodes: {
-          q: { speaker: "tasha", media: "img_guardrail", text: "Level 2 has 22 window openings with 12-inch sills. Glass arrives in three weeks. Framers and electricians are working inside all month. What goes across the openings?",
-            choices: [
-              { text: "Guardrail across each opening: top rail at 42 in, midrail. Glaziers remove one at a time and tie off while it's open.", next: "good", tone: "good", fb: "Protects the whole floor until the glass is in." },
-              { text: "Caution tape across each opening", next: "bad", tone: "bad", fb: "Tape again." },
-              { text: "Nothing. Interior trades don't work at the windows.", next: "bad2", tone: "bad", fb: "Everyone walks past windows." }
-            ] },
-          good: { end: true, outcome: "good", title: "The floor is safe to work", text: "Twenty-two rails cost a day of carpenter time. Every trade on that floor is protected for a month.", cite: "1926.501(b)(14); 1926.502(b)" },
-          bad: { end: true, outcome: "bad", title: "Tape won't hold a man", text: "An electrician pulling wire backs into the tape and it gives. Wall openings with a sill under 39 inches need guardrail, nets or PFAS.", cite: "1926.501(b)(14)" },
-          bad2: { end: true, outcome: "bad", title: "Somebody always goes to the window", text: "To look, to pass material out, to cut a stud. A sill under 39 inches over a 14-foot drop is a trip edge.", cite: "1926.501(b)(14)" }
-        },
-        narration: "Task five. Twenty-two window openings with twelve-inch sills. What goes across them?" },
-
-      { type: "scenario", id: "m4-task6", title: "Task 6 · The atrium skylight frame",
-        start: "q",
-        nodes: {
-          q: { speaker: "tasha", media: "img_aerial_lift", text: "The atrium skylight frame needs bolting, 40 feet above the lobby slab. You could reach it from the roof edge or from below. What's your plan?",
-            choices: [
-              { text: "Work it from below with a boom lift. Operators wear harnesses with restraint lanyards per the lift manual.", next: "good", tone: "good", fb: "Eliminate the edge exposure entirely." },
-              { text: "Lean out from the roof edge, tied off to the atrium guardrail", next: "bad", tone: "bad", fb: "Guardrails aren't anchors." },
-              { text: "Hang a safety net under the frame and work from the roof", next: "ok", tone: "ok", fb: "Passive and legal. Check the distance." }
-            ] },
-          good: { end: true, outcome: "good", title: "No edge, no fall", text: "Nobody works at the roof edge at all. That's the top of the hierarchy: eliminate the exposure. The lift brings its own rules, which the operator follows.", cite: "ANSI/ASSP Z359.2 hierarchy; A10.32" },
-          bad: { end: true, outcome: "bad", title: "The rail goes with him", text: "Guardrails are built for 200 pounds of push, not the force of a falling worker. Never anchor PFAS to a guardrail.", cite: "1926.502(d)(23)" },
-          ok: { end: true, outcome: "ok", title: "Works, if it's close enough", text: "A net is passive and protects everyone above it, as long as it's hung as close under the work as practical and never more than 30 feet below. Here, the lift was simpler.", cite: "1926.502(c)(1)" }
-        },
-        narration: "Task six. The atrium skylight frame, forty feet above the lobby. What's your plan?" },
-
-      { type: "callout", variant: "tip", title: "The pattern",
-        body: "Look back at your six calls. Every good answer either removed the edge or protected everyone near it without them doing anything. PFAS showed up only where the work itself had to be at an open edge.",
-        narration: "Look back at your six calls. Every good answer either removed the edge or protected everyone near it without them doing anything." },
+      { type: "callout", variant: "note", title: "Por qué lo pasivo le gana a lo personal",
+        body: "Un arnés solo funciona si alguien se lo pone bien, escoge un anclaje de verdad, tiene la distancia libre y se queda amarrado. Un barandal funciona para el aprendiz, para el electricista y para el que llegó tarde y va con prisa.",
+        narration: "Un arnés solo funciona si alguien se lo pone bien, escoge un anclaje de verdad, tiene la distancia libre y se queda amarrado. Un barandal funciona para todos." },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m4-l3", title: "Ray wants a safety monitor", minutes: 8, blocks: [
-      { type: "scenario", id: "m4-sc-monitor", title: "The hundred-times thread: Ray's shortcut",
-        intro: "Level 3 deck, Tuesday. Twelve bundles of deck sheets to land before lunch.",
+    { id: "m4-l2", title: "Seis tareas en Riverside", minutes: 14, blocks: [
+      { type: "text", heading: "Seis tareas. Escoge el sistema.",
+        body: "Cada una es trabajo real de Riverside esta semana. Escoge lo que tú pondrías. Vas a ver cómo resulta.",
+        narration: "Seis tareas, todas trabajo real de Riverside esta semana. Escoge lo que tú pondrías y vas a ver cómo resulta." },
+
+      { type: "scenario", id: "m4-task1", title: "Tarea 1 · El hueco del ducto",
+        start: "q",
+        nodes: {
+          q: { speaker: "tasha", media: "img_hole_cover", text: "Un hueco para ducto de 3 × 2 pies en el nivel 3, justo al lado de la línea de la bomba. Los plomeros no lo van a necesitar en dos semanas. ¿Qué le pones?",
+            choices: [
+              { text: "Una cubierta de triplay que aguanta el doble de la carga, con tacos para que no se deslice, pintada con la palabra COVER", next: "good", tone: "good", fb: "Pasiva, barata, lista en diez minutos." },
+              { text: "Dos conos y una vuelta de cinta de precaución", next: "bad", tone: "bad", fb: "La cinta es un aviso, no una protección." },
+              { text: "Decirle a quien trabaje cerca que se amarre", next: "ok", tone: "ok", fb: "Acabas de convertir una solución pasiva en una personal." }
+            ] },
+          good: { end: true, outcome: "good", title: "Diez minutos, dos semanas de protección", text: "Nadie vuelve a pensar en ese hueco hasta que los plomeros quitan la cubierta y la vuelven a poner. Las buenas cubiertas hacen que los problemas desaparezcan.", cite: "1926.502(i)(2)–(4)" },
+          bad: { end: true, outcome: "bad", title: "9:40 a. m.", text: "Un ayudante se echa para atrás jalando manguera y atraviesa la cinta. Se detiene en la varilla con una pierna dentro del hueco. Golpeado, asustado, y el colado se para 30 minutos.", cite: "1926.501(b)(4)(i)" },
+          ok: { end: true, outcome: "ok", title: "¿Quién está amarrado a qué?", text: "Dos se amarran a la varilla, que no es un anclaje certificado. Los demás ni se molestan. Una cubierta los habría protegido a todos sin que nadie hiciera nada.", cite: "1926.501(b)(4)(i); 1926.502(d)(15)" }
+        },
+        narration: "Tarea uno. Un hueco para ducto de tres por dos al lado de la línea de la bomba. ¿Qué le pones?",
+        sb: { build: "Ramificación en Storyline, 1 decisión, 3 capas de resultado. Reusar la plantilla para las tareas 1 a 6." } },
+
+      { type: "scenario", id: "m4-task2", title: "Tarea 2 · Membrana en el techo",
+        start: "q",
+        nodes: {
+          q: { speaker: "tasha", media: "img_roof_work", text: "Seis techadores tendiendo TPO en el techo principal. Es de poca pendiente, de 180 por 96 pies. Esta semana van a estar cerca de cada borde en algún momento. ¿Cómo lo armas?",
+            choices: [
+              { text: "Línea de advertencia a por lo menos 6 pies de los bordes. Quien trabaje entre la línea y el borde usa PFAS o un monitor de seguridad dedicado.", next: "good", tone: "good", fb: "La combinación estándar para techado de poca pendiente." },
+              { text: "Un monitor de seguridad vigilando a toda la cuadrilla. No hace falta línea.", next: "bad", tone: "bad", fb: "Revisa el ancho del techo." },
+              { text: "Todos con arnés en anclajes temporales de techo, todo el día", next: "ok", tone: "ok", fb: "Cumple si los anclajes están certificados. ¿Es práctico? Fíjate." }
+            ] },
+          good: { end: true, outcome: "good", title: "El área central está protegida", text: "Casi todo el techo queda dentro de la línea, así que casi todo el trabajo no necesita nada más. El trabajo en el borde lleva PFAS o un monitor cuyo único trabajo es vigilar.", cite: "1926.501(b)(10); 1926.502(f)" },
+          bad: { end: true, outcome: "bad", title: "Demasiado ancho para un monitor solo", text: "Un monitor de seguridad por sí solo se permite únicamente en techos de poca pendiente de 50 pies de ancho o menos. Este techo mide 96. Necesitas línea de advertencia más PFAS, redes, barandal o un monitor para el trabajo en el borde.", cite: "1926.501(b)(10)" },
+          ok: { end: true, outcome: "ok", title: "Legal, enredado y abandonado a la hora de comer", text: "Seis líneas de vida arrastrándose sobre las costuras recién hechas. Para el mediodía la mitad de la cuadrilla se desamarró para mover rollos. Una línea de advertencia protege el área central sin que nadie se amarre.", cite: "1926.501(b)(10)" }
+        },
+        narration: "Tarea dos. Seis techadores en un techo de poca pendiente, de ciento ochenta por noventa y seis pies. ¿Cómo lo armas?" },
+
+      { type: "scenario", id: "m4-task3", title: "Tarea 3 · Amarrando varilla en el muro del núcleo",
+        start: "q",
+        nodes: {
+          q: { speaker: "tasha", media: "img_rebar", text: "Un fierrero está amarrando varilla en el muro del núcleo del elevador, a 12 pies de altura sobre la cara de la parrilla. ¿Qué lo protege?",
+            choices: [
+              { text: "Un dispositivo de posicionamiento: dos ganchos en la parrilla, puestos para que no pueda caer libre más de 2 pies", next: "good", tone: "good", fb: "El sistema correcto para trabajar en la cara de la varilla." },
+              { text: "Una eslinga con amortiguador de 6 pies enganchada a la parrilla a la altura de sus pies", next: "bad", tone: "bad", fb: "Haz la cuenta de esa caída libre." },
+              { text: "Nada. Se sube por la parrilla y se agarra.", next: "worse", tone: "bad", fb: "Agarrarse no es un sistema." }
+            ] },
+          good: { end: true, outcome: "good", title: "Manos libres, no cae lejos", text: "El posicionamiento le deja echarse para atrás y usar las dos manos. La caída libre se limita a 2 pies, anclado a algo que aguanta el doble de la carga de impacto o 3,000 libras.", cite: "1926.501(b)(5); 1926.502(e)" },
+          bad: { end: true, outcome: "bad", title: "Llega hasta la losa", text: "Enganchado a la altura de sus pies, caería libre unos 11 pies antes de que la eslinga empiece a trabajar. A 12 pies de altura, llega primero a la losa.", cite: "1926.502(d)(16)(iii)" },
+          worse: { end: true, outcome: "bad", title: "Agarrarse no es protección", text: "Las caras de cimbra y de varilla a 6 pies o más necesitan PFAS, redes o dispositivos de posicionamiento. Una mano cansada a las 3 p. m. es como esto sale mal.", cite: "1926.501(b)(5)" }
+        },
+        narration: "Tarea tres. Un fierrero amarrando varilla a doce pies de altura en la cara del muro del núcleo. ¿Qué lo protege?" },
+
+      { type: "scenario", id: "m4-task4", title: "Tarea 4 · Tapajuntas del tragaluz",
+        start: "q",
+        nodes: {
+          q: { speaker: "tasha", media: "img_skylight", text: "La cuadrilla de tapajuntas necesita quitar la malla del tragaluz este por unas tres horas. ¿Qué pones?",
+            choices: [
+              { text: "PFAS a un anclaje de techo certificado para los dos que trabajan en el bordillo, y la malla se vuelve a poner en el mismo turno", next: "good", tone: "good", fb: "La protección va donde está la exposición." },
+              { text: "Quitar la malla. Ya saben que ahí está.", next: "bad", tone: "bad", fb: "Saber que hay un hueco no evita que te caigas en él." },
+              { text: "Poner una hoja de triplay suelta encima cuando tomen descanso", next: "ok", tone: "ok", fb: "Media cubierta." }
+            ] },
+          good: { end: true, outcome: "good", title: "Tres horas, cero exposición", text: "La cuadrilla está amarrada mientras el hueco está abierto, y la malla se vuelve a poner antes de que alguien más camine por el techo.", cite: "1926.501(b)(4)(i); 1926.502(d)" },
+          bad: { end: true, outcome: "bad", title: "Hincados junto a un hueco abierto", text: "Pasan tres horas hincados al borde de una caída de 40 pies al piso del atrio. Basta un paso para atrás para alcanzar una herramienta.", cite: "1926.501(b)(4)(i)" },
+          ok: { end: true, outcome: "ok", title: "Ni asegurada ni marcada", text: "El triplay suelto se resbala, alguien se lo lleva y no está marcado. Una cubierta tiene que aguantar el doble de la carga, quedarse en su lugar y decir COVER o HOLE.", cite: "1926.502(i)(3)–(4)" }
+        },
+        narration: "Tarea cuatro. La cuadrilla de tapajuntas necesita quitar la malla del tragaluz por tres horas." },
+
+      { type: "scenario", id: "m4-task5", title: "Tarea 5 · Ventanas del nivel 2",
+        start: "q",
+        nodes: {
+          q: { speaker: "tasha", media: "img_guardrail", text: "El nivel 2 tiene 22 aberturas de ventana con antepechos de 12 pulgadas. El vidrio llega en tres semanas. Los carpinteros y los electricistas trabajan adentro todo el mes. ¿Qué pones en las aberturas?",
+            choices: [
+              { text: "Barandal en cada abertura: riel superior a 42 pulg., riel intermedio. Los vidrieros quitan uno a la vez y se amarran mientras está abierto.", next: "good", tone: "good", fb: "Protege todo el piso hasta que esté puesto el vidrio." },
+              { text: "Cinta de precaución en cada abertura", next: "bad", tone: "bad", fb: "Otra vez la cinta." },
+              { text: "Nada. Los oficios de interiores no trabajan en las ventanas.", next: "bad2", tone: "bad", fb: "Todos pasan junto a las ventanas." }
+            ] },
+          good: { end: true, outcome: "good", title: "Se puede trabajar seguro en el piso", text: "Veintidós barandales cuestan un día de carpintero. Todos los oficios en ese piso quedan protegidos un mes.", cite: "1926.501(b)(14); 1926.502(b)" },
+          bad: { end: true, outcome: "bad", title: "La cinta no aguanta a un hombre", text: "Un electricista jalando cable se echa para atrás contra la cinta y cede. Las aberturas en la pared con antepecho de menos de 39 pulgadas necesitan barandal, redes o PFAS.", cite: "1926.501(b)(14)" },
+          bad2: { end: true, outcome: "bad", title: "Siempre alguien va a la ventana", text: "A asomarse, a pasar material para afuera, a cortar un poste. Un antepecho de menos de 39 pulgadas sobre una caída de 14 pies es un borde para tropezarse.", cite: "1926.501(b)(14)" }
+        },
+        narration: "Tarea cinco. Veintidós aberturas de ventana con antepechos de doce pulgadas. ¿Qué les pones?" },
+
+      { type: "scenario", id: "m4-task6", title: "Tarea 6 · El marco del tragaluz del atrio",
+        start: "q",
+        nodes: {
+          q: { speaker: "tasha", media: "img_aerial_lift", text: "Hay que atornillar el marco del tragaluz del atrio, a 40 pies sobre la losa del vestíbulo. Lo puedes alcanzar desde el borde del techo o desde abajo. ¿Cuál es tu plan?",
+            choices: [
+              { text: "Trabajarlo desde abajo con una plataforma de brazo articulado. Los operadores usan arnés con eslingas de restricción según el manual de la plataforma.", next: "good", tone: "good", fb: "Eliminas por completo la exposición al borde." },
+              { text: "Asomarse desde el borde del techo, amarrado al barandal del atrio", next: "bad", tone: "bad", fb: "Los barandales no son anclajes." },
+              { text: "Colgar una red de seguridad debajo del marco y trabajar desde el techo", next: "ok", tone: "ok", fb: "Pasivo y legal. Revisa la distancia." }
+            ] },
+          good: { end: true, outcome: "good", title: "Sin borde, no hay caída", text: "Nadie trabaja en el borde del techo. Eso es lo más alto de la jerarquía: eliminar la exposición. La plataforma trae sus propias reglas, y el operador las sigue.", cite: "ANSI/ASSP Z359.2 hierarchy; A10.32" },
+          bad: { end: true, outcome: "bad", title: "El barandal se va con él", text: "Los barandales están hechos para 200 libras de empuje, no para la fuerza de un trabajador que cae. Nunca ancles un PFAS a un barandal.", cite: "1926.502(d)(23)" },
+          ok: { end: true, outcome: "ok", title: "Funciona, si está bastante cerca", text: "Una red es pasiva y protege a todos los que están arriba de ella, siempre que se cuelgue lo más cerca posible debajo del trabajo y nunca a más de 30 pies abajo. Aquí la plataforma era más sencilla.", cite: "1926.502(c)(1)" }
+        },
+        narration: "Tarea seis. El marco del tragaluz del atrio, a cuarenta pies sobre el vestíbulo. ¿Cuál es tu plan?" },
+
+      { type: "callout", variant: "tip", title: "El patrón",
+        body: "Repasa tus seis decisiones. Cada buena respuesta quitó el borde o protegió a todos los que estaban cerca sin que tuvieran que hacer nada. El PFAS solo apareció donde el trabajo mismo tenía que estar en un borde abierto.",
+        narration: "Repasa tus seis decisiones. Cada buena respuesta quitó el borde o protegió a todos los que estaban cerca sin que tuvieran que hacer nada." },
+
+      { type: "continue" }
+    ]},
+
+    /* ------------------------------------------------------------------ */
+    { id: "m4-l3", title: "Ray quiere un monitor de seguridad", minutes: 8, blocks: [
+      { type: "scenario", id: "m4-sc-monitor", title: "La historia de las cien veces: el atajo de Ray",
+        intro: "Losa del nivel 3, martes. Doce paquetes de lámina de piso que bajar antes de la comida.",
         start: "ask",
         nodes: {
-          ask: { speaker: "ray", text: "Let's drop the cable on the east side. Crane sets bundles right on the edge, way faster. I'll stand there and watch the guys. Safety monitor. That's legal.",
+          ask: { speaker: "ray", text: "Quitemos el cable del lado este. La grúa pone los paquetes derechito en el borde, mucho más rápido. Yo me paro ahí y vigilo a los muchachos. Monitor de seguridad. Eso es legal.",
             choices: [
-              { text: "Not on a deck. Monitoring alone is for low-slope roofing on roofs 50 feet wide or less, or inside a written plan. This is neither.", next: "ray2", tone: "good", fb: "Right on the rule. Now solve his problem." },
-              { text: "OK, but you can't do anything else while you're watching.", next: "end_bad", tone: "bad", fb: "Still not legal here, and Ray won't just watch." },
-              { text: "Ask Marco. It's his schedule.", next: "end_passed", tone: "ok", fb: "It's your call. That's what competent person means." }
+              { text: "En una losa no. El monitoreo solo es para techado de poca pendiente en techos de 50 pies de ancho o menos, o dentro de un plan escrito. Esto no es ninguno.", next: "ray2", tone: "good", fb: "Bien con la regla. Ahora resuélvele su problema." },
+              { text: "Está bien, pero no puedes hacer nada más mientras vigilas.", next: "end_bad", tone: "bad", fb: "Sigue sin ser legal aquí, y Ray no se va a quedar nada más mirando." },
+              { text: "Pregúntale a Marco. Es su calendario.", next: "end_passed", tone: "ok", fb: "La decisión es tuya. Eso significa ser la persona competente." }
             ] },
-          ray2: { speaker: "ray", text: "So we're slow. Twelve bundles, Tasha.",
+          ray2: { speaker: "ray", text: "Entonces vamos lentos. Doce paquetes, Tasha.",
             choices: [
-              { text: "Gated landing: drop one span, the two guys at the edge on SRLs to the beam above, cable back after each pick.", next: "end_good", tone: "good", fb: "Keeps the speed, protects the edge." },
-              { text: "Then no landings on that side. Use the north hoist.", next: "end_ok", tone: "ok", fb: "Safe, but you haven't solved his problem." }
+              { text: "Descarga con tramo removible: se quita un tramo, los dos del borde con SRL a la viga de arriba, y el cable se vuelve a poner después de cada izada.", next: "end_good", tone: "good", fb: "Mantiene la velocidad y protege el borde." },
+              { text: "Entonces no se descarga por ese lado. Usen el montacargas norte.", next: "end_ok", tone: "ok", fb: "Seguro, pero no le resolviste su problema." }
             ] },
-          end_good: { end: true, outcome: "good", title: "Faster than Ray expected",
-            text: "Rigging the SRLs takes fifteen minutes. The crane lands all twelve bundles before 11:30. Ray doesn't say thanks, but he uses the same setup on Thursday without being asked.",
+          end_good: { end: true, outcome: "good", title: "Más rápido de lo que Ray esperaba",
+            text: "Instalar las SRL toma quince minutos. La grúa baja los doce paquetes antes de las 11:30. Ray no da las gracias, pero el jueves usa el mismo arreglo sin que nadie se lo pida.",
             cite: "1926.501(b)(1); 1926.502(d)" },
-          end_ok: { end: true, outcome: "ok", title: "Safe, slow, and overruled",
-            text: "Nobody's exposed today. But the north hoist adds two hours and Marco overrules you by Thursday. When you say no, bring a yes with it.",
+          end_ok: { end: true, outcome: "ok", title: "Seguro, lento y desautorizado",
+            text: "Hoy nadie queda expuesto. Pero el montacargas norte agrega dos horas y Marco te desautoriza para el jueves. Cuando digas que no, trae también un sí.",
             cite: "1926.501(b)(1)" },
-          end_bad: { end: true, outcome: "bad", title: "Watching, and rigging, and signaling",
-            text: "Ten minutes in, Ray is signaling the crane, unhooking slings and watching nobody. A monitor has to have no other duties, and on a deck it isn't an option anyway.",
+          end_bad: { end: true, outcome: "bad", title: "Vigilando, y amarrando carga, y dando señales",
+            text: "A los diez minutos, Ray le está dando señales a la grúa, desenganchando eslingas de izaje y no vigila a nadie. Un monitor no puede tener otras tareas, y en una losa ni siquiera es opción.",
             cite: "1926.502(h)(1)(iv); 1926.501(b)(10)" },
-          end_passed: { end: true, outcome: "ok", title: "Marco says 'Whatever Ray thinks'",
-            text: "You handed your authority to someone who didn't ask for it. Ray drops the cable and stands at the edge watching the crane, not the crew. The competent person makes the call.",
+          end_passed: { end: true, outcome: "ok", title: "Marco dice: 'Lo que diga Ray'",
+            text: "Le pasaste tu autoridad a alguien que no la pidió. Ray quita el cable y se para en el borde mirando la grúa, no a la cuadrilla. La persona competente es la que decide.",
             cite: "1926.32(f)" }
         },
-        narration: "Level 3 deck, Tuesday. Twelve bundles to land before lunch. Ray wants to drop the cable and act as a safety monitor.",
-        sb: { visual: "Ray, arms crossed, at the Level 3 east edge; crane in background.", build: "Storyline branching, 2 levels. Track variable RayTrust (number) for M8 callback." } },
+        narration: "Losa del nivel 3, martes. Doce paquetes que bajar antes de la comida. Ray quiere quitar el cable y hacer de monitor de seguridad.",
+        sb: { visual: "Ray, de brazos cruzados, en el borde este del nivel 3; grúa al fondo.", build: "Ramificación en Storyline, 2 niveles. Registrar la variable RayTrust (número) para la referencia en M8." } },
 
-      { type: "cards", title: "Myth or field truth: safety monitors", mode: "myth",
+      { type: "cards", title: "Mito o verdad de campo: monitores de seguridad", mode: "myth",
         cards: [
-          { front: "Any competent person can be a safety monitor anywhere.", back: "Monitoring is allowed for low-slope roofing (alone only if the roof is 50 ft wide or less) and inside a written fall protection plan. Nowhere else.", verdict: "myth", cite: "1926.501(b)(10); 1926.502(k)" },
-          { front: "A monitor has to be on the same surface, within sight, close enough to talk.", back: "And no other duties that pull their attention. One job: watching.", verdict: "truth", cite: "1926.502(h)(1)" },
-          { front: "Mechanical equipment can run in a monitored area.", back: "Not on low-slope roofs: mechanical equipment can't be used or stored where a safety monitor is the only protection.", verdict: "myth", cite: "1926.502(h)(3)" }
+          { front: "Cualquier persona competente puede ser monitor de seguridad en cualquier lugar.", back: "El monitoreo se permite en techado de poca pendiente (solo, únicamente si el techo mide 50 pies de ancho o menos) y dentro de un plan escrito de protección contra caídas. En ningún otro lado.", verdict: "myth", cite: "1926.501(b)(10); 1926.502(k)" },
+          { front: "El monitor tiene que estar en la misma superficie, a la vista y lo bastante cerca para hablar.", back: "Y sin otras tareas que lo distraigan. Un solo trabajo: vigilar.", verdict: "truth", cite: "1926.502(h)(1)" },
+          { front: "Se puede usar equipo mecánico en un área con monitor.", back: "En techos de poca pendiente no: no se puede usar ni guardar equipo mecánico donde un monitor de seguridad es la única protección.", verdict: "myth", cite: "1926.502(h)(3)" }
         ],
-        narration: "Myth or field truth on safety monitors. Flip each card." },
+        narration: "Mito o verdad de campo sobre los monitores de seguridad. Voltea cada tarjeta." },
 
-      { type: "text", heading: "The written fall protection plan",
-        body: ["A written plan is the exception, not a shortcut. It's only for leading edge work, precast concrete erection and residential construction, and only when you can show conventional protection is infeasible or creates a greater hazard.",
-               "A qualified person writes it for this site. A competent person runs it."],
-        narration: "A written fall protection plan is the exception, not a shortcut. Only leading edge, precast and residential work, and only when conventional protection is infeasible or more dangerous. A qualified person writes it for this site. A competent person runs it." },
+      { type: "text", heading: "El plan escrito de protección contra caídas",
+        body: ["Un plan escrito es la excepción, no un atajo. Es solo para trabajo en borde de avance, montaje de prefabricados de concreto y construcción residencial, y solo cuando puedes demostrar que la protección convencional no es factible o crea un peligro mayor.",
+               "Una persona calificada lo escribe para esta obra. Una persona competente lo pone en práctica."],
+        narration: "Un plan escrito de protección contra caídas es la excepción, no un atajo. Solo para borde de avance, prefabricados y residencial, y solo cuando la protección convencional no es factible o es más peligrosa. Una persona calificada lo escribe para esta obra. Una persona competente lo pone en práctica." },
 
-      { type: "accordion", title: "What the plan has to have",
+      { type: "accordion", title: "Lo que el plan tiene que tener",
         items: [
-          { title: "Written by a qualified person, for this site", body: "Not a generic company form. Specific to Riverside, kept up to date, and any change approved by a qualified person." },
-          { title: "Kept on site", body: "A copy at the job, where the competent person can show it to anyone who asks." },
-          { title: "Why conventional protection won't work", body: "The plan has to document why guardrails, nets and PFAS are infeasible or create a greater hazard, and what's being done instead." },
-          { title: "Each location, marked as a controlled access zone", body: "Every place conventional protection isn't used gets a CAZ, with a control line and only designated workers inside." },
-          { title: "Named people and a monitor", body: "Each worker allowed in the CAZ is named. A safety monitor is used where no other measure is in place." },
-          { title: "Fix it after any incident", body: "If someone falls or nearly falls, it's investigated and the plan is changed to stop it happening again." }
+          { title: "Escrito por una persona calificada, para esta obra", body: "No un formato genérico de la compañía. Específico para Riverside, al día, y cualquier cambio aprobado por una persona calificada." },
+          { title: "Guardado en la obra", body: "Una copia en el sitio, donde la persona competente se la pueda enseñar a quien la pida." },
+          { title: "Por qué no sirve la protección convencional", body: "El plan tiene que documentar por qué los barandales, las redes y el PFAS no son factibles o crean un peligro mayor, y qué se hace en su lugar." },
+          { title: "Cada lugar, marcado como zona de acceso controlado", body: "Cada lugar donde no se usa protección convencional lleva una CAZ, con una línea de control y solo trabajadores designados adentro." },
+          { title: "Personas con nombre y un monitor", body: "Cada trabajador autorizado a entrar a la CAZ está nombrado. Se usa un monitor de seguridad donde no hay otra medida." },
+          { title: "Corregirlo después de cualquier incidente", body: "Si alguien se cae o casi se cae, se investiga y se cambia el plan para que no vuelva a pasar." }
         ],
         cite: "1926.502(k)",
-        narration: "What the plan has to have.",
-        sb: { build: "Rise accordion, 6 rows." } },
+        narration: "Lo que el plan tiene que tener.",
+        sb: { build: "Acordeón de Rise, 6 filas." } },
 
       { type: "mcq", id: "m4-plan-when",
-        question: "Ray says, 'Write us a fall protection plan for the deck landings and we can skip the rail.' Can you?",
+        question: "Ray dice: 'Escríbenos un plan de protección contra caídas para las descargas en la losa y nos saltamos el barandal.' ¿Puedes?",
         options: [
-          { text: "No. Plans are only for leading edge, precast and residential work where conventional protection is infeasible. A landing edge isn't any of those.", correct: true, fb: "Right. And the rail is clearly feasible: it's already up." },
-          { text: "Yes, if the competent person writes it", correct: false, fb: "Two problems: a qualified person writes plans, and this work doesn't qualify." },
-          { text: "Yes, as long as it names a safety monitor", correct: false, fb: "A monitor doesn't make a plan legal for this work." }
+          { text: "No. Los planes son solo para borde de avance, prefabricados y residencial cuando la protección convencional no es factible. Un borde de descarga no es ninguno de esos.", correct: true, fb: "Correcto. Y el barandal claramente es factible: ya está puesto." },
+          { text: "Sí, si lo escribe la persona competente", correct: false, fb: "Dos problemas: los planes los escribe una persona calificada, y este trabajo no califica." },
+          { text: "Sí, siempre que nombre a un monitor de seguridad", correct: false, fb: "Un monitor no hace legal un plan para este trabajo." }
         ],
-        explain: "1926.502(k) applies only to leading edge, precast and residential work, and only when conventional systems are infeasible or a greater hazard.",
+        explain: "La 1926.502(k) aplica solo a borde de avance, prefabricados y residencial, y solo cuando los sistemas convencionales no son factibles o son un peligro mayor.",
         cite: "1926.502(k); 1926.501(b)(2)" },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m4-l4", title: "Know the numbers", minutes: 9, blocks: [
-      { type: "text", heading: "Specs you check with a tape, not a feeling",
-        body: "When you inspect a rail or a cover, you're measuring. Drag each spec onto the part of the drawing it belongs to.",
-        narration: "When you inspect a rail or a cover, you're measuring. Drag each spec onto the part of the drawing it belongs to." },
+    { id: "m4-l4", title: "Conoce los números", minutes: 9, blocks: [
+      { type: "text", heading: "Especificaciones que revisas con cinta, no a ojo",
+        body: "Cuando inspeccionas un barandal o una cubierta, estás midiendo. Arrastra cada especificación a la parte del dibujo que le corresponde.",
+        narration: "Cuando inspeccionas un barandal o una cubierta, estás midiendo. Arrastra cada especificación a la parte del dibujo que le corresponde." },
 
-      { type: "match", id: "m4-match-specs", title: "Guardrail and cover inspection",
+      { type: "match", id: "m4-match-specs", title: "Inspección de barandal y cubierta",
         src: "assets/art/m4-guardrail-diagram.svg",
-        alt: "Elevation of a wood guardrail with top rail, midrail, toeboard, posts and load arrows, beside an isometric hole cover with corner fasteners, a HOLE stencil and load arrows.",
+        alt: "Elevación de un barandal de madera con riel superior, riel intermedio, rodapié, postes y flechas de carga, junto a una cubierta de hueco en isométrico con fijaciones en las esquinas, la palabra HOLE pintada y flechas de carga.",
         targets: [
           { id: "t-top", x: 54.5, y: 55 },
           { id: "t-mid", x: 6.5, y: 64.5 },
@@ -273,98 +273,98 @@ COURSE.addModule({
           { id: "t-secure", x: 58.3, y: 85.7 }
         ],
         tags: [
-          { text: "42 in ± 3 in", target: "t-top", fb: "Top rail height: 39 to 45 inches above the walking surface. 1926.502(b)(1)." },
-          { text: "Midway (≈ 21 in)", target: "t-mid", fb: "Midrail halfway between the top rail and the surface. 1926.502(b)(2)(i)." },
-          { text: "≥ 3½ in high", target: "t-toe", fb: "Toeboards at least 3½ inches tall, no more than ¼-inch gap below. 1926.502(j)(3)." },
-          { text: "200 lb, outward or down", target: "t-load200", fb: "Top rail withstands 200 lb within 2 in of the top edge, and doesn't deflect below 39 in. 1926.502(b)(3)–(4)." },
-          { text: "150 lb", target: "t-load150", fb: "Midrails withstand at least 150 lb. 1926.502(b)(5)." },
-          { text: "Marked HOLE or COVER", target: "t-mark", fb: "Color-coded or marked with the word HOLE or COVER. 1926.502(i)(4)." },
-          { text: "2× the load", target: "t-cover2x", fb: "Holds at least twice the weight of workers, equipment and materials on it. 1926.502(i)(2)." },
-          { text: "Secured, can't shift", target: "t-secure", fb: "Fastened so wind, equipment or people can't displace it. 1926.502(i)(3)." }
+          { text: "42 pulg. ± 3 pulg.", target: "t-top", fb: "Altura del riel superior: de 39 a 45 pulgadas sobre la superficie de trabajo. 1926.502(b)(1)." },
+          { text: "A media altura (≈ 21 pulg.)", target: "t-mid", fb: "Riel intermedio a la mitad entre el riel superior y la superficie. 1926.502(b)(2)(i)." },
+          { text: "≥ 3½ pulg. de alto", target: "t-toe", fb: "Rodapiés de por lo menos 3½ pulgadas de alto, con no más de ¼ de pulgada de espacio abajo. 1926.502(j)(3)." },
+          { text: "200 lb, hacia afuera o hacia abajo", target: "t-load200", fb: "El riel superior aguanta 200 lb a menos de 2 pulg. del borde de arriba, sin bajar de 39 pulg. 1926.502(b)(3)–(4)." },
+          { text: "150 lb", target: "t-load150", fb: "Los rieles intermedios aguantan por lo menos 150 lb. 1926.502(b)(5)." },
+          { text: "Marcada HOLE o COVER", target: "t-mark", fb: "Con código de color o marcada con la palabra HOLE o COVER (hueco o cubierta). 1926.502(i)(4)." },
+          { text: "2× la carga", target: "t-cover2x", fb: "Aguanta por lo menos el doble del peso de los trabajadores, el equipo y los materiales encima. 1926.502(i)(2)." },
+          { text: "Asegurada, no se mueve", target: "t-secure", fb: "Fijada para que el viento, el equipo o la gente no la muevan. 1926.502(i)(3)." }
         ],
-        narration: "Drag each spec onto the part of the drawing it belongs to.",
-        sb: { visual: "assets/art/m4-guardrail-diagram.svg, blueprint style.", build: "Storyline drag-and-drop: 8 drag items (rounded tags), 8 drop targets (invisible circles at listed %). Snap to center; one item per target; Submit; per-tag feedback layer with citation." } },
+        narration: "Arrastra cada especificación a la parte del dibujo que le corresponde.",
+        sb: { visual: "assets/art/m4-guardrail-diagram.svg, estilo plano técnico (blueprint).", build: "Arrastrar y soltar en Storyline: 8 elementos (etiquetas redondeadas), 8 zonas de destino (círculos invisibles en los % indicados). Ajustar al centro; un elemento por destino; Enviar; capa de retroalimentación por etiqueta con la cita." } },
 
-      { type: "table", title: "The numbers, in one place",
-        headers: ["System", "What you check", "Receipt"],
+      { type: "table", title: "Los números, en un solo lugar",
+        headers: ["Sistema", "Qué revisas", "Comprobante"],
         rows: [
-          ["Guardrail", "Top rail 42 in ± 3; 200 lb; midrail ~21 in, 150 lb; toeboard ≥ 3½ in; no banding as rails; wire rope flagged every 6 ft or less", "1926.502(b), (j)"],
-          ["Cover", "2× the load; secured; marked HOLE or COVER; roadway covers 2× axle load", "1926.502(i)"],
-          ["Safety net", "As close under the work as practical; never more than 30 ft below; inspected at least weekly", "1926.502(c)"],
-          ["Warning line", "At least 6 ft from the edge; rope 34–39 in high; flagged every 6 ft or less", "1926.502(f)"],
-          ["Safety monitor", "Competent person; same surface; within sight and voice; no other duties", "1926.502(h)"],
-          ["Positioning", "Free fall 2 ft max; anchor 2× impact load or 3,000 lb", "1926.502(e)"],
-          ["PFAS", "Anchor 5,000 lb (or SF 2 by a qualified person); free fall 6 ft max; stop within 3½ ft", "1926.502(d)"]
+          ["Barandal", "Riel superior 42 pulg. ± 3; 200 lb; riel intermedio ~21 pulg., 150 lb; rodapié ≥ 3½ pulg.; nada de fleje como riel; cable de acero con banderas cada 6 pies o menos", "1926.502(b), (j)"],
+          ["Cubierta", "2× la carga; asegurada; marcada HOLE o COVER; cubiertas en caminos 2× la carga por eje", "1926.502(i)"],
+          ["Red de seguridad", "Lo más cerca posible debajo del trabajo; nunca a más de 30 pies abajo; inspeccionada por lo menos cada semana", "1926.502(c)"],
+          ["Línea de advertencia", "A por lo menos 6 pies del borde; cuerda de 34 a 39 pulg. de alto; banderas cada 6 pies o menos", "1926.502(f)"],
+          ["Monitor de seguridad", "Persona competente; misma superficie; a la vista y al alcance de la voz; sin otras tareas", "1926.502(h)"],
+          ["Posicionamiento", "Caída libre de 2 pies máx.; anclaje 2× la carga de impacto o 3,000 lb", "1926.502(e)"],
+          ["PFAS", "Anclaje de 5,000 lb (o factor de seguridad 2 por una persona calificada); caída libre de 6 pies máx.; se detiene en 3½ pies", "1926.502(d)"]
         ],
-        note: "Module 5 goes deep on PFAS anchors and clearance.",
-        narration: "Here are the numbers in one place. You'll find the same table on the system selection guide.",
-        sb: { build: "Rise table block (or text block with table)." } },
+        note: "El módulo 5 profundiza en anclajes y distancia libre de caída del PFAS.",
+        narration: "Aquí están los números en un solo lugar. Vas a encontrar la misma tabla en la guía para escoger el sistema.",
+        sb: { build: "Bloque de tabla de Rise (o bloque de texto con tabla)." } },
 
-      { type: "sort", id: "m4-sort-pass", title: "Pass or fail?",
-        prompt: "You're walking Riverside with a tape measure. Tap each finding, then tap Pass or Fail.",
-        buckets: [ { id: "pass", label: "Passes spec" }, { id: "fail", label: "Fails spec" } ],
+      { type: "sort", id: "m4-sort-pass", title: "¿Pasa o no pasa?",
+        prompt: "Vas caminando por Riverside con una cinta métrica. Toca cada hallazgo y luego toca Pasa o No pasa.",
+        buckets: [ { id: "pass", label: "Pasa la especificación" }, { id: "fail", label: "No pasa la especificación" } ],
         items: [
-          { text: "Top rail measured at 44 in", bucket: "pass", fb: "Inside 39 to 45. Pass." },
-          { text: "Top rail measured at 37 in", bucket: "fail", fb: "Below 39 in. Raise it." },
-          { text: "Steel banding strung as a midrail", bucket: "fail", fb: "Banding is never a top rail or midrail. 1926.502(b)(9)." },
-          { text: "Plywood cover, marked COVER, screwed at the corners, oversized", bucket: "pass", fb: "Marked, secured, bigger than the hole. Pass." },
-          { text: "Safety net 35 ft below the work", bucket: "fail", fb: "Never more than 30 ft below. 1926.502(c)(1)." },
-          { text: "Warning line 4 ft from the roof edge", bucket: "fail", fb: "At least 6 ft. 1926.502(f)(1)(i)." },
-          { text: "Wire rope top rail with flags every 5 ft", bucket: "pass", fb: "Flagged at 6 ft or less. Pass." },
-          { text: "Toeboard 2 in tall", bucket: "fail", fb: "At least 3½ in. 1926.502(j)(3)." }
+          { text: "Riel superior medido a 44 pulg.", bucket: "pass", fb: "Dentro de 39 a 45. Pasa." },
+          { text: "Riel superior medido a 37 pulg.", bucket: "fail", fb: "Abajo de 39 pulg. Súbelo." },
+          { text: "Fleje de acero puesto como riel intermedio", bucket: "fail", fb: "El fleje nunca es riel superior ni riel intermedio. 1926.502(b)(9)." },
+          { text: "Cubierta de triplay, marcada COVER, atornillada en las esquinas, más grande que el hueco", bucket: "pass", fb: "Marcada, asegurada, más grande que el hueco. Pasa." },
+          { text: "Red de seguridad 35 pies debajo del trabajo", bucket: "fail", fb: "Nunca a más de 30 pies abajo. 1926.502(c)(1)." },
+          { text: "Línea de advertencia a 4 pies del borde del techo", bucket: "fail", fb: "Por lo menos 6 pies. 1926.502(f)(1)(i)." },
+          { text: "Riel superior de cable de acero con banderas cada 5 pies", bucket: "pass", fb: "Con banderas a 6 pies o menos. Pasa." },
+          { text: "Rodapié de 2 pulg. de alto", bucket: "fail", fb: "Por lo menos 3½ pulg. 1926.502(j)(3)." }
         ],
-        narration: "You're walking Riverside with a tape measure. Pass or fail?",
-        sb: { build: "Storyline drag-and-drop to 2 targets, or Rise sorting activity." } },
+        narration: "Vas caminando por Riverside con una cinta métrica. ¿Pasa o no pasa?",
+        sb: { build: "Arrastrar y soltar en Storyline a 2 destinos, o actividad de clasificación de Rise." } },
 
-      { type: "image", media: "img_safety_net", size: "inline", caption: "Nets protect everyone above them without anyone clipping in. Hang them close: never more than 30 feet below the work." },
+      { type: "image", media: "img_safety_net", size: "inline", caption: "Las redes protegen a todos los que están arriba sin que nadie se amarre. Cuélgalas cerca: nunca a más de 30 pies debajo del trabajo." },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m4-l5", title: "Your call, Monday", minutes: 5, blocks: [
-      { type: "video", media: "vid_m4", caption: "Guardrails, covers and choosing protection.",
-        watchFor: "Watch for how often a passive system would have prevented the fall outright.",
-        narration: "Watch for how often a passive system would have prevented the fall outright." },
+    { id: "m4-l5", title: "Tu decisión, para el lunes", minutes: 5, blocks: [
+      { type: "video", media: "vid_m4", caption: "Barandales, cubiertas y cómo escoger la protección.",
+        watchFor: "Fíjate en cuántas veces un sistema pasivo habría evitado la caída por completo.",
+        narration: "Fíjate en cuántas veces un sistema pasivo habría evitado la caída por completo." },
 
-      { type: "reflect", id: "m4-gut", prompt: "Gut check: where on your site are people tying off where a guardrail or cover would work better? Be honest. This is private.",
-        placeholder: "e.g. Level 2 slab edge where we pulled the cable for deliveries…",
-        narration: "Gut check. Where on your site are people tying off where a guardrail or cover would work better? This is private." },
+      { type: "reflect", id: "m4-gut", prompt: "Pregúntate: ¿en qué lugar de tu obra se está amarrando la gente donde un barandal o una cubierta funcionaría mejor? Sé honesto. Esto es privado.",
+        placeholder: "p. ej., el borde de la losa del nivel 2 donde quitamos el cable para las entregas…",
+        narration: "Pregúntate. ¿En qué lugar de tu obra se está amarrando la gente donde un barandal o una cubierta funcionaría mejor? Esto es privado." },
 
-      { type: "download", title: "System selection guide", file: "jobaids/system-selection-guide.html", pdf: "jobaids/pdf/system-selection-guide.pdf",
-        desc: "The hierarchy as a decision flow, the specs for every system, and when a written plan is allowed." },
+      { type: "download", title: "Guía para escoger el sistema", file: "jobaids/system-selection-guide.html", pdf: "jobaids/pdf/system-selection-guide.pdf",
+        desc: "La jerarquía como diagrama de decisión, las especificaciones de cada sistema y cuándo se permite un plan escrito." },
 
-      { type: "callout", variant: "monday", title: "Monday",
-        body: "Find one place where people are relying on PFAS or tape. Ask: can we eliminate it, rail it or cover it? If yes, do it this week. If no, write down why.",
-        narration: "Monday. Find one place where people are relying on PFAS or tape. Ask: can we eliminate it, rail it or cover it? If yes, do it this week." }
+      { type: "callout", variant: "monday", title: "Para el lunes",
+        body: "Encuentra un lugar donde la gente dependa del PFAS o de la cinta. Pregunta: ¿lo podemos eliminar, ponerle barandal o taparlo? Si sí, hazlo esta semana. Si no, anota por qué.",
+        narration: "Para el lunes. Encuentra un lugar donde la gente dependa del PFAS o de la cinta. Pregunta: ¿lo podemos eliminar, ponerle barandal o taparlo? Si sí, hazlo esta semana." }
     ]}
   ],
 
-  kc: { title: "Knowledge check: picking the right system", questions: [
-    { id: "m4-kc1", question: "Curtain wall work on an edge that already has perimeter cable rail. Which approach is highest on the hierarchy?", options: [
-      { text: "Keep the rail; drop one span at a time with the crew tied off while it's open", correct: true, fb: "Passive protection stays up for everyone else." },
-      { text: "Remove the rail and tie the crew off", correct: false, fb: "Compliant for the crew, but everyone else loses protection." },
-      { text: "Remove the rail and post a safety monitor", correct: false, fb: "Not allowed on a deck edge." }],
-      explain: "Eliminate, then guard (passive), then restrain, then arrest, then administrative.", cite: "ANSI/ASSP Z359.2; 1926.501(b)(1)" },
-    { id: "m4-kc2", question: "When can a safety monitoring system be used by itself, with no warning line?", options: [
-      { text: "Roofing work on a low-slope roof 50 feet wide or less", correct: true, fb: "Right. The only stand-alone use outside a written plan." },
-      { text: "Any deck edge, if the monitor is a competent person", correct: false, fb: "Not on decks." },
-      { text: "Any roof, if the crew is small", correct: false, fb: "Roof width and type of work matter, not crew size." }],
-      explain: "1926.501(b)(10): on low-slope roofs 50 ft wide or less, a safety monitoring system alone is permitted for roofing work.", cite: "1926.501(b)(10)" },
-    { id: "m4-kc3", question: "A guardrail top rail must be…", options: [
-      { text: "42 inches, plus or minus 3, and hold 200 pounds", correct: true, fb: "Right: 39 to 45 inches, 200 lb outward or downward." },
-      { text: "36 inches and hold 150 pounds", correct: false, fb: "150 lb is the midrail. Top rail is 42 ± 3 in and 200 lb." },
-      { text: "Any height, as long as there's a toeboard", correct: false, fb: "Height is specified: 42 ± 3 in." }],
-      explain: "Top rail 42 in ± 3 in above the walking surface; withstands 200 lb within 2 in of the top edge.", cite: "1926.502(b)(1), (b)(3)" },
-    { id: "m4-kc4", question: "Who writes a site-specific fall protection plan, and who implements it?", options: [
-      { text: "A qualified person writes it; a competent person supervises it on site", correct: true, fb: "Right, and only for leading edge, precast or residential work." },
-      { text: "The competent person writes and implements it", correct: false, fb: "Writing it takes a qualified person." },
-      { text: "The superintendent writes it; the safety monitor runs it", correct: false, fb: "Qualified person writes; competent person implements." }],
-      explain: "1926.502(k)(1) and (k)(4): prepared by a qualified person, implemented under the supervision of a competent person.", cite: "1926.502(k)" },
-    { id: "m4-kc5", question: "A hole cover on the Level 3 deck must…", options: [
-      { text: "Hold twice the load, be secured against moving, and be marked HOLE or COVER", correct: true, fb: "All three." },
-      { text: "Be painted orange", correct: false, fb: "Color-coding is one option for marking, but it also has to hold 2× and be secured." },
-      { text: "Cover the hole, any material", correct: false, fb: "It has to meet load, securing and marking rules." }],
+  kc: { title: "Repaso de conocimientos: escoger el sistema correcto", questions: [
+    { id: "m4-kc1", question: "Trabajo de muro cortina en un borde que ya tiene barandal de cable perimetral. ¿Qué opción está más arriba en la jerarquía?", options: [
+      { text: "Dejar el barandal; quitar un tramo a la vez con la cuadrilla amarrada mientras está abierto", correct: true, fb: "La protección pasiva sigue puesta para todos los demás." },
+      { text: "Quitar el barandal y amarrar a la cuadrilla", correct: false, fb: "Cumple para la cuadrilla, pero todos los demás se quedan sin protección." },
+      { text: "Quitar el barandal y poner un monitor de seguridad", correct: false, fb: "No se permite en el borde de una losa." }],
+      explain: "Eliminar, luego proteger (pasivo), luego restringir, luego detener, luego administrativo.", cite: "ANSI/ASSP Z359.2; 1926.501(b)(1)" },
+    { id: "m4-kc2", question: "¿Cuándo se puede usar un sistema de monitoreo de seguridad por sí solo, sin línea de advertencia?", options: [
+      { text: "En trabajos de techado en un techo de poca pendiente de 50 pies de ancho o menos", correct: true, fb: "Correcto. Es el único uso por sí solo fuera de un plan escrito." },
+      { text: "En cualquier borde de losa, si el monitor es una persona competente", correct: false, fb: "En losas no." },
+      { text: "En cualquier techo, si la cuadrilla es chica", correct: false, fb: "Importan el ancho del techo y el tipo de trabajo, no el tamaño de la cuadrilla." }],
+      explain: "1926.501(b)(10): en techos de poca pendiente de 50 pies de ancho o menos, se permite un sistema de monitoreo de seguridad por sí solo para trabajos de techado.", cite: "1926.501(b)(10)" },
+    { id: "m4-kc3", question: "El riel superior de un barandal debe tener…", options: [
+      { text: "42 pulgadas, más o menos 3, y aguantar 200 libras", correct: true, fb: "Correcto: de 39 a 45 pulgadas, 200 lb hacia afuera o hacia abajo." },
+      { text: "36 pulgadas y aguantar 150 libras", correct: false, fb: "Las 150 lb son del riel intermedio. El riel superior es 42 ± 3 pulg. y 200 lb." },
+      { text: "Cualquier altura, siempre que haya rodapié", correct: false, fb: "La altura está especificada: 42 ± 3 pulg." }],
+      explain: "Riel superior a 42 pulg. ± 3 pulg. sobre la superficie de trabajo; aguanta 200 lb a menos de 2 pulg. del borde de arriba.", cite: "1926.502(b)(1), (b)(3)" },
+    { id: "m4-kc4", question: "¿Quién escribe un plan de protección contra caídas específico para la obra, y quién lo pone en práctica?", options: [
+      { text: "Una persona calificada lo escribe; una persona competente lo supervisa en la obra", correct: true, fb: "Correcto, y solo para borde de avance, prefabricados o residencial." },
+      { text: "La persona competente lo escribe y lo pone en práctica", correct: false, fb: "Para escribirlo se necesita una persona calificada." },
+      { text: "El superintendente lo escribe; el monitor de seguridad lo maneja", correct: false, fb: "La persona calificada lo escribe; la persona competente lo pone en práctica." }],
+      explain: "1926.502(k)(1) y (k)(4): lo prepara una persona calificada y se pone en práctica bajo la supervisión de una persona competente.", cite: "1926.502(k)" },
+    { id: "m4-kc5", question: "Una cubierta de hueco en la losa del nivel 3 tiene que…", options: [
+      { text: "Aguantar el doble de la carga, estar asegurada para que no se mueva y estar marcada HOLE o COVER", correct: true, fb: "Las tres cosas." },
+      { text: "Estar pintada de naranja", correct: false, fb: "El código de color es una opción para marcarla, pero también tiene que aguantar 2× y estar asegurada." },
+      { text: "Tapar el hueco, de cualquier material", correct: false, fb: "Tiene que cumplir las reglas de carga, fijación y marcado." }],
       explain: "1926.502(i)(2)–(4).", cite: "1926.502(i)" }
   ]}
 });
