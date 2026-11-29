@@ -268,3 +268,12 @@ Checked 2026-11-29. Labels used below:
   - reporting defects.
 - **References:** the alert cites 1926.21, .451, .452 and .454, and ANSI A92.3-2006 and A92.6-2006, which A92.20/.22/.24 have since replaced.
 - https://www.osha.gov/sites/default/files/publications/OSHA3842.pdf
+
+---
+## Added during the build (lead integration)
+- **1926.502(d)(19)** — fall-arrest components that arrested a fall are removed from service until inspected by a competent person; **1926.502(d)(20)** — the employer provides for prompt rescue. Verified for the Fall Protection CP course (docs/BUILD-SPEC.md §7); used in M8 and exam x32–x35.
+- **1926.451(f)(3)** — scaffolds and components inspected for visible defects by a competent person before each work shift. Confirmed via OSHA interpretation letter 1999-05-21 (https://osha.gov/laws-regs/standardinterpretations/1999-05-21) [S: direct eCFR fetch blocked]. Used in M3 (scissor pre-start).
+- **Power-line table (M7, card, exam x29):** 10 ft + 0.4 in per kV over 50 kV → 69 kV 10 ft 8 in (127.6 in); 115 kV 12 ft 2 in (146 in); 138 kV 12 ft 11 in (155.2 in); 230 kV 16 ft 0 in (192 in). Rounded up to the next inch on the card. Labeled as the 1926.600(a)(6) method.
+- **Classification decision (M2):** an ordinary truck-mounted boom that travels only with the boom cradled is taught as **1B**; a truck-mounted unit designed to travel while raised, controlled from the cab, as **2B**. Reasoning from the A92.20 type definitions (secondary sources) and 1926.453(b)(2)(viii); a qualified person should confirm.
+- **Example machines (fictional, used consistently):** 60-ft telescopic boom — 500 lb unrestricted / 1,000 lb restricted envelope, rated wind 28 mph, max slope 5° (decal); 32-ft electric scissor — 700 lb, 2 occupants indoor / 1 outdoor, extension deck 250 lb. Learners are always told to read their own decal.
+- **Secondary-source items for qualified-person review:** CPWR 142 deaths / 1,450 injuries (2011–2016); A92.22 inspection intervals (3 months/150 h; ≤13 months); A92.20 wind (28 mph / 0) and load sensing on "most" units; A92.24 record retention; secondary guarding wording.

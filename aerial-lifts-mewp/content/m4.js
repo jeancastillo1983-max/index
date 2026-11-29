@@ -78,7 +78,7 @@ COURSE.addModule({
 
     /* ------------------------------------------------------------------ */
     { id: 'm4-l2', title: 'Spot the hazard: the north lot', minutes: 10, blocks: [
-      { type: 'text', heading: 'Your walk, my lot',
+      { type: 'text', heading: 'Your walk, my lot', media: 'img_parking_lot',
         body: 'Here\'s the north lot at 9:20 with four booms working. I walked it at seven and it looked nothing like this. Find what changed.',
         narration: 'Here\'s the north lot at nine twenty with four booms working. I walked it at seven and it looked nothing like this. Find what changed.' },
 
