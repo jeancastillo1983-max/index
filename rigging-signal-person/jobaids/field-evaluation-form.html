@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Evaluation Form — Rigging &amp; Signal Person</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .fv-ids { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px 14px; margin: 0 0 8px; }
+  .fv-ids label { font: 700 7.5pt/1 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; }
+  .fv-ids .write { margin-top: 10px; }
+  .fv-note { font-size: 8.5pt; color: var(--muted); margin: 0 0 6px; }
+  table.fv { font-size: 8.6pt; margin-top: 2px; }
+  table.fv td { padding: 4px 5px; }
+  table.fv th.c, table.fv td.c { width: 0.52in; text-align: center; }
+  table.fv td.num { width: 0.22in; font: 800 11pt/1 var(--display); color: var(--orange); }
+  table.fv .item { font-weight: 700; color: var(--ink); display: block; margin-bottom: 2px; }
+  table.fv .see { color: var(--muted); font-size: 8pt; line-height: 1.35; }
+  table.fv .see b { color: var(--ink); font-weight: 600; }
+  table.fv td.date { width: 0.7in; }
+  table.fv td.date .write { min-height: 14px; margin-top: 14px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 8pt; color: var(--muted); margin: 4px 0 2px; }
+  .legend b { color: var(--ink); }
+  .comments { min-height: 0.6in; border: 1.5px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 8pt; color: var(--muted); }
+  .result { display: flex; gap: 18px; align-items: center; font-size: 9pt; margin: 8px 0 4px; flex-wrap: wrap; }
+  .result span { display: inline-flex; gap: 6px; align-items: center; }
+  .designate { margin-top: 10px; }
+  .designate p { font-size: 9pt; }
+  .sig3 { display: grid; grid-template-columns: 1.6fr 1.2fr 0.8fr; gap: 14px; margin-top: 22px; }
+  .sig3 div { border-top: 1px solid var(--ink); padding-top: 3px; font-size: 8pt; color: var(--muted); }
+  table.fv tr, .designate, .sig3, .result, .comments { break-inside: avoid; page-break-inside: avoid; }
+  table.fv thead { display: table-header-group; }
+  .signblock { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Rigging &amp; Signal Person · Practical evaluation</div>
+      <h1 class="ja-title">Field Evaluation Form</h1>
+      <p class="ja-sub">Completed on a live lift after the learner passes the online exam. Part A by a qualified evaluator (signal person, 29 CFR 1926.1428). Part B by the employer's designee (qualified rigger, 1926.1401).</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="fv-ids">
+    <div><label>Learner name</label><span class="write"></span></div>
+    <div><label>Employer</label><span class="write"></span></div>
+    <div><label>Project / site</label><span class="write"></span></div>
+    <div><label>Exam passed (date)</label><span class="write"></span></div>
+    <div><label>Certificate ID</label><span class="write"></span></div>
+    <div><label>Evaluation date(s)</label><span class="write"></span></div>
+  </div>
+
+  <p class="fv-note">Watch the learner <b>do</b> each item on real work, not describe it. Tick <b>Observed</b>, then <b>Pass</b> or <b>Redo</b>. Any Redo is repeated on another lift before signing. The online certificate alone does not qualify anyone to signal or rig.</p>
+
+  <h3>Part A · Signal person (practical test)</h3>
+  <table class="fv check">
+    <thead>
+      <tr><th>#</th><th>Task and what you should see</th><th class="c">Observed</th><th class="c">Pass</th><th class="c">Redo</th><th>Date / init.</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td><span class="item">Gives every standard hand signal used on the job (Appendix A) correctly and clearly, including stop and emergency stop <span class="see">(Module 5)</span></span>
+          <span class="see"><b>Look for:</b> each signal matches the Standard Method chart; stop is one arm, emergency stop both arms; signals are crisp and visible; directions given from the operator's perspective. <cite>1926.1419(c), (k)</cite> <cite>Appendix A</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td><span class="item">Runs a radio or voice lift with the agreed protocol on a tested, dedicated channel <span class="see">(Module 5)</span></span>
+          <span class="see"><b>Look for:</b> tests the radio on site before operations; uses the dedicated channel; each signal gives function and direction, distance and/or speed, then function and stop; identifies the crane when more than one is on the channel. <cite>1926.1420</cite> <cite>1926.1421</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td><span class="item">Positions to see the load and be seen, and stops the lift when the view or communication is lost <span class="see">(Modules 5 &amp; 7)</span></span>
+          <span class="see"><b>Look for:</b> stands clear of the fall zone and pinch points, in the operator's view or on radio; is the only person signaling; calls stop the moment contact or the view is lost and waits for contact to be restored. <cite>1926.1419(f), (h)</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="signblock">
+  <div class="result">
+    <b>Evaluator:</b>
+    <span><span class="tick"></span> Option 1: third-party qualified evaluator (documentation is portable)</span>
+    <span><span class="tick"></span> Option 2: employer's own qualified evaluator (valid with this employer only)</span>
+  </div>
+  <div class="result">
+    <b>Qualified for:</b>
+    <span><span class="tick"></span> Hand signals (Standard Method)</span>
+    <span><span class="tick"></span> Radio / electronic</span>
+    <span><span class="tick"></span> Voice</span>
+    <span><span class="tick"></span> Other: ________</span>
+  </div>
+  <p class="fv-note">Also confirm the oral or written test was passed (this course's exam may be used if the evaluator accepts it). Keep this documentation available at the site while the person signals; it must list each type of signaling they are qualified for. If later actions show they don't meet the requirements, they stop signaling until retrained and reassessed. <cite>1926.1428(a), (b)</cite></p>
+  <div class="sig3">
+    <div>Qualified evaluator signature</div>
+    <div>Printed name and evaluator qualification / organization</div>
+    <div>Date</div>
+  </div>
+  </div>
+
+  <h3>Part B · Rigger (demonstrated ability)</h3>
+  <table class="fv check">
+    <thead>
+      <tr><th>#</th><th>Task and what you should see</th><th class="c">Observed</th><th class="c">Pass</th><th class="c">Redo</th><th>Date / init.</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">4</td>
+        <td><span class="item">Estimates the weight and center of gravity of a real load and checks it against the lift plan <span class="see">(Module 2)</span></span>
+          <span class="see"><b>Look for:</b> uses drawings, tags or unit weights (steel 490 lb/ft³, W-shapes lb/ft, concrete 150 lb/ft³); adds rigging weight; places the hook over the center of gravity; compares with the plan. <cite>ASME B30.9</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td><span class="item">Selects slings, hitch and hardware and works out sling tension at the actual sling angle <span class="see">(Modules 2 &amp; 3)</span></span>
+          <span class="see"><b>Look for:</b> applies the load angle factor (60° 1.155, 45° 1.414, 30° 2.0); uses the rating for the hitch (choker, basket); keeps angles at 30° or steeper; checks shackle and hook ratings. <cite>1926.251(a)(1)</cite> <cite>ASME B30.9 / B30.26</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td><span class="item">Inspects slings, shackles and hooks before the shift and removes a defective item from service <span class="see">(Module 4)</span></span>
+          <span class="see"><b>Look for:</b> checks tag, body and fittings of each item; names the removal criteria found; removes damaged or untagged gear immediately and marks it so it is not reused. <cite>1926.251(a)(2)(iii), (a)(6)</cite> <cite>ASME B30.9 / B30.10 / B30.26</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">7</td>
+        <td><span class="item">Rigs and tag-lines a load, makes the trial lift, and keeps everyone out of the fall zone <span class="see">(Module 6)</span></span>
+          <span class="see"><b>Look for:</b> rigs to prevent displacement; uses softeners on sharp edges; attaches tag lines (nonconductive near power lines); lifts a few inches and checks balance; keeps people out of the fall zone except those hooking, guiding or receiving. <cite>1926.1425</cite> <cite>1926.1417(w)</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="signblock">
+  <p class="fv-note">There is no federal rigger card. The employer determines that this person is a <b>qualified rigger</b> (meets the qualified-person criteria) for the specific rigging listed below. <cite>1926.1401</cite> <cite>1926.1425(c)(3)</cite> <cite>1926.1404(r)(1)</cite></p>
+  <p style="font-size:9pt">Qualified rigger for the following rigging tasks: <span class="write" style="display:inline-block;min-width:4.6in"></span></p>
+  <div class="sig3">
+    <div>Employer designee signature</div>
+    <div>Printed name and title</div>
+    <div>Date</div>
+  </div>
+  </div>
+
+  <h3>Both roles</h3>
+  <table class="fv check">
+    <thead>
+      <tr><th>#</th><th>Task and what you should see</th><th class="c">Observed</th><th class="c">Pass</th><th class="c">Redo</th><th>Date / init.</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">8</td>
+        <td><span class="item">Leads a pre-lift meeting: swing radius barricades, power-line clearance, signals, and who has the stop <span class="see">(Modules 6 &amp; 7)</span></span>
+          <span class="see"><b>Look for:</b> barricades the swing radius; checks for any line within 20 ft (or Table A with utility voltage) and sets warning line plus spotter or device; names the one signal person; reminds everyone that anyone can give the stop. <cite>1926.1424(a)</cite> <cite>1926.1408(a), (b)</cite> <cite>1926.1417(y)</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <div class="signblock">
+  <h3>Comments and redo items</h3>
+  <div class="comments">Item #, what needs to be repeated, and the agreed date.</div>
+  <div class="result">
+    <b>Result:</b>
+    <span><span class="tick"></span> All 8 items passed</span>
+    <span><span class="tick"></span> Redo required (see comments)</span>
+  </div>
+  <div class="box navy designate">
+    <p style="margin:0"><b>Note:</b> The online certificate confirms the knowledge component only. It does not make anyone a qualified signal person or a qualified rigger. Qualification takes effect only when the relevant part of this form is passed and signed.</p>
+  </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Keep with the training record; Part A documentation stays available at the site.</span>
+    <span>RSP-2026 · Field Evaluation v1.0</span>
+  </div>
+</div>
+
+</body>
+</html>
