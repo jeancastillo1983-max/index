@@ -131,7 +131,7 @@
     }
     if (!eng.examUnlocked()) {
       var left = eng.modules().filter(function (m) { return !eng.moduleDone(m); });
-      col.appendChild(card('lock', 'Finish the modules first.', h('div', null, h('p', null, 'The final assessment opens after Module 9. Still to go:'),
+      col.appendChild(card('lock', 'Finish the modules first.', h('div', null, h('p', null, 'The final assessment opens after the last module. Still to go:'),
         h('ul', { class: 'plain-list' }, left.map(function (m) { return h('li', null, h('a', { href: '#' + m.id }, 'Module ' + m.num + ': ' + m.title)); })))));
       return;
     }
