@@ -95,7 +95,7 @@ COURSE.addModule({
         sb: { visual: "Foto de una cubierta de triplay marcada sobre un hueco en la losa.", search: "construction hole cover plywood marked" } },
 
       { type: "sort", id: "m3-sort-holes", title: "¿Hueco, abertura en la pared o ninguno?",
-        prompt: "Toca cada elemento y luego toca dónde va. Todos están en Riverside ahorita mismo.",
+        prompt: "Toca cada elemento y luego toca dónde va. Todos están en Riverside ahora mismo.",
         buckets: [
           { id: "hole", label: "Hueco (piso o techo)", hint: "Espacio de 2 pulg. o más en su dimensión más pequeña" },
           { id: "opening", label: "Abertura en la pared", hint: "30 pulg. de alto y 18 pulg. de ancho o más" },
@@ -110,7 +110,7 @@ COURSE.addModule({
           { text: "Salida de conduit de 1 pulgada en la losa", bucket: "neither", fb: "Menos de 2 pulgadas: no es un hueco de la Subparte M. Igual es un peligro de tropiezo, así que márcalo." },
           { text: "Hueco de escalera entre el Nivel 2 y el 3", bucket: "hole", fb: "Es un hueco en el piso hasta que la escalera y los barandales estén terminados." }
         ],
-        narration: "Toca cada elemento y luego toca dónde va. Todos están en Riverside ahorita mismo.",
+        narration: "Toca cada elemento y luego toca dónde va. Todos están en Riverside ahora mismo.",
         sb: { visual: "Siete tarjetas de texto con íconos pequeños; tres contenedores de destino.", build: "Arrastrar y soltar en Storyline (libre), arrastrar los elementos a 3 destinos; 'Snap to' activado; capa de retroalimentación por elemento; enviar cuando todos estén colocados. Alternativa en Rise: bloque Sorting activity." } },
 
       { type: "accordion", title: "Los 15 lugares que nombra 1926.501(b)",

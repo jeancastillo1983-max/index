@@ -49,11 +49,11 @@ COURSE.addModule({
       { type: 'text', heading: 'La prueba de dos partes',
         body: [`Una persona competente es <b>capaz de identificar peligros existentes y previsibles</b> y tiene <b>autorización para tomar medidas correctivas inmediatas</b> para eliminarlos. <cite>1926.32(f)</cite>`,
                `Las dos partes. Una tarjeta en la cartera no es ninguna de las dos.`],
-        narration: `Aquí está. La definición de OSHA tiene dos partes. Uno: eres capaz de identificar peligros existentes y previsibles. Dos: tienes autorización para tomar medidas correctivas inmediatas para eliminarlos. Necesitas las dos. Ray tiene las dos. Por eso a Ray no le sirve decir "yo nomás lo dejé pasar". Y a ti tampoco.` },
+        narration: `Aquí está. La definición de OSHA tiene dos partes. Uno: eres capaz de identificar peligros existentes y previsibles. Dos: tienes autorización para tomar medidas correctivas inmediatas para eliminarlos. Necesitas las dos. Ray tiene las dos. Por eso a Ray no le sirve decir "yo nada más lo dejé pasar". Y a ti tampoco.` },
 
       { type: 'tabs',
         items: [
-          { title: 'Existentes', body: [`Lo que está mal <b>ahorita</b>.`, `La abertura de la escalera con pura cinta de precaución. La cubierta que alguien movió de una patada. Ray afuera del cable.`] },
+          { title: 'Existentes', body: [`Lo que está mal <b>ahora mismo</b>.`, `La abertura de la escalera con pura cinta de precaución. La cubierta que alguien movió de una patada. Ray afuera del cable.`] },
           { title: 'Previsibles', body: [`Lo que va a estar mal <b>más tarde hoy o mañana</b>.`, `Los huecos que se abren cuando quitan la cimbra. El borde que se mueve cuando ponen la siguiente sección de losa. El barandal que la cuadrilla de la bomba va a querer quitar a las 7:00.`] },
           { title: 'Medidas correctivas inmediatas', body: [`Corrígelo <b>ya</b>, o para la exposición hasta que esté corregido.`, `Retira a la gente, vuelve a poner el barandal, tapa el hueco, escoge un mejor anclaje. "Lo menciono en la junta del jueves" no es inmediato.`] }
         ],
@@ -65,9 +65,9 @@ COURSE.addModule({
           { speaker: 'marco', text: `¿O sea que si te designo, puedes parar mi colado?` },
           { speaker: 'tasha', text: `Si hay un peligro de caída que no puedo corregir rápido, puedo parar el trabajo que está expuesto. Esa es la parte de "medidas correctivas inmediatas".` },
           { speaker: 'marco', text: `¿Y si no te doy esa autoridad?` },
-          { speaker: 'tasha', text: `Entonces no soy la persona competente. Nomás soy la que se dio cuenta.` }
+          { speaker: 'tasha', text: `Entonces no soy la persona competente. Nada más soy la que se dio cuenta.` }
         ],
-        narration: `Entonces no soy la persona competente. Nomás soy la que se dio cuenta. Acuérdate de esa frase cuando lleguemos al final de este módulo.`,
+        narration: `Entonces no soy la persona competente. Nada más soy la que se dio cuenta. Acuérdate de esa frase cuando lleguemos al final de este módulo.`,
         sb: { build: 'Simulación de diálogo en Storyline, 4 líneas, botón Siguiente; estado de Marco "escéptico" → "pensando".' } },
 
       { type: 'testout', id: 'm2-testout-roles', title: 'Probablemente ya sabes esto',
@@ -208,7 +208,7 @@ COURSE.addModule({
           n2b: { speaker: 'marco',
             text: `Por radio: "La bomba necesita el hueco. Déjalo así, colamos a las siete. No es tu decisión."`,
             choices: [
-              { text: `"Entendido. Estoy retirando a la cuadrilla ahorita, y necesito que subas dos minutos. Tengo una solución para que tu colado salga a tiempo."`, next: 'n2c', tone: 'good', fb: `La cuadrilla está a salvo, y ofreciste una solución en vez de un pleito.` },
+              { text: `"Entendido. Estoy retirando a la cuadrilla ahora mismo, y necesito que subas dos minutos. Tengo una solución para que tu colado salga a tiempo."`, next: 'n2c', tone: 'good', fb: `La cuadrilla está a salvo, y ofreciste una solución en vez de un pleito.` },
               { text: `"Entendido." Y regresas a tus reglas de nivelación.`, next: 'end_backdown', tone: 'bad', fb: `La cuadrilla sigue a cuatro pies de un borde abierto.` }
             ] },
           n2c: { speaker: 'marco',
@@ -231,7 +231,7 @@ COURSE.addModule({
               { text: `"Dejar el hueco y poner a Dee ahí como monitor de seguridad."`, next: 'end_monitor', tone: 'bad', fb: `El monitoreo solo no está permitido para este trabajo, y Dee no es persona competente.` }
             ] },
           n4: { speaker: 'ray',
-            text: `7:06, el cable está puesto, el colado sigue. A las 10:30 la cuadrilla de la bomba lo quiere quitar otra vez para la limpieza. Ray: "Nomás déjalo abajo hasta que terminemos, Tasha."`,
+            text: `7:06, el cable está puesto, el colado sigue. A las 10:30 la cuadrilla de la bomba lo quiere quitar otra vez para la limpieza. Ray: "Nada más déjalo abajo hasta que terminemos, Tasha."`,
             choices: [
               { text: `"Se queda arriba. Si tiene que bajarse, nadie está al alcance de ese borde a menos que esté amarrado arriba de la cabeza, y yo voy a estar parada ahí."`, next: 'end_good', tone: 'good', fb: `Te mantuviste firme cuando regresó la presión. Esa es la parte difícil.`, cite: '1926.501(b)(1)' },
               { text: `"Está bien, pero pongan cinta de lado a lado."`, next: 'end_ok', tone: 'ok', fb: `Ganaste en la mañana y lo regresaste en la limpieza.` }
@@ -272,8 +272,8 @@ COURSE.addModule({
         narration: `Marco no es el malo. Tiene al dueño en el teléfono todas las mañanas. Dale algo con lo que pueda trabajar.` },
 
       { type: 'callout', variant: 'monday', title: 'Para el lunes',
-        body: `Pide tu designación por escrito. Debe decir qué puedes parar, qué puedes ordenar que se corrija y cuánto puedes gastar sin llamarle a nadie. Si no lo dice, eres "nomás la persona que se dio cuenta".`,
-        narration: `Tu tarea del lunes: consigue tu designación por escrito. Debe decir qué puedes parar, qué puedes ordenar que se corrija y cuánto puedes gastar sin pedir permiso. Si no lo dice, eres nomás la persona que se dio cuenta.` }
+        body: `Pide tu designación por escrito. Debe decir qué puedes parar, qué puedes ordenar que se corrija y cuánto puedes gastar sin llamarle a nadie. Si no lo dice, eres "nada más la persona que se dio cuenta".`,
+        narration: `Tu tarea del lunes: consigue tu designación por escrito. Debe decir qué puedes parar, qué puedes ordenar que se corrija y cuánto puedes gastar sin pedir permiso. Si no lo dice, eres nada más la persona que se dio cuenta.` }
     ] }
   ],
 

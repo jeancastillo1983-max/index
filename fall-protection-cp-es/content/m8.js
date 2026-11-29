@@ -46,7 +46,7 @@ COURSE.addModule({
           r1: { speaker: 'marco',
             text: `“Si perdemos este colado, perdemos dos días. El barandal lo ponen después.” Dee y dos ayudantes están a punto de jalar la manguera por el borde abierto.`,
             choices: [
-              { text: `“Marco, si alguien se cae por ese borde no perdemos dos días, perdemos la obra por semanas. Dame 15 minutos y dos hombres: volvemos a colgar el cable con una puerta para la manguera, y se cuela.”`, next: 'r1b', tone: 'good',
+              { text: `“Marco, si alguien se cae por ese borde no perdemos dos días, perdemos la obra por semanas. Dame 15 minutos y dos personas: volvemos a colgar el cable con una puerta para la manguera, y se cuela.”`, next: 'r1b', tone: 'good',
                 fb: `Hablaste de calendario, no de reglamento, y llegaste con una solución con tiempo. Ese es el argumento al que Marco le puede decir que sí.` },
               { text: `“Eso es una violación de OSHA, la 1926.501. No lo voy a hacer.”`, next: 'r1law', tone: 'ok',
                 fb: `Tienes razón con la regla. Pero un número de citación no es argumento para alguien con tres camiones en camino.` },
@@ -56,7 +56,7 @@ COURSE.addModule({
           r1b: { speaker: 'marco',
             text: `Marco ve los camiones y luego te ve a ti. “Quince. No dieciséis. ¿Y quién va a pagar una sección con puerta?”`,
             choices: [
-              { text: `“Tenemos dos secciones de cable de repuesto y una puerta en el descanso del elevador. Ray y yo la movemos ahorita. Te aviso cuando esté puesta.”`, next: 'r1good', tone: 'good',
+              { text: `“Tenemos dos secciones de cable de repuesto y una puerta en el descanso del elevador. Ray y yo la movemos ahora mismo. Te aviso cuando esté puesta.”`, next: 'r1good', tone: 'good',
                 fb: `Concreto, rápido, y tú te encargas del seguimiento. Marco tiene su colado.` },
               { text: `“Ese no es mi problema. La seguridad es primero.”`, next: 'r1meh', tone: 'ok',
                 fb: `Es cierto, y te acaba de costar la buena voluntad que ganaste hace diez segundos.` }
@@ -146,7 +146,7 @@ COURSE.addModule({
           s1: { speaker: 'narrator',
             text: `El capataz del subcontratista se te pone enfrente: “No son tu gente, no es tu problema. Nosotros tenemos nuestro propio programa de seguridad.”`,
             choices: [
-              { text: `“Te entiendo. Pero él está expuesto ahorita, en mi losa, por donde pasa mi cuadrilla. Dile que se haga para atrás de la abertura. Vamos por tu capataz y por Marco para arreglarlo. Te puedo prestar dos SRL y una abrazadera de viga mientras llegan las tuyas.”`, next: 'sgood', tone: 'good',
+              { text: `“Te entiendo. Pero él está expuesto ahora mismo, en mi losa, por donde pasa mi cuadrilla. Dile que se haga para atrás de la abertura. Vamos por tu capataz y por Marco para arreglarlo. Te puedo prestar dos SRL y una abrazadera de viga mientras llegan las tuyas.”`, next: 'sgood', tone: 'good',
                 fb: `Primero paras la exposición, luego lo resuelven juntos, y ofreces el equipo. Es difícil discutir con alguien que viene a ayudar.` },
               { text: `Te vas y se lo comentas a Marco a la hora de la comida.`, next: 'slate', tone: 'bad',
                 fb: `Tres horas más de un hombre asomado por una abertura de 14 pies.` },
@@ -166,7 +166,7 @@ COURSE.addModule({
           { title: '1. Para la exposición', body: `“Espérate. Hazte para atrás del borde.” Esto va primero, antes de cualquier plática.` },
           { title: '2. Di lo que ves', body: `Concreto, no general: “Ese cable está abajo y la manguera está justo en el borde.”` },
           { title: '3. Di por qué les importa a ellos', body: `Su cuadrilla, su calendario, su aprendiz que los está viendo: “Dee te copia.”` },
-          { title: '4. Ofrece la solución', body: `Con tiempo: “Quince minutos, dos hombres, el cable de vuelta con una puerta.”` },
+          { title: '4. Ofrece la solución', body: `Con tiempo: “Quince minutos, dos personas, el cable de vuelta con una puerta.”` },
           { title: '5. Dale seguimiento', body: `Regresa, revísalo, da las gracias. Así la próxima vez es más fácil.` }
         ],
         narration: `Cada ronda que acabas de jugar se resumió en los mismos cinco pasos. Para la exposición. Di lo que ves. Di por qué les importa a ellos. Ofrece la solución con tiempo. Dale seguimiento. El orden importa. La exposición se para primero.`,
@@ -186,7 +186,7 @@ COURSE.addModule({
           { title: 'Martes, 2:10 p. m.', icon: 'crane',
             text: `La grúa está bajando paquetes de lámina en el Nivel 3. Me salgo del cable como siempre. Una mano en el paquete, una mano en el cable.` },
           { title: 'Alguien quitó un poste', icon: 'post',
-            text: `Llegó una entrega a mediodía. Alguien quitó un poste del barandal en el descanso del elevador para pasar un patín hidráulico. Nadie me avisó. Cuando me recargué, el cable nomás cedió. Dos pies de holgura.`,
+            text: `Llegó una entrega a mediodía. Alguien quitó un poste del barandal en el descanso del elevador para pasar un patín hidráulico. Nadie me avisó. Cuando me recargué, el cable nada más cedió. Dos pies de holgura.`,
             choice: { question: `¿Dónde lo habrías parado tú?`,
               options: [
                 { text: `A mediodía: ningún poste se quita sin que la persona competente lo sepa y sin un reemplazo puesto.`, best: true, fb: `Sí. El barandal falló a mediodía. Ray apenas se enteró a las 2:10.` },
@@ -196,7 +196,7 @@ COURSE.addModule({
           { title: 'La columna', icon: 'column',
             text: `Me agarré de la columna con la mano izquierda. Dee estaba a diez pies. Vio todo. Nadie salió lastimado. Quiero que quede bien claro: nadie salió lastimado por pura suerte.` },
           { title: 'Cien veces', icon: 'count',
-            text: `Funcionó cien veces. Nomás tenía que fallar una. Me decía que ya me había ganado ese atajo. No me lo gané. Tuve suerte cien veces.` },
+            text: `Funcionó cien veces. Nada más tenía que fallar una. Me decía que ya me había ganado ese atajo. No me lo gané. Tuve suerte cien veces.` },
           { title: 'Lo que hago ahora', icon: 'check',
             text: `Cuerdas guía, desde adentro del barandal. Con cada carga. Y Tasha me lo quiso decir desde la primavera. Debí hacerle caso. Así que, mija, hazle caso.` }
         ],
@@ -223,7 +223,7 @@ COURSE.addModule({
           { speaker: 'tasha', text: `Ray, espérate un segundo. Vente para adentro del barandal.` },
           { speaker: 'ray', text: `Ya hice esto cien veces.` },
           { speaker: 'tasha', text: `Ya sé. Y Dee te está viendo hacerlo. Ese cable es lo único entre tú y 28 pies, y nadie revisa si quitaron un poste.` },
-          { speaker: 'tasha', text: `Guía la carga con una cuerda guía desde adentro. Te consigo una ahorita mismo.` },
+          { speaker: 'tasha', text: `Guía la carga con una cuerda guía desde adentro. Te consigo una ahora mismo.` },
           { speaker: 'ray', text: `…Ándale pues. Tráeme la cuerda.` }
         ],
         narration: `El mismo momento, cinco líneas. Para la exposición. Respeta lo que sabe. Hazlo por Dee. Ofrece la solución en ese momento. No es magia, y Ray todavía refunfuña. Pero está adentro del barandal.`,
@@ -336,7 +336,7 @@ COURSE.addModule({
   kc: { title: 'Repaso de conocimientos: liderar la cuadrilla', questions: [
     { question: `Marco quiere colar con el cable perimetral abajo por la manguera de la bomba. ¿Qué respuesta tiene más probabilidad de proteger el borde y salvar el colado?`,
       options: [
-        { text: `“Dame 15 minutos y dos hombres para volver a colgarlo con una puerta para la manguera, y luego se cuela.”`, correct: true, fb: `Una solución con tiempo es un argumento al que Marco le puede decir que sí.` },
+        { text: `“Dame 15 minutos y dos personas para volver a colgarlo con una puerta para la manguera, y luego se cuela.”`, correct: true, fb: `Una solución con tiempo es un argumento al que Marco le puede decir que sí.` },
         { text: `“Es una violación de la 1926.501. No lo voy a hacer.”`, correct: false, fb: `La regla es correcta, el argumento es débil. Detiene la obra sin resolver nada.` },
         { text: `“Está bien, pero que todos se alejen del borde.”`, correct: false, fb: `Alejarse no es un sistema. El borde sigue abierto.` }
       ],

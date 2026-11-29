@@ -91,7 +91,7 @@ COURSE.addModule({
                 fb: `Doce minutos de espera. Dee estuvo colgando todo ese tiempo.` }
             ] },
           n2c: { speaker: 'dee',
-            text: `Minuto 1. Dee está hablando. Tiene un pie en una correa de alivio. El plan dice: plataforma elevadora por el lado este, Ray la opera, tú vas en la canasta. ¿Quién hace qué ahorita?`,
+            text: `Minuto 1. Dee está hablando. Tiene un pie en una correa de alivio. El plan dice: plataforma elevadora por el lado este, Ray la opera, tú vas en la canasta. ¿Quién hace qué ahora mismo?`,
             choices: [
               { text: `Ray opera la plataforma. Marco llama al 911 y manda a alguien al portón a recibirlos. Tú sigues hablando con Dee.`, next: 'lift_c', tone: 'good', time: 3,
                 fb: `El rescate y el 911 van al mismo tiempo. Alguien recibe a los paramédicos en el portón para que no anden perdidos en la obra.` },
@@ -209,9 +209,9 @@ COURSE.addModule({
         sb: { visual: 'Tarjetas que se voltean; frente: cita con letra estilo manuscrito; reverso: sello MITO / VERDAD DE CAMPO.', search: 'firefighter ladder truck', build: 'Rise: cuadrícula de Flashcards (4 tarjetas), texto al frente + texto al reverso con etiqueta de veredicto.' } },
 
       { type: 'reflect', id: 'm7-gut-rescue',
-        prompt: `Pregúntate: si alguien en tu obra estuviera colgando ahorita, ¿quién lo bajaría y con qué?`,
+        prompt: `Pregúntate: si alguien en tu obra estuviera colgando ahora mismo, ¿quién lo bajaría y con qué?`,
         placeholder: `Di el nombre de la persona y el equipo. “Alguien lo resolvería” no cuenta.`,
-        narration: `Pregúntate. Es privado, nadie lo califica. Si alguien en tu obra estuviera colgando ahorita, en este minuto, ¿quién lo baja? ¿Con qué? Sé honesto.` },
+        narration: `Pregúntate. Es privado, nadie lo califica. Si alguien en tu obra estuviera colgando ahora mismo, en este minuto, ¿quién lo baja? ¿Con qué? Sé honesto.` },
 
       { type: 'continue', label: 'Opciones de rescate' }
     ] },
@@ -313,7 +313,7 @@ COURSE.addModule({
       { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
         body: `En tu trabajo actual, ¿dónde sería más difícil un rescate? ¿Qué estorba: el alcance, el acceso, un portón cerrado, una plataforma que no puede llegar?`,
         input: true,
-        narration: `Piensa en tu propia obra ahorita. ¿Dónde sería más difícil bajar a alguien? Di el lugar, y di qué estorba.` },
+        narration: `Piensa en tu propia obra ahora mismo. ¿Dónde sería más difícil bajar a alguien? Di el lugar, y di qué estorba.` },
 
       { type: 'download', title: 'Plantilla de plan de rescate',
         desc: `Una página por área de trabajo: método de rescate, respaldo, equipo, nombres, fecha del simulacro. La página 2 es el plan del techo de Riverside lleno como ejemplo.`,

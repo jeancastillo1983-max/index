@@ -56,7 +56,7 @@ COURSE.addModule({
               options: [
                 { text: `Una eslinga más corta amarrada al mismo anclaje.`, fb: `Mejor, pero sigue siendo un anclaje a nivel de los pies. Más corta ayuda; no arregla la geometría.` },
                 { text: `Barandal en el lado abierto antes de que nadie trabajara ahí, o un anclaje arriba de la cabeza o una línea de vida autorretráctil si el barandal todavía no estaba.`, best: true, fb: `Sí. Primero el barandal, para que nadie se caiga. Si tienes que detener la caída, ánclate arriba y mantén corta la caída libre.` },
-                { text: `Nada. A veces los accidentes nomás pasan.`, fb: `Este era previsible: las cuentas de distancia libre estaban mal antes de que se enganchara.` }
+                { text: `Nada. A veces los accidentes nada más pasan.`, fb: `Este era previsible: las cuentas de distancia libre estaban mal antes de que se enganchara.` }
               ] } },
           { title: '5 · Después', icon: 'clock',
             text: `Pelvis rota. Los dos talones. Catorce meses antes de caminar sin bastón. Nunca regresé al acero. Lo que me pesa es que todos me vieron amarrado y pensaron que estaba bien. Yo también.`,
@@ -155,7 +155,7 @@ COURSE.addModule({
           { speaker: 'ray', text: `No. Tú quédate adentro del cable. Eres nueva.` },
           { speaker: 'tasha', text: `(para mí) Le acaba de decir la regla a la aprendiz. Y luego le enseñó la de verdad.` }
         ],
-        narration: `Escucha lo que Ray le dice a Dee. Quédate adentro del cable, eres nueva. Conoce la regla. Nomás decidió que es para los demás.`,
+        narration: `Escucha lo que Ray le dice a Dee. Quédate adentro del cable, eres nueva. Conoce la regla. Nada más decidió que es para los demás.`,
         sb: { visual: 'Burbujas de diálogo con avatares, una línea por toque.', search: 'n/a', build: 'Diálogo en Storyline: el botón Siguiente avanza; estados de personaje (Ray: confiado; Tasha: preocupada).' } },
 
       { type: 'scenario', id: 'm1-hundred', title: '¿Qué dices?',
@@ -170,16 +170,16 @@ COURSE.addModule({
               { text: `Hacerle señal al operador para que detenga la carga, y luego: "Ray, Dee está aprendiendo este trabajo de ti. Bajemos estos lejos del borde."`, next: 'n3', tone: 'good', fb: `Primero paraste el peligro, y luego lo hiciste sobre la cuadrilla, no sobre Ray.` }
             ] },
           n2: { speaker: 'ray',
-            text: `"Ahorita, Tasha. Yo me encargo." El paquete está a diez pies y columpiándose.`,
+            text: `"Ahora mismo, Tasha. Yo me encargo." El paquete está a diez pies y columpiándose.`,
             choices: [
-              { text: `Dejarlo. Dijo que ahorita.`, next: 'end_minute', tone: 'bad', fb: `Un minuto afuera del cable es todo el riesgo.` },
+              { text: `Dejarlo. Dijo que ahora mismo.`, next: 'end_minute', tone: 'bad', fb: `Un minuto afuera del cable es todo el riesgo.` },
               { text: `Hacerle señal al operador para que detenga, y acercarte: "La carga está detenida. Métete y movemos el lugar de descarga."`, next: 'n3', tone: 'good', fb: `Paraste la carga, lo que quita la presión, y luego le diste una forma de arreglarlo.` }
             ] },
           n3: { speaker: 'ray',
             text: `Ray se mete, molesto. "¿Entonces dónde los quieres? No hay espacio allá atrás."`,
             choices: [
               { text: `"Pon dos líneas de polines de 4x4 a 8 pies del borde. Cabos guía en las dos esquinas. Nadie se estira más allá del cable."`, next: 'end_good', tone: 'good', fb: `Específico, factible, y nadie tiene que cruzar el cable.`, cite: '1926.501(b)(1)' },
-              { text: `"No sé. Nomás no te salgas del cable."`, next: 'end_ok', tone: 'ok', fb: `La meta correcta, sin plan. Ray va a llenar ese hueco con la costumbre de siempre.` }
+              { text: `"No sé. Nada más no te salgas del cable."`, next: 'end_ok', tone: 'ok', fb: `La meta correcta, sin plan. Ray va a llenar ese hueco con la costumbre de siempre.` }
             ] },
           end_good: { end: true, outcome: 'good', title: 'Cuatro minutos y un nuevo lugar de descarga',
             text: `La carga tardó cuatro minutos más. Ray refunfuñó de "andar de niñera". Dee manejó el segundo cabo guía, adentro del cable, y después de la comida te preguntó por qué Ray se sale. Esa conversación es la verdadera victoria.`,
@@ -200,7 +200,7 @@ COURSE.addModule({
 
       { type: 'timeline', title: 'Cómo un atajo se vuelve "así lo hacemos"',
         items: [
-          { label: 'Vez 1', title: '"Nomás esta vez."', body: `Se siente mal. Lo haces rápido.` },
+          { label: 'Vez 1', title: '"Nada más esta vez."', body: `Se siente mal. Lo haces rápido.` },
           { label: 'Vez 10', title: '"Yo tengo cuidado."', body: `No pasó nada, así que el riesgo se siente más chico. No lo es.` },
           { label: 'Vez 50', title: '"Así lo hacemos."', body: `Nadie se acuerda de que alguna vez fue un atajo.` },
           { label: 'Vez 99', title: '"El nuevo también lo hace."', body: `Ahora es capacitación. Dee está mirando.` },
@@ -240,7 +240,7 @@ COURSE.addModule({
         items: [
           { title: 'Normalización', body: [`<b>Suena así:</b> "Lo hemos hecho así por 20 años."`, `<b>Qué haces:</b> Pregunta "¿Qué es diferente hoy?" Cuadrilla nueva, losa mojada, viento, un barandal que movieron. Luego arregla el montaje, no a la persona.`] },
           { title: 'A mí no me va a pasar', body: [`<b>Suena así:</b> "Yo tengo cuidado."`, `<b>Qué haces:</b> No discutas la habilidad. Habla de física: "Tener cuidado no cambia lo lejos que está la losa." Luis tenía cuidado.`] },
-          { title: 'Presión de producción', body: [`<b>Suena así:</b> "Nomás termínalo, vamos atrasados."`, `<b>Qué haces:</b> Lleva la solución junto con el problema. "Diez minutos para volver a poner el barandal, o se para el colado todo el día si alguien se cae."`] },
+          { title: 'Presión de producción', body: [`<b>Suena así:</b> "Nada más termínalo, vamos atrasados."`, `<b>Qué haces:</b> Lleva la solución junto con el problema. "Diez minutos para volver a poner el barandal, o se para el colado todo el día si alguien se cae."`] },
           { title: 'Cultura de la cuadrilla', body: [`<b>Suena así:</b> "Los arneses son para novatos."`, `<b>Qué haces:</b> Haz que proteger a la cuadrilla sea lo que hace un profesional. Los mejores trabajadores son a los que copian los nuevos. Pídeles que pongan el ejemplo a propósito.`] }
         ],
         narration: `Nombrar la mentalidad es la mitad. La otra mitad es lo que contestas. Abre cada pestaña. Vas a practicar esto de verdad en el módulo 8, con Marco y Ray llevándote la contraria.`,
@@ -249,12 +249,12 @@ COURSE.addModule({
       { type: 'reflect', id: 'm1-gut-shortcut',
         prompt: `Pregúntate: ¿cuál es un atajo en tu obra que todos aceptan?`,
         placeholder: `Solo tú ves esto. Sé específico: dónde, quién, qué tan seguido.`,
-        narration: `Pregúntate. Solo tú vas a ver esto. ¿Cuál es un atajo en tu obra que todos nomás aceptan? Sé específico.`,
+        narration: `Pregúntate. Solo tú vas a ver esto. ¿Cuál es un atajo en tu obra que todos nada más aceptan? Sé específico.`,
         sb: { build: 'Rise: la entrada de texto no es nativa; usa una entrada de texto de Storyline incrustada (variable GutCheck_M1), o un Knowledge Check de Rise (abierto, sin calificar).' } },
 
       { type: 'callout', variant: 'monday', title: 'Para el lunes',
         body: `Encuentra un "siempre lo hacemos así" en tu obra. No lo arregles todavía. Anota dónde está, quién lo hace y cuál de las cuatro mentalidades lo mantiene en su lugar. Lo vas a arreglar en el módulo 8.`,
-        narration: `Este es tu trabajo para el lunes. Encuentra un "siempre lo hacemos así". No lo arregles todavía. Nomás anota dónde está, quién lo hace y cuál de las cuatro mentalidades lo mantiene ahí. Vamos a regresar a eso.` }
+        narration: `Este es tu trabajo para el lunes. Encuentra un "siempre lo hacemos así". No lo arregles todavía. Nada más anota dónde está, quién lo hace y cuál de las cuatro mentalidades lo mantiene ahí. Vamos a regresar a eso.` }
     ] }
   ],
 

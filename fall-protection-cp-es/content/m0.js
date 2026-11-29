@@ -110,7 +110,7 @@ COURSE.addModule({
         narration: `Ten presentes estos números. Catorce pies de piso a piso va a importar mucho cuando lleguemos a la distancia libre de caída. Noventa y seis pies de ancho va a importar en el techo.` },
 
       { type: 'charintro', characters: ['ray', 'tasha', 'dee', 'marco'],
-        narration: `Conoce a la cuadrilla. Ray, nuestro capataz, que se ha ganado algunos atajos y te lo va a decir. Yo, Tasha, la nueva persona competente, que va a tomar decisiones y se va a equivocar en algunas. Dee, aprendiz de segundo año, que se fija en todo lo que hacemos. Y Marco, nuestro superintendente, que no es mala persona. Nomás le cae encima el dueño, el programa y el dinero.`,
+        narration: `Conoce a la cuadrilla. Ray, nuestro capataz, que se ha ganado algunos atajos y te lo va a decir. Yo, Tasha, la nueva persona competente, que va a tomar decisiones y se va a equivocar en algunas. Dee, aprendiz de segundo año, que se fija en todo lo que hacemos. Y Marco, nuestro superintendente, que no es mala persona. Nada más le cae encima el dueño, el programa y el dinero.`,
         sb: { visual: 'Cuatro tarjetas de personaje con avatares ilustrados, nombre, puesto y una frase.', search: 'construction worker portrait hard hat (Content Library photo characters)', build: 'Rise: cuadrícula de Flashcards o Image & Text x4. Storyline: estados de personaje para cada uno.' } },
 
       { type: 'quote', speaker: 'dee', mood: 'calm',
