@@ -7,17 +7,17 @@
   },
   "ray": {
     "voice": "am_fenrir",
-    "speed": 0.78,
+    "speed": 0.88,
     "note": "Foreman, 28 years in. Lower, slower, weathered."
   },
   "marco": {
     "voice": "am_michael",
-    "speed": 0.92,
+    "speed": 1.05,
     "note": "Superintendent. Measured, businesslike."
   },
   "dee": {
     "voice": "af_bella",
-    "speed": 0.86,
+    "speed": 0.8,
     "note": "Second-year apprentice. Younger, a touch quicker."
   },
   "safety": {
@@ -32,12 +32,12 @@
   },
   "sal": {
     "voice": "am_onyx",
-    "speed": 0.84,
+    "speed": 0.95,
     "note": "Sal, concrete cutter. Deep, blunt, unhurried."
   },
   "wes": {
     "voice": "am_adam",
-    "speed": 0.86,
+    "speed": 0.92,
     "note": "Wes, flooring sub foreman. Brisk, pressed for time."
   }
 }
