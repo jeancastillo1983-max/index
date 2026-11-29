@@ -24,7 +24,14 @@ CANDIDATES = {
     'nate':  ['am_michael', 'am_puck', 'am_echo', 'am_eric'],
     'rosa':  ['af_sarah', 'af_nicole', 'af_kore', 'af_aoede'],
 }
-LINES = {}   # filled with real lines from the Spanish course below
+LINES = {   # real lines from the Spanish course (m1, m2, m4, m3, m1, m3)
+    'tasha': "Bienvenido otra vez a Riverside. Soy Tasha, la persona competente de esta obra. Las escaleras son lo más común en la obra. Justo por eso lastiman a la gente.",
+    'ray':   "El concreto entra la semana que viene. Todo el mundo ha pisado esas bandejas desde el martes. Nadie se ha lastimado.",
+    'marco': "El inspector del techo viene a las diez. La única forma de subir es la escalera de gato a la escotilla. ¿Esa cosa cumple, o necesito una jaula?",
+    'dee':   "Traía una caja de conexiones en una mano. Pensé que con una mano bastaba. Luego la bota se me atoró en el peldaño.",
+    'nate':  "La entrega de tablaroca es a las 7:05. Tengo catorce tablaroqueros y los seis electricistas de Rosa subiendo al entrepiso. Una escalera. Que se turnen.",
+    'rosa':  "No me importa qué tan lejos esté de las barras. Si el tablero está sin tapa, el aluminio se queda en el pasillo.",
+}
 
 def main():
     from kokoro_onnx import Kokoro

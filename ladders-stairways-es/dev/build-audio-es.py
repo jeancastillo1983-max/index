@@ -16,19 +16,19 @@ NUM = {'1': 'una', '2': 'dos', '3': 'tres', '4': 'cuatro', '5': 'cinco', '6': 's
        '9': 'nueve', '10': 'diez', '11': 'once', '12': 'doce'}
 
 def _time(m):
-    h, mi, ap = m.group(1), m.group(2), m.group(3)
-    part = 'de la mañana' if ap.startswith('a') else ('de la tarde' if int(h) < 7 or int(h) == 12 else 'de la noche')
+    h, mi, ap = m.group(1), m.group(2), (m.group(3) or '')
+    part = '' if not ap else ('de la mañana' if ap.startswith('a') else ('de la tarde' if int(h) < 7 or int(h) == 12 else 'de la noche'))
     hh = NUM.get(h, h)
-    mm = '' if mi == '00' else (' y media' if mi == '30' else (' y cuarto' if mi == '15' else f' {int(mi)}'))
-    return f"{hh}{mm} {part}"
+    mm = '' if mi == '00' else (' y media' if mi == '30' else (' y cuarto' if mi == '15' else (f' y {int(mi)}' if int(mi) < 30 else f' {int(mi)}')))
+    return f"{hh}{mm} {part}".strip()
 
 SPOKEN_ES = [
-    (r'(\d{1,2}):(\d{2})\s?(a\.\s?m\.|p\.\s?m\.)', _time),
-    (r'\b(\d+)\s?:\s?(\d+)\b', r'\1 a \2'),                      # 1:4 → 1 a 4
+    (r'\b(\d{1,2}):(\d{2})(?:\s?(a\.\s?m\.|p\.\s?m\.))?', _time),   # 6:30 a. m. / 7:05
+    (r'\b(\d)\s?:\s?(\d)\b', r'\1 a \2'),                        # 1:4 → 1 a 4
     (r'\bTipo (IAA|IA|III|II|I)\b', lambda m: 'Tipo ' + ROMAN[m.group(1)]),
     (r'\bA14\.(\d+)\b', r'A catorce punto \1'),
     (r'\b(\d+(?:\.\d+)?)\s?pulg\.?', r'\1 pulgadas'), (r'\b(\d+(?:\.\d+)?)\s?lb\b\.?', r'\1 libras'),
-    (r'\bMEP\b', 'eme e pe'), (r'\bEPP\b', 'e pe pe'), (r'\bPC\b', 'pe ce'), (r'\bN(\d)\b', r'nivel \1'),
+    (r'\bMEP\b', 'eme e pe'), (r'\bCPWR\b', 'ce pe doble u erre'), (r'\bEPP\b', 'e pe pe'), (r'\bPC\b', 'pe ce'), (r'\bN(\d)\b', r'nivel \1'),
     (r'(\d)\s?%', r'\1 por ciento'), (r'(\d)\s?×\s?(\d)', r'\1 por \2'), (r'&', ' y '), (r'±', ' más o menos '),
     (r'\bp\.\s?ej\.', 'por ejemplo'), (r'\bvs\.?', 'contra'),
 ]

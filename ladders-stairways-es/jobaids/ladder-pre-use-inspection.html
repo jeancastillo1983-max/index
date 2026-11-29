@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspección de escaleras antes de usarlas — Escaleras de mano y escaleras fijas</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .fields { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 14px; margin: 6px 0 10px; font-size: 9pt; color: var(--muted); }
+  .fields div { border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  table.check td { padding: 3px 6px; font-size: 9pt; line-height: 1.3; }
+  table.check td:first-child { text-align: center; }
+  .stripe { margin-bottom: 8px; }
+  td.remove { color: var(--bad); font-size: 8.8pt; }
+  .sec td { background: #E6EEF8 !important; font: 800 10pt/1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); padding: 4px 6px; }
+  .steps { margin: 0; padding-left: 16px; font-size: 9pt; }
+  .steps li { margin-bottom: 2px; }
+  .tag { border: 3px solid var(--bad); border-radius: 8px; padding: 8px 10px; text-align: center; background: #FCEDEB; }
+  .tag .t { font: 800 26pt/1 var(--display); color: var(--bad); letter-spacing: .04em; }
+  .tag .s { font-size: 8.5pt; color: var(--ink); margin-top: 4px; text-align: left; }
+  .tag .s span { display: block; border-bottom: 1px solid var(--ink); height: 16px; margin-bottom: 3px; }
+  .log td { height: 24px; }
+  .log th { font-size: 8pt; }
+  table, .box { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<!-- PÁGINA 1: ANTES DE USARLA -->
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Módulo 4 · Ayuda de trabajo · Cada trabajador, cada escalera, cada vez</div>
+      <h1 class="ja-title">Revisión de escalera en 60 segundos</h1>
+      <p class="ja-sub">Antes de subir: etiqueta, largueros, peldaños, zapatas, seguros. Si algo falla: etiquétala, retírala y avísale a tu persona competente. No la arregles con cinta. <cite>1926.1053(b)(16)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="fields"><div>Trabajador</div><div>Fecha</div><div>No. de escalera / tamaño</div><div>Tipo / clasificación</div></div>
+
+  <table class="check">
+    <tr><th>✓</th><th>Revisa</th><th>Etiquétala fuera de servicio si…</th></tr>
+    <tr class="sec"><td colspan="3">Todas las escaleras</td></tr>
+    <tr><td><span class="tick"></span></td><td>Etiqueta legible: el tipo y la clasificación de carga cubren tu peso + equipo + material</td><td class="remove">Sin etiqueta; Tipo III (servicio ligero); clasificación muy baja para el trabajo <cite>(b)(3)</cite></td></tr>
+    <tr><td><span class="tick"></span></td><td>Largueros, de punta a punta</td><td class="remove">Rajados, partidos, doblados, abollados, aplastados o quemados <cite>(b)(16)</cite></td></tr>
+    <tr><td><span class="tick"></span></td><td>Peldaños, escalones, listones</td><td class="remove">Rotos, rajados, faltantes, flojos o doblados</td></tr>
+    <tr><td><span class="tick"></span></td><td>Remaches, tornillos, herrajes, soldaduras</td><td class="remove">Flojos, faltantes, cortados o corroídos</td></tr>
+    <tr><td><span class="tick"></span></td><td>Zapatas: completas, almohadillas no gastadas, giran libremente</td><td class="remove">Zapata faltante o rota; el larguero pelón toca el piso</td></tr>
+    <tr><td><span class="tick"></span></td><td>Limpia: sin aceite, grasa, lodo mojado ni hielo en peldaños y largueros</td><td><b>Límpiala primero</b> y revísala otra vez <cite>(b)(2)</cite></td></tr>
+    <tr><td><span class="tick"></span></td><td>Escaleras de madera: sin pintura o solo con acabado transparente</td><td class="remove">Pintada (la pintura esconde las rajaduras) <cite>(a)(12)</cite></td></tr>
+    <tr><td><span class="tick"></span></td><td>Fibra de vidrio: sin fibras expuestas (“florecimiento”), quemaduras ni rajaduras</td><td class="remove">Fibras expuestas, rajaduras, quemaduras o marcas de arco eléctrico</td></tr>
+    <tr class="sec"><td colspan="3">Escaleras de tijera</td></tr>
+    <tr><td><span class="tick"></span></td><td>Los separadores se traban bien abiertos; las cuatro zapatas asientan parejo</td><td class="remove">Separador doblado, flojo o que no traba <cite>(a)(8)</cite></td></tr>
+    <tr><td><span class="tick"></span></td><td>Tapa superior y travesaños de atrás firmes</td><td class="remove">Tapa superior rajada o floja; travesaños doblados o faltantes</td></tr>
+    <tr class="sec"><td colspan="3">Escaleras de extensión</td></tr>
+    <tr><td><span class="tick"></span></td><td>Los seguros de peldaño (uñas) asientan bien de los dos lados</td><td class="remove">Los seguros no enganchan, están rotos o faltan</td></tr>
+    <tr><td><span class="tick"></span></td><td>Cuerda y polea</td><td class="remove">Cuerda deshilachada, con nudos o quemada; polea trabada o rajada</td></tr>
+    <tr><td><span class="tick"></span></td><td>Guías; las secciones se deslizan suave</td><td class="remove">Guías dobladas o faltantes; las secciones se atoran</td></tr>
+    <tr><td><span class="tick"></span></td><td>Suficientemente larga: los largueros pasan 3 pies por encima del descanso con el traslape que pide la etiqueta</td><td><b>Consigue una escalera más larga.</b> No es defecto, es la escalera equivocada <cite>(b)(1)</cite></td></tr>
+  </table>
+
+  <div class="grid-2" style="margin-top:8px">
+    <div class="box">
+      <h3 style="margin-top:0">¿Encontraste un defecto? Cuatro pasos</h3>
+      <ol class="steps">
+        <li><b>Para.</b> Nadie se sube, ni “nomás esta vez”.</li>
+        <li><b>Etiquétala.</b> Etiqueta “NO USAR”, o márcala para que cualquiera vea que está dañada.</li>
+        <li><b>Retírala.</b> Fuera del área de trabajo, al lugar de equipo fuera de servicio. No recargada en la pared donde alguien la agarre.</li>
+        <li><b>Avísale</b> a tu persona competente. Se repara según el diseño original, o se destruye. <cite>(b)(18)</cite></li>
+      </ol>
+    </div>
+    <div class="tag">
+      <div class="t">NO USAR</div>
+      <div class="s">Defecto: <span></span>Etiquetada por: <span></span>Fecha: <span></span></div>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>29 CFR 1926.1053 · Escaleras portátiles dañadas: se etiquetan o marcan y se retiran hasta que se reparen.</span>
+    <span style="white-space:nowrap">LADST-ES-2026 · M4 · página 1 de 2</span>
+  </div>
+</div>
+
+<!-- PÁGINA 2: BITÁCORA DE LA PERSONA COMPETENTE -->
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Módulo 4 · Ayuda de trabajo · Persona competente</div>
+      <h1 class="ja-title">Bitácora de inspección de escaleras</h1>
+      <p class="ja-sub">Una persona competente inspecciona las escaleras buscando defectos visibles con regularidad, y otra vez después de cualquier cosa que pueda afectar su uso seguro: una caída, un volteón, si se cae del camión, un incendio, un derrame de químicos. <cite>1926.1053(b)(15)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="fields"><div>Proyecto</div><div>Semana del</div><div>Persona competente</div><div>Dónde se guardan las escaleras</div></div>
+
+  <table class="log">
+    <tr><th style="width:12%">No. de escalera</th><th style="width:16%">Tipo / tamaño / clasificación</th><th style="width:10%">Fecha</th><th style="width:12%">Motivo (periódica / después de un evento)</th><th style="width:22%">Hallazgos</th><th style="width:10%">En servicio / fuera de servicio</th><th style="width:18%">Acción / iniciales</th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="grid-2">
+    <div class="box small" style="font-size:8.8pt">
+      <h3 style="margin-top:0">Escaleras de gato (escotilla del techo, fosas, tanques)</h3>
+      <p>Defecto: etiquétala, márcala o bloquéala para que nadie suba. <cite>1053(b)(17)</cite></p>
+      <p>Subida de <b>24 pies o más</b>: dispositivo de seguridad para escalera, línea autorretráctil (SRL) con plataformas de descanso, o jaula/pozo. <cite>1053(a)(19)</cite></p>
+      <p>Una escotilla del techo abierta es un hueco: protégela o ciérrala detrás de ti. <cite>1926.501(b)(4)</cite></p>
+    </div>
+    <div class="box warn small" style="font-size:8.8pt">
+      <h3 style="margin-top:0">Eso no es reparar</h3>
+      <p>Cinta gris en un larguero partido. Un 2×4 atornillado sobre un peldaño roto. Un cincho en lugar de un seguro de peldaño. Enderezar un larguero doblado.</p>
+      <p>La reparación deja la escalera como su diseño original; si no, se destruye para que nadie la saque del contenedor de basura. <cite>1053(b)(18)</cite></p>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Guarda esta bitácora en el archivo de seguridad de la obra. Escaleras destruidas: corta los largueros antes de tirarlas al contenedor.</span>
+    <span style="white-space:nowrap">LADST-ES-2026 · M4 · página 2 de 2</span>
+  </div>
+</div>
+</body>
+</html>

@@ -82,7 +82,7 @@
       { id: 'm2', num: 2, title: 'Escaleras fijas: barandas, descansos y escaleras de bandeja', minutes: 15, build: 'Storyline + Rise' },
       { id: 'm3', num: 3, title: 'Ármala bien, súbela bien', minutes: 20, build: 'Storyline' },
       { id: 'm4', num: 4, title: 'Inspecciona, etiqueta y capacita a la cuadrilla', minutes: 15, build: 'Storyline + Rise' },
-      { id: 'exam', num: 'Exam', title: 'Evaluación final', minutes: 10, build: 'LMS / Storyline quiz' }
+      { id: 'exam', num: 'Exam', title: 'Evaluación final', minutes: 10, build: 'LMS / cuestionario de Storyline' }
     ],
 
     modules: [],
