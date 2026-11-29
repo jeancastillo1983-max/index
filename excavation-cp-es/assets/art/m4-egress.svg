@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
-  <title id="t">Egress within 25 feet</title>
-  <desc id="d">Plan view of a 100-foot storm lateral trench with two ladders placed 25 feet in from each end and 50 feet apart, so no one in the trench is more than 25 feet of lateral travel from a ladder. An inset section shows the ladder rails extending 3 feet above the top of the trench.</desc>
+  <title id="t">Salida a no más de 25 pies</title>
+  <desc id="d">Vista en planta de una zanja de 100 pies para el lateral pluvial con dos escaleras colocadas a 25 pies de cada extremo y a 50 pies una de otra, para que nadie en la zanja quede a más de 25 pies de recorrido lateral de una escalera. Un corte en recuadro muestra los largueros de la escalera sobresaliendo 3 pies arriba del borde de la zanja.</desc>
   <rect width="1600" height="900" fill="#EEF2F5"/>
   <!-- ground (plan) -->
   <rect x="40" y="60" width="1520" height="360" rx="10" fill="#C9B48E" stroke="#22303C" stroke-width="2"/>
@@ -26,8 +26,8 @@
     <path d="M1160 344 H1490"/><path d="M1490 344 l-14 -9 M1490 344 l-14 9"/><path d="M1160 344 l14 -9 M1160 344 l14 9"/>
   </g>
   <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="30" fill="#22303C" text-anchor="middle">
-    <text x="275" y="390">25 ft</text><text x="625" y="390">25 ft</text><text x="975" y="390">25 ft</text><text x="1325" y="390">25 ft</text>
-    <text x="800" y="185">100 ft trench, 4 ft or deeper</text>
+    <text x="275" y="390">25 pies</text><text x="625" y="390">25 pies</text><text x="975" y="390">25 pies</text><text x="1325" y="390">25 pies</text>
+    <text x="800" y="185">Zanja de 100 pies, de 4 pies o más de profundidad</text>
   </g>
   <!-- workers (plan, top-down: hat circles) -->
   <g stroke="#22303C" stroke-width="2"><circle cx="160" cy="262" r="16" fill="#3DAA4F"/><circle cx="160" cy="262" r="7" fill="#F4F6F7"/>
@@ -51,9 +51,9 @@
   <line x1="320" y1="560" x2="1280" y2="560" stroke="#22303C" stroke-width="3"/>
   <!-- 3 ft dimension -->
   <g stroke="#0066CC" stroke-width="3" fill="none"><path d="M820 416 V560"/><path d="M810 416 H830 M810 560 H830"/></g>
-  <text x="840" y="500" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="40" fill="#0066CC">3 ft</text>
+  <text x="840" y="500" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="40" fill="#0066CC">3 pies</text>
   <!-- depth dimension -->
   <g stroke="#22303C" stroke-width="3" fill="none"><path d="M1060 560 V850"/><path d="M1050 560 H1070 M1050 850 H1070"/></g>
-  <text x="1076" y="712" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="40" fill="#22303C">4 ft +</text>
+  <text x="1076" y="712" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="40" fill="#22303C">4 pies +</text>
   </g>
 </svg>

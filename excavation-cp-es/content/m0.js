@@ -72,7 +72,7 @@ COURSE.addModule({
         narration: `Tómate un momento con esto. No la respuesta del libro. La última zanja donde de verdad viste a alguien bajar.` },
 
       { type: 'video', media: 'vid_m0',
-        caption: `De la campaña federal de seguridad en zanjas (video en inglés).`,
+        caption: `De la campaña federal de seguridad en zanjas.`,
         watchFor: `Fíjate en lo rápido que pasa, y en lo que faltaba antes de que alguien entrara.`,
         narration: `Mira este video corto. Fíjate en lo rápido que se viene abajo una pared, y en lo que no estaba ahí antes de que alguien entrara.`,
         sb: { visual: 'Video de YouTube incrustado con imagen de portada y pie de foto.', search: 'n/a (web video)', build: 'Rise: Multimedia > bloque Embed (YouTube). Alternativa en Storyline: Web Object.' } },

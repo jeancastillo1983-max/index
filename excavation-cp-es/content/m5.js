@@ -93,7 +93,7 @@ COURSE.addModule({
         sb: { visual: 'Cada paso con un ícono plano pequeño; foto img_soil_test en el paso 1.', build: 'Bloque Process de Rise, 7 pasos. Storyline: zonas activas numeradas sobre una imagen de pared de zanja.' } },
 
       { type: 'art', src: 'assets/art/scene-pit.svg', alt: 'Excavación de la fosa del elevador en arena y relleno viejo, con agua filtrándose de una de las caras.', caption: 'Lee la cara: las franjas de color son capas, las manchas oscuras están mojadas y el material excavado te dice cómo se comporta el suelo.' },
-      { type: 'video', media: 'vid_m5', caption: 'OSHA sobre la clasificación de suelos: las pruebas visuales y manuales en campo (video en inglés).', watchFor: 'Cómo el inspector combina una prueba visual con una prueba manual antes de decir el tipo de suelo.', narration: 'Un video corto de OSHA sobre cómo clasificar el suelo. Fíjate que nunca lo deciden con una sola prueba.' },
+      { type: 'video', media: 'vid_m5', caption: 'OSHA sobre la clasificación de suelos: las pruebas visuales y manuales en campo.', watchFor: 'Cómo el inspector combina una prueba visual con una prueba manual antes de decir el tipo de suelo.', narration: 'Un video corto de OSHA sobre cómo clasificar el suelo. Fíjate que nunca lo deciden con una sola prueba.' },
 
       { type: 'callout', variant: 'field-check', title: 'Revisión en campo: tu próximo corte abierto',
         body: 'Recórrelo de punta a punta antes de que alguien entre. Nombra una cosa que veas que lo dejaría fuera del tipo A. Si no encuentras ninguna, vuelve a mirar el material excavado y la calle.',
