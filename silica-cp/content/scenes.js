@@ -10,7 +10,7 @@ COURSE.addScene('level1', {
   title: 'Level 1 slab, 9:20 a.m.',
   alt: 'Riverside Level 1, closed in: Sal running a walk-behind saw with its water hose lying disconnected, a core rig drilling wet, a worker blowing dust off his pants with compressed air, an electrician on a stepladder at a panel in drifting dust, Dee dry-sweeping, a floor grinder hooked to a shop vac that puffs dust, a grinder on a HEPA extractor wearing a respirator, and a worker dry-cutting the slab with a handheld saw. An exhaust fan sits idle under closed windows while haze hangs under the ceiling.',
   hazards: [
-    { id: 'dry-cut-saw', x: 71, y: 75.5, w: 12.5, h: 22, severity: 3,
+    { id: 'dry-cut-saw', x: 71, y: 75.5, w: 15.5, h: 22, severity: 3,
       label: 'Dry cutting with a handheld saw, indoors, no respirator',
       why: 'No water at the blade, so every pass throws a cloud. Indoors, Table 1 wants water feeding the blade AND an APF 10 respirator, whatever the shift length.',
       fix: 'Stop the cut. Hook up the water feed, set exhaust, and put him in a fit-tested APF 10 respirator before he starts again.',
