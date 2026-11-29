@@ -131,7 +131,7 @@ function stairScene() {
     rect(LAND_X0 + 16, LAND_Y - 100, 46, 7, C.yellow) + rect(LAND_X0 + 16, LAND_Y - 50, 46, 7, C.yellow) + `</g>`;
 
   // ---- flight A open side: no stairrail, only empty post sockets on the stringer ----
-  [6, 8].forEach(i => { const [x, y] = nose(AX, L2, i); s += stub(x + 20, y + 4); });
+  [7, 8].forEach(i => { const [x, y] = nose(AX, L2, i); s += stub(x + 20, y + 4); });
 
   // ---- flight B open side: stairrail 36 in with midrail (decoy: stairrail-good) ----
   {

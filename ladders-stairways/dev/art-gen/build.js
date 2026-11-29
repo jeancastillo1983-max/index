@@ -65,7 +65,7 @@ function ladderSetup() {
   // floor slab
   s += rect(0, FLOOR, W, 100, C.concL) + `<rect x="0" y="${FLOOR}" width="${W}" height="8" fill="${C.concD}"/>`;
   // clear zone around the base (dashed, hatched)
-  s += `<rect x="${r(FX - 150)}" y="${FLOOR - 8}" width="${r(run + 250)}" height="26" fill="${C.yellow}" fill-opacity=".35" stroke="${C.orange}" stroke-width="3" stroke-dasharray="12 8"/>`;
+  s += `<rect x="${r(FX - 250)}" y="${FLOOR - 8}" width="${r(run + 360)}" height="26" fill="${C.yellow}" fill-opacity=".35" stroke="${C.orange}" stroke-width="3" stroke-dasharray="12 8"/>`;
   // mezzanine platform: deck + beam + column
   s += rect(EX, DECK, W - EX + 10, 26, C.steel) + rect(EX, DECK + 26, W - EX + 10, 30, C.steelL) + rect(1080, DECK + 56, 34, FLOOR - DECK - 56, C.steel);
   // platform guardrail (42 in) with a self-closing access gate at the ladder
@@ -95,17 +95,17 @@ function ladderSetup() {
   const L1 = [FX + pl[0] * o, FLOOR + pl[1] * o], L2 = [EX + pl[0] * o, DECK + pl[1] * o];
   s += tick(FX, FLOOR, L1[0], L1[1]) + tick(EX, DECK, L2[0], L2[1]) + dim(L1[0], L1[1], L2[0], L2[1]);
   // dimension: 3 ft extension above the landing (right of the rails)
-  const o2 = 40, E1 = [EX + pl[0] * -o2 + 0, DECK + pl[1] * -o2], E2 = [TOP[0] + pl[0] * -o2, TOP[1] + pl[1] * -o2];
-  s += tick(EX - 30, DECK, EX + 40, DECK) + dim(E1[0] + 6, E1[1] + 2, E2[0] + 6, E2[1] + 2);
+  const o2 = 30, E1 = [EX + pl[0] * o2, DECK + pl[1] * o2], E2 = [TOP[0] + pl[0] * o2, TOP[1] + pl[1] * o2];
+  s += dim(E1[0], E1[1], E2[0], E2[1]);
   // slots (fixed % positions) with leaders to their features
   const P = (x, y) => [x / 100 * W, y / 100 * H];
   const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   s += slot(...P(30, 92), FX + 8, FLOOR + 48);
   s += slot(...P(46, 48), ...mid(L1, L2));
-  s += slot(...P(70, 10), ...mid(E1, E2).map((v, i) => v + (i ? 0 : 6)));
+  s += slot(...P(70, 10), ...mid(E1, E2));
   s += slot(...P(66, 22), EX + 40, tieL[1] + 12);
   s += slot(...P(22, 88), FX - (lad.px * 8), FLOOR);
-  s += slot(...P(10, 70), FX - 150, FLOOR + 4);
+  s += slot(...P(10, 70), FX - 235, FLOOR + 2);
   const targets = '<!-- targets: t-ratio 30,92; t-length 46,48; t-ext 70,10; t-tie 66,22; t-foot 22,88; t-clear 10,70 (x,y in % of 1200×800) -->\n';
   return doc(W, H, 'Extension ladder set up to a mezzanine landing: base distance, working length, extension above the landing, tie-off, feet and clear zone', s, targets);
 }
@@ -275,62 +275,70 @@ function dutyLabel() {
 }
 
 /* ======================= m3-stepladder.svg (800×700) ======================= */
+// markers (M3): top cap 50,10 · top step 50,24 · spreaders 50,52 · rear cross-bracing 76,50 · feet 30,92
 function stepladder() {
-  const W = 800, H = 700, F = 640;
-  let s = `<rect width="${W}" height="${H}" fill="#EEF2F5"/>` + rect(0, F, W, 60, C.concL);
-  // rear section (behind): two rails + cross-bracing
-  const rL = 470, rR = 600, top = 120;
-  s += line(rL + 40, top + 30, rL, F, INK, 16) + line(rL + 40, top + 30, rL, F, FGD, 10);
-  s += line(rR - 10, top + 30, rR + 40, F, INK, 16) + line(rR - 10, top + 30, rR + 40, F, FGD, 10);
-  s += line(rL + 30, 300, rR + 20, 470, '#7D868F', 6) + line(rR + 8, 300, rL + 10, 470, '#7D868F', 6);
-  // front section: rails converge toward the top cap
-  const fL0 = 180, fR0 = 420, fL1 = 260, fR1 = 380;
-  s += `<line x1="${fL0}" y1="${F}" x2="${fL1}" y2="${top + 30}" stroke="${INK}" stroke-width="20" stroke-linecap="round"/><line x1="${fL0}" y1="${F}" x2="${fL1}" y2="${top + 30}" stroke="${FG}" stroke-width="14" stroke-linecap="round"/>`;
-  s += `<line x1="${fR0}" y1="${F}" x2="${fR1}" y2="${top + 30}" stroke="${INK}" stroke-width="20" stroke-linecap="round"/><line x1="${fR0}" y1="${F}" x2="${fR1}" y2="${top + 30}" stroke="${FG}" stroke-width="14" stroke-linecap="round"/>`;
-  // steps (5) — the top step marked red with "NOT A STEP"
-  for (let k = 1; k <= 5; k++) {
-    const t = k / 5.6, y = F - (F - top - 30) * t, xl = fL0 + (fL1 - fL0) * t, xr = fR0 + (fR1 - fR0) * t;
-    const isTop = k === 5;
-    s += `<rect x="${r(xl)}" y="${r(y - 10)}" width="${r(xr - xl)}" height="20" rx="3" fill="${isTop ? RED : ALD}" stroke="${INK}" stroke-width="2.5"/>`;
-    if (isTop) s += label((xl + xr) / 2, y + 7, 'NOT A STEP', 17, '#FFFFFF');
-  }
-  // top cap (red/black, "DO NOT STAND")
-  s += `<rect x="240" y="${top}" width="390" height="40" rx="6" fill="${RED}" stroke="${INK}" stroke-width="3"/>` + label(435, top + 29, 'DO NOT STAND', 24, '#FFFFFF');
-  // spreaders locked (side braces between front and rear at ~mid height), shown straight & locked
-  s += `<line x1="${fR0 - 36}" y1="410" x2="${rL + 22}" y2="410" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><line x1="${fR0 - 36}" y1="410" x2="${rL + 22}" y2="410" stroke="${AL}" stroke-width="5" stroke-linecap="round"/><circle cx="${(fR0 + rL) / 2 - 7}" cy="410" r="7" fill="${C.dark}" stroke="${INK}" stroke-width="2"/>`;
-  // feet
-  [[fL0, F], [fR0, F], [rL, F], [rR + 40, F]].forEach(([x, y]) => { s += `<rect x="${x - 16}" y="${y - 8}" width="32" height="14" rx="4" fill="${C.dark}" stroke="${INK}" stroke-width="2"/>`; });
-  // duty label on the front rail
-  s += `<rect x="${fL0 + 30}" y="470" width="30" height="60" rx="4" fill="#FFFFFF" stroke="${INK}" stroke-width="2" transform="rotate(-8 ${fL0 + 45} 500)"/><rect x="${fL0 + 30}" y="470" width="30" height="16" fill="${C.orange}" stroke="${INK}" stroke-width="2" transform="rotate(-8 ${fL0 + 45} 500)"/>`;
-  return doc(W, H, 'Open stepladder: top cap marked do not stand, top step marked not a step, spreaders locked, rear cross-bracing, slip-resistant feet', s);
+  const W = 800, H = 700, F = 650;
+  let s = `<rect width="${W}" height="${H}" fill="#EEF2F5"/>` + rect(0, F, W, 50, C.concL);
+  const T = 90;
+  const at = (P, Q, y) => P[0] + (Q[0] - P[0]) * (y - P[1]) / (Q[1] - P[1]);
+  const fl = [[240, F], [345, T]], fr = [[450, F], [440, T]], r1 = [[475, T], [640, F]], r2 = [[505, T], [760, F]];
+  const railLn = (A, color, w = 14) => `<line x1="${A[0][0]}" y1="${A[0][1]}" x2="${A[1][0]}" y2="${A[1][1]}" stroke="${INK}" stroke-width="${w + 6}" stroke-linecap="round"/><line x1="${A[0][0]}" y1="${A[0][1]}" x2="${A[1][0]}" y2="${A[1][1]}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+  // rear section + cross-bracing (behind)
+  s += railLn(r2, FGD, 11) + railLn(r1, FGD, 11);
+  const y1 = 290, y2 = 410;
+  s += line(at(r1[0] ? r1 : r1, y1), y1, at(r2, y2), y2, '#7D868F', 6) + line(at(r2, y1), y1, at(r1, y2), y2, '#7D868F', 6);
+  s += line(at(r1, y1), y1, at(r2, y1), y1, '#7D868F', 5) + line(at(r1, y2), y2, at(r2, y2), y2, '#7D868F', 5);
+  // front section
+  s += railLn(fr, FG) + railLn(fl, FG);
+  [168, 283, 398, 513].forEach((y, k) => {
+    const xl = at(fl, y), xr = at(fr, y), top = k === 0;
+    s += `<rect x="${r(xl + 4)}" y="${y - 11}" width="${r(xr - xl - 8)}" height="22" rx="3" fill="${top ? RED : ALD}" stroke="${INK}" stroke-width="2.5"/>`;
+    if (top) s += label((xl + xr) / 2, y + 7, 'NOT A STEP', 17, '#FFFFFF');
+  });
+  // top cap
+  s += `<rect x="318" y="${T - 36}" width="212" height="40" rx="6" fill="${RED}" stroke="${INK}" stroke-width="3"/>` + label(424, T - 9, 'DO NOT STAND', 22, '#FFFFFF');
+  // near-side spreader, straight and locked (front-left rail → rear rail)
+  const ys = 364, sx0 = at(fl, ys), sx1 = at(r1, ys);
+  s += `<line x1="${r(sx0)}" y1="${ys}" x2="${r(sx1)}" y2="${ys}" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><line x1="${r(sx0)}" y1="${ys}" x2="${r(sx1)}" y2="${ys}" stroke="${AL}" stroke-width="6" stroke-linecap="round"/><circle cx="${r((sx0 + sx1) / 2)}" cy="${ys}" r="8" fill="${C.dark}" stroke="${INK}" stroke-width="2"/>`;
+  // slip-resistant feet
+  [fl[0], fr[0], r1[1], r2[1]].forEach(([x, y]) => { s += `<rect x="${x - 18}" y="${y - 9}" width="36" height="15" rx="4" fill="${C.dark}" stroke="${INK}" stroke-width="2"/>`; });
+  // duty label on the front-left rail
+  s += `<g transform="rotate(10.6 ${at(fl, 470)} 470)"><rect x="${r(at(fl, 470) - 10)}" y="440" width="20" height="56" rx="3" fill="#FFFFFF" stroke="${INK}" stroke-width="1.5"/><rect x="${r(at(fl, 470) - 10)}" y="440" width="20" height="14" fill="${C.orange}" stroke="${INK}" stroke-width="1.5"/></g>`;
+  return doc(W, H, 'Open stepladder: top cap marked do not stand, top step marked not a step, spreaders locked, rear cross-bracing, slip-resistant feet', s,
+    '<!-- markers: top cap 50,10; top step 50,24; spreaders 50,52; rear cross-bracing 76,50; feet 30,92 -->\n');
 }
 
 /* ======================= m4-roof-hatch.svg (1000×800) ======================= */
+// markers (M4): fixed ladder mid-climb 50,70 · rails 42 in above roof 50,18 · open hatch with guardrail 75,22 · clear floor at bottom 30,88
 function roofHatch() {
-  const W = 1000, H = 800, L4 = 720, ROOF = 260, HX0 = 420, HX1 = 560;
-  let s = `<rect width="${W}" height="${H}" fill="#EEF1F3"/><rect width="${W}" height="${ROOF - 30}" fill="${C.sky}"/>`;
-  // roof deck with hatch opening + curb; L4 floor
-  s += rect(0, ROOF - 30, HX0 - 10, 34, C.tpo) + rect(HX1 + 10, ROOF - 30, W - HX1, 34, C.tpo);
-  s += rect(HX0 - 24, ROOF - 70, 24, 74, C.steelL) + rect(HX1, ROOF - 70, 24, 74, C.steelL);
-  s += rect(0, L4, W, 80, C.concL);
-  // hatch lid open (hinged on the right curb), held by a stay arm
-  s += poly([[HX1 + 24, ROOF - 70], [HX1 + 34, ROOF - 76], [HX1 + 130, ROOF - 210], [HX1 + 118, ROOF - 214]], '#8C959D');
-  s += line(HX1 + 20, ROOF - 70, HX1 + 70, ROOF - 140, INK, 4);
-  // hatch guardrail on the roof (3 sides) with a self-closing gate on the ladder side
-  s += `<rect x="${HX0 - 70}" y="${ROOF - 30 - 150}" width="12" height="150" fill="${C.yellow}" stroke="${INK}" stroke-width="2.5"/><rect x="${HX1 + 150}" y="${ROOF - 30 - 150}" width="12" height="150" fill="${C.yellow}" stroke="${INK}" stroke-width="2.5"/>`;
-  s += `<rect x="${HX0 - 70}" y="${ROOF - 186}" width="${HX1 - HX0 + 232}" height="12" fill="${C.yellow}" stroke="${INK}" stroke-width="2.5"/><rect x="${HX0 - 70}" y="${ROOF - 110}" width="${HX1 - HX0 + 232}" height="10" fill="${C.yellow}" stroke="${INK}" stroke-width="2.5"/>`;
-  // fixed ladder against the wall, from L4 floor through the hatch; side rails extend 42 in above the roof
-  s += rect(HX0 - 70, ROOF + 4, 26, L4 - ROOF - 4, C.cmu);
-  const lad = ladder(HX0 + 40, L4, HX0 + 40, ROOF - 30 - 120, { w: 56, sp: 40, rail: ALD, rung: '#7D868F', feet: false });
-  s += lad.svg;
-  for (let y = ROOF + 80; y < L4; y += 160) s += rect(HX0 - 44, y - 6, 60, 12, '#59606A');
-  // worker climbing (side profile, facing the ladder, both hands on rails) — full PPE
-  s += worker(HX0 + 92, 610, 0.95, { dir: -1, arms: 'reachup', hat: C.white, sticker: true, skin: C.skinB, shirt: '#2B3A4A' }).svg;
-  // 12 ft climb dimension
-  s += dim(HX0 - 110, L4 - 3, HX0 - 110, ROOF + 3) + tick(HX0 - 130, L4, HX0 - 60, L4) + tick(HX0 - 130, ROOF, HX0 - 70, ROOF);
-  // 42 in extension dimension
-  s += dim(HX0 + 100, ROOF - 30, HX0 + 100, ROOF - 150) ;
-  return doc(W, H, 'Fixed ladder from Level 4 up through an open roof hatch: rails extend above the roof, hatch guarded by a rail with a gate, worker climbing facing the ladder', s);
+  const W = 1000, H = 800, L4 = 720, ROOF = 230, LX = 500, HX0 = 440, HX1 = 600, FT = (L4 - ROOF) / 12;
+  let s = `<rect width="${W}" height="${H}" fill="#EEF1F3"/><rect width="${W}" height="${ROOF}" fill="${C.sky}"/>`;
+  // roof deck (with the hatch opening) and curb
+  s += rect(0, ROOF, HX0 - 24, 30, C.tpo) + rect(HX1 + 24, ROOF, W - HX1, 30, C.tpo);
+  s += rect(HX0 - 24, ROOF - 30, 24, 60, C.steelL) + rect(HX1, ROOF - 30, 24, 60, C.steelL);
+  // L4 floor (clear zone at the ladder foot)
+  s += rect(0, L4, W, 80, C.concL) + `<rect x="230" y="${L4 - 6}" width="360" height="20" fill="${C.yellow}" fill-opacity=".3" stroke="${C.orange}" stroke-width="3" stroke-dasharray="12 8"/>`;
+  // wall the ladder is fixed to
+  s += rect(HX0 - 30, ROOF + 30, 26, L4 - ROOF - 30, C.cmu);
+  // hatch lid open, hinged on the right curb, with stay arm
+  s += poly([[HX1 + 24, ROOF - 30], [HX1 + 36, ROOF - 34], [HX1 + 160, ROOF - 150], [HX1 + 148, ROOF - 156]], '#8C959D');
+  s += line(HX1 + 20, ROOF - 30, HX1 + 80, ROOF - 92, INK, 4);
+  // hatch guardrail (42 in) on the roof with a gate at the ladder side
+  const GT = ROOF - 3.5 * FT, GM = ROOF - 1.75 * FT, g0 = HX0 - 80, g1 = 880;
+  [g0, HX1 + 60, g1].forEach(x => { s += `<rect x="${r(x - 6)}" y="${r(GT)}" width="12" height="${r(ROOF - GT)}" fill="${C.yellow}" stroke="${INK}" stroke-width="2.5"/>`; });
+  s += `<rect x="${r(HX1 + 54)}" y="${r(GT - 5)}" width="${r(g1 - HX1 - 54)}" height="12" fill="${C.yellow}" stroke="${INK}" stroke-width="2.5"/><rect x="${r(HX1 + 54)}" y="${r(GM - 5)}" width="${r(g1 - HX1 - 54)}" height="10" fill="${C.yellow}" stroke="${INK}" stroke-width="2.5"/>`;
+  // self-closing gate between g0 and the ladder
+  s += `<rect x="${g0}" y="${r(GT - 5)}" width="${HX0 - g0 - 4}" height="12" fill="${C.orange}" stroke="${INK}" stroke-width="2.5"/><rect x="${g0}" y="${r(GM - 5)}" width="${HX0 - g0 - 4}" height="10" fill="${C.orange}" stroke="${INK}" stroke-width="2.5"/>`;
+  // fixed ladder: L4 floor up through the hatch, rails 42 in above the roof
+  s += ladder(LX, L4, LX, ROOF - 3.5 * FT, { w: 60, sp: FT, rail: ALD, rung: '#7D868F', feet: false }).svg;
+  for (let y = ROOF + 90; y < L4; y += 170) s += rect(HX0 - 4, y - 6, LX - 30 - HX0 + 4, 12, '#59606A');
+  // worker climbing, facing the ladder (back to viewer side profile), full PPE
+  s += worker(LX + 52, 470, 0.95, { dir: -1, arms: 'reachup', hat: C.white, sticker: true, skin: C.skinB, shirt: '#2B3A4A' }).svg;
+  // dims: 12 ft climb, 42 in extension
+  s += tick(LX - 200, L4, LX - 120, L4) + tick(LX - 200, ROOF, LX - 120, ROOF) + dim(LX - 180, L4 - 3, LX - 180, ROOF + 3);
+  s += dim(LX + 70, ROOF - 3, LX + 70, ROOF - 3.5 * FT + 3);
+  return doc(W, H, 'Fixed ladder from Level 4 up through an open roof hatch: rails extend 42 in above the roof, hatch guarded by a rail with a gate, worker climbing facing the ladder', s,
+    '<!-- markers: fixed ladder mid-climb 50,70; rails above roof 50,18; open hatch with guardrail 75,22; clear floor at bottom 30,88 -->\n');
 }
 
 /* ======================= equipment cards (400×300) ======================= */
