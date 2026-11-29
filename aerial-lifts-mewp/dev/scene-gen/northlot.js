@@ -165,8 +165,8 @@ function northlot() {
     const ch = chassis(cx, gy, 220, ORANGE);
     // tilted: rotate about the downhill wheel; amber tilt beacon flashing
     s += `<g transform="rotate(-6 ${cx + 30} ${gy})">${ch.svg}`
-      + `<circle cx="${cx + 150}" cy="${gy - 118}" r="9" fill="#FFB020" stroke="${C.ink}" stroke-width="2"/>`
-      + `<path d="M${cx + 136} ${gy - 136} l-10 -10 M${cx + 150} ${gy - 140} l0 -14 M${cx + 164} ${gy - 136} l10 -10" stroke="#FFB020" stroke-width="4" stroke-linecap="round"/></g>`;
+      + `<rect x="${cx + 184}" y="${gy - 84}" width="12" height="8" fill="#2E3A46"/><circle cx="${cx + 190}" cy="${gy - 90}" r="9" fill="#FFB020" stroke="${C.ink}" stroke-width="2"/>`
+      + `<path d="M${cx + 176} ${gy - 104} l-10 -10 M${cx + 190} ${gy - 108} l0 -14 M${cx + 204} ${gy - 104} l10 -10" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/><path d="M${cx + 176} ${gy - 104} l-10 -10 M${cx + 190} ${gy - 108} l0 -14 M${cx + 204} ${gy - 104} l10 -10" stroke="#FFB020" stroke-width="3.5" stroke-linecap="round"/></g>`;
     // wedge-shaped gap under the uphill wheel shows the slope
     const tt = [cx + 120, gy - 98];
     const p = [905, 352];
