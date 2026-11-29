@@ -177,7 +177,7 @@ COURSE.addModule({
           { text: "Stair 1: permanent, concrete-filled, handrail and stairrail both sides", bucket: "use", fb: "Finished and railed. This is the stair we send people to." },
           { text: "Stair 2 lower flight: pans fitted with plywood to the top edge, stairrail with midrail, handrail", bucket: "use", fb: "Solid temporary treads and full rails. Good to go until the pour." },
           { text: "Stair 2 upper flight: empty pans", bucket: "fix", fb: "No foot traffic on unfilled pans. Fit solid treads first. 1926.1052(b)(1)." },
-          { text: "Loading dock: 3 temporary wood steps, 22-inch rise, no rail", bucket: "use", fb: "Fewer than 4 risers and under 30 inches, so rails aren't required. A rail is still a good idea." },
+          { text: "Loading dock: the new 3-step wood stair (24-inch rise), no rail", bucket: "use", fb: "Fewer than 4 risers and under 30 inches, so rails aren't required. A rail is still a good idea." },
           { text: "Level 3 landing: open side, no guardrail", bucket: "fix", fb: "Open landing edges need a guardrail system. 1926.1052(c)(12)." },
           { text: "Stair 2: handrail 27 inches above the nosing line", bucket: "fix", fb: "Too low. Handrails are 30 to 37 inches. 1926.1052(c)(6)." },
           { text: "Level 2 door opens onto the top step, no platform", bucket: "fix", fb: "A door opening onto a stair needs a platform at least 20 inches wide with the door open. 1926.1052(a)(4)." }
