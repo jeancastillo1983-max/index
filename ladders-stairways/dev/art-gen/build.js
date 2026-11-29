@@ -95,7 +95,7 @@ function ladderSetup() {
   const L1 = [FX + pl[0] * o, FLOOR + pl[1] * o], L2 = [EX + pl[0] * o, DECK + pl[1] * o];
   s += tick(FX, FLOOR, L1[0], L1[1]) + tick(EX, DECK, L2[0], L2[1]) + dim(L1[0], L1[1], L2[0], L2[1]);
   // dimension: 3 ft extension above the landing (right of the rails)
-  const o2 = 30, E1 = [EX + pl[0] * o2, DECK + pl[1] * o2], E2 = [TOP[0] + pl[0] * o2, TOP[1] + pl[1] * o2];
+  const o2 = -36, E1 = [EX + pl[0] * o2, DECK + pl[1] * o2], E2 = [TOP[0] + pl[0] * o2, TOP[1] + pl[1] * o2];
   s += dim(E1[0], E1[1], E2[0], E2[1]);
   // slots (fixed % positions) with leaders to their features
   const P = (x, y) => [x / 100 * W, y / 100 * H];
