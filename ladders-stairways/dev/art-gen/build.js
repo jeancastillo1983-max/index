@@ -149,10 +149,10 @@ function stairRails() {
   s += dim(1150, LAND - 3, 1150, GT + 8);
   // rise bracket: 4 risers (and 30 in) from the floor
   const rx = X0 - 70; s += tick(rx - 20, FLOOR, X0, FLOOR) + tick(rx - 20, FLOOR - 4 * RIS, X0 + TRD * 3, FLOOR - 4 * RIS) + dim(rx, FLOOR - 3, rx, FLOOR - 4 * RIS + 3);
-  for (let k = 1; k <= 4; k++) s += `<circle cx="${X0 + TRD * (k - 1) - 10}" cy="${FLOOR - RIS * k + RIS / 2}" r="12" fill="#FFFFFF" stroke="${BLUE}" stroke-width="2"/>` + label(X0 + TRD * (k - 1) - 10, FLOOR - RIS * k + RIS / 2 + 6, k, 18, BLUE);
+  for (let k = 1; k <= 4; k++) s += `<circle cx="${X0 + TRD * (k - 1) + 22}" cy="${FLOOR - RIS * k + RIS / 2 + 4}" r="12" fill="#FFFFFF" stroke="${BLUE}" stroke-width="2"/>` + label(X0 + TRD * (k - 1) + 22, FLOOR - RIS * k + RIS / 2 + 10, k, 18, BLUE);
   // slots
   const P = (x, y) => [x / 100 * W, y / 100 * H];
-  s += slot(...P(30, 50), xb, (ny(xb) + hy(xb)) / 2 - 40) ;
+  s += slot(...P(30, 50), 410, hy(410));
   s += slot(...P(55, 32), 700, sy(700));
   s += slot(...P(55, 50), 700, my(700));
   s += slot(...P(86, 18), 1100, GT);
@@ -187,11 +187,17 @@ function riversideInterior() {
     if (pan) for (let k = 0; k < n; k++) t += `<rect x="${r(x0 + dx * k + 3)}" y="${r(yb - dy * (k + 1) + 2)}" width="${r(dx - 6)}" height="5" fill="#3B4652"/>`;
     return t;
   };
+  const flightL = (x0, x1, yb, yt) => { // rises to the left (mirror of flight)
+    const n = 8, dx = (x1 - x0) / n, dy = (yb - yt) / n; let d = `M${x1} ${yb}`;
+    for (let k = 0; k < n; k++) d += ` l0 ${-dy} l${-dx} 0`;
+    d += ` L${x0} ${yt + 14} L${x1 - 14} ${yb} Z`;
+    return `<path d="${d}" fill="${C.concM}" stroke="${INK}" stroke-width="2"/>`;
+  };
   for (let i = 0; i < 3; i++) {
     const yb = FL[i] - 8, yt = FL[i + 1] - 8, ym = (yb + yt) / 2;
-    s += flight(175, 300, yb, ym, false) + flight(175, 300, ym, yt, false);
-    s += `<line x1="175" y1="${ym - 2}" x2="300" y2="${ym - 2}" stroke="${INK}" stroke-width="4"/>`;
-    s += line(170, yb - 40, 305, ym - 40, C.steelL, 5) + line(170, ym - 40, 305, yt - 40, C.steelL, 5);
+    s += flight(175, 300, yb, ym, false) + flightL(175, 300, ym, yt);
+    s += `<rect x="290" y="${ym - 2}" width="22" height="8" fill="${C.concM}" stroke="${INK}" stroke-width="2"/>`;
+    s += line(175, yb - 36, 300, ym - 36, C.steelL, 4) + line(300, ym - 36, 175, yt - 36, C.steelL, 4);
   }
   // Stair 2 (pan stairs, x 390–530) — L1→L3, pans unfilled
   for (let i = 0; i < 2; i++) { const yb = FL[i] - 8, yt = FL[i + 1] - 8; s += flight(390, 530, yb, yt, true); }
@@ -222,22 +228,24 @@ function riversideInterior() {
 function ladderTypes() {
   const W = 1200, H = 700, F = 600;
   let s = `<rect width="${W}" height="${H}" fill="#EEF2F5"/>` + rect(0, F, W, 100, C.concL) + `<rect y="${F}" width="${W}" height="8" fill="${C.concD}"/>`;
-  // A: stepladder (side A-frame)
+  // A: stepladder (side A-frame): front rail with steps, rear rail, spreader
   {
-    const cx = 160, top = 300;
-    s += ladder(cx - 70, F, cx - 6, top, { w: 0, side: false, sp: 50, rw: 10, rail: FG }).svg.replace(/^/, '');
-    s += `<line x1="${cx + 70}" y1="${F}" x2="${cx + 6}" y2="${top}" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><line x1="${cx + 70}" y1="${F}" x2="${cx + 6}" y2="${top}" stroke="${FG}" stroke-width="10" stroke-linecap="round"/>`;
-    for (let k = 1; k <= 5; k++) { const t = k / 6, x = cx - 70 + 64 * t, y = F - (F - top) * t; s += `<rect x="${r(x - 22)}" y="${r(y - 5)}" width="30" height="10" rx="2" fill="${ALD}" stroke="${INK}" stroke-width="2"/>`; }
-    s += `<rect x="${cx - 26}" y="${top - 16}" width="52" height="18" rx="3" fill="${C.orange}" stroke="${INK}" stroke-width="2.5"/>`;
-    s += `<path d="M${cx - 44} ${F - 150} L${cx + 46} ${F - 150}" stroke="${INK}" stroke-width="7"/><path d="M${cx - 44} ${F - 150} L${cx} ${F - 160} L${cx + 46} ${F - 150}" fill="none" stroke="${AL}" stroke-width="3"/>`;
-    s += `<rect x="${cx - 78}" y="${F - 6}" width="20" height="12" rx="3" fill="${C.dark}"/><rect x="${cx + 60}" y="${F - 6}" width="20" height="12" rx="3" fill="${C.dark}"/>`;
+    const top = [160, 300], fA = [95, F], rA = [235, F];
+    s += `<line x1="${rA[0]}" y1="${F}" x2="${top[0] + 8}" y2="${top[1]}" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><line x1="${rA[0]}" y1="${F}" x2="${top[0] + 8}" y2="${top[1]}" stroke="${FGD}" stroke-width="10" stroke-linecap="round"/>`;
+    s += `<line x1="${fA[0]}" y1="${F}" x2="${top[0] - 8}" y2="${top[1]}" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><line x1="${fA[0]}" y1="${F}" x2="${top[0] - 8}" y2="${top[1]}" stroke="${FG}" stroke-width="12" stroke-linecap="round"/>`;
+    for (let k = 1; k <= 4; k++) { const t = k / 5, x = fA[0] + (top[0] - 8 - fA[0]) * t, y = F - (F - top[1]) * t; s += `<rect x="${r(x - 4)}" y="${r(y - 5)}" width="34" height="10" rx="2" fill="${ALD}" stroke="${INK}" stroke-width="2"/>`; }
+    s += `<rect x="${top[0] - 34}" y="${top[1] - 16}" width="68" height="18" rx="3" fill="${C.orange}" stroke="${INK}" stroke-width="2.5"/>`;
+    s += line(125, F - 150, 200, F - 150, INK, 8) + line(125, F - 150, 200, F - 150, AL, 4);
+    s += `<rect x="${fA[0] - 14}" y="${F - 7}" width="28" height="12" rx="3" fill="${C.dark}"/><rect x="${rA[0] - 14}" y="${F - 7}" width="28" height="12" rx="3" fill="${C.dark}"/>`;
   }
-  // B: extension ladder against a wall at 1:4 (two sections)
+  // B: extension ladder against a wall at 1:4 (base + fly section on the same line)
   {
     const wallX = 520; s += rect(wallX, 90, 40, F - 90, C.cmu);
-    const rise = 470, run = rise / Math.sqrt(15), fx = wallX - run;
-    s += ladder(fx, F, wallX - 4, F - rise, { w: 40, sp: 32, rail: FG }).svg;
-    s += ladder(fx + 14, F - 60, wallX - 2 + 6, F - rise - 60, { w: 28, sp: 32, rail: '#F0B21A', feet: false }).svg;
+    const rise = 480, run = rise / Math.sqrt(15), fx = wallX - run - 8, len = Math.hypot(rise, run), ux = run / len, uy = -rise / len;
+    const P = t => [fx + ux * t, F + uy * t];
+    const bT = P(len * 0.72), fB = P(len * 0.3), fT = P(len);
+    s += ladder(fx, F, bT[0], bT[1], { w: 44, sp: 32, rail: FG }).svg;
+    s += ladder(fB[0] - 10, fB[1], fT[0] - 10, fT[1], { w: 32, sp: 32, rail: '#F0B21A', feet: false }).svg;
   }
   // C: fixed ladder on a wall up to a platform (short climb, no cage)
   {
@@ -249,6 +257,7 @@ function ladderTypes() {
   // D: job-made double-cleat ladder (wood, three rails, cleats)
   {
     const x0 = 960, x1 = 1140, top = 190;
+    s += rect(900, 180, 300, 22, C.concL);
     for (const x of [x0, (x0 + x1) / 2, x1]) s += `<rect x="${x - 9}" y="${top}" width="18" height="${F - top}" fill="${C.wood}" stroke="${INK}" stroke-width="2.5"/>`;
     for (let y = F - 36; y > top + 10; y -= 34) s += `<rect x="${x0 - 12}" y="${y}" width="${x1 - x0 + 24}" height="12" fill="#D9B07A" stroke="${INK}" stroke-width="2"/>`;
   }
@@ -267,10 +276,10 @@ function dutyLabel() {
   s += `<rect x="110" y="60" width="580" height="96" rx="16" fill="${C.orange}" stroke="${INK}" stroke-width="4"/><rect x="112" y="130" width="576" height="26" fill="${C.orange}"/>`;
   s += label(400, 126, 'TYPE IA', 64, '#FFFFFF');
   s += label(400, 210, 'EXTRA HEAVY DUTY', 44, INK);
-  s += label(400, 300, '300 LB', 96, INK);
-  s += `<line x1="160" y1="330" x2="640" y2="330" stroke="${INK}" stroke-width="2"/>`;
-  s += label(400, 372, 'DUTY RATING: PERSON + PPE + TOOLS + MATERIAL', 26, INK);
-  s += label(400, 412, 'ANSI A14.5', 26, '#59606A');
+  s += label(400, 292, '300 LB', 84, INK);
+  s += `<line x1="160" y1="316" x2="640" y2="316" stroke="${INK}" stroke-width="2"/>`;
+  s += label(400, 350, 'MAX LOAD: YOU + PPE + TOOLS', 26, INK) + label(400, 382, '+ MATERIAL YOU CARRY', 26, INK);
+  s += label(400, 420, 'ANSI A14.5', 24, '#59606A');
   return doc(W, H, 'Ladder duty-rating label on a fiberglass rail: Type IA, extra heavy duty, 300 lb', s);
 }
 
@@ -280,13 +289,13 @@ function stepladder() {
   const W = 800, H = 700, F = 650;
   let s = `<rect width="${W}" height="${H}" fill="#EEF2F5"/>` + rect(0, F, W, 50, C.concL);
   const T = 90;
-  const at = (P, Q, y) => P[0] + (Q[0] - P[0]) * (y - P[1]) / (Q[1] - P[1]);
+  const at = (A, y) => A[0][0] + (A[1][0] - A[0][0]) * (y - A[0][1]) / (A[1][1] - A[0][1]);
   const fl = [[240, F], [345, T]], fr = [[450, F], [440, T]], r1 = [[475, T], [640, F]], r2 = [[505, T], [760, F]];
   const railLn = (A, color, w = 14) => `<line x1="${A[0][0]}" y1="${A[0][1]}" x2="${A[1][0]}" y2="${A[1][1]}" stroke="${INK}" stroke-width="${w + 6}" stroke-linecap="round"/><line x1="${A[0][0]}" y1="${A[0][1]}" x2="${A[1][0]}" y2="${A[1][1]}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
   // rear section + cross-bracing (behind)
   s += railLn(r2, FGD, 11) + railLn(r1, FGD, 11);
   const y1 = 290, y2 = 410;
-  s += line(at(r1[0] ? r1 : r1, y1), y1, at(r2, y2), y2, '#7D868F', 6) + line(at(r2, y1), y1, at(r1, y2), y2, '#7D868F', 6);
+  s += line(at(r1, y1), y1, at(r2, y2), y2, '#7D868F', 6) + line(at(r2, y1), y1, at(r1, y2), y2, '#7D868F', 6);
   s += line(at(r1, y1), y1, at(r2, y1), y1, '#7D868F', 5) + line(at(r1, y2), y2, at(r2, y2), y2, '#7D868F', 5);
   // front section
   s += railLn(fr, FG) + railLn(fl, FG);
@@ -319,7 +328,7 @@ function roofHatch() {
   // L4 floor (clear zone at the ladder foot)
   s += rect(0, L4, W, 80, C.concL) + `<rect x="230" y="${L4 - 6}" width="360" height="20" fill="${C.yellow}" fill-opacity=".3" stroke="${C.orange}" stroke-width="3" stroke-dasharray="12 8"/>`;
   // wall the ladder is fixed to
-  s += rect(HX0 - 30, ROOF + 30, 26, L4 - ROOF - 30, C.cmu);
+  s += rect(LX - 50, ROOF + 30, 26, L4 - ROOF - 30, C.cmu);
   // hatch lid open, hinged on the right curb, with stay arm
   s += poly([[HX1 + 24, ROOF - 30], [HX1 + 36, ROOF - 34], [HX1 + 160, ROOF - 150], [HX1 + 148, ROOF - 156]], '#8C959D');
   s += line(HX1 + 20, ROOF - 30, HX1 + 80, ROOF - 92, INK, 4);
@@ -330,13 +339,15 @@ function roofHatch() {
   // self-closing gate between g0 and the ladder
   s += `<rect x="${g0}" y="${r(GT - 5)}" width="${HX0 - g0 - 4}" height="12" fill="${C.orange}" stroke="${INK}" stroke-width="2.5"/><rect x="${g0}" y="${r(GM - 5)}" width="${HX0 - g0 - 4}" height="10" fill="${C.orange}" stroke="${INK}" stroke-width="2.5"/>`;
   // fixed ladder: L4 floor up through the hatch, rails 42 in above the roof
-  s += ladder(LX, L4, LX, ROOF - 3.5 * FT, { w: 60, sp: FT, rail: ALD, rung: '#7D868F', feet: false }).svg;
-  for (let y = ROOF + 90; y < L4; y += 170) s += rect(HX0 - 4, y - 6, LX - 30 - HX0 + 4, 12, '#59606A');
-  // worker climbing, facing the ladder (back to viewer side profile), full PPE
-  s += worker(LX + 52, 470, 0.95, { dir: -1, arms: 'reachup', hat: C.white, sticker: true, skin: C.skinB, shirt: '#2B3A4A' }).svg;
+  // side elevation: one visible rail, rungs end-on; 7 in clear behind the rungs to the wall
+  for (let y = ROOF + 90; y < L4; y += 170) s += rect(LX - 24, y - 6, 24, 12, '#59606A');
+  s += ladder(LX, L4, LX, ROOF - 3.5 * FT, { w: 30, sp: FT, rail: ALD, rung: '#7D868F', rw: 10, feet: false }).svg;
+  // worker climbing, facing the ladder, both hands on the rail, feet on a rung — full PPE
+  const fy = L4 - 7 * FT;
+  s += worker(LX + 14, fy, 0.95, { dir: -1, arms: 'reachup', hat: C.white, sticker: true, skin: C.skinB, shirt: '#2B3A4A' }).svg;
   // dims: 12 ft climb, 42 in extension
-  s += tick(LX - 200, L4, LX - 120, L4) + tick(LX - 200, ROOF, LX - 120, ROOF) + dim(LX - 180, L4 - 3, LX - 180, ROOF + 3);
-  s += dim(LX + 70, ROOF - 3, LX + 70, ROOF - 3.5 * FT + 3);
+  s += tick(LX - 300, L4, LX - 230, L4) + tick(LX - 300, ROOF + 30, LX - 60, ROOF + 30) + dim(LX - 280, L4 - 3, LX - 280, ROOF + 33);
+  s += dim(LX + 50, ROOF - 3, LX + 50, ROOF - 3.5 * FT + 3);
   return doc(W, H, 'Fixed ladder from Level 4 up through an open roof hatch: rails extend 42 in above the roof, hatch guarded by a rail with a gate, worker climbing facing the ladder', s,
     '<!-- markers: fixed ladder mid-climb 50,70; rails above roof 50,18; open hatch with guardrail 75,22; clear floor at bottom 30,88 -->\n');
 }
@@ -354,8 +365,8 @@ function equipCard(kind) {
     s += `<rect x="150" y="28" width="70" height="20" rx="4" fill="${C.orange}" stroke="${INK}" stroke-width="2.5"/>`;
     for (let k = 1; k <= 4; k++) { const y = 270 - k * 48, x = 110 + (60 * k * 48 / 230); s += `<rect x="${r(x - 24)}" y="${y - 6}" width="44" height="12" rx="2" fill="${ALD}" stroke="${INK}" stroke-width="2"/>`; }
     // spreader: one arm hinged at rear rail, hanging down, broken rivet at front
-    s += `<line x1="262" y1="150" x2="250" y2="214" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><line x1="262" y1="150" x2="250" y2="214" stroke="${AL}" stroke-width="5" stroke-linecap="round"/>`;
-    s += `<circle cx="146" cy="150" r="7" fill="none" stroke="${RED}" stroke-width="3"/><path d="M140 144 l12 12 M152 144 l-12 12" stroke="${RED}" stroke-width="3"/>`;
+    s += `<line x1="243" y1="150" x2="232" y2="216" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><line x1="243" y1="150" x2="232" y2="216" stroke="${AL}" stroke-width="5" stroke-linecap="round"/>`;
+    s += `<circle cx="141" cy="150" r="7" fill="none" stroke="${RED}" stroke-width="3"/><path d="M135 144 l12 12 M147 144 l-12 12" stroke="${RED}" stroke-width="3"/>`;
     return s;
   }
   // straight ladder section, front view
@@ -380,9 +391,10 @@ function equipCard(kind) {
   }
   if (kind === 'split-rail') s += `<path d="M${xR - 2} 70 L${xR + 4} 100 L${xR - 3} 130 L${xR + 5} 165 L${xR} 200" fill="none" stroke="${INK}" stroke-width="3.5"/><path d="M${xR + 4} 100 l9 -4 M${xR - 3} 130 l-9 3 M${xR + 5} 165 l8 2" stroke="${C.white}" stroke-width="2"/>`;
   if (kind === 'missing-foot') { s += `<rect x="${xL - 18}" y="${y1 - 12}" width="36" height="16" rx="4" fill="${C.dark}" stroke="${INK}" stroke-width="2"/><rect x="${xR - 13}" y="${y1 - 8}" width="26" height="8" fill="#8C959D" stroke="${INK}" stroke-width="2"/><circle cx="${xR}" cy="${y1 - 30}" r="5" fill="#3B4652"/>`; }
-  else if (kind !== 'bent-rail') s += `<rect x="${xL - 18}" y="${y1 - 12}" width="36" height="16" rx="4" fill="${C.dark}" stroke="${INK}" stroke-width="2"/><rect x="${xR - 18}" y="${y1 - 12}" width="36" height="16" rx="4" fill="${C.dark}" stroke="${INK}" stroke-width="2"/>`;
+  else s += `<rect x="${xL - 18}" y="${y1 - 12}" width="36" height="16" rx="4" fill="${C.dark}" stroke="${INK}" stroke-width="2"/><rect x="${xR - 18}" y="${y1 - 12}" width="36" height="16" rx="4" fill="${C.dark}" stroke="${INK}" stroke-width="2"/>`;
   // duty label on the left rail (or its torn remains)
   if (kind === 'no-label') s += `<path d="M${xL - 9} 150 l18 0 l-3 10 l4 8 l-6 12 l5 10 l-18 0 z" fill="#F3EFE2" stroke="#9AA3AB" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+  else if (kind === 'bent-rail') s += `<rect x="${xR - 10}" y="150" width="20" height="44" rx="2" fill="#FFFFFF" stroke="${INK}" stroke-width="1.5"/><rect x="${xR - 10}" y="150" width="20" height="12" fill="${C.orange}" stroke="${INK}" stroke-width="1.5"/>`;
   else if (kind !== 'paint') s += `<rect x="${xL - 10}" y="150" width="20" height="44" rx="2" fill="#FFFFFF" stroke="${INK}" stroke-width="1.5"/><rect x="${xL - 10}" y="150" width="20" height="12" fill="${C.orange}" stroke="${INK}" stroke-width="1.5"/>`;
   if (kind === 'mud') [[175, 100, 14], [215, 106, 10], [190, 152, 16], [240, 160, 9], [160, 205, 12], [255, 250, 13], [xL, 120, 9], [xR, 200, 11]]
     .forEach(([x, y, rr]) => { s += `<path d="M${x - rr} ${y} q${rr * 0.3} ${-rr} ${rr} ${-rr * 0.8} q${rr * 0.9} ${rr * 0.1} ${rr * 0.9} ${rr * 0.9} q-${rr * 0.2} ${rr} -${rr} ${rr * 0.7} q-${rr} 0 -${rr * 0.9} -${rr * 0.8} z" fill="#F1F0EA" stroke="#9AA3AB" stroke-width="1.5"/>`; });
@@ -415,13 +427,13 @@ function talk() {
   s += `<line x1="1040" y1="${F}" x2="1080" y2="400" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><line x1="1040" y1="${F}" x2="1080" y2="400" stroke="${FG}" stroke-width="10" stroke-linecap="round"/>`;
   s += `<line x1="1120" y1="${F}" x2="1100" y2="400" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><line x1="1120" y1="${F}" x2="1100" y2="400" stroke="${FGD}" stroke-width="10" stroke-linecap="round"/>`;
   s += `<rect x="1068" y="392" width="46" height="14" rx="3" fill="${C.orange}" stroke="${INK}" stroke-width="2"/>`;
-  s += `<line x1="1060" y1="470" x2="1028" y2="500" stroke="${INK}" stroke-width="2"/><rect x="980" y="496" width="62" height="84" rx="5" fill="${RED}" stroke="${INK}" stroke-width="2.5"/>` + label(1011, 528, 'DO NOT', 17, '#FFFFFF') + label(1011, 550, 'USE', 20, '#FFFFFF') + `<circle cx="1011" cy="505" r="4" fill="#EEF1F3" stroke="${INK}" stroke-width="1.5"/>`;
+  s += `<line x1="1060" y1="470" x2="1008" y2="501" stroke="${INK}" stroke-width="2"/><rect x="966" y="496" width="84" height="88" rx="5" fill="${RED}" stroke="${INK}" stroke-width="2.5"/>` + label(1008, 532, 'DO NOT', 19, '#FFFFFF') + label(1008, 558, 'USE', 22, '#FFFFFF') + `<circle cx="1008" cy="505" r="4" fill="#EEF1F3" stroke="${INK}" stroke-width="1.5"/>`;
   // crew (all full PPE via worker(): hard hat, vest, glasses, gloves, boots)
-  s += worker(300, F, 1.25, { hat: C.white, beard: true, skin: C.skinC, shirt: '#5C6E80', arms: 'stand' }).svg;                        // Ray
-  s += worker(470, F, 1.2, { hat: '#3DAA4F', skin: '#C98E62', shirt: C.orange, arms: 'stand' }).svg;                                   // Dee
-  s += worker(630, F, 1.25, { hat: C.yellow, skin: C.skinB, shirt: '#4A5B6C', arms: 'stand', dir: 1 }).svg;                            // Nate
-  s += worker(780, F, 1.2, { hat: C.orange, skin: C.skinA, shirt: '#2E4A73', arms: 'stand', dir: -1 }).svg;                              // Rosa
-  s += worker(940, F, 1.3, { hat: C.white, sticker: true, skin: C.skinB, shirt: '#2B3A4A', arms: 'point', dir: -1, tool: undefined }).svg; // Tasha
+  s += worker(250, F, 1.25, { hat: C.white, beard: true, skin: C.skinC, shirt: '#5C6E80', arms: 'stand' }).svg;                        // Ray
+  s += worker(410, F, 1.2, { hat: '#3DAA4F', skin: '#C98E62', shirt: C.orange, arms: 'stand' }).svg;                                   // Dee
+  s += worker(570, F, 1.25, { hat: C.yellow, skin: C.skinB, shirt: '#4A5B6C', arms: 'stand', dir: 1 }).svg;                            // Nate
+  s += worker(720, F, 1.2, { hat: C.orange, skin: C.skinA, shirt: '#2E4A73', arms: 'stand' }).svg;                              // Rosa
+  s += worker(870, F, 1.3, { hat: C.white, sticker: true, skin: C.skinB, shirt: '#2B3A4A', arms: 'hold', tool: 'clipboard', dir: -1 }).svg; // Tasha
   return doc(W, H, 'Toolbox talk at the ladder rack: Tasha points to a ladder tagged Do Not Use while Ray, Dee, Nate and Rosa listen, all in full PPE', s);
 }
 
