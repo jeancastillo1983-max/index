@@ -22,13 +22,13 @@ CANDIDATES = {
     'wes':   ['am_onyx', 'am_adam', 'am_fenrir', 'em_santa'],
     'nina':  ['af_kore', 'af_sarah', 'af_aoede', 'af_river'],
 }
-LINES = {   # Spanish lines in the course's voice (content still being translated)
-    'tasha': "Soy Tasha, líder de cuadrilla y ahora la persona competente en esta excavación. Antes de que alguien baje a la zanja, yo reviso el suelo, la caja y la escalera. Si algo cambia, sacamos a la gente primero.",
-    'ray':   "Veintiocho años, Tasha, y nunca hemos tenido un derrumbe. Esta arcilla aguanta todo el día. Podrías colgar un cuadro en esa pared. No me vengas con que ahora necesitamos la caja.",
-    'marco': "Si te designo, ¿puedes parar la conexión? La ciudad nos da este carril un solo fin de semana. Necesito saber hoy qué te hace falta para terminar a tiempo y sin que nadie salga lastimado.",
-    'dee':   "Ray, ¿quieres que baje a revisar la pendiente del primer tubo? Es rápido, nada más un minuto. ¿Dónde quedó la escalera? Juraría que la vi junto a la caja hace un rato.",
-    'wes':   "Yo mismo la cavé y no se cayó ni una migaja. La tierra que saco la dejo a dos pies del borde, como debe ser. Voy despacio con el cucharón; sé exactamente dónde está el gas.",
-    'nina':  "La escalera está al otro extremo de la caja. Cuando muevan la caja, la escalera se mueve con ella. Nadie trepa por los separadores, y nadie trabaja fuera de la caja, ni siquiera un minuto.",
+LINES = {   # real lines from the Spanish course (m3, m4, m2, m1+m8, m1 story, m3)
+    'tasha': 'Mi primera semana como persona competente, llegué a una zanja donde las marcas amarillas se acababan en la banqueta. La compañía de gas había marcado su acometida. ¿La tubería principal en la calle? Nadie había revisado el ticket.',
+    'ray': 'Son seis pies y medio de arcilla buena y van a estar ahí veinte minutos. La caja está del otro lado de la obra. Nunca hemos tenido un derrumbe.',
+    'marco': 'Tasha, la caja está puesta y las paredes se veían muy bien ayer. Sáltate la revisión esta mañana. Mete a la cuadrilla de Nina para que estemos tendiendo tubo cuando llegue el camión.',
+    'dee': 'Ray, ¿quieres que baje a revisar el nivel de ese primer tubo? Entonces, ¿necesitamos la caja o no?',
+    'wes': 'Hace quince años. Línea de agua en un fraccionamiento. Siete pies, la mejor arcilla que he excavado. Paredes como cortadas con cuchillo. Teníamos una caja en la obra. Nadie quiso esperarla.',
+    'nina': 'El corte con sierra es de 12 pies de ancho. Vamos a bajar 11. El asfalto va a quedar colgando sobre el borde cuando estemos abajo.',
 }
 
 def main():
