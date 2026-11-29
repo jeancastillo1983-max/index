@@ -62,10 +62,11 @@ function street() {
   // ---- near section: asphalt over base over old fill; left end undermined ----
   s += X.section(G, T0, T1, F, { top: S.base, body: S.fill, deep: S.fillD });
   // undermine the pavement at the left end: cavity under the asphalt slab
-  s += path(`M${T0 + 2} ${G + 16} L${T0 - 70} ${G + 18} C ${T0 - 90} ${G + 40} ${T0 - 60} ${G + 80} ${T0 + 2} ${G + 96} Z`, '#1F1913');
-  s += polyNS([[0, G], [T0 + 2, G], [T0 + 2, G + 16], [0, G + 16]], S.asphalt);
-  s += rect(T0 - 160, G, 160 + 8, 16, S.asphalt);
-  s += X.crack(T0 - 120, G + 6, 60, '#15100C', 3);
+  s += path(`M${T0 + 2} ${G + 16} L${T0 - 90} ${G + 16} C ${T0 - 110} ${G + 60} ${T0 - 70} ${G + 110} ${T0 + 2} ${G + 130} Z`, '#1F1913');
+  s += polyNS([[0, G], [T0 - 100, G], [T0 - 100, G + 16], [0, G + 16]], S.asphalt);
+  s += rect(T0 - 104, G - 1, 104 + 58, 18, S.asphalt);                 // slab cantilevered over the cut
+  s += rect(T0 - 104, G + 17, 104 + 30, 10, S.base);
+  s += X.crack(T0 - 140, G + 6, 50, '#15100C', 3);
   // a few chunks of base that have dropped into the trench
   s += `<ellipse cx="${T0 + 40}" cy="${F - 14}" rx="18" ry="10" fill="${S.base}" stroke="${C.ink}" stroke-width="2"/><ellipse cx="${T0 + 70}" cy="${F - 10}" rx="12" ry="8" fill="${S.base}" stroke="${C.ink}" stroke-width="2"/>`;
   return s;
