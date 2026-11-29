@@ -11,7 +11,7 @@ function add(segs, ref) {
   segs.forEach(s => {
     if (!s.text) return;
     const key = FP.clipKey(s.who, s.text);
-    if (!clips.has(key)) clips.set(key, { key, who: s.who, text: s.text, refs: [] });
+    if (!clips.has(key)) clips.set(key, { key, who: s.who, text: s.text, sentences: FP.sentences(s.text), refs: [] });
     const c = clips.get(key); if (!c.refs.includes(ref)) c.refs.push(ref);
   });
 }
