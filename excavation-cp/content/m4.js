@@ -4,6 +4,7 @@
    Facts: docs/excavation-cp/BUILD-SPEC.md §7 (1926.651(c)–(h), (j), (l); 1926.652(f)).
    ========================================================================== */
 COURSE.addModule({
+  hero: 'img_m4_hero',
   id: 'm4', num: 4, title: 'Reading the open trench', minutes: 40,
   build: 'Storyline',
   tagline: 'The wall is only one of the ways a trench hurts people.',
@@ -19,7 +20,7 @@ COURSE.addModule({
   lessons: [
     /* ------------------------------------------------------------------ */
     { id: 'm4-l1', title: 'Spot the hazards: storm lateral', minutes: 12, blocks: [
-      { type: 'hero', kicker: 'Module 4 · Reading the open trench', title: 'What you see from the edge',
+      { type: 'hero', media: 'img_m4_hero', kicker: 'Module 4 · Reading the open trench', title: 'What you see from the edge',
         text: `Before I explain anything, look at the storm lateral with me. Same 90 seconds I get at 7:10 before the crew goes in.`,
         narration: `Module four. Before I explain anything, look at the storm lateral with me. You get the same ninety seconds I get at ten past seven, before the crew climbs in.`,
         sb: { visual: 'Photo of an open utility trench with an excavator, crew in full PPE.', search: 'utility trench excavator pipe crew', build: 'Rise banner block.' } },
@@ -66,6 +67,7 @@ COURSE.addModule({
         narration: `Decide first. The storm lateral will be a hundred feet long and six and a half feet deep. What's the fewest ladders that meets the rule, and where do they go?`,
         sb: { build: 'Storyline multiple choice, 1 attempt, feedback layer per option.' } },
 
+      { type: 'image', media: 'img_trench_ladder', size: 'inline', caption: 'A ladder inside the box, tied off and long enough to clear the top. Out the way you came in: inside the protection.', narration: 'Ladder inside the box, reaching well past the top. That is your way out, and it stays inside the protection.' },
       { type: 'art', src: 'assets/art/m4-egress.svg',
         alt: 'Plan view of a 100-foot trench with two ladders, each covering 25 feet of travel in both directions, and a section showing a ladder inside a trench box extending 3 feet above the top of the trench.',
         caption: 'Two ladders, placed right, cover 100 ft. Rails extend 3 ft above the top so people can step off safely.',

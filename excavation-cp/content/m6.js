@@ -5,6 +5,7 @@
    Slope math: setback per side = depth × ratio (H:V); top width = bottom + 2 × setback.
    ========================================================================== */
 COURSE.addModule({
+  hero: "img_m6_hero",
   id: "m6", num: 6, title: "Protective systems: slope, shore or shield", minutes: 50,
   build: "Storyline",
   tagline: "Dirt doesn't negotiate. Pick a system it can't argue with.",
@@ -22,7 +23,7 @@ COURSE.addModule({
   lessons: [
     /* ------------------------------------------------------------------ */
     { id: "m6-l1", title: "When protection is required", minutes: 10, blocks: [
-      { type: "hero", kicker: "Module 6 · Protective systems", title: "Slope it, shore it, or shield it",
+      { type: "hero", media: "img_m6_hero", kicker: "Module 6 · Protective systems", title: "Slope it, shore it, or shield it",
         text: "Every trench at Riverside gets one of three answers. Before I explain anything, make a call.",
         narration: "Module six. Every trench at Riverside gets one of three answers: slope it, shore it, or shield it. Before I explain anything, make a call.",
         sb: { visual: "Photo: trench shield in a sloped utility excavation, crew in full PPE.", search: "trench box excavation utility crew" } },
@@ -306,6 +307,7 @@ COURSE.addModule({
         ],
         narration: "Myth or field truth? Flip each card." },
 
+      { type: "image", media: "img_box_rigged", size: "inline", caption: "Rigged at the lift points and clear of people. Nobody stays in a box while it is set, lifted or moved vertically.", narration: "Rigged right, lifted clear. And nobody is inside a box while it moves." },
       { type: "video", media: "vid_m6_box", caption: "Trench shields: setting, moving and working inside them.",
         watchFor: "Watch where the crew stands while the box is lifted, and how they get in and out.",
         narration: "Watch where the crew stands while the box is lifted, and how they get in and out." },

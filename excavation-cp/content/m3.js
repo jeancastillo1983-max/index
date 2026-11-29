@@ -4,6 +4,7 @@
    Facts: docs/excavation-cp/BUILD-SPEC.md §7 (1926.651(a), (b), (d), (i)).
    ========================================================================== */
 COURSE.addModule({
+  hero: 'img_m3_hero',
   id: 'm3', num: 3, title: 'Before the bucket: utilities, traffic and the street', minutes: 35,
   build: 'Rise + Storyline',
   tagline: 'The marks on the pavement are a guess. Your job is to turn them into a fact.',
@@ -19,7 +20,7 @@ COURSE.addModule({
   lessons: [
     /* ------------------------------------------------------------------ */
     { id: 'm3-l1', title: '811 and the locate ticket', minutes: 12, blocks: [
-      { type: 'hero', kicker: 'Module 3 · Before the bucket', title: 'Utilities, traffic and the street',
+      { type: 'hero', media: 'img_m3_hero', kicker: 'Module 3 · Before the bucket', title: 'Utilities, traffic and the street',
         text: `Saturday is the tie-in under Riverside Avenue. Eleven feet down, a city main, one weekend of lane closure. Everything that goes wrong out there starts before the first bucket.`,
         narration: `Module three. Saturday is the tie-in under Riverside Avenue. Eleven feet down to a city main, and one weekend of lane closure. Almost everything that goes wrong out there starts before the first bucket of dirt comes out.`,
         sb: { visual: 'Street work photo: excavator in a lane closure, cones, crew in hi-vis.', search: 'street excavation lane closure excavator workers hi-vis', build: 'Rise banner block.' } },

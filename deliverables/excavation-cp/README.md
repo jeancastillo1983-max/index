@@ -16,8 +16,7 @@ Version 1.0 (Nov 2026). Six hours, self-paced: ten modules (335 min) plus a 25-m
 1. **Qualified-person review** of the technical content and all 120 exam items (keys and citations are in the storyboard). Flagged:
    Appendix B bench heights (4 ft) and "Type B benching only in cohesive soil" (taken from the Appendix B figures, not re-read at build);
    the 18-in shield rule citation on the street scene; the gas/electric strike response steps on the utility checklist (general practice).
-2. **Photos:** v1.0 ships with illustrations only (licensed-photo sources were unreachable at build). Add public-domain/CC photos to
-   `excavation-cp/content/media.js` (ids in `docs/excavation-cp/BUILD-SPEC.md` §9) and rebuild.
+2. **Photos:** 5 licensed photos (NIOSH public domain, MTA CC BY 2.0) on the M3, M4, M6 heroes and two inline shots; other spots use course illustrations. More photos can be added in `excavation-cp/content/media.js`.
 3. **State law:** 811 wait times and tolerance zones are state-specific; the course says so — add your state's numbers if wanted.
 4. **Videos:** six YouTube videos (U.S. DOL/OSHA, Oregon OSHA, NAHB, NAXSA) verified Nov 29 2026; recheck before each rollout.
 5. **LMS test** end to end (bookmark, exam fail → review flags, pass → `passed`), then the safety manager signs the field verification.
