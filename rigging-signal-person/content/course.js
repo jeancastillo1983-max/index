@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COURSE — Rigging & Signal Person: metadata, characters, story world and registration helpers.
+   COURSE — Rigging Competent Person: metadata, characters, story world and registration helpers.
    Every other content file calls COURSE.addModule / addMedia / addScene / setExam.
    Course-local interaction types (sling calculator, hitch selector, hand signals) live in content/blocks.js.
    ========================================================================== */
@@ -7,41 +7,41 @@
   'use strict';
   var COURSE = {
     meta: {
-      id: 'RSP-2026',
-      title: 'Rigging & Signal Person',
-      subtitle: 'Know the load. Rig it right. One clear voice to the operator. Nobody under it.',
+      id: 'RCP-2026',
+      title: 'Rigging Competent Person',
+      subtitle: 'Rigging, signals and the lift zone: what you inspect, what you allow, and when you stop the pick.',
       org: 'Upchurch',
       version: '1.0 (Nov 2026)',
       minutes: 270,
-      audience: 'Crew members and foremen who rig loads and signal cranes on Upchurch projects',
-      standards: ['29 CFR 1926 Subpart CC (1926.1400–1442): 1926.1401, .1404, .1407–.1411, .1417, .1419–.1422, .1424, .1425, .1428, .1431',
-                  '29 CFR 1926.251 Rigging equipment for material handling', 'ASME B30.9 Slings', 'ASME B30.26 Rigging Hardware',
-                  'ASME B30.10 Hooks', 'Course design: ANSI/ASSP Z490.1'],
+      audience: 'Foremen and lead hands being designated as competent persons for rigging and crane lifts on Upchurch projects',
+      standards: ['29 CFR 1926.32(f) competent person', '29 CFR 1926.251 Rigging equipment for material handling',
+                  '29 CFR 1926 Subpart CC (1926.1400–1442): 1926.1401, .1404, .1407–.1411, .1417–.1422, .1424, .1425, .1428, .1431',
+                  'ASME B30.9 Slings', 'ASME B30.26 Rigging Hardware', 'ASME B30.10 Hooks', 'Course design: ANSI/ASSP Z490.1'],
       passRule: '80% overall, 100% on critical items, 3 attempts',
-      certificate: 'Rigging & Signal Person: Knowledge Component Complete. This certificate confirms completion of online training only. It does not qualify the holder as a signal person or a qualified rigger. A signal person must also pass a practical test and be documented as qualified by a qualified evaluator under 29 CFR 1926.1428, and a qualified rigger must demonstrate the ability to perform the rigging work to the employer (29 CFR 1926.1401). Both are recorded on the field evaluation form.',
+      certificate: 'Rigging Competent Person: Knowledge Component Complete. This certificate confirms completion of online training only. The holder is not designated as a competent person until the employer\'s field verification is signed and the employer grants authority to take prompt corrective measures under 29 CFR 1926.32(f). It does not qualify the holder as a signal person (29 CFR 1926.1428) or as a qualified rigger (29 CFR 1926.1401).',
       disclaimer: 'Riverside Medical Office and every character in this course are fictional composites. No real incident or company is named.',
       filePrefix: 'Rigging-SignalPerson',
       examMinutes: 20,
-      program: 'Crane & rigging program',
-      certPrefix: 'RSP',
-      certStandards: '29 CFR 1926 Subpart CC · 1926.251 · ASME B30.9 / B30.10 / B30.26',
+      program: 'Competent person program',
+      certPrefix: 'RCP',
+      certStandards: '29 CFR 1926.32(f) · 1926.251 · Subpart CC · ASME B30.9 / B30.10 / B30.26',
       examFormats: 'Scenario multiple choice · select all that apply · spot it on a lift scene · a sling-tension number · put the steps in order',
-      passNote: 'Remember: you are not a qualified signal person or qualified rigger until the practical evaluation is done and documented.',
-      fieldTitle: 'Field evaluation (practical)',
-      fieldSub: 'Signal person practical test by a qualified evaluator (1926.1428) and rigger demonstration',
-      fieldHow: 'The exam is the knowledge half. A qualified evaluator watches you signal, and your employer watches you rig, before you are qualified.',
-      fieldLead: 'The online course is the knowledge half. A qualified evaluator watches you give signals on a real lift (the practical test in 29 CFR 1926.1428), and your employer watches you rig real loads, marking each item observed, pass or redo, with the date and a signature. You signal or rig unsupervised only after this is documented, and the signal person documentation must be available at the site.',
+      passNote: 'Remember: you are not designated as the rigging competent person until your safety manager signs the field verification.',
+      fieldTitle: 'Field verification sign-off',
+      fieldSub: 'Completed by your safety manager on a live lift',
+      fieldHow: 'Passing the exam is the knowledge half. Your safety manager signs the field half on a real lift before you are designated.',
+      fieldLead: 'The online course is the knowledge half. Your safety manager watches you do these eight things on real lifts and marks each one observed, pass, or redo, with the date and a signature. You are designated only after this is signed and your employer gives you the authority to take prompt corrective measures (29 CFR 1926.32(f)).',
       fieldHero: 'img_m8_hero',
-      fieldForm: { title: 'Field evaluation form (printable)', desc: 'Signal person practical test and rigger demonstration: each item observed, pass or redo, with evaluator, date and signature.', file: 'jobaids/field-evaluation-form.html', pdf: 'jobaids/pdf/field-evaluation-form.pdf' },
+      fieldForm: { title: 'Field verification sign-off (printable)', desc: 'One page. Eight items observed on live lifts, each marked observed, pass or redo, with date and signature.', file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' },
       fieldVerification: [
-        ['Signal person: gives every standard hand signal used on the job (Appendix A) correctly and clearly, including stop and emergency stop', 'Module 5'],
-        ['Signal person: runs a radio or voice lift with the agreed protocol (function, direction, distance/speed, stop) on a tested, dedicated channel', 'Module 5'],
-        ['Signal person: positions to see the load and be seen by the operator, and stops the lift when the view or communication is lost', 'Modules 5 & 7'],
-        ['Rigger: estimates the weight and center of gravity of a real load and checks it against the lift plan', 'Module 2'],
-        ['Rigger: selects slings, hitch and hardware and works out sling tension at the actual sling angle', 'Modules 2 & 3'],
-        ['Rigger: inspects slings, shackles and hooks before the shift and removes a defective item from service', 'Module 4'],
-        ['Rigger: rigs and tag-lines a load, makes the trial lift, and keeps everyone out of the fall zone', 'Module 6'],
-        ['Leads a pre-lift meeting: swing radius barricades, power-line clearance, signals, and who has the stop', 'Modules 6 & 7']
+        ['Performs the pre-shift rigging inspection (slings, shackles, hooks) and removes and tags out a defective or untagged item', 'Module 4'],
+        ['Verifies the weight and center of gravity of a real load, including the rigging, before it is picked', 'Module 2'],
+        ['Checks the crew\'s rigging plan for two real picks: sling, hitch, hardware and sling tension at the actual angle', 'Modules 2 & 3'],
+        ['Walks the lift zone: swing-radius barricades, power-line distance (20 ft / Table A) and encroachment measures, fall zone and load route', 'Module 6'],
+        ['Confirms the signal person\'s qualification documentation is on site and the signal method is set and tested before the lift', 'Module 5'],
+        ['Runs a pre-lift meeting: weight, rigging, signals, who has the stop, lost-communication rule', 'Module 7'],
+        ['Stops a lift or corrects an unsafe condition and explains why (role-play with the safety manager is acceptable)', 'Modules 1 & 7'],
+        ['Reviews crew records: who is a qualified rigger for which tasks, signal person documentation, training', 'Module 7']
       ]
     },
 
@@ -63,8 +63,8 @@
       ray:   { id: 'ray',   name: 'Ray',   role: 'Foreman, 28 years in',
                carries: 'Has rigged more picks than anyone on site. "Just swing it over them, it\'s up for a second." Comes around.',
                hat: 'white', look: 'gray beard, sunglasses on hat brim' },
-      tasha: { id: 'tasha', name: 'Tasha', role: 'Lead hand, qualified rigger',
-               carries: 'Your stand-in and narrator. Rigs, signals, makes calls, sometimes gets pushback.',
+      tasha: { id: 'tasha', name: 'Tasha', role: 'Lead hand, newly designated rigging competent person',
+               carries: 'Your stand-in and narrator. Inspects, approves, stops picks, sometimes gets it wrong, gets pushback.',
                hat: 'white', look: 'orange sticker on hat, braids' },
       dee:   { id: 'dee',   name: 'Dee',   role: 'Second-year apprentice',
                carries: 'On tag lines and learning to rig. Watches what the crew does, not what the rules say.',
@@ -92,15 +92,15 @@
     /* Module order is fixed; files register into these slots. */
     order: ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'],
     outline: [
-      { id: 'm0', num: 0, title: 'Start here: every pick, every time', minutes: 10, build: 'Rise' },
-      { id: 'm1', num: 1, title: 'Who does what on a pick', minutes: 20, build: 'Rise + Storyline' },
-      { id: 'm2', num: 2, title: 'Know the load: weight, center of gravity, sling angles', minutes: 35, build: 'Storyline' },
-      { id: 'm3', num: 3, title: 'Slings, hitches and hardware', minutes: 30, build: 'Storyline + Rise' },
-      { id: 'm4', num: 4, title: 'Inspect it or tag it out', minutes: 35, build: 'Storyline' },
-      { id: 'm5', num: 5, title: 'Signals: one clear voice to the operator', minutes: 35, build: 'Storyline' },
+      { id: 'm0', num: 0, title: 'Start here: why you, why now', minutes: 10, build: 'Rise' },
+      { id: 'm1', num: 1, title: 'The competent person on a lift: your authority and your duty', minutes: 25, build: 'Rise + Storyline' },
+      { id: 'm2', num: 2, title: 'Check the load: weight, center of gravity, sling angles', minutes: 35, build: 'Storyline' },
+      { id: 'm3', num: 3, title: 'Approve the rigging: slings, hitches and hardware', minutes: 30, build: 'Storyline + Rise' },
+      { id: 'm4', num: 4, title: 'Your daily inspection: in service or tagged out', minutes: 35, build: 'Storyline' },
+      { id: 'm5', num: 5, title: 'Signals and communication on your lift', minutes: 25, build: 'Storyline' },
       { id: 'm6', num: 6, title: 'Control the lift zone', minutes: 35, build: 'Storyline' },
-      { id: 'm7', num: 7, title: 'Plan the lift, run the lift', minutes: 30, build: 'Rise + Storyline' },
-      { id: 'm8', num: 8, title: 'Capstone: lift day at Riverside', minutes: 20, build: 'Storyline' },
+      { id: 'm7', num: 7, title: 'Leading the crew: plans, pressure and stop work', minutes: 35, build: 'Rise + Storyline' },
+      { id: 'm8', num: 8, title: 'Capstone: one lift day as the competent person', minutes: 20, build: 'Storyline' },
       { id: 'exam', num: 'Exam', title: 'Final assessment', minutes: 20, build: 'LMS / Storyline quiz' }
     ],
 

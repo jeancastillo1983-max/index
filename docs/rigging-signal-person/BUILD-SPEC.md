@@ -1,43 +1,56 @@
-# Rigging & Signal Person — Build Spec (course contract)
+# Rigging Competent Person — Build Spec (course contract)
 
 Course folder `rigging-signal-person/` · branch `claude/course-rigging-signal-person` · `meta.filePrefix` `Rigging-SignalPerson`.
 Follows the reference contract in `docs/BUILD-SPEC.md` (§2–§5 block schema, §8 art style, §9 media, §10 design) and
 `docs/NEW-COURSE-PLAYBOOK.md`. Everything below is specific to this course. Run every tool with `COURSE=rigging-signal-person`.
 
 ---------------------------------------------------------------------------------------------------
-## 1. Purpose, audience, time
-- **Audience:** crew members and foremen who rig loads and signal cranes on Upchurch projects.
+## 1. Purpose, audience, time  (REBUILT as a competent-person course, Nov 29 2026 — client direction)
+- **Title:** Rigging Competent Person (folder/prefix unchanged). **Audience:** foremen and lead hands being designated as
+  **competent persons** for rigging and crane lifts on Upchurch projects. Peer voice: Tasha is the newly designated rigging CP.
 - **Total:** 270 min = 250 min of modules + 20 min final exam. Self-paced HTML5 / SCORM 1.2.
-- **This is the knowledge component only.** Qualification also needs: (a) for a **signal person**, a practical test and
-  documentation by a **qualified evaluator** (third party, Option 1, or the employer's own, Option 2) under 29 CFR 1926.1428;
-  (b) for a **qualified rigger**, the employer's determination that the person meets the qualified-person criteria for the
-  rigging being done, shown by demonstrated ability (1926.1401). Both go on `jobaids/field-evaluation-form.html`
-  (meta.fieldVerification, 8 items). Certificate wording: `COURSE.meta.certificate` (verbatim).
+- **Competent person** = 29 CFR 1926.32(f): capable of identifying existing **and predictable** hazards AND authorized to take
+  **prompt corrective measures**. Rigging-specific CP duties in the regs: the **daily before-use inspection of slings and all
+  fastenings and attachments by a competent person designated by the employer**, and immediate removal of damaged or defective
+  slings (1926.251(a)(6)); chain periodic inspection ≥ 12 months with records (1926.251(b)(6)). The CP also runs the lift zone and
+  stops unsafe picks (prompt corrective measures). The CP is NOT automatically a qualified rigger, signal person or operator.
+- **Knowledge component only.** Designation needs the employer's **field verification** (meta.fieldVerification, 8 items,
+  `jobaids/field-verification-signoff.html`, signed by the safety manager) and the employer's grant of authority under 1926.32(f).
+  This course does **not** qualify anyone as a signal person (1926.1428 practical test by a qualified evaluator) or as a qualified
+  rigger. The CP's job regarding signal persons is to **confirm qualification documentation is on site** and the signal plan is set —
+  not to evaluate them. No signal-person practical evaluation form in this course (client decision).
 
 ## 2. Objectives (course level)
-1. Name who does what on a pick (operator, qualified rigger, signal person, lift director, qualified evaluator) and use the stop.
-2. Estimate load weight and center of gravity; calculate sling tension at 60°, 45° and 30° and explain why low angles are dangerous.
-3. Select a sling, hitch and hardware whose rated load for that hitch and angle exceeds the load (choker and basket reductions, D/d).
-4. Inspect slings, shackles and hooks before each shift and remove damaged or untagged gear from service.
-5. Give and read the standard hand signals (Appendix A), run voice/radio signals, and know when a signal person is required.
-6. Control the lift zone: power-line clearance (20 ft up to 350 kV; Table A beyond), swing-radius barricades, fall zone, tag lines.
-7. Plan and run a lift: pre-lift meeting, trial lift, one signal person at a time, stop when communication is lost.
+1. Explain the competent person's authority and duty on a lift (1926.32(f)) and how it differs from operator, qualified rigger,
+   signal person, lift director and qualified evaluator; use the stop.
+2. Verify load weight (incl. rigging) and center of gravity; check sling tension at 60°, 45° and 30°; reject angles below 30°.
+3. Approve or reject a rigging selection: rated load for the hitch and angle, choker/basket reductions, D/d, hardware use.
+4. Perform the daily rigging inspection, remove damaged or untagged gear from service, and keep the records.
+5. Know when a signal person is required, confirm their documentation and the signal plan, recognize the standard signals, and
+   enforce one-voice, stop, and lost-communication rules.
+6. Control the lift zone: power lines (20 ft up to 350 kV; Table A), swing-radius barricades, fall zone and load routes, tag lines.
+7. Lead the crew: pre-lift meetings, crew qualification records, coaching, and stopping work under schedule pressure.
 
-## 3. Modules (250 min) — ids, minutes, key activities
+## 3. Modules (250 min)
 | id | title | min | lessons (min) | must-have activities |
 |---|---|---|---|---|
-| m0 | Start here: every pick, every time | 10 | l1 5, l2 5 | course map, characters (charintro incl. bev, andre, nico), how qualification works (knowledge + practical), poll, gut check |
-| m1 | Who does what on a pick | 20 | l1 7, l2 7, l3 6 | decide-first opener; roles sort (operator / qualified rigger / signal person / lift director / qualified evaluator / competent person); Bev's authority to stop (quote, dialogue); myth/field-truth cards; KC 3–5 |
-| m2 | Know the load: weight, center of gravity, sling angles | 35 | l1 10, l2 10, l3 15 | decide-first ("which sling sees more tension"); weight estimating table + numeric practice; CG labeled diagram + sequence; **`slingcalc`** sling-angle/tension calculator with live diagram (60/45/30 → 1.155/1.414/2.0); test-out; monday: sling angle card; KC |
-| m3 | Slings, hitches and hardware | 30 | l1 10, l2 10, l3 10 | tabs: wire rope / chain / synthetic; **`hitchselect`** hitch-and-capacity selector (vertical, choker, basket, bridle; D/d); hardware: shackle orientation, eyebolts (shoulder, in-plane), swivel hoist rings; match-to-diagram; KC |
-| m4 | Inspect it or tag it out | 35 | l1 10, l2 15, l3 10 | decide-first; illustrated **inspection sort** (in service / remove — slings, shackles, hooks; eq-*.svg art); checkreview (inspection log errors); process (frequent vs periodic); monday: rigging inspection checklist; KC |
-| m5 | Signals: one clear voice to the operator | 35 | l1 10, l2 15, l3 10 | decide-first (when is a signal person required); **`signals`** identify mode + perform mode (illustrated figures for every Appendix A signal); radio/voice protocol (sequence: function, direction, distance/speed, stop); signal mix-up scenario; monday: hand-signal chart; KC |
-| m6 | Control the lift zone | 35 | l1 12, l2 12, l3 11 | power lines (20 ft / Table A, encroachment prevention, dedicated spotter) with table + scenario; swing radius barricades; fall zone & keeping clear of the load; tag lines; **hotspot** `liftzone` (rank); branching "Just swing it over them" (Ray); KC |
-| m7 | Plan the lift, run the lift | 30 | l1 10, l2 10, l3 10 | lift-planning branching scenario (RTU pick, with clock); pre-lift meeting sequence; signal person qualification (Option 1/2, documentation, retraining) + practical evaluation; personnel hoisting awareness (1926.1431) cards; monday: pre-lift checklist + signal person practical evaluation form; KC |
-| m8 | Capstone: lift day at Riverside | 20 | l1 20 | scored capstone scenario (10 decisions, debrief by area), hotspot `roofset`, commitment card; kc: false |
+| m0 | Start here: why you, why now | 10 | l1 5, l2 5 | course map, charintro (incl. bev, andre, nico), why the CP matters on lifts, how designation works (knowledge + field verification + authority), poll, gut check; kc false |
+| m1 | The competent person on a lift: your authority and your duty | 25 | l1 9, l2 8, l3 8 | decide-first; 1926.32(f) existing & predictable + prompt corrective measures; roles sort (CP / operator / qualified rigger / signal person / qualified evaluator / lift director); the operator's authority (1926.1418), anyone's stop (1417(y), 1419(j)); Bev+Tasha stop; Ray "just swing it over them" seed; myth/truth; KC |
+| m2 | Check the load: weight, center of gravity, sling angles | 35 | l1 10, l2 10, l3 15 | as built, reframed: the CP checks the crew's numbers; `slingcalc` ×2; test-out; sling angle card; KC |
+| m3 | Approve the rigging: slings, hitches and hardware | 30 | l1 10, l2 10, l3 10 | as built, reframed: approve/reject the crew's rigging plan; `hitchselect`; hardware; match; KC |
+| m4 | Your daily inspection: in service or tagged out | 35 | l1 10, l2 15, l3 10 | 1926.251(a)(6) designated CP inspection each day before use; illustrated in-service/remove sort; checkreview of a log; tag-out authority & records; chain 12-month periodic; inspection checklist; KC |
+| m5 | Signals and communication on your lift | 25 | l1 10, l2 8, l3 7 | when a signal person is required (1419(a)); check the documentation is on site (1428(a)) — don't evaluate; one `signals` identify drill (all 19) + one short perform drill; one voice, stop/emergency stop, lost communication (1419(f)); radio/voice protocol; signal mix-up scenario; hand-signal chart; KC |
+| m6 | Control the lift zone | 35 | l1 12, l2 12, l3 11 | as built (power lines, swing radius, fall zone, tag lines, hotspot `liftzone`, "just swing it over them") — the CP owns the zone |
+| m7 | Leading the crew: plans, pressure and stop work | 35 | l1 12, l2 12, l3 11 | RTU lift-planning scenario with clock; pre-lift meeting sequence; crew qualification records (qualified rigger for which tasks; signal person docs; training); stop work under schedule pressure (Marco scenario, stop-work scripts); coaching Dee; personnel hoisting awareness; pre-lift checklist + crew qualification record; KC |
+| m8 | Capstone: one lift day as the competent person | 20 | l1 20 | scored capstone (10 decisions, CP-centered), hotspot `roofset`, commitment card, field verification download; kc false |
 | exam | Final assessment | 20 | — | 35 slots × pool 3, 7 critical |
 
-Every module 1–7 has a `kc` with 3–5 questions; m0 and m8 have none. Module `jobAids` link the job aids below.
+## 5. Exam (content/exam.js)
+`rules:{ pass:0.8, attempts:3, criticalRequired:true, count:35 }`, `blueprint:{ count:35, critical:7, pool:3,
+areas:{ m1:4, m2:5, m3:4, m4:6, m5:4, m6:7, m7:5 } }`. ≥70 % scenario stems; the learner is the competent person.
+Critical (7): m1 CP authority — take prompt corrective measures / stop the unsafe pick (1926.32(f)) · m2 sling angle effect ·
+m4 remove damaged or untagged rigging from service (1926.251(a)(2), (a)(6)) · m5 stop when communication is lost (1419(f)) ·
+m6 fall zone (1425) · m6 power-line clearance (1408) · m7 stop work under schedule pressure.
 
 ## 4. Course-local block types (content/blocks.js)
 Registered with `FP.register` in the browser and described in `COURSE.blockTypes[type] = { label, required:[…], interactive:true,
@@ -55,21 +68,13 @@ storyboard(b) → {on:[], logic:[]}, deck(b) → [{title, bullets, notes}] }` so
   Signal library `COURSE.signals` (in blocks.js): `{ id: { name, how, art:'assets/art/sig-<id>.svg', note? } }` for every Appendix A signal.
   identify: figure → pick the name (4 options). perform: situation (e.g. "Bring it up, slowly") → tap the figure(s) in order. Feedback quotes `how`.
 
-## 5. Exam (content/exam.js)
-`COURSE.setExam({ rules:{ pass:0.8, attempts:3, criticalRequired:true, count:35 }, blueprint:{ count:35, critical:7, pool:3,
-areas:{ m1:3, m2:6, m3:4, m4:5, m5:7, m6:6, m7:4 } }, slots:[…] })`. ≥70 % scenario stems (Riverside, characters).
-Critical slots (7): m2 sling angle effect (lower angle → higher tension) · m4 removal criteria (damaged/untagged sling out of service) ·
-m5 emergency stop signal (anyone may give it; operator obeys — 1417(y), 1419(j)) · m5 signal person required when the point of operation/load is out of the operator's view ·
-m6 fall zone (never under a suspended load) · m6 power-line clearance (20 ft up to 350 kV unless Table A/utility) · m7 stop when communication is lost (1926.1419(f)).
-Formats: mc, multi, numeric (sling tension), sequence (pre-lift / radio protocol), hotspot (`liftzone`).
-
 ## 6. Story world
 Riverside Medical Office (shared world, docs/BUILD-SPEC.md §6) — now in the steel-topping-out and enclosure phase. 90-ton hydraulic
 mobile crane on the east lot; River Road runs along the north side with a **13.8 kV distribution line** about 30 ft from the
 property line. Picks: roof steel and mechanical screen dunnage (W12×26 beams, 30 ft), a **6,800 lb rooftop unit** (RTU) with a
 spreader bar and four lifting lugs, **unitized curtain-wall panels** (about 1,100 lb each, lifting clips, landed at each floor),
 **rebar bundles** (#5 bars, double-wrap choker). 6:45 a.m. pre-lift meeting at the crane.
-Characters: **Tasha** narrates (lead hand, qualified rigger; "I"). **Ray** foreman, 28 years — thread: "Just swing it over them, it's
+Characters: **Tasha** narrates (lead hand, newly designated rigging competent person; "I"). **Ray** foreman, 28 years — thread: "Just swing it over them, it's
 up for a second" (M1 hint → M6 branching → M8 he calls the stop himself). **Dee** apprentice on tag lines, learning to rig.
 **Marco** superintendent (schedule). **Jordan** (`safety`) safety manager, runs practical evaluations. New: **Bev** (`bev`) crane
 operator, 24 years in the seat — calm, exact, will not move the hook on a signal she can't trust; stops for anyone's stop.
@@ -156,8 +161,9 @@ img_outriggers` · videos `vid_m0 … vid_m8, vid_m5_signals, vid_m6_powerline`.
 
 ## 10. Job aids (jobaids/*.html → jobaids/pdf/*.pdf; style jobaids/jobaid.css, Letter, 0.5 in margins)
 `hand-signal-chart` (M5) · `sling-angle-capacity-card` (M2/M3) · `pre-lift-checklist` (M7) · `rigging-inspection-checklist` (M4) ·
-`signal-person-practical-evaluation` (M5/M7, per-signal pass/redo + oral/written + practical, evaluator Option 1/2) ·
-`field-evaluation-form` (course-level, the 8 meta.fieldVerification items; evaluator, date, signature).
+`crew-qualification-record` (M7: qualified riggers and their tasks, signal person documentation on site, training dates) ·
+`stop-work-scripts` (M7) · `field-verification-signoff` (course-level, the 8 meta.fieldVerification items; safety manager signs).
+(Removed: signal-person-practical-evaluation, field-evaluation-form.)
 
 ## 11. Outputs
 `deliverables/rigging-signal-person/`: `Rigging-SignalPerson_SCORM12.zip`, `_Storyboard.docx`, `powerpoint/*.pptx`, `job-aids/*.pdf`,
