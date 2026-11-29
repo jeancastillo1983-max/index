@@ -31,6 +31,9 @@ node tools/render-art.js         # SVG art, avatars, scene reveals → dist/png 
 NODE_PATH=tools/node_modules node tools/build-storyboard.js
 NODE_PATH=tools/node_modules node tools/build-pptx.js [m3 m5 …]
 ~/.cache/fpcp-tts/venv/bin/python tools/build-audio.py   # narration MP3s in character voices (see Voices)
+```
+Other courses: run every tool with `COURSE=<folder>` (see tools/paths.js); scaffold with `node tools/sync-engine.js <folder> --init`; playbook in docs/NEW-COURSE-PLAYBOOK.md.
+```bash
 node tools/package-audio.js      # MP3 package named by storyboard screen code
 node tools/build-scorm.js
 node tools/build-artifact.js     # then publish dist/artifact/index.html with root=dist/artifact and files from files.json (≤255 files per publish: split into several)

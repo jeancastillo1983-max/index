@@ -4,6 +4,7 @@
    blocks, failed requests and horizontal overflow. Screenshots go to dist/smoke/.
    Usage: node tools/smoke-test.js [--shots] [m3 m5 ...]                                   */
 'use strict';
+const P = require('./paths');
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
@@ -11,8 +12,8 @@ const { chromium } = require('playwright');
 const { loadCourse } = require('./load-content');
 
 const ROOT = path.resolve(__dirname, '..');
-const CD = path.join(ROOT, 'fall-protection-cp');
-const SHOTS = path.join(ROOT, 'dist', 'smoke');
+const CD = P.CD;
+const SHOTS = path.join(P.DIST, 'smoke');
 const args = process.argv.slice(2);
 const wantShots = args.includes('--shots');
 const only = args.filter(a => !a.startsWith('--'));

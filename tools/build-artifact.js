@@ -5,12 +5,13 @@
    - everything else copied as-is (dev/ excluded)
    Prints the list of supporting files (relative paths) as JSON to <out>/files.json. */
 'use strict';
+const P = require('./paths');
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'fall-protection-cp');
-const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'dist', 'artifact'));
+const SRC = P.CD;
+const OUT = path.resolve(process.argv[2] || path.join(P.DIST, 'artifact'));
 
 function copyDir(src, dst, rel = '') {
   const list = [];

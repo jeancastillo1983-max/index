@@ -14,8 +14,10 @@ Writes fall-protection-cp/assets/audio/*.mp3 and fall-protection-cp/content/audi
 """
 import hashlib, json, os, re, subprocess, sys, tempfile, time
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-COURSE = os.path.join(ROOT, 'fall-protection-cp')
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths  # COURSE env selects the course folder (default fall-protection-cp)
+ROOT = paths.REPO
+COURSE = paths.CD
 AUDIO_DIR = os.path.join(COURSE, 'assets', 'audio')
 MANIFEST = os.path.join(COURSE, 'content', 'audio.js')
 CACHE = os.path.expanduser('~/.cache/fpcp-tts')
@@ -52,14 +54,16 @@ def spoken(text):
     return re.sub(r'\s+', ' ', t).strip()
 
 def vtag(cfg):
-    return hashlib.sha1(f"{cfg['voice']}:{cfg['speed']}:kokoro-v1.0".encode()).hexdigest()[:6]
+    return hashlib.sha1(f"{cfg['voice']}:{cfg['speed']}:kokoro-v1.0{':' + cfg['lang'] if cfg.get('lang') else ''}".encode()).hexdigest()[:6]
 
 def main():
     args = sys.argv[1:]
     force = '--force' in args
     only = set(args[args.index('--only') + 1].split(',')) if '--only' in args else None
-    clips = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools', 'list-clips.js')], cwd=ROOT))
-    cast = {k: v for k, v in json.load(open(os.path.join(ROOT, 'tools', 'voices.json'))).items() if not k.startswith('_')}
+    clips = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools', 'list-clips.js')], cwd=ROOT, env=dict(os.environ, COURSE=paths.COURSE)))
+    cast_file = os.path.join(COURSE, 'voices.json') if os.path.exists(os.path.join(COURSE, 'voices.json')) else os.path.join(ROOT, 'tools', 'voices.json')
+    cast = {k: v for k, v in json.load(open(cast_file)).items() if not k.startswith('_')}
+    lang = cast.get('tasha', {}).get('lang', 'en-us')
     os.makedirs(AUDIO_DIR, exist_ok=True)
 
     # existing manifest (durations) so unchanged clips need no re-probe
@@ -88,7 +92,7 @@ def main():
             manifest[c['key']] = (rel, round(dur, 2)); continue
         if only is not None and c['who'] not in only and not os.path.exists(path):
             pass  # still generate missing clips for others so the manifest stays complete
-        samples, sr = kok.create(spoken(c['text']), voice=cfg['voice'], speed=float(cfg['speed']), lang='en-us')
+        samples, sr = kok.create(spoken(c['text']) if cfg.get('lang', lang) == 'en-us' else c['text'], voice=cfg['voice'], speed=float(cfg['speed']), lang=cfg.get('lang', lang))
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tmp:
             sf.write(tmp.name, samples, sr)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp.name, '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '48k', path], check=True)

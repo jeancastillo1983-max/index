@@ -2,15 +2,16 @@
 /* Writes imsmanifest.xml (SCORM 1.2, single SCO) and zips the course into
    deliverables/FallProtection-CP_SCORM12.zip. Excludes dev/ and source-only files. */
 'use strict';
+const P = require('./paths');
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 const { loadCourse } = require('./load-content');
 
 const ROOT = path.resolve(__dirname, '..');
-const COURSE_DIR = path.join(ROOT, 'fall-protection-cp');
-const OUT = path.join(ROOT, 'deliverables', 'FallProtection-CP_SCORM12.zip');
+const COURSE_DIR = P.CD;
 const { COURSE } = loadCourse({ quiet: true });
+const OUT = path.join(P.DELIV, `${P.prefix(COURSE.meta)}_SCORM12.zip`);
 
 function walk(dir, base = '') {
   let out = [];

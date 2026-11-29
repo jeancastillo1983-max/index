@@ -17,7 +17,19 @@
                   'ANSI/ASSP A10.32', 'Course design: ANSI/ASSP Z490.1'],
       passRule: '80% overall, 100% on critical items, 3 attempts',
       certificate: 'Fall Protection Competent Person: Knowledge Component Complete. This certificate confirms completion of online training only. The holder is not designated as a competent person until the employer\'s field verification is signed and the employer grants authority to take prompt corrective measures under 29 CFR 1926.32(f).',
-      disclaimer: 'Riverside Medical Office and every character in this course are fictional composites. No real incident or company is named.'
+      disclaimer: 'Riverside Medical Office and every character in this course are fictional composites. No real incident or company is named.',
+      filePrefix: 'FallProtection-CP',      // deliverable file names (tools/paths.js)
+      examMinutes: 25,
+      fieldVerification: [
+        ['Walks an active work area and identifies existing and predictable fall hazards', 'Module 3'],
+        ['Selects a compliant system for two real tasks and explains why', 'Module 4'],
+        ['Inspects a harness, lanyard or SRL, and an anchor, and correctly tags one item', 'Modules 5 & 6'],
+        ['Calculates fall clearance for an actual tie-off point', 'Module 5'],
+        ['Inspects a guardrail run and a hole cover against spec', 'Modules 4 & 6'],
+        ['Walks through the site rescue plan and confirms equipment is on hand', 'Module 7'],
+        ['Demonstrates a stop-work conversation (role-play with the safety manager is acceptable)', 'Module 8'],
+        ['Reviews a worker training certification record for completeness', 'Module 8']
+      ]
     },
 
     project: {

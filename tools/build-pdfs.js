@@ -2,14 +2,15 @@
 /* Prints every job aid HTML page to PDF (US Letter) with Playwright's Chromium.
    Output: fall-protection-cp/jobaids/pdf/<name>.pdf and deliverables/job-aids/<name>.pdf */
 'use strict';
+const P = require('./paths');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'fall-protection-cp', 'jobaids');
+const SRC = path.join(P.CD, 'jobaids');
 const OUT = path.join(SRC, 'pdf');
-const DELIV = path.join(ROOT, 'deliverables', 'job-aids');
+const DELIV = path.join(P.DELIV, 'job-aids');
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });

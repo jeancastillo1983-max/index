@@ -57,24 +57,29 @@
   }
 
   function avatarSVG(id, mood) {
-    var L = LOOKS[id] || LOOKS.narrator;
-    var M = MOODS[mood] || MOODS[id === 'ray' ? 'proud' : 'calm'];
+    /* A course can add characters without touching this file:
+       COURSE.characters[id].look = { base: 'marco', skin: '#…', hat: '#…', shirt: '#…', bg: '#…' }
+       'base' picks which drawn features to reuse (braids, beard, collar, radio, ear muffs, flannel…). */
+    var CH = (root.COURSE && root.COURSE.characters && root.COURSE.characters[id]) || {};
+    var base = (CH.look && CH.look.base) || id;
+    var L = Object.assign({}, LOOKS[base] || LOOKS.narrator, LOOKS[id] || {}, CH.look || {});
+    var M = MOODS[mood] || MOODS[base === 'ray' ? 'proud' : 'calm'];
     var s = [];
     s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img">');
     s.push('<defs><clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath></defs>');
     s.push('<g clip-path="url(#c)">');
     s.push('<rect width="120" height="120" fill="' + L.bg + '"/>');
     // back hair (braids for Tasha)
-    if (id === 'tasha') {
+    if (base === 'tasha') {
       s.push('<g stroke="' + L.hair + '" stroke-width="5.5" stroke-linecap="round">' +
         '<path d="M42 60 L37 98"/><path d="M47 62 L44 101"/><path d="M78 60 L83 98"/><path d="M73 62 L76 101"/></g>');
     }
     // torso
     s.push('<path d="M10 122 C12 101 30 92 60 92 C90 92 108 101 110 122 Z" fill="' + L.shirt + '" stroke="' + INK + '" stroke-width="2"/>');
-    if (id === 'luis') { // flannel lines
+    if (base === 'luis') { // flannel lines
       s.push('<g stroke="rgba(0,0,0,.25)" stroke-width="2"><path d="M30 98 V122"/><path d="M46 93 V122"/><path d="M74 93 V122"/><path d="M90 98 V122"/><path d="M14 108 H106"/></g>');
     }
-    if (id === 'marco') { // collar points
+    if (base === 'marco') { // collar points
       s.push('<path d="M50 90 L60 101 L52 104 Z M70 90 L60 101 L68 104 Z" fill="#DCE8F4" stroke="' + INK + '" stroke-width="1.5"/>');
     }
     if (L.vest) {
@@ -82,10 +87,10 @@
       s.push('<path d="M94 98 L75 92 L69 122 L98 122 Z" fill="' + L.vest + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>');
       s.push('<path d="M25 110 L48 107 M95 110 L72 107" stroke="#EEF2F5" stroke-width="3.5"/>');
     }
-    if (id === 'marco') { // radio
+    if (base === 'marco') { // radio
       s.push('<rect x="78" y="100" width="8" height="13" rx="1.5" fill="#1D252D"/><path d="M84 100 V93" stroke="#1D252D" stroke-width="2"/>');
     }
-    if (id === 'dee') { // ear protection around the neck
+    if (base === 'dee') { // ear protection around the neck
       s.push('<path d="M43 92 Q60 104 77 92" fill="none" stroke="#2F6DB5" stroke-width="4"/>' +
         '<circle cx="42" cy="91" r="6" fill="#2F6DB5" stroke="' + INK + '" stroke-width="1.5"/><circle cx="78" cy="91" r="6" fill="#2F6DB5" stroke="' + INK + '" stroke-width="1.5"/>');
     }
@@ -94,30 +99,30 @@
     s.push('<circle cx="41" cy="65" r="4.5" fill="' + L.skin + '" stroke="' + INK + '" stroke-width="2"/><circle cx="79" cy="65" r="4.5" fill="' + L.skin + '" stroke="' + INK + '" stroke-width="2"/>');
     s.push('<ellipse cx="60" cy="63" rx="19" ry="22" fill="' + L.skin + '" stroke="' + INK + '" stroke-width="2"/>');
     // side hair / sideburns
-    if (id === 'marco' || id === 'dee' || id === 'safety' || id === 'narrator') {
+    if (base === 'marco' || base === 'dee' || base === 'safety' || base === 'narrator') {
       s.push('<path d="M42 58 Q42 66 44 70 L46 60 Z M78 58 Q78 66 76 70 L74 60 Z" fill="' + L.hair + '"/>');
     }
-    if (id === 'luis') s.push('<path d="M42 57 Q41 64 43 68 L45 58 Z M78 57 Q79 64 77 68 L75 58 Z" fill="#9A938C"/>');
+    if (base === 'luis') s.push('<path d="M42 57 Q41 64 43 68 L45 58 Z M78 57 Q79 64 77 68 L75 58 Z" fill="#9A938C"/>');
     // beard (Ray)
-    if (id === 'ray') {
+    if (base === 'ray') {
       s.push('<path d="M41.5 64 C42 84 51 91 60 91 C69 91 78 84 78.5 64 C76 74 70 79 60 79 C50 79 44 74 41.5 64 Z" fill="' + L.hair + '" stroke="' + INK + '" stroke-width="1.5"/>');
       s.push('<path d="M51 74 Q60 69.5 69 74 Q60 76.5 51 74 Z" fill="#8A8A8A"/>');
     }
-    if (id === 'luis') s.push('<path d="M51.5 73.5 Q60 69 68.5 73.5 Q60 76 51.5 73.5 Z" fill="#3B2A20"/>');
+    if (base === 'luis') s.push('<path d="M51.5 73.5 Q60 69 68.5 73.5 Q60 76 51.5 73.5 Z" fill="#3B2A20"/>');
     // eyes / brows / nose / mouth
     s.push('<circle cx="53" cy="63.5" r="2.2" fill="' + INK + '"/><circle cx="67" cy="63.5" r="2.2" fill="' + INK + '"/>');
-    s.push('<path d="' + M.bl + '" stroke="' + (id === 'ray' ? '#7E7E7E' : L.hair) + '" stroke-width="2.6" stroke-linecap="round"/>');
-    s.push('<path d="' + M.br + '" stroke="' + (id === 'ray' ? '#7E7E7E' : L.hair) + '" stroke-width="2.6" stroke-linecap="round"/>');
+    s.push('<path d="' + M.bl + '" stroke="' + (base === 'ray' ? '#7E7E7E' : L.hair) + '" stroke-width="2.6" stroke-linecap="round"/>');
+    s.push('<path d="' + M.br + '" stroke="' + (base === 'ray' ? '#7E7E7E' : L.hair) + '" stroke-width="2.6" stroke-linecap="round"/>');
     s.push('<path d="M60 64 Q58 70 61 71" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/>');
-    s.push('<path d="' + M.mouth + '" fill="none" stroke="' + (id === 'ray' ? '#5A3E32' : INK) + '" stroke-width="2.2" stroke-linecap="round"/>');
+    s.push('<path d="' + M.mouth + '" fill="none" stroke="' + (base === 'ray' ? '#5A3E32' : INK) + '" stroke-width="2.2" stroke-linecap="round"/>');
     // safety glasses on every character (Ray: smoke-tinted; Marco: heavier prescription-style frames)
-    s.push(safetyGlasses(id === 'ray', id === 'marco'));
-    if (id === 'tasha') s.push('<circle cx="41" cy="71" r="1.8" fill="#E8B84A"/><circle cx="79" cy="71" r="1.8" fill="#E8B84A"/>');
+    s.push(safetyGlasses(base === 'ray', base === 'marco'));
+    if (base === 'tasha') s.push('<circle cx="41" cy="71" r="1.8" fill="#E8B84A"/><circle cx="79" cy="71" r="1.8" fill="#E8B84A"/>');
     // headwear
     var extra = '';
-    if (id === 'tasha') extra = '<rect x="63" y="42" width="12" height="8" rx="1.5" fill="#F26B1D" stroke="' + INK + '" stroke-width="1.2"/><path d="M66 46 h6" stroke="#fff" stroke-width="1.6"/>';
-    if (id === 'dee') extra = '<circle cx="70" cy="46" r="3.2" fill="#FFC629" stroke="' + INK + '" stroke-width="1"/>';
-    if (id === 'luis') extra = '<path d="M42 50 Q60 44 78 50" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".75"/>'; // reflective band
+    if (base === 'tasha') extra = '<rect x="63" y="42" width="12" height="8" rx="1.5" fill="#F26B1D" stroke="' + INK + '" stroke-width="1.2"/><path d="M66 46 h6" stroke="#fff" stroke-width="1.6"/>';
+    if (base === 'dee') extra = '<circle cx="70" cy="46" r="3.2" fill="#FFC629" stroke="' + INK + '" stroke-width="1"/>';
+    if (base === 'luis') extra = '<path d="M42 50 Q60 44 78 50" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".75"/>'; // reflective band
     s.push(hardHat(L.hat, extra));
     s.push('</g>');
     s.push('<circle cx="60" cy="60" r="59" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/>');

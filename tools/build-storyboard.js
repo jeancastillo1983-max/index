@@ -12,11 +12,12 @@ const {
   AlignmentType, HeadingLevel, PageBreak, Header, Footer, PageNumber, TableOfContents, LevelFormat, VerticalAlign, ImageRun
 } = docx;
 let sizeOf = null; try { const m = require('image-size'); sizeOf = m.imageSize || m; } catch (e) { /* thumbnails without size */ }
-const THUMBS = path.join(path.resolve(__dirname, '..'), 'dist', 'thumbs');
+const PATHS = require('./paths');
+const THUMBS = path.join(PATHS.DIST, 'thumbs');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.join(ROOT, 'deliverables', 'FallProtection-CP_Storyboard.docx');
 const { COURSE, FP } = loadCourse({ quiet: true });
+const OUT = path.join(PATHS.DELIV, `${PATHS.prefix(COURSE.meta)}_Storyboard.docx`);
 
 /* ---------- palette / type ---------- */
 const NAVY = '10161C', ORANGE = '0074E4', INK = '14202B', MUTED = '4F5D6A', SOFT = 'F1F4F6', LINE = 'C9D2DA', BLUE = '1F5FAE', GOOD = '008200', BAD = 'C23A2E', AMBER = 'A86A00';
@@ -213,7 +214,7 @@ function thumbPara(file, maxW = 300) {
 }
 
 /* Audio clips per screen (tools/build-audio.py); named as in the narration MP3 package */
-let CAST = {}; try { CAST = JSON.parse(fs.readFileSync(path.join(__dirname, 'voices.json'), 'utf8')); } catch (e) { /* no casting */ }
+let CAST = {}; try { const cf = fs.existsSync(path.join(PATHS.CD, 'voices.json')) ? path.join(PATHS.CD, 'voices.json') : path.join(__dirname, 'voices.json'); CAST = JSON.parse(fs.readFileSync(cf, 'utf8')); } catch (e) { /* no casting */ }
 function voiceLines(segs, code) {
   return segs.map((s, i) => {
     const clip = (COURSE.audio || {})[FP.clipKey(s.who, s.text)];
@@ -259,7 +260,7 @@ const children = [];
 const meta = COURSE.meta;
 
 // Title page
-const LOGO = path.join(ROOT, 'fall-protection-cp', 'assets', 'img', 'upchurch-logo.png');
+const LOGO = path.join(PATHS.CD, 'assets', 'img', 'upchurch-logo.png');
 children.push(new Paragraph({ spacing: { before: 2000, after: 240 }, children: [fs.existsSync(LOGO)
   ? new ImageRun({ type: 'png', data: fs.readFileSync(LOGO), transformation: { width: 236, height: 53 } })
   : new TextRun({ text: 'Upchurch', font: FONT, bold: true, size: 28, color: ORANGE })] }));
@@ -270,7 +271,7 @@ children.push(grid(['Item', 'Plan'], [
   ['Version', meta.version], ['Audience', meta.audience], ['Total time', `${meta.minutes} minutes (orientation, 9 modules, final exam), self-paced, bookmarked`],
   ['Delivery', 'Rise 360 narrative modules + Storyline 360 blocks for branching and calculations; SCORM 1.2; PowerPoint facilitator version; HTML5 reference build'],
   ['Standards basis', meta.standards.join('; ')], ['Pass rule', meta.passRule + '; field verification sign-off by the safety manager before designation'],
-  ['Source of truth', 'fall-protection-cp/content/*.js — this storyboard, the deck, the job aids and the SCORM build are generated from it']
+  ['Source of truth', `${PATHS.COURSE}/content/*.js — this storyboard, the deck, the job aids and the SCORM build are generated from it`]
 ], [2400, CONTENT_W - 2400]));
 children.push(P(meta.disclaimer, { run: { italics: true, size: 18, color: MUTED }, before: 240 }));
 children.push(pageBreak());
@@ -348,8 +349,9 @@ COURSE.modules.forEach(m => {
 if (COURSE.exam) {
   const ex = COURSE.exam;
   children.push(pageBreak());
-  children.push(H1('Final exam (25 min)'));
-  children.push(P(`40 questions drawn one per slot from pools of 3 (${ex.slots.reduce((s, x) => s + x.pool.length, 0)} questions total). Pass = 80% (32/40) <b>and</b> all 8 critical items correct. 3 attempts; after a failed attempt the modules tied to missed items reopen for review before the next attempt. Feedback names the right answer, the reason and the citation. <b>Have a qualified person at your company review every item before launch.</b>`));
+  const R = ex.rules || {}, nQ = R.count || ex.slots.length, nCrit = ex.slots.filter(x => x.critical).length, passPct = Math.round((R.pass || 0.8) * 100);
+  children.push(H1(`Final exam (${meta.examMinutes || 25} min)`));
+  children.push(P(`${nQ} questions drawn one per slot from pools of ${Math.max(...ex.slots.map(x => x.pool.length))} (${ex.slots.reduce((s, x) => s + x.pool.length, 0)} questions total). Pass = ${passPct}% (${Math.ceil(nQ * passPct / 100)}/${nQ})${nCrit ? ` <b>and</b> all ${nCrit} critical items correct` : ''}. ${R.attempts || 3} attempts; after a failed attempt the modules tied to missed items reopen for review before the next attempt. Feedback names the right answer, the reason and the citation. <b>Have a qualified person at your company review every item before launch.</b>`));
   const areas = {};
   ex.slots.forEach(s => { areas[s.area] = areas[s.area] || { n: 0, crit: [] }; areas[s.area].n++; if (s.critical) areas[s.area].crit.push(s.tag || s.id); });
   children.push(grid(['Area', 'Questions', 'Critical items'], Object.entries(areas).map(([a, v]) => [`${a.toUpperCase()} — ${(COURSE.outline.find(o => o.id === a) || {}).title || ''}`, String(v.n), v.crit.length ? `${v.crit.length} (${v.crit.join(', ')})` : '0']).concat([['Total', String(ex.slots.length), String(ex.slots.filter(s => s.critical).length)]]), [5600, 1600, CONTENT_W - 7200]));
@@ -372,12 +374,8 @@ if (COURSE.exam) {
 children.push(pageBreak());
 children.push(H1('Field verification and certificate'));
 children.push(P('A one-page checklist the safety manager completes on a live site. Each item is marked observed, pass or redo, with date and signature. The learner is not designated until it is signed and the employer grants authority.'));
-children.push(grid(['#', 'Field verification item', 'Observed', 'Pass', 'Redo'], [
-  'Walks an active work area and identifies existing and predictable fall hazards', 'Selects a compliant system for two real tasks and explains why',
-  'Inspects a harness, lanyard or SRL, and an anchor, and correctly tags one item', 'Calculates fall clearance for an actual tie-off point',
-  'Inspects a guardrail run and a hole cover against spec', 'Walks through the site rescue plan and confirms equipment is on hand',
-  'Demonstrates a stop-work conversation (role-play with the safety manager is acceptable)', 'Reviews a worker training certification record for completeness'
-].map((t, i) => [String(i + 1), t, '☐', '☐', '☐']), [500, CONTENT_W - 500 - 3 * 900, 900, 900, 900]));
+children.push(grid(['#', 'Field verification item', 'Observed', 'Pass', 'Redo'], (meta.fieldVerification || []).map(x => Array.isArray(x) ? x[0] : x)
+  .map((t, i) => [String(i + 1), t, '☐', '☐', '☐']), [500, CONTENT_W - 500 - 3 * 900, 900, 900, 900]));
 children.push(H2('Certificate wording'));
 children.push(P(`“${meta.certificate}”`, { run: { italics: true } }));
 
@@ -391,7 +389,7 @@ if (media.length) {
 
 /* ---------- document ---------- */
 const doc = new Document({
-  creator: 'Upchurch Training', title: `${meta.title} — Master Storyboard`, description: 'Generated from fall-protection-cp/content',
+  creator: 'Upchurch Training', title: `${meta.title} — Master Storyboard`, description: `Generated from ${PATHS.COURSE}/content`,
   features: { updateFields: true },
   styles: {
     default: { document: { run: { font: FONT, size: 20, color: INK } } },

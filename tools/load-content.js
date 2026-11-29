@@ -6,7 +6,14 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const ROOT = path.resolve(__dirname, '..', 'fall-protection-cp');
+const ROOT = require('./paths').CD;   // course folder (COURSE env, default fall-protection-cp)
+
+/* content/m0.js, m1.js … in numeric order (any number of modules) */
+function moduleFiles(root) {
+  const dir = path.join(root, 'content');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => /^m\d+\.js$/.test(f)).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1))).map(f => `content/${f}`);
+}
 
 function loadCourse(opts) {
   opts = opts || {};
@@ -14,7 +21,7 @@ function loadCourse(opts) {
   sandbox.window = sandbox; sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
   const files = ['js/core.js', 'content/course.js', 'content/media.js', 'content/scenes.js']
-    .concat(['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9'].map(m => `content/${m}.js`))
+    .concat(moduleFiles(ROOT))
     .concat(['content/exam.js', 'content/audio.js']);
   const loaded = [], missing = [], errors = [];
   for (const f of files) {
@@ -31,7 +38,7 @@ function loadCourse(opts) {
   return { COURSE, FP: sandbox.FP, loaded, missing, errors, ROOT };
 }
 
-module.exports = { loadCourse, ROOT };
+module.exports = { loadCourse, moduleFiles, ROOT };
 if (require.main === module) {
   const { COURSE, loaded } = loadCourse();
   console.log('loaded', loaded.length, 'files;', COURSE.modules.length, 'modules');

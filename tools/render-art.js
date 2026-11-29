@@ -4,14 +4,15 @@
    - each character avatar (art.js)    → dist/png/avatars/<id>.png
    - each hotspot scene with numbered hazard boxes → dist/png/scenes/<id>-reveal.png */
 'use strict';
+const P = require('./paths');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { loadCourse } = require('./load-content');
 
 const ROOT = path.resolve(__dirname, '..');
-const COURSE_DIR = path.join(ROOT, 'fall-protection-cp');
-const OUT = path.join(ROOT, 'dist', 'png');
+const COURSE_DIR = P.CD;
+const OUT = path.join(P.DIST, 'png');
 const { COURSE } = loadCourse({ quiet: true });
 
 (async () => {

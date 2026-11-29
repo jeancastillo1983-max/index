@@ -5,7 +5,9 @@ Output: deliverables/FallProtection-CP_Voice-Auditions.zip (MP3s named <characte
 Pick a voice per character, put it in tools/voices.json, rerun tools/build-audio.py."""
 import importlib.util, json, os, subprocess, tempfile, zipfile
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths
+ROOT = paths.REPO
 spec = importlib.util.spec_from_file_location('ba', os.path.join(ROOT, 'tools', 'build-audio.py'))
 ba = importlib.util.module_from_spec(spec); spec.loader.exec_module(ba)
 
@@ -27,9 +29,10 @@ LINES = {
 def main():
     from kokoro_onnx import Kokoro
     import soundfile as sf
-    cast = json.load(open(os.path.join(ROOT, 'tools', 'voices.json')))
+    cf = os.path.join(paths.CD, 'voices.json')
+    cast = json.load(open(cf if os.path.exists(cf) else os.path.join(ROOT, 'tools', 'voices.json')))
     kok = Kokoro(ba.MODEL, ba.VOICES)
-    out_dir = os.path.join(ROOT, 'dist', 'voice-auditions'); os.makedirs(out_dir, exist_ok=True)
+    out_dir = os.path.join(paths.DIST, 'voice-auditions'); os.makedirs(out_dir, exist_ok=True)
     files, lines = [], ['Voice auditions — Fall Protection Competent Person', '',
                         'Each character reads one real line in four candidate voices. Option A is the voice used in the course now.',
                         'To change a voice: edit tools/voices.json (voice name shown in the file name) and rerun tools/build-audio.py.', '']
@@ -46,7 +49,8 @@ def main():
             lines.append(f"  {chr(65 + i)}. {v}{'  (current)' if v == cast[who]['voice'] else ''}")
         lines.append('')
     open(os.path.join(out_dir, 'README.txt'), 'w').write('\n'.join(lines))
-    dest = os.path.join(ROOT, 'deliverables', 'FallProtection-CP_Voice-Auditions.zip')
+    os.makedirs(paths.DELIV, exist_ok=True)
+    dest = os.path.join(paths.DELIV, f'{paths.prefix()}_Voice-Auditions.zip')
     with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:
         for f in files + ['README.txt']:
             z.write(os.path.join(out_dir, f), f)

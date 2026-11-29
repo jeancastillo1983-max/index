@@ -7,7 +7,7 @@
   var FP = root.FP, h = FP.h, P = FP.paras;
   var CFG = root.FP_CONFIG || {};
   var LETTERS = 'ABCDEFGHIJ';
-  var FIELD_ITEMS = [
+  var FIELD_DEFAULT = [
     ['Walks an active work area and identifies existing and predictable fall hazards', 'Module 3'],
     ['Selects a compliant system for two real tasks and explains why', 'Module 4'],
     ['Inspects a harness, lanyard or SRL, and an anchor, and correctly tags one item', 'Modules 5 & 6'],
@@ -19,6 +19,8 @@
   ];
 
   function C() { return root.COURSE || {}; }
+  /* Field verification items come from COURSE.meta.fieldVerification ([[item, module ref], ...]) */
+  function FIELD() { var m = C().meta || {}; return (m.fieldVerification && m.fieldVerification.length) ? m.fieldVerification : FIELD_DEFAULT; }
   function E() { return FP.engine; }
   function ES() { return E().state.e; }
   function rules() { var r = (C().exam && C().exam.rules) || {}; return { pass: r.pass || 0.8, attempts: r.attempts || 3, count: r.count || 40, critical: r.criticalRequired !== false }; }
@@ -149,7 +151,7 @@
         rule(R.count, 'questions, drawn from pools so retakes see different items'),
         rule(Math.ceil(R.count * R.pass) + '/' + R.count, 'to pass (' + Math.round(R.pass * 100) + '%)'),
         rule(nCrit + ' critical', 'marked with a stripe. Miss one and the attempt fails, even with a high score.'),
-        rule('~25 min', 'no timer. You can move back and forth before you submit.')),
+        rule('~' + ((C().meta || {}).examMinutes || 25) + ' min', 'no timer. You can move back and forth before you submit.')),
       h('div', { class: 'exam-formats' }, h('p', { class: 'kicker' }, 'You\'ll see'),
         h('p', null, 'Scenario multiple choice · select all that apply · spot it on a scene · a clearance number · put a rescue plan in order')),
       h('p', { class: 'muted' }, 'After you submit, every question shows the right answer, the reason, and the receipt. If an attempt fails, the course reopens the modules tied to what you missed before the next try.'),
@@ -384,7 +386,7 @@
     col.appendChild(h('p', { class: 'lead' }, 'The online course is the knowledge half. Your safety manager watches you do these eight things on a real site and marks each one observed, pass, or redo, with the date and a signature. You are designated only after this is signed and your employer gives you the authority to take prompt corrective measures.'));
     var tbl = h('table', { class: 'fv-table' },
       h('thead', null, h('tr', null, h('th', { scope: 'col' }, '#'), h('th', { scope: 'col' }, 'Task observed on site'), h('th', { scope: 'col' }, 'Practiced in'), h('th', { scope: 'col' }, 'I\'m ready'))),
-      h('tbody', null, FIELD_ITEMS.map(function (it, i) {
+      h('tbody', null, FIELD().map(function (it, i) {
         var id = 'fv-' + i;
         var cb = h('input', { type: 'checkbox', id: id });
         cb.checked = !!st[i];
@@ -399,5 +401,5 @@
     FP.renderBlock({ type: 'download', title: 'Field verification sign-off (printable)', desc: 'One page. Each item marked observed, pass, or redo, with date and signature.', file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' }, col, null, null, 'fv-dl');
   }
 
-  FP.exam = { renderExam: renderExam, renderCertificate: renderCertificate, renderVerification: renderVerification, isCorrect: isCorrect, fieldItems: FIELD_ITEMS };
+  FP.exam = { renderExam: renderExam, renderCertificate: renderCertificate, renderVerification: renderVerification, isCorrect: isCorrect, fieldItems: FIELD() };
 })(window);

@@ -3,17 +3,19 @@
    deliverables/FallProtection-CP_Narration-MP3.zip with files named by storyboard screen code
    (M5-L3-04_1_tasha.mp3 …) plus narration-index.csv (screen, order, character, voice, seconds, file, script). */
 'use strict';
+const P = require('./paths');
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 const { loadCourse } = require('./load-content');
 
 const ROOT = path.resolve(__dirname, '..');
-const CD = path.join(ROOT, 'fall-protection-cp');
-const OUT = path.join(ROOT, 'deliverables', 'FallProtection-CP_Narration-MP3.zip');
-const STAGE = path.join(ROOT, 'dist', 'narration-mp3');
+const CD = P.CD;
+const STAGE = path.join(P.DIST, 'narration-mp3');
 const { COURSE, FP } = loadCourse({ quiet: true });
-const cast = JSON.parse(fs.readFileSync(path.join(__dirname, 'voices.json'), 'utf8'));
+const OUT = path.join(P.DELIV, `${P.prefix(COURSE.meta)}_Narration-MP3.zip`);
+const castFile = fs.existsSync(path.join(P.CD, 'voices.json')) ? path.join(P.CD, 'voices.json') : path.join(__dirname, 'voices.json');
+const cast = JSON.parse(fs.readFileSync(castFile, 'utf8'));
 
 fs.rmSync(STAGE, { recursive: true, force: true });
 fs.mkdirSync(STAGE, { recursive: true });
@@ -38,7 +40,7 @@ COURSE.modules.forEach(m => m.lessons.forEach((l, li) => l.blocks.forEach((b, bi
 })));
 fs.writeFileSync(path.join(STAGE, 'narration-index.csv'), rows.map(r => r.map(csv).join(',')).join('\n'));
 fs.writeFileSync(path.join(STAGE, 'README.txt'),
-`Fall Protection Competent Person — narration audio
+`${COURSE.meta.title} — narration audio
 Files are named <storyboard screen code>_<order>_<character>.mp3 and match the storyboard's Narration rows.
 narration-index.csv lists every file with its character, voice, length and script.
 Voices: Kokoro-82M neural TTS (Apache-2.0), generated offline; casting in tools/voices.json.

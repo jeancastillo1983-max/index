@@ -97,8 +97,9 @@ COURSE.modules.forEach(m => {
     if (!l.blocks || !l.blocks.length) E(lw, 'lesson has no blocks');
     (l.blocks || []).forEach((b, bi) => checkBlock(b, `${lw}#${bi}(${b && b.type})`, m));
   });
-  if (m.num >= 1 && m.num <= 8) {
-    if (!m.kc || !m.kc.questions || m.kc.questions.length < 3) E(w, 'modules 1–8 need kc with 3–5 questions');
+  const nums = COURSE.modules.map(x => x.num), first = Math.min(...nums), last = Math.max(...nums);
+  if (m.kc !== false && m.num !== first && m.num !== last) {   // every module except the opener and the capstone
+    if (!m.kc || !m.kc.questions || m.kc.questions.length < 3) E(w, 'content modules need a kc with 3–5 questions (or kc: false)');
     else m.kc.questions.forEach((q, i) => checkMcq(q, `${w}/kc q${i}`));
   }
   (m.jobAids || []).forEach(j => { if (!fileExists(j.file)) W(w, `job aid file not found ${j.file}`); });
@@ -120,14 +121,17 @@ Object.entries(COURSE.media || {}).forEach(([k, m]) => {
 
 if (COURSE.exam && (!only.length || only.includes('exam'))) {
   const ex = COURSE.exam; const slots = ex.slots || [];
-  if (slots.length !== 40) E('exam', `expected 40 slots, got ${slots.length}`);
+  // Blueprint: COURSE.exam.blueprint = { count, critical, areas: { m2: 4, ... }, pool } (Fall Protection's is built in)
+  const bp = ex.blueprint || (require('./paths').IS_DEFAULT ? { count: 40, critical: 8, pool: 3, areas: { m2: 4, m3: 6, m4: 7, m5: 7, m6: 6, m7: 4, m8: 6 } } : null);
+  if (!bp) W('exam', 'no exam.blueprint — slot counts not checked');
+  if (bp && bp.count != null && slots.length !== bp.count) E('exam', `expected ${bp.count} slots, got ${slots.length}`);
   const crit = slots.filter(s => s.critical).length;
-  if (crit !== 8) E('exam', `expected 8 critical slots, got ${crit}`);
+  if (bp && bp.critical != null && crit !== bp.critical) E('exam', `expected ${bp.critical} critical slots, got ${crit}`);
   const per = {}; slots.forEach(s => { per[s.area] = (per[s.area] || 0) + 1; });
-  const want = { m2: 4, m3: 6, m4: 7, m5: 7, m6: 6, m7: 4, m8: 6 };
-  Object.entries(want).forEach(([a, n]) => { if (per[a] !== n) E('exam', `area ${a} has ${per[a] || 0} slots, blueprint says ${n}`); });
+  Object.entries((bp && bp.areas) || {}).forEach(([a, n]) => { if (per[a] !== n) E('exam', `area ${a} has ${per[a] || 0} slots, blueprint says ${n}`); });
+  const poolMin = (bp && bp.pool) || 3;
   slots.forEach(s => {
-    if (!s.pool || s.pool.length < 3) E(`exam ${s.id}`, 'pool needs 3 questions');
+    if (!s.pool || s.pool.length < poolMin) E(`exam ${s.id}`, `pool needs ${poolMin} questions`);
     (s.pool || []).forEach((q, i) => {
       const w = `exam ${s.id}[${i}]`;
       if (!q.stem) E(w, 'stem'); if (!q.explain) E(w, 'explain'); if (!q.cite) E(w, 'cite');
@@ -140,7 +144,7 @@ if (COURSE.exam && (!only.length || only.includes('exam'))) {
   });
 }
 
-const total = COURSE.modules.reduce((s, m) => s + (m.minutes || 0), 0) + 25;
+const total = COURSE.modules.reduce((s, m) => s + (m.minutes || 0), 0) + (COURSE.exam ? (COURSE.meta.examMinutes || 25) : 0);
 console.log(`modules: ${COURSE.modules.map(m => m.id).join(' ')} | minutes incl. exam: ${total} | media: ${Object.keys(COURSE.media).length} | scenes: ${Object.keys(COURSE.scenes).length} | exam slots: ${COURSE.exam ? COURSE.exam.slots.length : 0}`);
 if (warns.length) console.log(`\n${warns.length} warning(s):\n  ` + warns.join('\n  '));
 if (errs.length) { console.log(`\n${errs.length} ERROR(S):\n  ` + errs.join('\n  ')); process.exit(1); }

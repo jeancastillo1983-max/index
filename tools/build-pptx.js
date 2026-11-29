@@ -4,6 +4,7 @@
    Prereq: node tools/render-art.js (PNG versions of SVG art, avatars and scene reveals).
    Output: deliverables/powerpoint/FPCP_M<n>_<slug>.pptx                                    */
 'use strict';
+const P = require('./paths');
 const fs = require('fs');
 const path = require('path');
 const pptxgen = require('pptxgenjs');
@@ -11,9 +12,9 @@ const sizeOf = require('image-size').imageSize || require('image-size');
 const { loadCourse } = require('./load-content');
 
 const ROOT = path.resolve(__dirname, '..');
-const CD = path.join(ROOT, 'fall-protection-cp');
-const PNG = path.join(ROOT, 'dist', 'png');
-const OUTDIR = path.join(ROOT, 'deliverables', 'powerpoint');
+const CD = P.CD;
+const PNG = path.join(P.DIST, 'png');
+const OUTDIR = path.join(P.DELIV, 'powerpoint');
 const LOGO = path.join(CD, 'assets', 'img', 'upchurch-logo.png'), LOGO_W = path.join(CD, 'assets', 'img', 'upchurch-logo-white.png');
 const LOGO_AR = 314 / 70;
 const { COURSE, FP } = loadCourse({ quiet: true });
@@ -21,7 +22,7 @@ let applyTheme = null;
 try { applyTheme = require('/root/.claude/skills/synced/7188c531-f13d-41cb-aa3e-e251cd17c622_960771d7-669e-4856-ab27-fc22c257c366/pptx/scripts/apply_theme.js').applyTheme; } catch (e) { /* optional */ }
 
 const THEME = {
-  name: 'Upchurch Fall Protection',
+  name: 'Upchurch Safety Training',
   headFontFace: 'Arial', bodyFontFace: 'Calibri',
   colors: { dk1: '14202B', lt1: 'FFFFFF', dk2: '10161C', lt2: 'EEF1F3', accent1: '0074E4', accent2: 'FFC629', accent3: '1F5FAE', accent4: '008200', accent5: 'C23A2E', accent6: 'A86A00', hlink: '1F5FAE', folHlink: '4F5D6A' }
 };
@@ -33,8 +34,8 @@ const paras = b => (Array.isArray(b) ? b : String(b || '').split(/\n\n+/)).filte
 const clip = (s, n) => { s = strip(s); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const exists = p => p && fs.existsSync(p);
-function mediaPath(id) { const m = FP.media(id); if (!m || m.type !== 'image') return null; if (/\.svg$/i.test(m.src)) { const j = path.join(ROOT, 'dist', 'deck', 'art-' + path.basename(m.src).replace(/\.svg$/i, '.jpg')); if (exists(j)) return j; const p = path.join(PNG, 'art', path.basename(m.src).replace(/\.svg$/i, '.png')); return exists(p) ? p : null; } return exists(path.join(CD, m.src)) ? path.join(CD, m.src) : null; }
-function artPng(src) { if (!src) return null; const bn = path.basename(src).replace(/\.svg$/, ''); const sj = path.join(ROOT, 'dist', 'deck', bn.replace(/^scene-/, '') + '.jpg'), aj = path.join(ROOT, 'dist', 'deck', 'art-' + bn + '.jpg'); if (/^scene-/.test(bn) && exists(sj)) return sj; if (/\.svg$/.test(src) && exists(aj)) return aj; const p = path.join(PNG, 'art', path.basename(src).replace(/\.svg$/, '.png')); return exists(p) ? p : (/\.(png|jpe?g)$/i.test(src) && exists(path.join(CD, src)) ? path.join(CD, src) : null); }
+function mediaPath(id) { const m = FP.media(id); if (!m || m.type !== 'image') return null; if (/\.svg$/i.test(m.src)) { const j = path.join(P.DIST, 'deck', 'art-' + path.basename(m.src).replace(/\.svg$/i, '.jpg')); if (exists(j)) return j; const p = path.join(PNG, 'art', path.basename(m.src).replace(/\.svg$/i, '.png')); return exists(p) ? p : null; } return exists(path.join(CD, m.src)) ? path.join(CD, m.src) : null; }
+function artPng(src) { if (!src) return null; const bn = path.basename(src).replace(/\.svg$/, ''); const sj = path.join(P.DIST, 'deck', bn.replace(/^scene-/, '') + '.jpg'), aj = path.join(P.DIST, 'deck', 'art-' + bn + '.jpg'); if (/^scene-/.test(bn) && exists(sj)) return sj; if (/\.svg$/.test(src) && exists(aj)) return aj; const p = path.join(PNG, 'art', path.basename(src).replace(/\.svg$/, '.png')); return exists(p) ? p : (/\.(png|jpe?g)$/i.test(src) && exists(path.join(CD, src)) ? path.join(CD, src) : null); }
 function avatarPng(id) { const p = path.join(PNG, 'avatars', `${id}.png`); return exists(p) ? p : null; }
 function posterPath(id) { const m = FP.media(id); return m && m.poster && exists(path.join(CD, m.poster)) ? path.join(CD, m.poster) : null; }
 
@@ -60,7 +61,7 @@ function buildDeck(mod) {
   const C = pres.SchemeColor;
 
   const footerLogo = dark => ({ image: { path: dark ? LOGO_W : LOGO, x: M, y: H - 0.44, w: 0.26 * LOGO_AR, h: 0.26 } });
-  const footer = (dark) => ({ text: { text: 'Fall Protection Competent Person', options: { x: M + 0.26 * LOGO_AR + 0.2, y: H - 0.42, w: 6, h: 0.3, fontSize: 10, color: dark ? 'B8C4CF' : HEX.muted, charSpacing: 1, isTextBox: true, margin: 0 } } });
+  const footer = (dark) => ({ text: { text: COURSE.meta.title, options: { x: M + 0.26 * LOGO_AR + 0.2, y: H - 0.42, w: 6, h: 0.3, fontSize: 10, color: dark ? 'B8C4CF' : HEX.muted, charSpacing: 1, isTextBox: true, margin: 0 } } });
   const slideNum = dark => ({ x: W - 1.0, y: H - 0.42, w: 0.6, h: 0.3, fontSize: 10, color: dark ? 'B8C4CF' : HEX.muted, align: 'right' });
 
   pres.defineSlideMaster({ title: 'FP_TITLE', background: { color: HEX.navy }, objects: [
@@ -292,7 +293,7 @@ function buildDeck(mod) {
         break;
       }
       case 'charintro': {
-        const s = add('FP_CONTENT', 'The crew at Riverside', notesOf(b));
+        const s = add('FP_CONTENT', 'The crew at ' + ((COURSE.project && COURSE.project.name) || 'the site').replace(/ Medical Office$/, ''), notesOf(b));
         const n = b.characters.length, gw = (W - 2 * M - (n - 1) * 0.3) / n;
         b.characters.forEach((id, i) => { const c = FP.char(id), x = M + i * (gw + 0.3); card(s, x, 1.5, gw, 5.1); avatar(s, id, x + (gw - 1.8) / 2, 1.75, 1.8); text(s, c.name, { x: x + 0.2, y: 3.7, w: gw - 0.4, h: 0.5, fontSize: 22, bold: true, align: 'center', color: HEX.navy, fontFace: 'Arial' }); text(s, c.role, { x: x + 0.2, y: 4.2, w: gw - 0.4, h: 0.6, fontSize: 13, align: 'center', color: HEX.orange, bold: true }); text(s, clip(c.carries, 140), { x: x + 0.2, y: 4.85, w: gw - 0.4, h: 1.6, fontSize: 12, align: 'center' }); });
         break;
@@ -319,7 +320,7 @@ function buildDeck(mod) {
       case 'scenario': renderScenario(b); break;
       case 'hotspot': {
         const sc = FP.scene(b.scene); if (!sc) break;
-        const DK = path.join(ROOT, 'dist', 'deck'); const pick = n => exists(path.join(DK, n + '.jpg')) ? path.join(DK, n + '.jpg') : path.join(PNG, 'scenes', n + '.png');
+        const DK = path.join(P.DIST, 'deck'); const pick = n => exists(path.join(DK, n + '.jpg')) ? path.join(DK, n + '.jpg') : path.join(PNG, 'scenes', n + '.png');
         const plain = pick(b.scene), rev = pick(`${b.scene}-reveal`);
         const hz = b.hazards && b.hazards.length ? sc.hazards.filter(h => b.hazards.includes(h.id)) : sc.hazards;
         const s = add('FP_CONTENT', b.title || 'Spot the hazard', notesOf(b, `FACILITATE: give the room ${b.timeLimit ? Math.round(b.timeLimit / 10) * 10 + ' seconds' : 'a minute'} to call out every fall hazard they see. ${hz.length} to find. Then advance for the reveal.`));
@@ -488,7 +489,7 @@ function buildDeck(mod) {
   for (const mod of COURSE.modules) {
     if (only.length && !only.includes(mod.id)) continue;
     const pres = buildDeck(mod);
-    const file = path.join(OUTDIR, `FPCP_M${mod.num}_${slug(mod.title)}.pptx`);
+    const file = path.join(OUTDIR, `${COURSE.meta.deckPrefix || (P.IS_DEFAULT ? 'FPCP' : P.prefix(COURSE.meta))}_M${mod.num}_${slug(mod.title)}.pptx`);
     await pres.writeFile({ fileName: file });
     if (applyTheme) { try { await applyTheme(file, THEME); } catch (e) { console.error('theme:', e.message); } }
     console.log(`${path.relative(ROOT, file)}  (${pres.slides.length} slides)`);
