@@ -304,10 +304,7 @@
     return vs.find(function (v) { return /en-US/i.test(v.lang) && /natural|neural|google|samantha|aria|jenny/i.test(v.name); }) ||
       vs.find(function (v) { return /en-US/i.test(v.lang); }) || vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
   }
-  function sentences(text) {
-    var t = FP.strip(text);
-    return (t.match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g) || [t]).map(function (s) { return s.trim(); }).filter(Boolean);
-  }
+  function sentences(text) { return FP.sentences(text); }
   /* Voices: recorded clips (content/audio.js, built by tools/build-audio.py) play in each
      character's voice; anything without a clip falls back to the browser's voice. Captions
      follow the clip, sentence by sentence, timed by length. */
@@ -332,9 +329,12 @@
         a.addEventListener('loadedmetadata', function () { try { a.currentTime = t0; } catch (e) { /* seek later */ } });
         a.addEventListener('timeupdate', function () { if (token === speakToken && t1 != null && a.currentTime >= t1) { t1 = null; a.pause(); clearTimeout(guard); next(); } });
       }
-      var total = parts.reduce(function (n, p) { return n + p.length; }, 0) || 1;
-      var marks = [], acc = 0;
-      parts.forEach(function (p) { marks.push(acc / total * dur); acc += p.length; });
+      var marks = [];
+      if (clip[2] && clip[2].length === parts.length) marks = clip[2];          // exact sentence starts from the audio build
+      else {
+        var total = parts.reduce(function (n, p) { return n + p.length; }, 0) || 1, acc = 0;
+        parts.forEach(function (p) { marks.push(acc / total * dur); acc += p.length; });
+      }
       capText.textContent = label + parts[0];
       a.addEventListener('timeupdate', function () {
         if (token !== speakToken) return;
