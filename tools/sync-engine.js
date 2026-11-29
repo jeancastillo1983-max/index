@@ -17,7 +17,7 @@ const init = process.argv.includes('--init');
 
 const SHARED = [
   'index.html',
-  'js/core.js', 'js/scorm.js', 'js/art.js', 'js/art-diagrams.js', 'js/blocks-core.js', 'js/blocks-interactions.js', 'js/exam.js', 'js/engine.js',
+  'js/core.js', 'js/i18n.js', 'js/scorm.js', 'js/art.js', 'js/art-diagrams.js', 'js/blocks-core.js', 'js/blocks-interactions.js', 'js/exam.js', 'js/engine.js',
   'css/tokens.css', 'css/core.css', 'css/interactions.css',
   'jobaids/jobaid.css',
   'assets/img/upchurch-logo.png', 'assets/img/upchurch-logo-white.png'
