@@ -43,6 +43,16 @@ COURSE.addModule({
         narration: `Here's the job right now. Steel's topped out, the roof's on, and we're inside. Drywall on one through three, electrical and plumbing rough-in on four. Tap through the spots. You'll work every one of them.`,
         sb: { visual: 'assets/art/riverside-interior.svg with 6 markers.', search: 'building interior construction cutaway', build: 'Rise: Labeled Graphic block, 6 markers at the listed % positions.' } },
 
+      { type: 'stats',
+        items: [
+          { value: '81%', label: 'of construction workers\' fall injuries treated in US emergency departments involved a ladder', source: 'CDC MMWR 63(16), Occupational Ladder Fall Injuries, United States, 2011 (2014)' },
+          { value: '1 in 4', label: 'fatal falls to a lower level in private construction involved a ladder (2011–14)', source: 'BLS, The Economics Daily, 2016' },
+          { value: 'Top 10', label: 'Ladders (1926.1053) is one of OSHA\'s most-cited standards: #5 in FY2026, preliminary', source: 'OSHA Top 10 Most Frequently Cited Standards, FY2026 (preliminary, Oct 2025 to Aug 2026)' }
+        ],
+        note: `Most ladder falls are from low heights, on ordinary days, doing ordinary work. The fixes are cheap: right ladder, right setup, two minutes of looking.`,
+        narration: `Eighty-one percent. That's how many construction fall injuries that land in the emergency room involve a ladder. About one in four of our fatal falls involve one too. And ladders sit in OSHA's top ten citations every year. Not because the rules are hard. Because ladders feel too ordinary to think about.`,
+        sb: { visual: 'Three stat tiles, numbers count up.', search: 'ladder safety statistics icons', build: 'Rise: Statement block or three-column Image & Text. Figures verified in docs/ladders-stairways/BUILD-SPEC.md §7a.' } },
+
       { type: 'quote', speaker: 'nate', mood: 'calm',
         text: `Board delivery at 7:05. I've got fourteen hangers and Rosa's six electricians all heading up to the mezzanine. One ladder. They'll take turns.`,
         narration: `Board delivery at seven-oh-five. I've got fourteen hangers and Rosa's six electricians all heading up to the mezzanine. One ladder. They'll take turns.` },
@@ -211,6 +221,12 @@ COURSE.addModule({
         cite: '1926.1053(b)(3); ANSI A14',
         narration: `Quick math. Nate, his gear, and a bucket of mud. Can he use the Type One?`,
         sb: { visual: 'Nate avatar, bucket of mud, ladder label close-up.', build: 'Storyline multiple choice with a calculator layer showing 210 + 15 + 47 = 272 vs 250.' } },
+
+      { type: 'video', media: 'vid_m1',
+        caption: `From the US Department of Labor.`,
+        watchFor: `Watch for how often the fix is picking or setting the ladder, not climbing more carefully.`,
+        narration: `A short one from OSHA. Watch how many of the fixes happen before anyone puts a foot on a rung.`,
+        sb: { visual: 'Embedded YouTube video with poster and caption.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed block (YouTube). Storyline alternative: Web Object.' } },
 
       { type: 'quote', speaker: 'rosa', mood: 'serious',
         text: `Anywhere near a panel or a live circuit, I want fiberglass. Aluminum is a conductor with rungs on it.`,
