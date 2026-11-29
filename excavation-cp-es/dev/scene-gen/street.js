@@ -72,4 +72,4 @@ function street() {
   return s;
 }
 
-module.exports = { street: () => svgDoc(W, H, X.sky(H, false), street(), 'Riverside Avenue sanitary tie-in'), G, F };
+module.exports = { street: () => svgDoc(W, H, X.sky(H, false), street(), 'Conexión sanitaria en Riverside Avenue'), G, F };

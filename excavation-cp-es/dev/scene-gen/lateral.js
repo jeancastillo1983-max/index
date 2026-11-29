@@ -98,7 +98,7 @@ function lateralRain() {
 }
 
 module.exports = {
-  lateral: () => svgDoc(W, H, X.sky(H, false), lateral(), 'Storm lateral trench, north lot'),
-  lateralRain: () => svgDoc(W, H, X.sky(H, true), lateralRain(), 'Storm lateral trench, the morning after the storm'),
+  lateral: () => svgDoc(W, H, X.sky(H, false), lateral(), 'Zanja del lateral pluvial, lote norte'),
+  lateralRain: () => svgDoc(W, H, X.sky(H, true), lateralRain(), 'Zanja del lateral pluvial, la mañana después de la tormenta'),
   G, F, T0, T1
 };

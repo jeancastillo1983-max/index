@@ -4,180 +4,180 @@
    Facts: docs/excavation-cp/BUILD-SPEC.md §7 (Appendix A, verified).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm5', num: 5, title: 'Soil: what the dirt is telling you', minutes: 45,
+  id: 'm5', num: 5, title: 'El suelo: lo que te dice la tierra', minutes: 45,
   build: 'Storyline',
-  tagline: 'The dirt decides how steep, how strong and how close. Your job is to listen to it honestly.',
+  tagline: 'La tierra decide qué tan inclinado, qué tan fuerte y qué tan cerca. Tu trabajo es escucharla con honestidad.',
   objectives: [
-    'Describe Type A, Type B, Type C and stable rock using Appendix A, including unconfined compressive strength.',
-    'List the conditions that keep any soil out of Type A: fissured, vibrated, previously disturbed, layers dipping into the cut, other factors.',
-    'Classify a deposit with at least one visual and at least one manual test (thumb penetration, plasticity, dry strength, drying, pocket penetrometer).',
-    'Classify a layered system by its weakest layer and reclassify when conditions change.'
+    'Describir el suelo tipo A, tipo B, tipo C y la roca estable según el Apéndice A, incluida la resistencia a la compresión no confinada.',
+    'Enumerar las condiciones que dejan a cualquier suelo fuera del tipo A: fisurado, con vibración, previamente removido, capas inclinadas hacia el corte, otros factores.',
+    'Clasificar un depósito con por lo menos una prueba visual y por lo menos una prueba manual (penetración del pulgar, plasticidad, resistencia en seco, secado, penetrómetro de bolsillo).',
+    'Clasificar un sistema en capas por su capa más débil y volver a clasificar cuando cambien las condiciones.'
   ],
   citations: ['1926.652(b)(2)', 'Subpart P App. A (b)', 'App. A (c)(1)–(5)', 'App. A (d)(1)', 'App. A (d)(2)'],
-  jobAids: [{ title: 'Soil classification field card', file: 'jobaids/soil-classification-card.html', pdf: 'jobaids/pdf/soil-classification-card.pdf',
-              desc: 'Pocket card: Type A/B/C and stable rock, the "never Type A" list, the visual and manual tests, and the max slopes they lead to.' }],
+  jobAids: [{ title: 'Tarjeta de campo de clasificación de suelos', file: 'jobaids/soil-classification-card.html', pdf: 'jobaids/pdf/soil-classification-card.pdf',
+              desc: 'Tarjeta de bolsillo: tipo A/B/C y roca estable, la lista de "nunca tipo A", las pruebas visuales y manuales, y los taludes máximos que resultan.' }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: 'm5-l1', title: 'Type A, B, C and stable rock', minutes: 12, blocks: [
-      { type: 'hero', kicker: 'Module 5 · Soil', title: 'What the dirt is telling you',
-        text: 'Every slope angle, every shoring table and every trench box rating starts with one call: what kind of soil is this?',
-        narration: 'Module five. Every slope angle, every shoring table and every trench box rating starts with one call. What kind of soil is this? That call is yours.',
-        sb: { visual: 'Photo: trench wall showing soil layers, crew in full PPE in the background.', search: 'trench wall soil layers excavation' } },
+    { id: 'm5-l1', title: 'Tipo A, B, C y roca estable', minutes: 12, blocks: [
+      { type: 'hero', kicker: 'Módulo 5 · El suelo', title: 'Lo que te dice la tierra',
+        text: 'Cada ángulo de talud, cada tabla de apuntalamiento y cada clasificación de una caja de zanja empieza con una decisión: ¿qué tipo de suelo es este?',
+        narration: 'Módulo cinco. Cada ángulo de talud, cada tabla de apuntalamiento y cada clasificación de una caja de zanja empieza con una decisión. ¿Qué tipo de suelo es este? Esa decisión es tuya.',
+        sb: { visual: 'Foto: pared de zanja con capas de suelo, cuadrilla con todo su equipo de protección al fondo.', search: 'trench wall soil layers excavation' } },
 
-      { type: 'mcq', id: 'm5-decide', question: 'North lot storm lateral. Stiff brown clay, holds a clean vertical face, hard to dent with your thumb. The lateral runs right alongside the old parking lot that was dug up for a water line two years ago. What do you call it?',
+      { type: 'mcq', id: 'm5-decide', question: 'Lateral pluvial del estacionamiento norte. Arcilla café dura, sostiene una cara vertical limpia, cuesta hundirla con el pulgar. El lateral corre justo al lado del estacionamiento viejo que excavaron para una línea de agua hace dos años. ¿Cómo lo clasificas?',
         options: [
-          { text: 'Type A. It stands up and it\'s stiff.', correct: false, fb: 'Strength alone isn\'t enough. Soil that was previously disturbed can never be Type A.' },
-          { text: 'Type B at best, until I know exactly where the old water line trench is.', correct: true, fb: 'Right. The old trench is previously disturbed soil. Find its limits before you call anything Type A.' },
-          { text: 'Stable rock. It\'s holding vertical.', correct: false, fb: 'Stable rock is solid mineral matter. Clay that holds today is still soil.' }
+          { text: 'Tipo A. Se sostiene y está dura.', correct: false, fb: 'La resistencia sola no basta. El suelo previamente removido nunca puede ser tipo A.' },
+          { text: 'Tipo B cuando mucho, hasta que sepa exactamente dónde está la zanja vieja de la línea de agua.', correct: true, fb: 'Correcto. La zanja vieja es suelo previamente removido. Encuentra sus límites antes de llamar tipo A a cualquier cosa.' },
+          { text: 'Roca estable. Se sostiene vertical.', correct: false, fb: 'La roca estable es materia mineral sólida. La arcilla que hoy se sostiene sigue siendo suelo.' }
         ],
-        explain: 'Previously disturbed soil is excluded from Type A, no matter how stiff it feels. It\'s Type B unless it would otherwise be Type C.',
+        explain: 'El suelo previamente removido queda excluido del tipo A, por dura que se sienta. Es tipo B, a menos que de otro modo fuera tipo C.',
         cite: 'Subpart P App. A (b) Type A (iii); Type B (iii)',
-        narration: 'Decide first. Stiff clay that holds a clean face, right next to an old water line trench. What do you call it?',
-        sb: { build: 'Storyline MCQ, 3 options, feedback layer per option, citation chip on the feedback.' } },
+        narration: 'Decide primero. Arcilla dura que sostiene una cara limpia, justo al lado de una zanja vieja de una línea de agua. ¿Cómo la clasificas?',
+        sb: { build: 'Opción múltiple de Storyline, 3 opciones, capa de retroalimentación por opción, etiqueta con la cita en la retroalimentación.' } },
 
       { type: 'quote', speaker: 'wes', mood: 'proud',
-        text: 'I can feel it through the bucket. This is good clay. It\'ll stand all day.',
-        narration: 'I can feel it through the bucket. This is good clay. It\'ll stand all day.' },
+        text: 'Lo siento a través del cucharón. Esta es arcilla buena. Se sostiene todo el día.',
+        narration: 'Lo siento a través del cucharón. Esta es arcilla buena. Se sostiene todo el día.' },
 
-      { type: 'text', heading: 'Wes is half right',
-        body: 'Wes really can feel stiff clay through the bucket. That\'s a useful clue. But a feel is not a classification. Appendix A asks for a visual test and a manual test, done by the competent person. That\'s me, and on your jobs, you.',
-        narration: 'Wes really can feel stiff clay through the bucket. That\'s a useful clue. But a feel isn\'t a classification. Appendix A wants a visual test and a manual test, done by the competent person. On your jobs, that\'s you.' },
+      { type: 'text', heading: 'Wes tiene media razón',
+        body: 'Wes de verdad siente la arcilla dura a través del cucharón. Es una pista útil. Pero una sensación no es una clasificación. El Apéndice A pide una prueba visual y una prueba manual, hechas por la persona competente. Esa soy yo, y en tus obras, tú.',
+        narration: 'Wes de verdad siente la arcilla dura a través del cucharón. Es una pista útil. Pero una sensación no es una clasificación. El Apéndice A pide una prueba visual y una prueba manual, hechas por la persona competente. En tus obras, esa persona eres tú.' },
 
-      { type: 'tabs', title: 'The four classes',
+      { type: 'tabs', title: 'Las cuatro clases',
         items: [
-          { title: 'Stable rock', body: ['Natural solid mineral matter you can dig with vertical sides that stays intact while it\'s open.', '<b>What you do:</b> be sure it\'s rock, not hard clay or fractured rock. Fractured or wet rock drops a class.'] },
-          { title: 'Type A', body: ['Cohesive soil, unconfined compressive strength <b>1.5 tsf or more</b>: clay, silty clay, sandy clay, clay loam. Caliche and hardpan too.', '<b>What you do:</b> run the "never Type A" list before you write an A.'] },
-          { title: 'Type B', body: ['Cohesive soil <b>over 0.5 and under 1.5 tsf</b>. Angular gravel, silt, silt loam, sandy loam. Previously disturbed soil. Type A soil that\'s fissured or vibrated. Dry rock that isn\'t stable.'] },
-          { title: 'Type C', body: ['Cohesive soil <b>0.5 tsf or less</b>. Gravel, sand, loamy sand. Submerged soil or soil that water is freely seeping from. Layers dipping into the cut at 4H:1V or steeper.', '<b>What you do:</b> when in doubt, call it C.'] }
+          { title: 'Roca estable', body: ['Materia mineral sólida natural que se puede excavar con paredes verticales y que se mantiene intacta mientras está abierta.', '<b>Lo que haces:</b> asegúrate de que sea roca, no arcilla dura ni roca fracturada. La roca fracturada o mojada baja de clase.'] },
+          { title: 'Tipo A', body: ['Suelo cohesivo, resistencia a la compresión no confinada de <b>1.5 tsf o más</b>: arcilla, arcilla limosa, arcilla arenosa, franco arcilloso. También caliche y tepetate (hardpan).', '<b>Lo que haces:</b> repasa la lista de "nunca tipo A" antes de escribir una A.'] },
+          { title: 'Tipo B', body: ['Suelo cohesivo de <b>más de 0.5 y menos de 1.5 tsf</b>. Grava angular, limo, franco limoso, franco arenoso. Suelo previamente removido. Suelo tipo A fisurado o con vibración. Roca seca que no es estable.'] },
+          { title: 'Tipo C', body: ['Suelo cohesivo de <b>0.5 tsf o menos</b>. Grava, arena, arena francosa. Suelo sumergido o suelo del que el agua se filtra libremente. Capas inclinadas hacia el corte a 4H:1V o más empinadas.', '<b>Lo que haces:</b> si tienes dudas, llámalo C.'] }
         ],
-        narration: 'Four classes. Stable rock. Type A, the strongest soil, one and a half tons per square foot or more. Type B in the middle. Type C, the weakest: soft clay, sand, gravel, anything wet and seeping. When you\'re in doubt, call it C.',
-        sb: { visual: 'Four tabs, each with a soil swatch illustration (rock, clay, silt, sand) in course palette.', build: 'Rise Tabs block (4 tabs) or Storyline tabs interaction with 4 layers.' } },
+        narration: 'Cuatro clases. Roca estable. Tipo A, el suelo más fuerte, una tonelada y media por pie cuadrado o más. Tipo B en medio. Tipo C, el más débil: arcilla blanda, arena, grava, cualquier cosa mojada y que se filtra. Si tienes dudas, llámalo C.',
+        sb: { visual: 'Cuatro pestañas, cada una con una ilustración de muestra de suelo (roca, arcilla, limo, arena) en la paleta del curso.', build: 'Bloque Tabs de Rise (4 pestañas) o interacción de pestañas de Storyline con 4 capas.' } },
 
-      { type: 'accordion', title: 'No soil is Type A if…',
+      { type: 'accordion', title: 'Ningún suelo es tipo A si…',
         items: [
-          { title: 'It\'s fissured', body: 'Cracks, open or hairline, that let a block split off the face. Look for them on a fresh cut and in dried clumps.' },
-          { title: 'It\'s subject to vibration', body: 'Heavy traffic, pile driving, compactors, a working excavator next to the cut. Riverside Avenue counts.' },
-          { title: 'It was previously disturbed', body: 'Old trenches, backfill, utility corridors, demolished foundations. Disturbed dirt has lost the bond that made it strong.' },
-          { title: 'Layers dip into the cut at 4H:1V or steeper', body: 'Layers tilted toward the trench can slide on each other like books off a shelf.' },
-          { title: 'Something else says it\'s weaker', body: 'Water, freezing and thawing, a surcharge you didn\'t plan for. Your judgment can always drop a class. It can never raise one.' }
+          { title: 'Está fisurado', body: 'Grietas, abiertas o finas como un cabello, que dejan que un bloque se desprenda de la cara. Búscalas en un corte fresco y en terrones secos.' },
+          { title: 'Está sujeto a vibración', body: 'Tráfico pesado, hincado de pilotes, compactadoras, una excavadora trabajando junto al corte. Riverside Avenue cuenta.' },
+          { title: 'Fue previamente removido', body: 'Zanjas viejas, relleno, corredores de servicios, cimientos demolidos. La tierra removida perdió la unión que la hacía fuerte.' },
+          { title: 'Las capas se inclinan hacia el corte a 4H:1V o más', body: 'Las capas inclinadas hacia la zanja pueden resbalar unas sobre otras como libros que se caen de un estante.' },
+          { title: 'Algo más dice que es más débil', body: 'Agua, congelamiento y deshielo, una sobrecarga que no planeaste. Tu criterio siempre puede bajar una clase. Nunca puede subirla.' }
         ],
-        narration: 'Here\'s the list to run before you ever write Type A. Fissured. Vibrated. Previously disturbed. Layers dipping into the cut at four to one or steeper. Or anything else that makes it weaker. If any one is true, it\'s not Type A.',
-        sb: { build: 'Rise Accordion, 5 items. Storyline alt: 5 tabs with icons (crack, vibration, shovel, tilted layers, water).' } },
+        narration: 'Esta es la lista que repasas antes de escribir tipo A. Fisurado. Con vibración. Previamente removido. Capas inclinadas hacia el corte a cuatro a uno o más. O cualquier otra cosa que lo haga más débil. Si cualquiera es cierta, no es tipo A.',
+        sb: { build: 'Acordeón de Rise, 5 elementos. Alternativa en Storyline: 5 pestañas con íconos (grieta, vibración, pala, capas inclinadas, agua).' } },
 
-      { type: 'callout', variant: 'receipt', title: 'Why it matters on the tape measure',
-        body: 'The class sets your slope. Type A ¾:1. Type B 1:1. Type C 1½:1. Call a Type C trench "A" and your walls are twice as steep as they should be.',
+      { type: 'callout', variant: 'receipt', title: 'Por qué importa en la cinta métrica',
+        body: 'La clase fija tu talud. Tipo A ¾:1. Tipo B 1:1. Tipo C 1½:1. Llama "A" a una zanja tipo C y tus paredes quedan el doble de empinadas de lo que deberían.',
         cite: 'Subpart P App. B, Table B-1',
-        narration: 'The class sets your slope. Type A, three quarters to one. Type B, one to one. Type C, one and a half to one. Call a Type C trench Type A, and your walls are twice as steep as they should be.' },
+        narration: 'La clase fija tu talud. Tipo A, tres cuartos a uno. Tipo B, uno a uno. Tipo C, uno y medio a uno. Llama tipo A a una zanja tipo C, y tus paredes quedan el doble de empinadas de lo que deberían.' },
 
       { type: 'continue' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm5-l2', title: 'Visual tests', minutes: 10, blocks: [
-      { type: 'text', heading: 'Look before you touch',
-        body: 'The visual test is a walk, not a glance. Walk the length of the cut and the area around it. Look at the face, the spoil and everything within reach of the trench.',
-        narration: 'The visual test is a walk, not a glance. Walk the length of the cut and the area around it. Look at the face, the spoil, and everything within reach of the trench.' },
+    { id: 'm5-l2', title: 'Pruebas visuales', minutes: 10, blocks: [
+      { type: 'text', heading: 'Mira antes de tocar',
+        body: 'La prueba visual es un recorrido, no una mirada rápida. Recorre el corte a lo largo y el área alrededor. Mira la cara, el material excavado y todo lo que esté al alcance de la zanja.',
+        narration: 'La prueba visual es un recorrido, no una mirada rápida. Recorre el corte a lo largo y el área alrededor. Mira la cara, el material excavado y todo lo que esté al alcance de la zanja.' },
 
-      { type: 'process', title: 'The visual walk',
+      { type: 'process', title: 'El recorrido visual',
         steps: [
-          { title: '1. Particle size', body: 'Fine and sticky, or gritty and loose? Sand and gravel you can see grain by grain are granular. Granular means B or C.' },
-          { title: '2. The spoil pile', body: 'Clumps that hold together point to cohesive soil. Spoil that runs and spreads like sugar is granular.' },
-          { title: '3. Cracks and spalling', body: 'Tension cracks parallel to the edge, chunks flaking off the face. Either one is fissured soil, or a wall that\'s already moving.' },
-          { title: '4. Disturbed ground and utilities', body: 'Old trench lines, patched pavement, utility marks. Disturbed soil runs along every one of them.' },
-          { title: '5. Layers', body: 'Different colors and textures stacked in the face. Note which way they dip and how steeply.' },
-          { title: '6. Water', body: 'Seeping from the face, standing in the bottom, a wet band at one depth. Seeping water makes soil Type C.' },
-          { title: '7. Vibration', body: 'Traffic, compactors, a breaker, the excavator itself. Anything that shakes the ground near the cut.' }
+          { title: '1. Tamaño de las partículas', body: '¿Fino y pegajoso, o arenoso y suelto? La arena y la grava que ves grano por grano son granulares. Granular quiere decir B o C.' },
+          { title: '2. El montón de material excavado', body: 'Los terrones que se mantienen unidos indican suelo cohesivo. El material que escurre y se extiende como azúcar es granular.' },
+          { title: '3. Grietas y desprendimientos', body: 'Grietas de tensión paralelas al borde, pedazos que se desprenden de la cara. Cualquiera de las dos es suelo fisurado, o una pared que ya se está moviendo.' },
+          { title: '4. Terreno removido y servicios', body: 'Líneas de zanjas viejas, pavimento parchado, marcas de servicios. Hay suelo removido a lo largo de cada una.' },
+          { title: '5. Capas', body: 'Colores y texturas distintos apilados en la cara. Anota hacia dónde se inclinan y qué tan empinadas.' },
+          { title: '6. Agua', body: 'Filtrándose de la cara, estancada en el fondo, una franja mojada a cierta profundidad. El agua que se filtra hace que el suelo sea tipo C.' },
+          { title: '7. Vibración', body: 'Tráfico, compactadoras, un martillo, la misma excavadora. Cualquier cosa que sacuda el terreno cerca del corte.' }
         ],
-        narration: 'Seven things to look at. Particle size. The spoil pile. Cracks and spalling. Old disturbed ground and utilities. Layers and which way they dip. Water. And anything that shakes the ground.',
-        sb: { visual: 'Each step with a small flat icon; photo img_soil_test on step 1.', build: 'Rise Process block, 7 steps. Storyline: numbered hotspots on a trench-wall image.' } },
+        narration: 'Siete cosas que mirar. El tamaño de las partículas. El montón de material excavado. Grietas y desprendimientos. Terreno viejo removido y servicios. Las capas y hacia dónde se inclinan. El agua. Y cualquier cosa que sacuda el terreno.',
+        sb: { visual: 'Cada paso con un ícono plano pequeño; foto img_soil_test en el paso 1.', build: 'Bloque Process de Rise, 7 pasos. Storyline: zonas activas numeradas sobre una imagen de pared de zanja.' } },
 
-      { type: 'art', src: 'assets/art/scene-pit.svg', alt: 'Elevator pit excavation in sand and old fill, with water seeping from one face.', caption: 'Read the face: color bands are layers, dark patches are wet, and the spoil tells you how the soil behaves.' },
-      { type: 'video', media: 'vid_m5', caption: 'OSHA on soil classification: the visual and manual tests in the field.', watchFor: 'How the inspector pairs one visual test with one manual test before calling the soil type.', narration: 'Short OSHA piece on classifying soil. Watch how they never call it from one test alone.' },
+      { type: 'art', src: 'assets/art/scene-pit.svg', alt: 'Excavación de la fosa del elevador en arena y relleno viejo, con agua filtrándose de una de las caras.', caption: 'Lee la cara: las franjas de color son capas, las manchas oscuras están mojadas y el material excavado te dice cómo se comporta el suelo.' },
+      { type: 'video', media: 'vid_m5', caption: 'OSHA sobre la clasificación de suelos: las pruebas visuales y manuales en campo (video en inglés).', watchFor: 'Cómo el inspector combina una prueba visual con una prueba manual antes de decir el tipo de suelo.', narration: 'Un video corto de OSHA sobre cómo clasificar el suelo. Fíjate que nunca lo deciden con una sola prueba.' },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check: your next open cut',
-        body: 'Walk it end to end before anyone goes in. Name one thing you can see that would keep it out of Type A. If you can\'t find one, look again at the spoil and the street.',
-        narration: 'Field check. Next open cut you have, walk it end to end before anyone goes in. Name one thing you can see that would keep it out of Type A.' },
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo: tu próximo corte abierto',
+        body: 'Recórrelo de punta a punta antes de que alguien entre. Nombra una cosa que veas que lo dejaría fuera del tipo A. Si no encuentras ninguna, vuelve a mirar el material excavado y la calle.',
+        narration: 'Revisión en campo. En tu próximo corte abierto, recórrelo de punta a punta antes de que alguien entre. Nombra una cosa que veas que lo dejaría fuera del tipo A.' },
 
-      { type: 'mcq', id: 'm5-visual-q', question: 'Elevator pit, 7 a.m. Overnight a dark wet band showed up about 6 ft down, and water is trickling out of it into the bottom. Yesterday you called the face Type B. Now?',
+      { type: 'mcq', id: 'm5-visual-q', question: 'Fosa del elevador, 7 a. m. Durante la noche apareció una franja oscura y mojada como a 6 pies de profundidad, y sale un hilo de agua de ella hacia el fondo. Ayer clasificaste la cara como tipo B. ¿Y ahora?',
         options: [
-          { text: 'Still Type B. The rest of the face is dry.', correct: false, fb: 'Soil water is freely seeping from is Type C, and a layered face is classified by its weakest layer.' },
-          { text: 'Type C, and the protective system gets rechecked before anyone goes in.', correct: true, fb: 'Right. Conditions changed, so the class changed, so the slope or system has to match it.' },
-          { text: 'Type B until the engineer comes out to look.', correct: false, fb: 'You don\'t wait for an engineer to call it weaker. Reclassify now and keep people out until it\'s right.' }
+          { text: 'Sigue siendo tipo B. El resto de la cara está seco.', correct: false, fb: 'El suelo del que el agua se filtra libremente es tipo C, y una cara en capas se clasifica por su capa más débil.' },
+          { text: 'Tipo C, y se vuelve a revisar el sistema de protección antes de que alguien entre.', correct: true, fb: 'Correcto. Cambiaron las condiciones, así que cambió la clase, así que el talud o el sistema tiene que coincidir.' },
+          { text: 'Tipo B hasta que venga el ingeniero a verlo.', correct: false, fb: 'No esperas a un ingeniero para decir que está más débil. Vuelve a clasificar ahora y mantén a la gente afuera hasta que esté bien.' }
         ],
-        explain: 'Seeping water puts soil in Type C. When properties change, the competent person reclassifies and the protection has to match the new class.',
+        explain: 'El agua que se filtra pone al suelo en tipo C. Cuando cambian las propiedades, la persona competente vuelve a clasificar y la protección tiene que coincidir con la nueva clase.',
         cite: 'Subpart P App. A (b) Type C (iii); App. A (c)(5)',
-        narration: 'Elevator pit, seven a.m. A wet band is seeping water six feet down. Yesterday it was Type B. What is it now?' },
+        narration: 'Fosa del elevador, siete de la mañana. Una franja mojada está soltando agua a seis pies de profundidad. Ayer era tipo B. ¿Qué es ahora?' },
 
       { type: 'continue' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm5-l3', title: 'Manual tests', minutes: 13, blocks: [
-      { type: 'text', heading: 'Now get your hands dirty',
-        body: 'Appendix A wants at least one manual test on top of the visual. Use a fresh clump from the face or the spoil, taken as soon as you can after it\'s dug. Gloves on.',
-        narration: 'Appendix A wants at least one manual test on top of the visual one. Use a fresh clump from the face or the spoil, taken as soon as you can after it\'s dug. Gloves on.' },
+    { id: 'm5-l3', title: 'Pruebas manuales', minutes: 13, blocks: [
+      { type: 'text', heading: 'Ahora a ensuciarse las manos',
+        body: 'El Apéndice A pide por lo menos una prueba manual además de la visual. Usa un terrón fresco de la cara o del material excavado, tomado lo antes posible después de excavarlo. Con guantes.',
+        narration: 'El Apéndice A pide por lo menos una prueba manual además de la visual. Usa un terrón fresco de la cara o del material excavado, tomado lo antes posible después de excavarlo. Con guantes.' },
 
-      { type: 'process', title: 'Five manual tests',
+      { type: 'process', title: 'Cinco pruebas manuales',
         steps: [
-          { title: 'Thumb penetration', body: 'Press your thumb into a fresh clump. Type A: dents easily, but you can push in only with very great effort. Type C: thumb sinks in several inches.' },
-          { title: 'Plasticity (the "thread" or "ribbon")', body: 'Roll a moist sample into a thread ⅛ inch thick. If you can hold a 2-inch length by one end without it tearing, it\'s cohesive.' },
-          { title: 'Dry strength', body: 'Break a dry clump. Crumbles to grains or powder: granular. Breaks into clumps that are hard to break further: cohesive.' },
-          { title: 'Drying test', body: 'Dry a sample about 1 inch thick and 6 inches across. It cracks as it dries? Fissured. Crumbles to powder? Granular.' },
-          { title: 'Pocket penetrometer or shearvane', body: 'Reads strength in tons per square foot. 1.5 or more can support Type A. Take several readings; use the low ones.' }
+          { title: 'Penetración del pulgar', body: 'Aprieta el pulgar contra un terrón fresco. Tipo A: se hunde fácil la superficie, pero solo puedes meter el pulgar con muchísimo esfuerzo. Tipo C: el pulgar entra varias pulgadas.' },
+          { title: 'Plasticidad (el "hilo" o "listón")', body: 'Rueda una muestra húmeda hasta formar un hilo de ⅛ de pulgada de grueso. Si puedes sostener un tramo de 2 pulgadas de un extremo sin que se rompa, es cohesivo.' },
+          { title: 'Resistencia en seco', body: 'Rompe un terrón seco. Si se desmorona en granos o polvo: granular. Si se rompe en terrones difíciles de seguir rompiendo: cohesivo.' },
+          { title: 'Prueba de secado', body: 'Seca una muestra de más o menos 1 pulgada de grueso y 6 pulgadas de ancho. ¿Se agrieta al secarse? Fisurado. ¿Se hace polvo? Granular.' },
+          { title: 'Penetrómetro de bolsillo o veleta de corte', body: 'Mide la resistencia en toneladas por pie cuadrado. 1.5 o más puede sostener un tipo A. Toma varias lecturas; usa las bajas.' }
         ],
-        narration: 'Five manual tests. Thumb penetration. Plasticity, the thread test, an eighth of an inch thick and two inches long. Dry strength. The drying test. And a pocket penetrometer or shearvane, which reads strength in tons per square foot. Take several readings and trust the low ones.',
-        sb: { visual: 'Flat illustrations of gloved hands doing each test.', search: 'soil thumb test hands gloves; pocket penetrometer', build: 'Rise Process, 5 steps with images; Storyline alt: click-to-reveal per test.' } },
+        narration: 'Cinco pruebas manuales. Penetración del pulgar. Plasticidad, la prueba del hilo, de un octavo de pulgada de grueso y dos pulgadas de largo. Resistencia en seco. La prueba de secado. Y un penetrómetro de bolsillo o una veleta de corte, que mide la resistencia en toneladas por pie cuadrado. Toma varias lecturas y confía en las bajas.',
+        sb: { visual: 'Ilustraciones planas de manos con guantes haciendo cada prueba.', search: 'soil thumb test hands gloves; pocket penetrometer', build: 'Process de Rise, 5 pasos con imágenes; alternativa en Storyline: clic para revelar por prueba.' } },
 
-      { type: 'cards', title: 'Myth or field truth?', mode: 'myth',
+      { type: 'cards', title: '¿Mito o verdad de campo?', mode: 'myth',
         cards: [
-          { front: '"One good penetrometer reading and it\'s Type A."', back: 'Strength is one test. Run the "never Type A" list too: fissured, vibrated, disturbed, dipping layers.', verdict: 'myth', cite: 'App. A (b) Type A' },
-          { front: '"Test the spoil, not just the wall."', back: 'A fresh clump of spoil is exactly what Appendix A suggests for the thumb test, as soon as practical after it\'s dug.', verdict: 'truth', cite: 'App. A (d)(2)(iii)' },
-          { front: '"Classify it once in the morning. Done."', back: 'Rain, seepage, traffic or a deeper cut can change the soil. When it changes, you reclassify.', verdict: 'myth', cite: 'App. A (c)(5)' },
-          { front: '"A plate-bearing test is the field test for a CP."', back: 'Plate bearing is an engineer\'s test. Your kit is your eyes, your thumb, a thread and a penetrometer.', verdict: 'myth', cite: 'App. A (d)(2)' }
+          { front: '"Una buena lectura del penetrómetro y ya es tipo A."', back: 'La resistencia es una sola prueba. Repasa también la lista de "nunca tipo A": fisurado, con vibración, removido, capas inclinadas.', verdict: 'myth', cite: 'App. A (b) Type A' },
+          { front: '"Prueba el material excavado, no solo la pared."', back: 'Un terrón fresco del material excavado es justo lo que sugiere el Apéndice A para la prueba del pulgar, lo antes posible después de excavarlo.', verdict: 'truth', cite: 'App. A (d)(2)(iii)' },
+          { front: '"Se clasifica una vez en la mañana. Listo."', back: 'La lluvia, las filtraciones, el tráfico o un corte más hondo pueden cambiar el suelo. Cuando cambia, vuelves a clasificar.', verdict: 'myth', cite: 'App. A (c)(5)' },
+          { front: '"La prueba de carga con placa es la prueba de campo de la persona competente."', back: 'La prueba de carga con placa es una prueba de ingeniero. Tus herramientas son tus ojos, tu pulgar, un hilo y un penetrómetro.', verdict: 'myth', cite: 'App. A (d)(2)' }
         ],
-        narration: 'Myth or field truth? Flip each card.',
-        sb: { build: 'Rise Flashcards, 4 cards, verdict stamp on back. Storyline: flip states.' } },
+        narration: '¿Mito o verdad de campo? Voltea cada tarjeta.',
+        sb: { build: 'Flashcards de Rise, 4 tarjetas, sello con el veredicto al reverso. Storyline: estados de volteo.' } },
 
-      { type: 'sort', id: 'm5-soils', title: 'Classify the samples',
-        prompt: 'Each card is what Tasha saw and felt at a Riverside excavation. Tap a card, then tap its class.',
+      { type: 'sort', id: 'm5-soils', title: 'Clasifica las muestras',
+        prompt: 'Cada tarjeta es lo que Tasha vio y sintió en una excavación de Riverside. Toca una tarjeta y luego toca su clase.',
         buckets: [
-          { id: 'rock', label: 'Stable rock' },
-          { id: 'a', label: 'Type A', hint: '≥ 1.5 tsf, none of the exclusions' },
-          { id: 'b', label: 'Type B', hint: '0.5–1.5 tsf, or A with a problem' },
-          { id: 'c', label: 'Type C', hint: '≤ 0.5 tsf, granular, seeping' }
+          { id: 'rock', label: 'Roca estable' },
+          { id: 'a', label: 'Tipo A', hint: '≥ 1.5 tsf, ninguna exclusión' },
+          { id: 'b', label: 'Tipo B', hint: '0.5–1.5 tsf, o A con un problema' },
+          { id: 'c', label: 'Tipo C', hint: '≤ 0.5 tsf, granular, se filtra agua' }
         ],
         items: [
-          { text: 'Gray clay, undisturbed, no cracks, far from traffic. Penetrometer reads 2.0–2.5 tsf. Thumb dents it but won\'t go in.', bucket: 'a', fb: 'Strength over 1.5 tsf and none of the exclusions. That\'s an honest Type A.', },
-          { text: 'Same stiff clay, 2.0 tsf, but 10 ft from Riverside Avenue with trucks rolling by all day.', bucket: 'b', fb: 'Type A strength, but subject to vibration. That drops it to Type B.' },
-          { text: 'Clean tan sand. Runs off the shovel. Won\'t hold a thread or a clump.', bucket: 'c', fb: 'Granular sand is Type C.' },
-          { text: 'Stiff clay, but the drying sample cracked into blocks and the face shows hairline cracks.', bucket: 'b', fb: 'Fissured. Type A strength with fissures is Type B.' },
-          { text: 'Brown clay, thumb sinks in about 3 inches with light pressure. Penetrometer reads 0.4 tsf.', bucket: 'c', fb: 'Under 0.5 tsf and easily penetrated several inches. Type C.' },
-          { text: 'Old backfill from a previous utility trench. Mixed clay and gravel, holds a clump when moist.', bucket: 'b', fb: 'Previously disturbed soil is Type B, unless it would otherwise be Type C.' },
-          { text: 'Any soil at all with water freely seeping out of the face.', bucket: 'c', fb: 'Freely seeping water makes it Type C, whatever it was yesterday.' },
-          { text: 'Solid limestone, no fractures, no water, the excavator had to use a breaker and the face stands vertical.', bucket: 'rock', fb: 'Solid mineral matter that stays intact with vertical sides. Check again for fractures and water.' },
-          { text: 'Silty clay, penetrometer 1.0 tsf, thread holds, no cracks, no water.', bucket: 'b', fb: 'Cohesive, between 0.5 and 1.5 tsf. Type B.' },
-          { text: 'Layered clay and sand, layers tilted toward the trench at about 3H:1V.', bucket: 'c', fb: 'Layers dipping into the excavation at 4H:1V or steeper are Type C. 3:1 is steeper than 4:1.' }
+          { text: 'Arcilla gris, sin remover, sin grietas, lejos del tráfico. El penetrómetro marca 2.0–2.5 tsf. El pulgar la hunde pero no entra.', bucket: 'a', fb: 'Resistencia de más de 1.5 tsf y ninguna exclusión. Eso es un tipo A honesto.', },
+          { text: 'La misma arcilla dura, 2.0 tsf, pero a 10 pies de Riverside Avenue con camiones pasando todo el día.', bucket: 'b', fb: 'Resistencia de tipo A, pero sujeta a vibración. Eso la baja a tipo B.' },
+          { text: 'Arena limpia color café claro. Se escurre de la pala. No forma hilo ni terrón.', bucket: 'c', fb: 'La arena granular es tipo C.' },
+          { text: 'Arcilla dura, pero la muestra de secado se agrietó en bloques y la cara tiene grietas finas como un cabello.', bucket: 'b', fb: 'Fisurada. Resistencia de tipo A con fisuras es tipo B.' },
+          { text: 'Arcilla café, el pulgar entra como 3 pulgadas con poca presión. El penetrómetro marca 0.4 tsf.', bucket: 'c', fb: 'Menos de 0.5 tsf y se penetra varias pulgadas con facilidad. Tipo C.' },
+          { text: 'Relleno viejo de una zanja de servicios anterior. Arcilla y grava mezcladas, forma un terrón cuando está húmedo.', bucket: 'b', fb: 'El suelo previamente removido es tipo B, a menos que de otro modo fuera tipo C.' },
+          { text: 'Cualquier suelo con agua filtrándose libremente de la cara.', bucket: 'c', fb: 'El agua que se filtra libremente lo hace tipo C, sin importar lo que fuera ayer.' },
+          { text: 'Piedra caliza sólida, sin fracturas, sin agua, la excavadora tuvo que usar martillo y la cara se sostiene vertical.', bucket: 'rock', fb: 'Materia mineral sólida que se mantiene intacta con paredes verticales. Vuelve a revisar si hay fracturas y agua.' },
+          { text: 'Arcilla limosa, penetrómetro 1.0 tsf, forma hilo, sin grietas, sin agua.', bucket: 'b', fb: 'Cohesiva, entre 0.5 y 1.5 tsf. Tipo B.' },
+          { text: 'Arcilla y arena en capas, capas inclinadas hacia la zanja a unos 3H:1V.', bucket: 'c', fb: 'Las capas inclinadas hacia la excavación a 4H:1V o más empinadas son tipo C. 3:1 es más empinado que 4:1.' }
         ],
-        narration: 'Ten samples from around the site. Tap each one, then tap its class. Watch for the one problem that drops a strong soil down a class.',
-        sb: { visual: 'Cards with a small soil swatch icon per sample.', build: 'Storyline drag-and-drop or tap-to-sort: 10 drag items, 4 drop zones; per-item feedback layer with citation; variable M5_SoilsCorrect.' } },
+        narration: 'Diez muestras de distintas partes de la obra. Toca cada una y luego toca su clase. Fíjate en el problema que baja de clase a un suelo fuerte.',
+        sb: { visual: 'Tarjetas con un pequeño ícono de muestra de suelo por cada una.', build: 'Arrastrar y soltar o tocar para clasificar de Storyline: 10 elementos para arrastrar, 4 zonas de destino; capa de retroalimentación por elemento con cita; variable M5_SoilsCorrect.' } },
 
-      { type: 'callout', variant: 'warning', title: 'When the tests disagree',
-        body: 'The thumb says A, the drying test cracks, the face is wet. Go with the weakest answer. You\'re allowed to be conservative. You\'re never allowed to round up.',
-        narration: 'When the tests disagree, go with the weakest answer. You\'re allowed to be conservative. You\'re never allowed to round up.' },
+      { type: 'callout', variant: 'warning', title: 'Cuando las pruebas no coinciden',
+        body: 'El pulgar dice A, la prueba de secado se agrieta, la cara está mojada. Quédate con la respuesta más débil. Puedes ser conservador. Nunca puedes redondear hacia arriba.',
+        narration: 'Cuando las pruebas no coinciden, quédate con la respuesta más débil. Puedes ser conservador. Nunca puedes redondear hacia arriba.' },
 
       { type: 'continue' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm5-l4', title: 'Classify the Riverside soils', minutes: 10, blocks: [
-      { type: 'text', heading: 'Layered walls: the weakest layer wins',
-        body: 'Most real trench walls are layered. You classify the whole system by its weakest layer. One exception: where a stronger layer sits under a weaker one, that lower layer may be classified on its own.',
-        narration: 'Most real trench walls are layered. You classify the whole system by its weakest layer. One exception: where a stronger layer sits under a weaker one, that lower layer may be classified on its own.' },
+    { id: 'm5-l4', title: 'Clasifica los suelos de Riverside', minutes: 10, blocks: [
+      { type: 'text', heading: 'Paredes en capas: gana la capa más débil',
+        body: 'Casi todas las paredes de zanja reales son en capas. Clasificas todo el sistema por su capa más débil. Una excepción: donde una capa más fuerte está debajo de una más débil, esa capa de abajo se puede clasificar por separado.',
+        narration: 'Casi todas las paredes de zanja reales son en capas. Clasificas todo el sistema por su capa más débil. Una excepción: donde una capa más fuerte está debajo de una más débil, esa capa de abajo se puede clasificar por separado.' },
 
-      { type: 'match', id: 'm5-layers', title: 'Read the street trench wall',
+      { type: 'match', id: 'm5-layers', title: 'Lee la pared de la zanja de la calle',
         src: 'assets/art/m5-soil-layers.svg',
-        alt: 'Cross-section of the Riverside Avenue trench wall: asphalt over old fill with brick and debris, a thick sand layer, a water table line around 9 ft with water seeping from the face, stiff clay at the bottom, a dump truck on the street above, and a clipboard for the classification.',
+        alt: 'Corte de la pared de la zanja de Riverside Avenue: asfalto sobre relleno viejo con ladrillo y escombro, una capa gruesa de arena, una línea del nivel freático como a 9 pies con agua filtrándose de la cara, arcilla dura en el fondo, un camión de volteo en la calle arriba y una tabla con sujetapapeles para la clasificación.',
         targets: [
           { id: 't-fill', x: 60, y: 39 },
           { id: 't-sand', x: 62, y: 66 },
@@ -187,97 +187,97 @@ COURSE.addModule({
           { id: 't-class', x: 11, y: 11 }
         ],
         tags: [
-          { text: 'Previously disturbed: never A', target: 't-fill', fb: 'Old fill with brick and pipe scraps is previously disturbed. Type B at best. App. A (b).' },
-          { text: 'Granular: Type C', target: 't-sand', fb: 'Sand is granular. Type C. App. A (b) Type C (ii).' },
-          { text: 'Seeping water: Type C', target: 't-seep', fb: 'Water freely seeping from the face makes it Type C. App. A (b) Type C (iii).' },
-          { text: 'Stiff, but vibrated: B at best', target: 't-clay', fb: 'Strong clay, but traffic shakes it all day. Vibration keeps it out of Type A. App. A (b) Type A (ii).' },
-          { text: 'Vibration source', target: 't-vib', fb: 'Heavy traffic on Riverside Avenue. It counts against every layer in this wall.' },
-          { text: 'Wall: Type C (weakest layer)', target: 't-class', fb: 'A layered system is classified by its weakest layer. This wall is Type C. App. A (c)(4).' }
+          { text: 'Previamente removido: nunca A', target: 't-fill', fb: 'El relleno viejo con ladrillo y pedazos de tubo es suelo previamente removido. Tipo B cuando mucho. App. A (b).' },
+          { text: 'Granular: tipo C', target: 't-sand', fb: 'La arena es granular. Tipo C. App. A (b) Type C (ii).' },
+          { text: 'Agua que se filtra: tipo C', target: 't-seep', fb: 'El agua que se filtra libremente de la cara la hace tipo C. App. A (b) Type C (iii).' },
+          { text: 'Dura, pero con vibración: B cuando mucho', target: 't-clay', fb: 'Arcilla fuerte, pero el tráfico la sacude todo el día. La vibración la deja fuera del tipo A. App. A (b) Type A (ii).' },
+          { text: 'Fuente de vibración', target: 't-vib', fb: 'Tráfico pesado en Riverside Avenue. Cuenta en contra de todas las capas de esta pared.' },
+          { text: 'Pared: tipo C (capa más débil)', target: 't-class', fb: 'Un sistema en capas se clasifica por su capa más débil. Esta pared es tipo C. App. A (c)(4).' }
         ],
-        narration: 'Here\'s the trench wall at the street tie-in. Drag each tag onto the part of the wall it describes, then classify the whole wall on the clipboard.',
-        sb: { visual: 'assets/art/m5-soil-layers.svg, cross-section in flat style.', build: 'Storyline drag-and-drop: 6 drag tags, 6 drop targets at the listed % positions; snap to center; Submit; per-tag feedback with citation.' } },
+        narration: 'Esta es la pared de la zanja en la conexión de la calle. Arrastra cada etiqueta a la parte de la pared que describe y luego clasifica toda la pared en la tabla con sujetapapeles.',
+        sb: { visual: 'assets/art/m5-soil-layers.svg, corte en estilo plano.', build: 'Arrastrar y soltar de Storyline: 6 etiquetas para arrastrar, 6 destinos en las posiciones % indicadas; ajustar al centro; Enviar; retroalimentación por etiqueta con cita.' } },
 
-      { type: 'scenario', id: 'm5-classify', title: 'Classify the street trench',
-        intro: 'Friday before tie-in weekend. The potholing crew just exposed the first 4 feet at the street. Marco wants the soil call so the box can be ordered.',
+      { type: 'scenario', id: 'm5-classify', title: 'Clasifica la zanja de la calle',
+        intro: 'El viernes antes del fin de semana de la conexión. La cuadrilla de sondeo acaba de descubrir los primeros 4 pies en la calle. Marco quiere la clasificación del suelo para pedir la caja.',
         start: 'start',
         nodes: {
-          start: { speaker: 'marco', text: '"Wes says it\'s good clay down there. Call it Type A and we can order the lighter box. It\'s cheaper and it\'s here tomorrow."',
+          start: { speaker: 'marco', text: '"Wes dice que allá abajo hay arcilla buena. Ponle tipo A y pedimos la caja ligera. Es más barata y llega mañana."',
             choices: [
-              { text: 'Go look first: walk the cut, check the spoil, and run a thumb test and a penetrometer on fresh clumps.', next: 'look', tone: 'good', fb: 'A classification is a visual and a manual test, by you. Not a description over the radio.' },
-              { text: 'Take Wes\'s word. He\'s been digging 22 years.', next: 'end_trust', tone: 'bad', fb: 'Wes is a good source of clues. The call is still yours, and it needs tests.' }
+              { text: 'Ve a ver primero: recorre el corte, revisa el material excavado y haz una prueba del pulgar y una con el penetrómetro en terrones frescos.', next: 'look', tone: 'good', fb: 'Una clasificación es una prueba visual y una manual, hechas por ti. No una descripción por radio.' },
+              { text: 'Créele a Wes. Lleva 22 años excavando.', next: 'end_trust', tone: 'bad', fb: 'Wes es una buena fuente de pistas. La decisión sigue siendo tuya, y necesita pruebas.' }
             ] },
-          look: { speaker: 'tasha', text: 'Top 2 feet: asphalt over old fill with brick in it. Below that, tan sand that runs off the shovel. The geotech report says groundwater around 9 feet. Trucks rolling by the whole time.',
+          look: { speaker: 'tasha', text: 'Los primeros 2 pies: asfalto sobre relleno viejo con ladrillo. Abajo, arena color café claro que se escurre de la pala. El informe geotécnico dice que el agua subterránea está como a 9 pies. Pasan camiones todo el tiempo.',
             choices: [
-              { text: 'The fill and the sand are the weak layers. The wall is Type C.', next: 'deeper', tone: 'good', fb: 'Weakest layer wins: granular sand is Type C.' },
-              { text: 'Type B. The fill is just disturbed, not wet.', next: 'end_b', tone: 'bad', fb: 'You read the fill and missed the sand under it.' }
+              { text: 'El relleno y la arena son las capas débiles. La pared es tipo C.', next: 'deeper', tone: 'good', fb: 'Gana la capa más débil: la arena granular es tipo C.' },
+              { text: 'Tipo B. El relleno solo está removido, no mojado.', next: 'end_b', tone: 'bad', fb: 'Leíste el relleno y no viste la arena de abajo.' }
             ] },
-          deeper: { speaker: 'wes', text: '"At 10 feet I\'m into that stiff clay. Penetrometer on it reads 2.0. That\'s Type A down there, right? Can\'t we go steeper at the bottom?"',
+          deeper: { speaker: 'wes', text: '"A los 10 pies ya estoy en esa arcilla dura. El penetrómetro marca 2.0. Allá abajo es tipo A, ¿no? ¿No podemos hacerlo más empinado abajo?"',
             choices: [
-              { text: 'Stiff, but it\'s under the water table and shaking with traffic. It\'s not Type A, and the system is chosen for Type C.', next: 'end_good', tone: 'good', fb: 'Vibration rules out Type A, and the water table makes it worse. Design to C.' },
-              { text: 'Yes. Classify the bottom layer as Type A and slope it at ¾:1.', next: 'end_mixed', tone: 'bad', fb: 'A stronger layer under a weaker one can be classified separately, but not as Type A while it\'s vibrated and wet.' }
+              { text: 'Está dura, pero está debajo del nivel freático y la sacude el tráfico. No es tipo A, y el sistema se escoge para tipo C.', next: 'end_good', tone: 'good', fb: 'La vibración descarta el tipo A, y el nivel freático lo empeora. Diseña para C.' },
+              { text: 'Sí. Clasifica la capa de abajo como tipo A y hazle talud de ¾:1.', next: 'end_mixed', tone: 'bad', fb: 'Una capa más fuerte debajo de una más débil se puede clasificar por separado, pero no como tipo A si tiene vibración y está mojada.' }
             ] },
-          end_good: { end: true, outcome: 'good', title: 'Type C. The right box gets ordered.',
-            text: 'Marco grumbles about the heavier box, then sees there\'s no room to slope 1½:1 in a two-lane street anyway. The box rated for Type C at 11 feet shows up Saturday. Nobody has to argue about it in the hole.',
+          end_good: { end: true, outcome: 'good', title: 'Tipo C. Se pide la caja correcta.',
+            text: 'Marco refunfuña por la caja más pesada, y luego ve que de todos modos no hay espacio para un talud de 1½:1 en una calle de dos carriles. La caja clasificada para tipo C a 11 pies llega el sábado. Nadie tiene que discutirlo dentro del hoyo.',
             cite: 'App. A (b) Type C (ii)–(iii); App. A (c)(4)' },
-          end_trust: { end: true, outcome: 'bad', title: 'A guess on paper',
-            text: 'The lighter box arrives, rated for less load than the sand at 11 feet can put on it. Saturday morning Nina\'s crew is in a box that was never meant for this soil. Go back and test it.',
+          end_trust: { end: true, outcome: 'bad', title: 'Una adivinanza en papel',
+            text: 'Llega la caja ligera, clasificada para menos carga de la que la arena a 11 pies le puede echar encima. El sábado en la mañana la cuadrilla de Nina está en una caja que nunca fue hecha para este suelo. Regresa y haz las pruebas.',
             cite: 'App. A (c)(2); 1926.652(c)(2)' },
-          end_b: { end: true, outcome: 'bad', title: 'You stopped one layer too soon',
-            text: 'The fill really is Type B. But the sand under it is granular, and a layered wall is only as good as its weakest layer. Type B tabulated data under-protects this trench.',
+          end_b: { end: true, outcome: 'bad', title: 'Te paraste una capa antes',
+            text: 'El relleno sí es tipo B. Pero la arena de abajo es granular, y una pared en capas es tan buena como su capa más débil. Los datos tabulados de tipo B no protegen lo suficiente en esta zanja.',
             cite: 'App. A (c)(4)' },
-          end_mixed: { end: true, outcome: 'ok', title: 'Right idea, wrong layer',
-            text: 'You remembered that a stronger layer under a weaker one can be classified on its own. Good. But that clay is vibrated by traffic and near the water table, so it can\'t be A. Call it B at best, and the box is still sized for the Type C wall.',
+          end_mixed: { end: true, outcome: 'ok', title: 'Buena idea, capa equivocada',
+            text: 'Te acordaste de que una capa más fuerte debajo de una más débil se puede clasificar por separado. Bien. Pero esa arcilla tiene vibración por el tráfico y está cerca del nivel freático, así que no puede ser A. Llámala B cuando mucho, y la caja igual se escoge para la pared tipo C.',
             cite: 'App. A (b) Type A (ii); App. A (c)(4)' }
         },
-        narration: 'Friday before tie-in weekend. Marco wants the soil call so the box can be ordered. Make the call.',
-        sb: { visual: 'Street tie-in at Riverside Ave: Marco with radio, Wes in the excavator cab, Tasha at the cut with a penetrometer.', build: 'Storyline branching: 3 decision slides, 4 end layers (outcome color). Variable M5_Class.' } },
+        narration: 'El viernes antes del fin de semana de la conexión. Marco quiere la clasificación del suelo para pedir la caja. Toma la decisión.',
+        sb: { visual: 'Conexión en la calle en Riverside Ave: Marco con radio, Wes en la cabina de la excavadora, Tasha en el corte con un penetrómetro.', build: 'Ramificación de Storyline: 3 diapositivas de decisión, 4 capas de final (color según resultado). Variable M5_Class.' } },
 
-      { type: 'callout', variant: 'monday', title: 'Monday: write it down',
-        body: 'For every excavation this week, write the class and the two tests you used on your inspection sheet. "Type C: sand runs, thumb in 3 inches." If you can\'t name the tests, you haven\'t classified it.',
-        narration: 'Monday. For every excavation this week, write the soil class and the two tests you used. If you can\'t name the tests, you haven\'t classified it.' },
+      { type: 'callout', variant: 'monday', title: 'Para el lunes: escríbelo',
+        body: 'Para cada excavación de esta semana, escribe la clase y las dos pruebas que usaste en tu hoja de inspección. "Tipo C: la arena se escurre, el pulgar entra 3 pulgadas." Si no puedes nombrar las pruebas, no lo has clasificado.',
+        narration: 'Para el lunes. Para cada excavación de esta semana, escribe la clase de suelo y las dos pruebas que usaste. Si no puedes nombrar las pruebas, no lo has clasificado.' },
 
-      { type: 'download', title: 'Soil classification field card', desc: 'Type A, B, C and rock; the "never Type A" list; visual and manual tests; the max slopes for each class.',
+      { type: 'download', title: 'Tarjeta de campo de clasificación de suelos', desc: 'Tipo A, B, C y roca; la lista de "nunca tipo A"; pruebas visuales y manuales; los taludes máximos para cada clase.',
         file: 'jobaids/soil-classification-card.html', pdf: 'jobaids/pdf/soil-classification-card.pdf',
-        narration: 'Download the soil classification field card. It fits in your vest pocket.' }
+        narration: 'Descarga la tarjeta de campo de clasificación de suelos. Cabe en la bolsa del chaleco.' }
     ]}
   ],
 
   kc: {
-    title: 'Module 5 knowledge check',
+    title: 'Repaso de conocimientos del módulo 5',
     questions: [
-      { id: 'm5-kc1', question: 'What is the minimum Appendix A requires before you classify a soil deposit?',
+      { id: 'm5-kc1', question: '¿Qué es lo mínimo que exige el Apéndice A antes de clasificar un depósito de suelo?',
         options: [
-          { text: 'One visual test', correct: false, fb: 'A visual alone isn\'t enough.' },
-          { text: 'At least one visual and at least one manual test', correct: true, fb: 'Right: both kinds, by the competent person.' },
-          { text: 'A lab test signed by an engineer', correct: false, fb: 'Field tests by the competent person are what Appendix A calls for.' },
-          { text: 'A pocket penetrometer reading only', correct: false, fb: 'That\'s one manual test. You still need a visual.' }
+          { text: 'Una prueba visual', correct: false, fb: 'Una prueba visual sola no basta.' },
+          { text: 'Por lo menos una prueba visual y por lo menos una prueba manual', correct: true, fb: 'Correcto: de los dos tipos, hechas por la persona competente.' },
+          { text: 'Una prueba de laboratorio firmada por un ingeniero', correct: false, fb: 'Lo que pide el Apéndice A son pruebas de campo hechas por la persona competente.' },
+          { text: 'Solo una lectura del penetrómetro de bolsillo', correct: false, fb: 'Esa es una prueba manual. Igual necesitas una visual.' }
         ],
-        explain: 'Classification is based on at least one visual and at least one manual analysis.',
+        explain: 'La clasificación se basa en por lo menos un análisis visual y por lo menos un análisis manual.',
         cite: 'Subpart P App. A (c)(2)' },
-      { id: 'm5-kc2', question: 'Clay with a penetrometer reading of 2.0 tsf. Which condition keeps it out of Type A?',
+      { id: 'm5-kc2', question: 'Arcilla con una lectura de penetrómetro de 2.0 tsf. ¿Qué condición la deja fuera del tipo A?',
         options: [
-          { text: 'It\'s next to a street with heavy truck traffic', correct: true, fb: 'Vibration from heavy traffic excludes Type A.' },
-          { text: 'It\'s brown, not gray', correct: false, fb: 'Color doesn\'t set the class.' },
-          { text: 'The trench is over 5 ft deep', correct: false, fb: 'Depth decides whether you need protection, not the soil type.' },
-          { text: 'The thumb dents it', correct: false, fb: 'Type A can be readily indented by the thumb; it just can\'t be penetrated without very great effort.' }
+          { text: 'Está junto a una calle con mucho tráfico de camiones', correct: true, fb: 'La vibración del tráfico pesado excluye el tipo A.' },
+          { text: 'Es café, no gris', correct: false, fb: 'El color no define la clase.' },
+          { text: 'La zanja tiene más de 5 pies de hondo', correct: false, fb: 'La profundidad decide si necesitas protección, no el tipo de suelo.' },
+          { text: 'El pulgar la hunde', correct: false, fb: 'El suelo tipo A se puede hundir fácilmente con el pulgar; lo que no se puede es penetrarlo sin muchísimo esfuerzo.' }
         ],
-        explain: 'No soil is Type A if it is fissured, subject to vibration, previously disturbed, in layers dipping into the cut at 4H:1V or steeper, or subject to other factors.',
+        explain: 'Ningún suelo es tipo A si está fisurado, sujeto a vibración, previamente removido, en capas inclinadas hacia el corte a 4H:1V o más, o sujeto a otros factores.',
         cite: 'Subpart P App. A (b) Type A' },
-      { id: 'm5-kc3', question: 'A wall has stiff clay on top, a sand layer in the middle and clay below. How do you classify the wall?',
+      { id: 'm5-kc3', question: 'Una pared tiene arcilla dura arriba, una capa de arena en medio y arcilla abajo. ¿Cómo clasificas la pared?',
         options: [
-          { text: 'By the strongest layer', correct: false, fb: 'The strongest layer doesn\'t hold up the weak one.' },
-          { text: 'By the weakest layer: the sand makes it Type C', correct: true, fb: 'Right. Layered systems go by the weakest layer.' },
-          { text: 'By the average of the layers', correct: false, fb: 'There\'s no averaging. Weakest layer wins.' }
+          { text: 'Por la capa más fuerte', correct: false, fb: 'La capa más fuerte no sostiene a la débil.' },
+          { text: 'Por la capa más débil: la arena la hace tipo C', correct: true, fb: 'Correcto. Los sistemas en capas se clasifican por la capa más débil.' },
+          { text: 'Por el promedio de las capas', correct: false, fb: 'No se saca promedio. Gana la capa más débil.' }
         ],
-        explain: 'A layered system is classified by its weakest layer; a more stable layer under a less stable one may be classified separately.',
+        explain: 'Un sistema en capas se clasifica por su capa más débil; una capa más estable debajo de una menos estable se puede clasificar por separado.',
         cite: 'Subpart P App. A (c)(4)' },
-      { id: 'm5-kc4', question: 'Plasticity test: how do you tell the soil is cohesive?',
+      { id: 'm5-kc4', question: 'Prueba de plasticidad: ¿cómo sabes que el suelo es cohesivo?',
         options: [
-          { text: 'A ⅛-inch thread at least 2 inches long holds by one end without tearing', correct: true, fb: 'That\'s the Appendix A plasticity test.' },
-          { text: 'It sticks to your glove', correct: false, fb: 'Sticky isn\'t a test.' },
-          { text: 'It crumbles into powder when dry', correct: false, fb: 'That points to granular soil.' }
+          { text: 'Un hilo de ⅛ de pulgada de por lo menos 2 pulgadas de largo se sostiene de un extremo sin romperse', correct: true, fb: 'Esa es la prueba de plasticidad del Apéndice A.' },
+          { text: 'Se pega al guante', correct: false, fb: 'Que sea pegajoso no es una prueba.' },
+          { text: 'Se hace polvo cuando está seco', correct: false, fb: 'Eso indica suelo granular.' }
         ],
-        explain: 'Roll a moist sample into a thread as thin as ⅛ inch; if a 2-inch length can be held by one end without tearing, the soil is cohesive.',
+        explain: 'Rueda una muestra húmeda hasta formar un hilo tan delgado como ⅛ de pulgada; si un tramo de 2 pulgadas se puede sostener de un extremo sin romperse, el suelo es cohesivo.',
         cite: 'Subpart P App. A (d)(2)(i)' }
     ]
   }

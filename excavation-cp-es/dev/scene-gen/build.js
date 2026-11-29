@@ -1,4 +1,4 @@
-// node excavation-cp/dev/scene-gen/build.js [names...] → writes SVGs to excavation-cp/assets/art and renders PNG previews
+// node excavation-cp-es/dev/scene-gen/build.js [names...] → writes SVGs to excavation-cp-es/assets/art and renders PNG previews
 // (+ debug overlays with the hotspot boxes from content/scenes.js) into OUT (default: dist/excavation-cp/scene-previews).
 'use strict';
 const fs = require('fs'), path = require('path');

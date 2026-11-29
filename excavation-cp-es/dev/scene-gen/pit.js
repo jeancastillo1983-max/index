@@ -56,4 +56,4 @@ function pit() {
   return s;
 }
 
-module.exports = { pit: () => svgDoc(W, H, X.sky(H, false), pit(), 'Elevator pit excavation') };
+module.exports = { pit: () => svgDoc(W, H, X.sky(H, false), pit(), 'Excavación del foso del elevador') };
