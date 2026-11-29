@@ -70,6 +70,7 @@
 
     /* rail */
     'rail.meta': '{h} hours · {pct}% complete',
+    'rail.metaLabel': '{label} · {pct}% complete',
     'rail.home': 'Course home',
     'rail.inProduction': '{min} min · in production',
     'rail.reviewRequired': 'Review required',
@@ -99,6 +100,7 @@
     'home.resume': 'Resume where you left off',
     'home.start': 'Start the course',
     'home.kicker': '{org} · Competent person program',
+    'home.kickerProgram': '{org} · {program}',
     'home.fact1a': '6 hours', 'home.fact1b': 'self-paced, 11 parts',
     'home.fact2a': '15–45 min', 'home.fact2b': 'per module, bookmarked',
     'home.fact3a': '80% + 100%', 'home.fact3b': 'overall + critical items',
@@ -641,6 +643,7 @@
     'view.noExam': 'La evaluación no está disponible en esta versión.',
 
     'rail.meta': '{h} horas · {pct}% completado',
+    'rail.metaLabel': '{label} · {pct}% completado',
     'rail.home': 'Inicio del curso',
     'rail.inProduction': '{min} min · en producción',
     'rail.reviewRequired': 'Repaso obligatorio',
@@ -668,6 +671,7 @@
     'home.resume': 'Seguir donde te quedaste',
     'home.start': 'Empezar el curso',
     'home.kicker': '{org} · Programa de persona competente',
+    'home.kickerProgram': '{org} · {program}',
     'home.fact1a': '6 horas', 'home.fact1b': 'a tu ritmo, 11 partes',
     'home.fact2a': '15–45 min', 'home.fact2b': 'por módulo, con marcador',
     'home.fact3a': '80% + 100%', 'home.fact3b': 'general + preguntas críticas',
