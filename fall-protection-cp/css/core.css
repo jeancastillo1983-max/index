@@ -186,6 +186,11 @@ textarea.field { resize: vertical; min-height: 88px; }
 .blk-listen { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface);
   color: var(--fg-muted); font-family: var(--font-display); font-weight: 700; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
   float: right; margin: 0 0 8px 12px; position: relative; z-index: 2; }
+/* Below the wide layout, cards (scenarios, hotspots, sorts…) must keep their full width: the Listen pill
+   gets its own row above the card instead of floating beside it and squeezing it. */
+@media (max-width: 1179px) {
+  .blk-listen { float: none; display: flex; width: max-content; margin: 0 0 6px auto; }
+}
 .blk-listen:hover, .blk.is-narrating .blk-listen { border-color: var(--accent); color: var(--accent-ink); }
 /* Below the wide layout the Listen chip floats right; cards and grids (block formatting contexts) would squeeze beside it, so start them below it. */
 @media (max-width: 1179.98px) { .blk-listen + :not(.b-text):not(.b-callout):not(p) { clear: right; } }

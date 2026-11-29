@@ -51,6 +51,12 @@ for approvals or ask the user questions. Make sensible decisions, record them in
 1. **Scaffold:** `node tools/sync-engine.js <slug> --init`. Write `<slug>/content/course.js` from the reference
    (meta: title, subtitle, `filePrefix`, `examMinutes`, `fieldVerification` items, certificate wording, standards, audience,
    disclaimer; project; characters incl. new `look`s; `order` + `outline` with minutes).
+   Optional meta the player reads (all fall back to the reference course's wording): `lang` ('en'/'es'), `durationLabel`
+   (otherwise computed from `minutes`), `homeFacts`, `program`, `fieldNote`, `examFormats` (otherwise listed from the pool
+   types), `passNote`, `certPrefix`, `certStandards`, `fieldTitle`/`fieldSub`/`fieldHero`/`fieldLead`, `fieldForm`
+   ({ title, desc, file, pdf } for the sign-off download). Course-only interaction types go in `content/blocks.js`
+   (`FP.register` + `COURSE.blockTypes[type] = { label, required, interactive, deck(b), storyboard(b) }`); the loader,
+   validator, decks and storyboard pick them up.
 2. **Spec + outline:** write `docs/<slug>/BUILD-SPEC.md` (your course's §1–§11, modeled on docs/BUILD-SPEC.md: objectives,
    module list with minutes that add up to the total, activities per module, exam blueprint, story beats, verified facts
    with citations, scene hazard ids, media wishlist) and `docs/<slug>/OUTLINE.md` (the client-facing outline & strategy,
