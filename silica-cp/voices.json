@@ -32,12 +32,12 @@
   },
   "sal": {
     "voice": "am_onyx",
-    "speed": 0.86,
+    "speed": 0.74,
     "note": "Sal, concrete cutter. Deep, blunt, unhurried."
   },
   "wes": {
     "voice": "am_adam",
-    "speed": 0.9,
+    "speed": 0.77,
     "note": "Wes, flooring sub foreman. Brisk, pressed for time."
   }
 }
