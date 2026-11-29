@@ -9,7 +9,6 @@ COURSE.addModule({
   id: 'm1', num: 1, title: 'The wall that gave no warning', minutes: 30,
   build: 'Rise + Storyline',
   tagline: 'Good clay stands. Until the minute it doesn\'t.',
-  hero: 'img_m1_hero',
   objectives: [
     'Explain why a trench wall can fail without warning and why a wall that has stood all morning proves nothing.',
     'Name the mindsets ("we\'ve never had a cave-in", "short job", schedule, crew pride) that keep people in unprotected trenches.',
@@ -24,7 +23,6 @@ COURSE.addModule({
     { id: 'm1-l1', title: 'Monday on the storm lateral', minutes: 10, blocks: [
       { type: 'hero', kicker: 'Module 1', title: 'The wall that gave no warning',
         text: `Monday, 7:10 a.m., the storm lateral in the north lot. Six feet of stiff clay, straight walls, and Dee is at the edge with a level.`,
-        media: 'img_m1_hero',
         narration: `Monday morning, ten after seven. My first week as the excavation competent person. Wes dug the storm lateral across the north lot first thing. Six feet deep, straight walls, stiff clay. And Dee is standing at the edge with a pipe level, about to climb down.`,
         sb: { visual: 'Calm, early-morning trench in clay, excavator parked, no one inside. No injury imagery anywhere in this module.', search: 'trench excavation clay morning', build: 'Rise: Banner block with image.' } },
 

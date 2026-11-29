@@ -16,7 +16,6 @@ COURSE.addModule({
   id: 'm8', num: 8, title: 'Cave-in rescue, pressure and stop work', minutes: 35,
   build: 'Storyline',
   tagline: 'The second cave-in victim is usually the one who jumped in to help.',
-  hero: 'img_m8_hero',
   objectives: [
     'Respond to a cave-in in the first five minutes without creating a second victim.',
     'Plan the site cave-in emergency response before anyone enters the trench.',
@@ -37,7 +36,6 @@ COURSE.addModule({
     { id: 'm8-l1', title: 'The first five minutes of a cave-in', minutes: 13, blocks: [
       { type: 'hero', kicker: 'Module 8 · Rescue, pressure, stop work', title: 'The first five minutes',
         text: `A cave-in turns good people into a second victim. Your job is to keep it to one.`,
-        media: 'img_m8_hero',
         narration: `This module is about the worst day and the conversations that keep you from having it. We start with the worst day. A wall comes in. What you do in the first five minutes decides whether it's one victim or two.`,
         sb: { visual: 'Banner photo: street trench with trench box, crew in full PPE standing clear at grade.', search: 'trench box street utility construction', build: 'Rise: Banner (image overlay) as module opener.' } },
 

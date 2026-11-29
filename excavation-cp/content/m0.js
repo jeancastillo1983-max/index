@@ -7,7 +7,6 @@ COURSE.addModule({
   id: 'm0', num: 0, title: 'Start here: why you, why the dirt', minutes: 15,
   build: 'Rise',
   tagline: 'You already know how to dig. This is about what the dirt is about to do.',
-  hero: 'img_m0_hero',
   objectives: [
     'Explain why trench cave-ins are deadly and why the excavation competent person is the last line of defense.',
     'Describe how the course works, including the field sign-off required before designation.'
@@ -21,7 +20,6 @@ COURSE.addModule({
     { id: 'm0-l1', title: 'Why you', minutes: 8, blocks: [
       { type: 'hero', kicker: 'Module 0 · Start here', title: 'Why you, why the dirt',
         text: `You've been named the person who reads the hole before anyone climbs in. Fifteen minutes on what that means.`,
-        media: 'img_m0_hero',
         narration: `Welcome to Riverside. If you're here, somebody looked at your crew and decided you're the one who should be reading the dirt before anybody climbs down into it. Let's talk about why that matters, and why it's you.`,
         sb: { visual: 'Full-bleed photo: crew laying pipe inside a trench box, everyone in full PPE, excavator in the background.', search: 'trench box pipe laying construction', build: 'Rise: Cover page + Banner block with image overlay.' } },
 

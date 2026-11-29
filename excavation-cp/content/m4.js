@@ -7,7 +7,6 @@ COURSE.addModule({
   id: 'm4', num: 4, title: 'Reading the open trench', minutes: 40,
   build: 'Storyline',
   tagline: 'The wall is only one of the ways a trench hurts people.',
-  hero: 'img_m4_hero',
   objectives: [
     'Identify existing and predictable hazards in and around an open excavation: cave-in, spoil, equipment, falling loads, water, atmosphere and falls at the edge.',
     'Place egress so no one in a trench 4 ft or deeper has more than 25 ft of lateral travel, and keep spoil, materials and equipment at least 2 ft from the edge.',
@@ -22,7 +21,6 @@ COURSE.addModule({
     { id: 'm4-l1', title: 'Spot the hazards: storm lateral', minutes: 12, blocks: [
       { type: 'hero', kicker: 'Module 4 · Reading the open trench', title: 'What you see from the edge',
         text: `Before I explain anything, look at the storm lateral with me. Same 90 seconds I get at 7:10 before the crew goes in.`,
-        media: 'img_m4_hero',
         narration: `Module four. Before I explain anything, look at the storm lateral with me. You get the same ninety seconds I get at ten past seven, before the crew climbs in.`,
         sb: { visual: 'Photo of an open utility trench with an excavator, crew in full PPE.', search: 'utility trench excavator pipe crew', build: 'Rise banner block.' } },
 
@@ -101,7 +99,6 @@ COURSE.addModule({
         narration: `Everything around the lateral this morning. Tap an item, then decide: OK as it is, or fix it before anyone goes in.`,
         sb: { visual: 'Seven cards with small icons (pile, pipe, compactor, barrier, ladder, plank).', build: 'Storyline drag-and-drop, 2 targets, per-item feedback.' } },
 
-      { type: 'image', media: 'img_spoil_pile', size: 'inline', caption: 'The pile grows all day. Two feet at 7 a.m. can be zero by noon.' },
 
       { type: 'callout', variant: 'tip', title: 'Two feet is the minimum, not the target',
         body: `Plan the spoil before the first bucket. Pick the side, mark a line 2 ft back or more, and tell the operator. A heavy pile loads the wall even when it's legal, so farther is better.`,
@@ -143,7 +140,7 @@ COURSE.addModule({
         narration: `Nine thirty. Nina is setting pipe and Wes is loading bedding with the bucket over the trench. Make the calls.`,
         sb: { visual: 'Excavator bucket over trench; pipe layer in trench; later a dump truck backing toward the edge.', search: 'excavator bucket over trench pipe laying', build: 'Storyline branching: 2 decision slides, 3 endings.' } },
 
-      { type: 'image', media: 'img_excavator', size: 'inline', caption: 'Swing and backing paths are planned before the first bucket, not during it.' },
+      { type: 'art', src: 'assets/art/scene-lateral.svg', alt: 'Storm lateral with the excavator working at the trench edge and a worker in the trench below the bucket.', caption: 'Swing and backing paths are planned before the first bucket, not during it.' },
 
       { type: 'accordion', title: 'Struck-by around a trench',
         items: [
@@ -195,7 +192,6 @@ COURSE.addModule({
         narration: `Saturday morning. The trench reaches the manhole at eleven feet, a gas pump is running at the edge, and Nina's about to go down. Make the call.`,
         sb: { visual: 'Trench box at the manhole; gas pump at the edge; Tasha holding a four-gas meter.', search: 'four gas monitor confined space trench', build: 'Storyline branching: 2 decisions, 3 endings; meter readout graphic on the "read" slide.' } },
 
-      { type: 'image', media: 'img_gas_monitor', size: 'inline', caption: 'Test at the bottom, where the bad air settles, not at the top of the ladder.' },
 
       { type: 'table', title: 'The numbers, in one place',
         headers: ['What', 'The rule', 'Receipt'],

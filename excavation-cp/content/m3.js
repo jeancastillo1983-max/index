@@ -7,7 +7,6 @@ COURSE.addModule({
   id: 'm3', num: 3, title: 'Before the bucket: utilities, traffic and the street', minutes: 35,
   build: 'Rise + Storyline',
   tagline: 'The marks on the pavement are a guess. Your job is to turn them into a fact.',
-  hero: 'img_m3_hero',
   objectives: [
     'Confirm utility locates before opening an excavation: ticket called in, every utility responded, marks current and readable.',
     'Determine the exact location of a line by safe and acceptable means (hand digging, vacuum excavation) before machine digging nearby, and protect or support it once exposed.',
@@ -22,7 +21,6 @@ COURSE.addModule({
     { id: 'm3-l1', title: '811 and the locate ticket', minutes: 12, blocks: [
       { type: 'hero', kicker: 'Module 3 · Before the bucket', title: 'Utilities, traffic and the street',
         text: `Saturday is the tie-in under Riverside Avenue. Eleven feet down, a city main, one weekend of lane closure. Everything that goes wrong out there starts before the first bucket.`,
-        media: 'img_m3_hero',
         narration: `Module three. Saturday is the tie-in under Riverside Avenue. Eleven feet down to a city main, and one weekend of lane closure. Almost everything that goes wrong out there starts before the first bucket of dirt comes out.`,
         sb: { visual: 'Street work photo: excavator in a lane closure, cones, crew in hi-vis.', search: 'street excavation lane closure excavator workers hi-vis', build: 'Rise banner block.' } },
 
@@ -73,7 +71,6 @@ COURSE.addModule({
         narration: `The colors are the same everywhere. Red is electric. Yellow is gas, oil and steam. Orange is communications. Blue is drinking water. Green is sewer and drain. Purple is reclaimed water. Pink is survey. And white is you: the proposed dig.`,
         sb: { visual: 'Table with a color swatch in each row.', search: 'utility marking color code paint flags', build: 'Rise table or labeled graphic with colored swatches.' } },
 
-      { type: 'image', media: 'img_utility_marks', size: 'wide', caption: 'Paint and flags are an estimate. The line can be off the mark, deeper or shallower than you think.' },
 
       { type: 'labeled', src: 'assets/art/m3-street-section.svg',
         alt: 'Cross-section under Riverside Avenue: orange communications and red electric conduits near the surface, a yellow gas line with a hatched tolerance zone, a blue water main, a green sanitary main 11 feet down, groundwater about 9 feet, and the proposed trench outlined in white.',
@@ -149,7 +146,6 @@ COURSE.addModule({
         narration: `Put the steps in order, starting from the moment the machine reaches the tolerance zone.`,
         sb: { visual: 'Six step cards with drag handles over a faded street section.', search: 'vacuum excavation utility potholing', build: 'Storyline sequence drag-and-drop (6 items), 2 attempts, feedback layer shows correct order.' } },
 
-      { type: 'image', media: 'img_vacuum_excavation', size: 'inline', caption: 'Vacuum excavation: the safest way to find a line without hitting it.' },
 
       { type: 'cards', title: 'Myth or field truth?', mode: 'myth',
         cards: [
@@ -198,7 +194,7 @@ COURSE.addModule({
         narration: `Each of these is on Riverside Avenue Saturday morning. Tap an item, then tap the fix that fits.`,
         sb: { visual: 'Seven text cards, three bucket targets with icons: cone, shoring post, pipe.', build: 'Storyline drag-and-drop; per-item feedback; Rise alt: Sorting activity.' } },
 
-      { type: 'image', media: 'img_street_work', size: 'wide', caption: 'In the street, the hazards come from above, beside and below the trench.' },
+      { type: 'art', src: 'assets/art/scene-street.svg', alt: 'Riverside Avenue tie-in: trench box in the street, lane closure, flagger, dump truck and an exposed gas line.', caption: 'In the street, the hazards come from above, beside and below the trench.' },
 
       { type: 'accordion', title: 'Before the saw cut: the street checklist',
         items: [
@@ -210,10 +206,6 @@ COURSE.addModule({
         narration: `Before the saw cut, walk four things. Traffic. Pavement and sidewalks. Anything nearby that could lean in: buildings, walls, poles. And the utilities.`,
         sb: { build: 'Rise accordion, 4 items.' } },
 
-      { type: 'video', media: 'vid_m3', caption: 'Locating utilities before you dig.',
-        watchFor: `Watch for the step crews skip most: checking that every utility on the ticket actually responded.`,
-        narration: `Watch for the step crews skip most: checking that every utility on the ticket actually responded.`,
-        sb: { visual: 'Embedded YouTube video with poster.', search: 'n/a (web video)', build: 'Rise Multimedia > Embed; Storyline Web Object.' } },
 
       { type: 'download', title: 'Utility locate checklist', file: 'jobaids/utility-locate-checklist.html', pdf: 'jobaids/pdf/utility-locate-checklist.pdf',
         desc: 'Ticket and responses, marks and colors, tolerance zone, exposing and supporting lines, and the line-strike response. One page.',

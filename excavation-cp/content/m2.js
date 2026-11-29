@@ -9,7 +9,6 @@ COURSE.addModule({
   id: 'm2', num: 2, title: 'The competent person in the hole: authority and duty', minutes: 30,
   build: 'Rise + Storyline',
   tagline: 'If you can\'t stop it, you\'re not the competent person. You\'re just the person who noticed.',
-  hero: 'img_m2_hero',
   objectives: [
     'Apply the two-part definition of an excavation competent person.',
     'List the competent person\'s duties under Subpart P, and tell them apart from the RPE\'s and the crew\'s.',
@@ -24,7 +23,6 @@ COURSE.addModule({
     { id: 'm2-l1', title: 'What the title actually means', minutes: 10, blocks: [
       { type: 'hero', kicker: 'Module 2', title: 'Your authority and your duty',
         text: `Five people at Riverside. Only some of them are an excavation competent person. Decide before I tell you the rule.`,
-        media: 'img_m2_hero',
         narration: `Everybody on a site thinks they know who the competent person is. Usually it's whoever's dug the most dirt. Let's test that. Five people at Riverside. You decide who meets the definition, before I tell you what it is.`,
         sb: { visual: 'Foreman at a trench edge with a clipboard, crew and excavator behind, all in full PPE.', search: 'construction supervisor trench inspection', build: 'Rise: Banner block.' } },
 

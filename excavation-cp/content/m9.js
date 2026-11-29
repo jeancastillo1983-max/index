@@ -9,7 +9,6 @@ COURSE.addModule({
   id: 'm9', num: 9, title: 'Capstone: tie-in weekend on Riverside Avenue', minutes: 20,
   build: 'Storyline',
   tagline: 'One lane closure. One weekend. Ten calls.',
-  hero: 'img_m9_hero',
   kc: false,
   objectives: [
     'Apply utility, soil, protective-system, egress, spoil, atmosphere, inspection, struck-by and stop-work decisions in one continuous scenario under schedule pressure.'
@@ -25,7 +24,6 @@ COURSE.addModule({
     { id: 'm9-l1', title: 'The shift', minutes: 14, blocks: [
       { type: 'hero', kicker: 'Module 9 · Capstone', title: 'Tie-in weekend on Riverside Avenue',
         text: 'Saturday. The city gave us one lane closure, this weekend only, to connect the sanitary lateral to the main 11 ft down. You\'re the competent person.',
-        media: 'img_m9_hero',
         narration: 'This is it. Saturday on Riverside Avenue. The city gave us one lane closure, this weekend only, to tie the sanitary lateral into the main eleven feet down. Miss the window and the next one is six weeks out. You are the competent person. Nobody is going to tell you which module a question comes from.',
         sb: { visual: 'Wide photo: street utility work with a lane closure, trench box, excavator, crew in full PPE and hi-vis.', search: 'street sewer trench box lane closure', build: 'Rise: Banner; Storyline capstone block embedded below.' } },
 

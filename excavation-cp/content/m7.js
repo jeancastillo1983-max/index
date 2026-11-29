@@ -7,7 +7,6 @@ COURSE.addModule({
   id: 'm7', num: 7, title: 'Daily inspection and changing conditions', minutes: 35,
   build: 'Storyline + Rise',
   tagline: 'The trench you checked yesterday is not the trench in front of you.',
-  hero: 'img_m7_hero',
   objectives: [
     'Inspect the excavation, the adjacent areas and the protective system before work starts, as needed during the shift, and after every rainstorm or other hazard-increasing event.',
     'Recognize the warning signs of a possible cave-in or protective-system failure.',
@@ -27,7 +26,6 @@ COURSE.addModule({
       blocks: [
         { type: 'hero', kicker: 'Module 7 · Daily inspection', title: 'Yesterday\'s trench is gone',
           text: 'Dirt dries, cracks, soaks, shakes and slides overnight. The trench in front of you this morning is a new trench until you\'ve looked.',
-          media: 'img_m7_hero',
           narration: 'Dirt dries, cracks, soaks, shakes and slides overnight. The trench in front of you this morning is a new trench until you have looked at it.',
           sb: { visual: 'Photo: competent person at the lip of a shored trench at first light, clipboard in hand, full PPE.', search: 'construction worker inspecting trench morning', build: 'Rise banner block.' } },
 

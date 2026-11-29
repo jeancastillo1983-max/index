@@ -7,7 +7,6 @@ COURSE.addModule({
   id: 'm5', num: 5, title: 'Soil: what the dirt is telling you', minutes: 45,
   build: 'Storyline',
   tagline: 'The dirt decides how steep, how strong and how close. Your job is to listen to it honestly.',
-  hero: 'img_m5_hero',
   objectives: [
     'Describe Type A, Type B, Type C and stable rock using Appendix A, including unconfined compressive strength.',
     'List the conditions that keep any soil out of Type A: fissured, vibrated, previously disturbed, layers dipping into the cut, other factors.',
@@ -23,7 +22,6 @@ COURSE.addModule({
     { id: 'm5-l1', title: 'Type A, B, C and stable rock', minutes: 12, blocks: [
       { type: 'hero', kicker: 'Module 5 · Soil', title: 'What the dirt is telling you',
         text: 'Every slope angle, every shoring table and every trench box rating starts with one call: what kind of soil is this?',
-        media: 'img_m5_hero',
         narration: 'Module five. Every slope angle, every shoring table and every trench box rating starts with one call. What kind of soil is this? That call is yours.',
         sb: { visual: 'Photo: trench wall showing soil layers, crew in full PPE in the background.', search: 'trench wall soil layers excavation' } },
 
@@ -94,8 +92,8 @@ COURSE.addModule({
         narration: 'Seven things to look at. Particle size. The spoil pile. Cracks and spalling. Old disturbed ground and utilities. Layers and which way they dip. Water. And anything that shakes the ground.',
         sb: { visual: 'Each step with a small flat icon; photo img_soil_test on step 1.', build: 'Rise Process block, 7 steps. Storyline: numbered hotspots on a trench-wall image.' } },
 
-      { type: 'image', media: 'img_sloped_excavation', caption: 'Read the face: color bands are layers, dark patches are wet, and the spoil tells you how the soil behaves.', size: 'wide',
-        narration: 'Read the face. Color bands are layers. Dark patches are wet. And the spoil pile tells you how the soil behaves when nothing is holding it.' },
+      { type: 'art', src: 'assets/art/scene-pit.svg', alt: 'Elevator pit excavation in sand and old fill, with water seeping from one face.', caption: 'Read the face: color bands are layers, dark patches are wet, and the spoil tells you how the soil behaves.' },
+      { type: 'video', media: 'vid_m5', caption: 'OSHA on soil classification: the visual and manual tests in the field.', watchFor: 'How the inspector pairs one visual test with one manual test before calling the soil type.', narration: 'Short OSHA piece on classifying soil. Watch how they never call it from one test alone.' },
 
       { type: 'callout', variant: 'field-check', title: 'Field check: your next open cut',
         body: 'Walk it end to end before anyone goes in. Name one thing you can see that would keep it out of Type A. If you can\'t find one, look again at the spoil and the street.',

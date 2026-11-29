@@ -8,7 +8,6 @@ COURSE.addModule({
   id: "m6", num: 6, title: "Protective systems: slope, shore or shield", minutes: 50,
   build: "Storyline",
   tagline: "Dirt doesn't negotiate. Pick a system it can't argue with.",
-  hero: "img_m6_hero",
   objectives: [
     "State when a protective system is required: 5 feet or deeper unless the cut is entirely in stable rock, and under 5 feet whenever the competent person sees signs of a potential cave-in.",
     "Use Appendix B to set maximum allowable slopes (stable rock, Type A ¾:1, Type B 1:1, Type C 1½:1) and calculate the width a sloped excavation needs at the top.",
@@ -25,7 +24,6 @@ COURSE.addModule({
     { id: "m6-l1", title: "When protection is required", minutes: 10, blocks: [
       { type: "hero", kicker: "Module 6 · Protective systems", title: "Slope it, shore it, or shield it",
         text: "Every trench at Riverside gets one of three answers. Before I explain anything, make a call.",
-        media: "img_m6_hero",
         narration: "Module six. Every trench at Riverside gets one of three answers: slope it, shore it, or shield it. Before I explain anything, make a call.",
         sb: { visual: "Photo: trench shield in a sloped utility excavation, crew in full PPE.", search: "trench box excavation utility crew" } },
 
