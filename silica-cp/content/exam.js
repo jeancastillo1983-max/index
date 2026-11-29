@@ -446,7 +446,7 @@
          'Give them to each worker and keep no copies',
          '+Keep and make them available under 29 CFR 1910.1020 (access to exposure and medical records)',
          'Send them to OSHA after each job'],
-        'Air monitoring, objective data and medical surveillance records are kept and made available under 1910.1020. Exposure records there are kept for 30 years.',
+        'Air monitoring, objective data and medical surveillance records are kept and made available under 1910.1020.',
         '1926.1153(j); 1910.1020')
     ] }
   ];
