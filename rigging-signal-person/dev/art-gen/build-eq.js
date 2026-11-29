@@ -47,7 +47,7 @@ EQ['eq-wr-broken-wires'] = ropeSling((() => {
   return s + `<circle cx="${cx}" cy="${cy}" r="78" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
 })());
 EQ['eq-wr-kink'] = ropeEye(60, 210, 30, 44, 9) + ferrule(68, 210, 15) + ropeSeg(113, 210, 220, 150, 15) + ropeSeg(220, 150, 372, 220, 15) +
-  `<circle cx="220" cy="150" r="17" fill="${GALV}" stroke="${INK}" stroke-width="3"/>` + P('M 210 143 L 230 157 M 212 156 L 229 142', STEEL, 3) +
+  `<path d="M 206 140 L 220 128 L 234 140 L 226 164 L 214 164 Z" fill="${GALV}"/>` + P('M 205 139 L 220 126 L 235 139', INK, 4) +
   `<circle cx="220" cy="150" r="52" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
 EQ['eq-wr-birdcage'] = ropeSling((() => {
   let s = `<rect x="200" y="132" width="100" height="36" fill="${EQ ? PANEL : PANEL}"/>`;
@@ -77,7 +77,7 @@ function chainLinks(x0, y, n, o = {}) { // horizontal chain, alternating face/ed
     const st = (o.stretch || []).includes(i), L = st ? 66 : 46, H = st ? 22 : 30;
     if (i % 2 === 0) {
       s += `<rect x="${x}" y="${y - H / 2}" width="${L}" height="${H}" rx="${H / 2}" fill="none" stroke="${INK}" stroke-width="13"/><rect x="${x}" y="${y - H / 2}" width="${L}" height="${H}" rx="${H / 2}" fill="none" stroke="${o.color || STEEL}" stroke-width="8"/><rect x="${x + 4}" y="${y - H / 2 - 2}" width="${L - 12}" height="3" rx="1" fill="#fff" opacity=".35"/>`;
-      if ((o.gouge || []).includes(i)) s += `<path d="M ${x + L / 2 - 9} ${y - H / 2 - 6} L ${x + L / 2} ${y - H / 2 + 4} L ${x + L / 2 + 9} ${y - H / 2 - 6} Z" fill="${INK}"/><path d="M ${x + L / 2 - 5} ${y - H / 2 - 4} L ${x + L / 2} ${y - H / 2 + 1} L ${x + L / 2 + 5} ${y - H / 2 - 4}" fill="none" stroke="#C7CDD2" stroke-width="2"/>`;
+      if ((o.gouge || []).includes(i)) s += `<path d="M ${x + L / 2 - 14} ${y - H / 2 - 8} L ${x + L / 2} ${y - H / 2 + 8} L ${x + L / 2 + 14} ${y - H / 2 - 8} Z" fill="${INK}"/><path d="M ${x + L / 2 - 5} ${y - H / 2 - 4} L ${x + L / 2} ${y - H / 2 + 1} L ${x + L / 2 + 5} ${y - H / 2 - 4}" fill="none" stroke="#C7CDD2" stroke-width="2"/>`;
     } else {
       s += `<rect x="${x}" y="${y - 6}" width="${L}" height="12" rx="6" fill="${o.color || STEEL}" stroke="${INK}" stroke-width="3"/>`;
     }
@@ -94,10 +94,10 @@ function masterLink(x, y, tag) {
 function hookSmall(x, y, s = 1) { // chain sling hook at end
   return `<g transform="translate(${x},${y}) scale(${s})">` + dbl('M 0 0 L 0 26 C 0 62 50 62 50 30 L 44 22', STEEL, 10) + `<circle cx="0" cy="-8" r="9" fill="none" stroke="${INK}" stroke-width="8"/><circle cx="0" cy="-8" r="9" fill="none" stroke="${STEEL}" stroke-width="4"/>` + P('M 4 22 L 42 22', INK, 3) + `</g>`;
 }
-function chainSling(o, tag = true) { const m = masterLink(58, 120, tag); const c = chainLinks(94, 120, 6, o); return m + c.s + hookSmall(c.end + 4, 128, 1.1); }
+function chainSling(o, tag = true) { const m = masterLink(58, 120, tag); const c = chainLinks(94, 120, o.stretch ? 5 : 6, o); return m + c.s + hookSmall(c.end + 4, 128, 1.1); }
 EQ['eq-ch-good'] = chainSling({}) + check(350, 60);
-EQ['eq-ch-stretched'] = chainSling({ stretch: [2, 3, 4] }) + `<rect x="166" y="86" width="150" height="70" rx="14" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>` +
-  P('M 170 186 L 310 186 M 180 178 L 170 186 L 180 194 M 300 178 L 310 186 L 300 194', RED, 3.5);
+EQ['eq-ch-stretched'] = chainSling({ stretch: [1, 2, 3] }) + `<rect x="128" y="86" width="190" height="70" rx="14" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>` +
+  P('M 134 186 L 310 186 M 144 178 L 134 186 L 144 194 M 300 178 L 310 186 L 300 194', RED, 3.5);
 EQ['eq-ch-gouge'] = chainSling({ gouge: [2] }) + `<circle cx="${94 + 2 * 30 + 23}" cy="110" r="34" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
 EQ['eq-ch-no-tag'] = chainSling({}, 'missing') + `<circle cx="52" cy="194" r="44" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
 
@@ -114,19 +114,19 @@ function webSling(color, inner = '', tag = true) {
   s += dbl('M 76 118 C 20 118 20 182 76 182', color, 26) + dbl('M 324 118 C 380 118 380 182 324 182', color, 26);
   s += webBody(70, 330, 150, 64, color, inner);
   // stitch patterns near the eyes
-  [[84, 140], [272, 316]].forEach(([a, b]) => { let z = `M ${a} 128`; for (let x = a; x < b; x += 8) z += ` L ${x + 4} ${(x / 8) % 2 ? 172 : 128}`; s += P(z, '#FFFFFF', 2, 'none', 'opacity=".85"'); });
-  if (tag === true) s += tagPlate(176, 160, 50, 34, 0, '#2B7BD3').replace(/stroke="#22303C" stroke-width="2"/g, 'stroke="#FFFFFF" stroke-width="2"');
-  if (tag === 'stub') s += `<path d="M 180 162 L 222 162 L 222 170 L 214 166 L 208 174 L 200 166 L 192 175 L 186 166 L 180 172 Z" fill="#2B7BD3" stroke="${INK}" stroke-width="3"/>` +
-    `<rect x="170" y="152" width="64" height="46" rx="8" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="8 6"/>`;
+  [[84, 138], [290, 318]].forEach(([a, b]) => { let z = `M ${a} 128`; for (let x = a; x < b; x += 8) z += ` L ${x + 4} ${(x / 8) % 2 ? 172 : 128}`; s += P(z, '#FFFFFF', 2, 'none', 'opacity=".85"'); });
+  if (tag === true) s += tagPlate(144, 160, 50, 34, 0, '#2B7BD3').replace(/stroke="#22303C" stroke-width="2"/g, 'stroke="#FFFFFF" stroke-width="2"');
+  if (tag === 'stub') s += `<path d="M 148 162 L 190 162 L 190 170 L 182 166 L 176 174 L 168 166 L 160 175 L 154 166 L 148 172 Z" fill="#2B7BD3" stroke="${INK}" stroke-width="3"/>` +
+    `<rect x="138" y="152" width="64" height="46" rx="8" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="8 6"/>`;
   return s;
 }
 const WEB = '#7B4BA8'; // purple-ish? use yellow-ish typical; pick a strong color readable on light
 EQ['eq-web-good'] = webSling('#F2B632') + check(350, 60);
-EQ['eq-web-cut'] = webSling('#F2B632', `<path d="M 186 118 L 198 150 L 210 118 Z" fill="${PANEL}" stroke="${INK}" stroke-width="3"/>` + [[188, 124, 180, 112], [192, 132, 184, 126], [206, 128, 214, 118], [203, 136, 212, 132]].map(([a, b, c, d]) => P(`M ${a} ${b} L ${c} ${d}`, '#C78E1C', 2.5)).join('')) +
-  `<circle cx="198" cy="128" r="40" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
-EQ['eq-web-burn'] = webSling('#F2B632', `<path d="M 236 130 C 250 118 276 122 284 136 C 294 152 280 172 262 170 C 244 176 226 162 230 148 C 226 140 230 134 236 130 Z" fill="#3B2A20" stroke="#1A120D" stroke-width="3"/>` +
-  `<path d="M 246 140 C 254 134 266 136 270 144 C 274 152 264 160 254 158 C 246 158 242 150 246 140 Z" fill="#6B5244"/><ellipse cx="252" cy="142" rx="6" ry="3" fill="#fff" opacity=".6"/><path d="M 228 150 q -6 4 -2 10 M 286 146 q 6 4 2 10" stroke="#8A5A1C" stroke-width="3" fill="none"/>`) +
-  `<circle cx="258" cy="150" r="50" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
+EQ['eq-web-cut'] = webSling('#F2B632', `<path d="M 226 118 L 238 150 L 250 118 Z" fill="${PANEL}" stroke="${INK}" stroke-width="3"/>` + [[228, 124, 220, 112], [232, 132, 224, 126], [246, 128, 254, 118], [243, 136, 252, 132]].map(([a, b, c, d]) => P(`M ${a} ${b} L ${c} ${d}`, '#C78E1C', 2.5)).join('')) +
+  `<circle cx="238" cy="128" r="40" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
+EQ['eq-web-burn'] = webSling('#F2B632', `<path d="M 216 130 C 230 118 256 122 264 136 C 274 152 260 172 242 170 C 224 176 206 162 210 148 C 206 140 210 134 216 130 Z" fill="#3B2A20" stroke="#1A120D" stroke-width="3"/>` +
+  `<path d="M 226 140 C 234 134 246 136 250 144 C 254 152 244 160 234 158 C 226 158 222 150 226 140 Z" fill="#6B5244"/><ellipse cx="232" cy="142" rx="6" ry="3" fill="#fff" opacity=".6"/><path d="M 208 150 q -6 4 -2 10 M 266 146 q 6 4 2 10" stroke="#8A5A1C" stroke-width="3" fill="none"/>`) +
+  `<circle cx="238" cy="150" r="50" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
 EQ['eq-web-no-tag'] = webSling('#F2B632', '', 'stub');
 EQ['eq-web-red-core'] = webSling('#2E6FD8', `<ellipse cx="250" cy="150" rx="34" ry="20" fill="#E6EEF7" opacity=".55"/>` + [-12, -6, 0, 6, 12].map(d => P(`M 222 ${150 + d} Q 250 ${150 + d + 4} 278 ${150 + d}`, RED, 3.5)).join('') +
   [[224, 132, 216, 124], [272, 132, 282, 124], [230, 168, 222, 176], [270, 168, 280, 176]].map(([a, b, c, d]) => P(`M ${a} ${b} L ${c} ${d}`, '#9DB9E6', 2.5)).join('')) +
@@ -142,7 +142,7 @@ EQ['eq-round-good'] = (() => {
 /* ---------- shackles ---------- */
 function shackle(o = {}) { // bow shackle, eyes up, pin across top
   const x = 200, y = 92; let s = '';
-  const bow = o.bent ? 'M 158 96 C 150 150 140 190 176 232 C 196 254 236 238 246 210 C 256 186 236 160 242 96' : 'M 160 96 C 150 160 150 200 172 228 C 190 250 210 250 228 228 C 250 200 250 160 240 96';
+  const bow = o.bent ? 'M 158 96 C 146 150 112 186 136 226 C 152 254 206 250 230 214 C 252 182 236 150 242 96' : 'M 160 96 C 150 160 150 200 172 228 C 190 250 210 250 228 228 C 250 200 250 160 240 96';
   s += P(bow, INK, 34) + P(bow, GALV, 26) + P(bow.replace(/^M (\d+) (\d+)/, (m, a, b) => `M ${+a - 6} ${b}`), '#FFFFFF', 4, 'none', 'opacity=".35"');
   // ears
   s += `<rect x="144" y="74" width="32" height="40" rx="14" fill="${GALV}" stroke="${INK}" stroke-width="4"/><rect x="${o.bent ? 226 : 224}" y="74" width="32" height="40" rx="14" fill="${GALV}" stroke="${INK}" stroke-width="4"/>`;
@@ -161,7 +161,7 @@ function shackle(o = {}) { // bow shackle, eyes up, pin across top
 }
 EQ['eq-shackle-good'] = shackle() + check(340, 220);
 EQ['eq-shackle-bent'] = shackle({ bent: true }) + `<path d="M 160 96 C 150 160 150 200 172 228 C 190 250 210 250 228 228 C 250 200 250 160 240 96" fill="none" stroke="${STEEL}" stroke-width="3" stroke-dasharray="7 6" opacity=".7"/>` +
-  `<ellipse cx="200" cy="200" rx="80" ry="64" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
+  `<ellipse cx="180" cy="200" rx="92" ry="66" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
 EQ['eq-shackle-bolt-pin'] = shackle({ bolt: true }) + `<rect x="80" y="66" width="220" height="56" rx="16" fill="none" stroke="${RED}" stroke-width="4" stroke-dasharray="10 7"/>`;
 
 /* ---------- hooks ---------- */

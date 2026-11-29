@@ -3,7 +3,7 @@
 const { C, poly, polyNS, line, rect, circ, path, worker, svgDoc, r } = require('./lib');
 const W = 1600, H = 900;
 const BOOM = { base: [520, 540], tip: [905, 182] };
-const HOOK = [905, 395];
+const HOOK = [905, 350];
 
 function background() {
   let s = `<rect width="${W}" height="${H}" fill="url(#lsky)"/>`;
@@ -116,12 +116,12 @@ function loadAndRigging() {
   s += line(tx - 4, ty + 10, hx - 6, hy - 50, '#1C2228', 3) + line(tx + 4, ty + 10, hx + 6, hy - 50, '#1C2228', 3);
   // hook block
   s += rect(hx - 24, hy - 56, 48, 40, '#F2C53D') + `<circle cx="${hx}" cy="${hy - 36}" r="10" fill="#3C4652" stroke="${C.ink}" stroke-width="2"/>`;
-  // hook shank + J hook WITHOUT a latch (open throat)
-  s += rect(hx - 6, hy - 16, 12, 12, '#5E6B77');
-  s += `<path d="M${hx} ${hy - 4} L${hx} ${hy + 14} Q${hx} ${hy + 32} ${hx + 16} ${hy + 30} Q${hx + 28} ${hy + 26} ${hx + 26} ${hy + 12}" fill="none" stroke="${C.ink}" stroke-width="12" stroke-linecap="round"/>`;
-  s += `<path d="M${hx} ${hy - 4} L${hx} ${hy + 14} Q${hx} ${hy + 32} ${hx + 16} ${hy + 30} Q${hx + 28} ${hy + 26} ${hx + 26} ${hy + 12}" fill="none" stroke="#6F7F8F" stroke-width="6" stroke-linecap="round"/>`;
+  // hook shank + big J hook WITHOUT a latch (open throat)
+  s += rect(hx - 7, hy - 16, 14, 14, '#5E6B77');
+  const J = `M${hx} ${hy - 4} L${hx} ${hy + 22} Q${hx} ${hy + 50} ${hx + 24} ${hy + 48} Q${hx + 44} ${hy + 44} ${hx + 40} ${hy + 20}`;
+  s += `<path d="${J}" fill="none" stroke="${C.ink}" stroke-width="15" stroke-linecap="round"/><path d="${J}" fill="none" stroke="#6F7F8F" stroke-width="8" stroke-linecap="round"/>`;
   // bridle eyes sitting in the hook bowl
-  const eye = [hx + 8, hy + 24];
+  const eye = [hx + 16, hy + 40];
   const L = [800, 470], R = [1010, 470];
   // right leg (good)
   s += line(eye[0], eye[1], R[0], R[1], '#1C2228', 7) + line(eye[0], eye[1], R[0], R[1], '#8C959D', 3.5);
@@ -160,7 +160,7 @@ function people() {
   // worker walking under the load
   s += worker(900, 770, 1.0, { pose: 'step', dir: 1, hat: C.white, shirt: '#5E7FA3', arms: 'carry', tool: 'box', skin: C.skinC }).svg;
   // worker reaching up to grab the swinging beam by hand (no tag line)
-  s += worker(1078, 712, 1.0, { pose: 'stand', dir: -1, hat: '#3DAA4F', shirt: C.orange, arms: 'reachup', skin: C.skinA }).svg;
+  s += worker(1050, 692, 1.0, { pose: 'stand', dir: -1, lean: -14, hat: '#3DAA4F', shirt: C.orange, arms: 'reachup', skin: C.skinA }).svg;
   // worker walking between the counterweight and the steel stack (swing radius not barricaded)
   s += worker(205, 720, 0.95, { pose: 'step', dir: 1, hat: C.white, shirt: '#7A5C99', skin: C.skinB }).svg;
   // two people up on the Level 3 deck both signaling the operator

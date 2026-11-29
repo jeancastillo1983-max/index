@@ -72,7 +72,7 @@ const M = {
   // one-way straight arrow
   arrow: (a, b) => { const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; return stroke(`M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}`) + head(b, ang); },
   // short repeated jerk arrows
-  jerk: (a, dir = 1) => [0, 16].map(o => { const x = a[0] + o * dir; return stroke(`M${f(x)} ${f(a[1])} h${10 * dir}`) + head([x + 10 * dir, a[1]], dir > 0 ? 0 : 180, 8); }).join(''),
+  jerk: (a, dir = 1) => [0, 26].map(o => { const x = a[0] + o * dir; return stroke(`M${f(x)} ${f(a[1])} h${16 * dir}`) + head([x + 16 * dir, a[1]], dir > 0 ? 0 : 180, 10); }).join(''),
   // tap marks radiating from point c toward angle range
   tap: (c, ang) => [-35, 0, 35].map(o => { const a = pt(c, ang + o, 22), b = pt(c, ang + o, 34); return `<path d="M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}" stroke="${ARROW}" stroke-width="5" stroke-linecap="round"/>`; }).join(''),
   // finger flex arcs around a fist
@@ -116,7 +116,7 @@ const SIG = {
   'hoist': { R: { t: [310, 152], bend: 1, hand: p => H.index(p, -90) }, marks: () => M.circle([310, 98], 30, 10) },
   'lower': { R: { t: [300, 330], bend: 1, hand: p => H.index(p, 90) }, marks: () => M.circle([300, 374], 30, 9) },
   'main-hoist': { R: { t: [212, 90], bend: 1, hand: p => H.fist(p) }, marks: () => M.tap([212, 84], -90) },
-  'whipline': { R: { t: [310, 152], bend: 1, hand: p => H.fist(p) }, L: { t: [294, 214], bend: 1, hand: p => H.open(p, 0) }, marks: () => M.tap([318, 222], 40) },
+  'whipline': { R: { t: [310, 152], bend: 1, hand: p => H.fist(p) }, L: { t: [304, 244], bend: 1, hand: p => H.open(p, -60) }, marks: () => M.tap([326, 228], 20), order: ['R', 'L'] },
   'raise-boom': { shift: -24, R: { t: [X, 214], bend: 1, hand: p => H.thumb(p, -90) } },
   'lower-boom': { shift: -24, R: { t: [X, 214], bend: 1, hand: p => H.thumb(p, 90) } },
   'move-slowly': { R: { t: [310, 152], bend: 1, hand: p => H.index(p, -90) }, L: { t: [286, 178], bend: 1, hand: p => H.open(p, 0) }, marks: () => M.circle([310, 98], 30, 10), order: ['R', 'L'] },
@@ -131,7 +131,7 @@ const SIG = {
   'travel-one-track': { L: { t: [128, 120], bend: -1, hand: p => H.fist(p) }, R: { t: [226, 284], bend: -1, hand: p => H.fist(p) }, marks: () => M.vcircle([226, 284], 34) },
   'extend-boom': { R: { t: [232, 318], bend: -1, hand: p => H.thumb(p, 0) }, L: { t: [168, 318], bend: 1, hand: p => H.thumb(p, 180) }, marks: () => M.arrow([292, 362], [332, 362]) + M.arrow([108, 362], [68, 362]) },
   'retract-boom': { R: { t: [250, 318], bend: -1, hand: p => H.thumb(p, 180) }, L: { t: [150, 318], bend: 1, hand: p => H.thumb(p, 0) }, marks: () => M.arrow([332, 362], [292, 362]) + M.arrow([68, 362], [108, 362]) },
-  'trolley-travel': { shift: -20, R: { t: [322, 262], bend: 1, hand: p => H.thumb(p, 0) }, marks: () => M.jerk([352, 300], 1) }
+  'trolley-travel': { shift: -20, R: { t: [322, 262], bend: 1, hand: p => H.thumb(p, 0) }, marks: () => M.jerk([336, 302], 1) }
 };
 
 function build(id) {
