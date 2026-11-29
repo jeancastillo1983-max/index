@@ -60,6 +60,11 @@ node tools/build-artifact.js     # then publish dist/artifact/index.html with ro
 3. Point `tools/load-content.js` `ROOT` (or pass a path) at the new course folder; build as above.
 4. Keep the instructional strategy: decide first then learn, peer voice, citations as receipts, ≤60 words per screen, every risk paired with a doable action, something usable Monday at the end of every module.
 
+## Languages (translated editions)
+- Player UI strings: `fall-protection-cp/js/i18n.js` (`FP.t('key', vars)`; English + Spanish tables). Language = `FP_CONFIG.lang` || `COURSE.meta.lang` || `en`, resolved at render time. Never put UI text in the player as a literal; add a key to both tables.
+- Deliverable labels (storyboard, decks, audio/audition READMEs): `tools/labels.json` keyed by `COURSE.meta.lang` (`require('./labels')(COURSE.meta)` in node, `paths.labels()` in Python).
+- A translated edition is its own course folder (e.g. `fall-protection-cp-es/`, `meta.lang: 'es'`), same ids/structure; voices in `<course>/voices.json` with `"lang": "es"`. Checks: `fall-protection-cp-es/dev/compare-structure.js`, `dev/untranslated.js`.
+
 ## Media rules
 - Images: public domain (US gov), CC0, CC BY, CC BY-SA, Unsplash/Pexels only; record author, license and source in `content/media.js` and `assets/CREDITS.md`. Optimize to ≤1600 px, ≤350 KB.
 - Videos: YouTube embeds from official/credible channels, verified with the oEmbed endpoint; poster stored in `assets/video/<id>.jpg`.

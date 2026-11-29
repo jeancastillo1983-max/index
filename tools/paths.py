@@ -18,3 +18,23 @@ def prefix():
         return out.decode().strip() or 'FallProtection-CP'
     except Exception:
         return 'FallProtection-CP'
+
+def labels():
+    """Deliverable labels in the course language (tools/labels.json, keyed by COURSE.meta.lang; default en).
+    Returns T(key, **vars); a key missing in the language falls back to English."""
+    try:
+        lang = subprocess.check_output(['node', '-e', "const {loadCourse}=require('./tools/load-content');"
+                                        "process.stdout.write(loadCourse({quiet:true}).COURSE.meta.lang||'en')"],
+                                       cwd=REPO, env=dict(os.environ, COURSE=COURSE)).decode().strip() or 'en'
+    except Exception:
+        lang = 'en'
+    data = json.load(open(os.path.join(REPO, 'tools', 'labels.json'), encoding='utf-8'))
+    table, en = data.get(lang, {}), data['en']
+    def T(key, **kw):
+        s = table.get(key, en.get(key, key))
+        if isinstance(s, str):
+            for k, v in kw.items():
+                s = s.replace('{' + k + '}', str(v))
+        return s
+    T.lang = lang
+    return T
