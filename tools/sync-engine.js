@@ -17,7 +17,7 @@ const init = process.argv.includes('--init');
 
 const SHARED = [
   'index.html',
-  'js/core.js', 'js/scorm.js', 'js/art.js', 'js/art-diagrams.js', 'js/blocks-core.js', 'js/blocks-interactions.js', 'js/exam.js', 'js/engine.js',
+  'js/core.js', 'js/i18n.js', 'js/scorm.js', 'js/art.js', 'js/art-diagrams.js', 'js/blocks-core.js', 'js/blocks-interactions.js', 'js/exam.js', 'js/engine.js',
   'css/tokens.css', 'css/core.css', 'css/interactions.css',
   'jobaids/jobaid.css',
   'assets/img/upchurch-logo.png', 'assets/img/upchurch-logo-white.png'
@@ -46,6 +46,7 @@ if (init) {
 }
 // Script tags for this course's own content files (modules m0…mN in numeric order)
 const files = ['content/course.js', 'content/media.js', 'content/scenes.js']
+  .concat(fs.existsSync(path.join(DST, 'content/blocks.js')) ? ['content/blocks.js'] : [])   // optional course-local block types (COURSE.blockTypes + FP.register)
   .concat(fs.existsSync(path.join(DST, 'content')) ? fs.readdirSync(path.join(DST, 'content')).filter(f => /^m\d+\.js$/.test(f)).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1))).map(f => `content/${f}`) : [])
   .concat(['content/exam.js', 'content/audio.js'])
   .filter(f => fs.existsSync(path.join(DST, f)) || /course|media|scenes|audio/.test(f));
@@ -59,7 +60,8 @@ try {
   const m = (sb.COURSE && sb.COURSE.meta) || {};
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   if (m.title) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(m.title)}</title>`);
-  if (m.title) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(m.title + ' — self-paced course for ' + (m.audience || 'supervisors').replace(/^./, c => c.toLowerCase()) + (m.standards && m.standards[1] ? ' (' + m.standards[1] + ').' : '.'))}">`);
+  if (m.title) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(m.title + ({ es: ' — curso a tu ritmo para ' }[m.lang] || ' — self-paced course for ') + (m.audience || 'supervisors').replace(/^./, c => c.toLowerCase()) + (m.standards && m.standards[1] ? ' (' + m.standards[1] + ').' : '.'))}">`);
+  if (m.lang === 'es') html = html.replace('This course needs JavaScript turned on.', 'Este curso necesita JavaScript activado.').replace('<html lang="en">', '<html lang="es">');
 } catch (e) { /* no course.js yet (fresh --init): keep the template title */ }
 fs.writeFileSync(idx, html);
 console.log(`synced ${n} player files → ${target}/ · index.html loads ${files.length} content files (re-run after adding modules)`);
