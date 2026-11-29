@@ -180,11 +180,26 @@ satisfies 1053(b)(20)–(22) (face the ladder; at least one hand; no load that c
 **ANSI A14 duty ratings** (A14.1 wood, A14.2 metal, A14.5 fiberglass): rating = person + clothing/PPE + tools + materials.
 Type IAA special duty 375 lb · Type IA extra heavy duty 300 lb · Type I heavy duty 250 lb · Type II medium duty 225 lb ·
 Type III light duty 200 lb (household; do not use on our jobs). Upchurch rule for the course: Type I or better; Type IA for trades
-carrying material. Extension ladder overlap (ANSI A14 practice): up to 36 ft → 3 ft; 36–48 ft → 4 ft; 48–60 ft → 5 ft.
-(Figures and stats below are added by the lead after the research check; see §7a.)
+carrying material. Type IAA (375 lb) exists for metal (A14.2) and fiberglass (A14.5); wood (A14.1) lists IA–III.
+Extension ladder overlap: sources disagree by length band — teach "follow the overlap on the ladder's label; typically at least
+3 ft on common lengths". Do not teach a band table. 1:4 ≈ 75.5° from horizontal (ANSI A14 set-up pitch; 1053(a)(1)(ii) test angle).
+OSHA Portable Ladder QuickCard (OSHA 3246): base ¼ of working length out; extend 3 ft above the support; don't stand on the top
+three rungs of an extension ladder (QuickCard practice, not a 1926 rule). Elbow/arm test = field habit (NIOSH "anthropometric
+method"), not a regulation.
 
 ### 7a. Statistics (lead fills after verification; content builders: use only what is listed here)
-See bottom of this file.
+Only these, with these source lines:
+- About **20% of workers' fall injuries involve ladders**; among **construction workers ~81%** of fall injuries treated in US
+  emergency departments involve a ladder; **113** ladder-fall deaths in 2011, **57%** in construction. Source: CDC MMWR 63(16),
+  "Occupational Ladder Fall Injuries — United States, 2011" (2014).
+- **About 1 in 4** fatal falls to a lower level in private construction involved ladders (24%, 2011–14). Source: BLS TED 2016.
+- **423** construction deaths from falls, slips and trips in 2023 (38.5% of construction deaths). Source: BLS TED 2025.
+- **Ladders (1926.1053) is in OSHA's Top 10 most-cited standards: #5 in FY2026 (preliminary, Oct 2025–Aug 2026);** #3 in FY2025.
+  Source: osha.gov/top10citedstandards. Do not quote citation counts.
+Videos verified via oEmbed (for media builder): GuPdykagKMg "OSHA 5 Things to Know about Ladder Safety" (USDepartmentofLabor);
+sWuOBu3GjHw "Single and Extension Ladder Safety" (AmericanLadderInst); tcsdVup8NzA "Stepladder Safety" (AmericanLadderInst);
+jeeKSlteKZY "Safe Ladder Use In Construction" (CPWR); 5QY8MKxehmQ "Don't Fall For It" (CPWR); XiG2UHC8R7w "Ladder Safety"
+(Oregon OSHA). No official stairway video found.
 
 ## 8. Scenes (content/scenes.js) — ids are fixed; the exam references them
 Art style: docs/BUILD-SPEC.md §8 (flat, 1600×900, palette, PPE on every figure — only the taught hazard is missing).
