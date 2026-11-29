@@ -8,7 +8,7 @@
 COURSE.addScene('level1', {
   src: 'assets/art/scene-level1.svg', w: 1600, h: 900,
   title: 'Level 1 slab, 9:20 a.m.',
-  alt: 'Riverside Level 1, closed in: Sal running a walk-behind saw with its water hose lying disconnected, a core rig drilling wet, a worker blowing dust off his pants with compressed air, an electrician on a stepladder at a panel in drifting dust, Dee dry-sweeping, a floor grinder hooked to a shop vac that puffs dust, a grinder on a HEPA extractor wearing a respirator, and a worker dry-cutting the slab with a handheld saw. An exhaust fan sits idle under closed windows while haze hangs under the ceiling.',
+  alt: 'Riverside Level 1, closed in: Sal running a walk-behind saw with its water hose lying disconnected, a core rig drilling wet, a worker blowing dust off his pants with compressed air, an electrician on a stepladder at a panel in drifting dust, Dee dry-sweeping, a worker with a shrouded handheld grinder hooked to a bag-type shop vac that puffs dust, a grinder on a HEPA extractor wearing a respirator, and a worker dry-cutting the slab with a handheld saw. An exhaust fan sits idle under closed windows while haze hangs under the ceiling.',
   hazards: [
     { id: 'dry-cut-saw', x: 71, y: 75.5, w: 15.5, h: 22, severity: 3,
       label: 'Dry cutting with a handheld saw, indoors, no respirator',
@@ -32,7 +32,7 @@ COURSE.addScene('level1', {
       cite: '1926.1153(c)(1) Table 1 (xii)' },
     { id: 'bystander-downwind', x: 82, y: 33.5, w: 7.5, h: 30, severity: 3,
       label: 'Electrician working in another crew\'s dust',
-      why: 'He isn\'t cutting anything, so nobody counts him. But he\'s standing in the drift from the dry cut. Other trades breathe your dust too.',
+      why: 'He isn\'t cutting anything, so nobody counts him. But he\'s standing in the drift from the dry cut. Restricting access keeps people who aren\'t doing the task out of the dust.',
       fix: 'Move him or move the work. Set a restricted area around dusty tasks and sequence trades so nobody works downwind.',
       cite: '1926.1153(g)(1)(iv)' },
     { id: 'compressed-air', x: 57, y: 44, w: 12.2, h: 16.5, severity: 2,
@@ -52,7 +52,7 @@ COURSE.addScene('level1', {
     { id: 'respirator-ok', x: 51.5, y: 80, w: 8.6, h: 18, label: 'Grinding with a shroud, wearing a respirator',
       why: 'Shroud on the wheel, hooked to a real extractor, half-face respirator on. Indoors over 4 hours, that\'s exactly what Table 1 asks.' },
     { id: 'hepa-vac-ok', x: 61.5, y: 80.5, w: 7, h: 17, label: 'HEPA dust extractor',
-      why: 'Rated extractor with a HEPA filter and a filter-cleaning button. This is the vac the shop vac should have been.' }
+      why: 'Rated extractor: HEPA filter, 25 cfm or more per inch of wheel, and a filter-cleaning button. This is the vac the shop vac should have been.' }
   ]
 });
 
@@ -70,12 +70,12 @@ COURSE.addScene('clinic', {
       label: 'Dust drifting into the clinic\'s air intake',
       why: 'That louver feeds air to exam rooms full of patients. Whatever we put in front of it ends up inside.',
       fix: 'Get facilities to shut or cover the intake while we work this wall, or schedule this section after hours. Write it into the plan.',
-      cite: '1926.1153(g)(1)(iv)' },
+      cite: 'Owner requirement; good practice' },
     { id: 'patients-walkway', x: 71.9, y: 27.8, w: 23.8, h: 50, severity: 2,
       label: 'Clinic entrance and walkway in the dust, no barrier',
       why: 'Patients and clinic staff walk right through our dust to get in the door. Nobody restricted the area or rerouted them.',
       fix: 'Barricade and sign the work zone, reroute foot traffic to another door with the owner, and keep the dust at the tool.',
-      cite: '1926.1153(g)(1)(iv)' },
+      cite: 'Owner requirement; multi-employer site' },
     { id: 'dust-on-cars', x: 34.7, y: 83.9, w: 20.6, h: 15, severity: 1,
       label: 'Dust settling on cars in the lot',
       why: 'Dust landing 40 feet away is a sign it\'s escaping the tool. If it reaches the cars, it reached somebody\'s lungs on the way.',

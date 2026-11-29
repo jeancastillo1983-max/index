@@ -159,7 +159,7 @@ COURSE.addModule({
           { front: '"Only sandblasters get silicosis."', verdict: 'myth',
             back: 'Cutting, coring, grinding, chipping and tuckpointing concrete and masonry all make respirable silica. That\'s our everyday work.' },
           { front: '"Short jobs don\'t count."', verdict: 'myth',
-            back: 'Short tasks add up. Several Table 1 tasks over four hours in a shift change the respirator for every one of them.', cite: '1926.1153(c)(3)' },
+            back: 'Short tasks add up. Several Table 1 tasks over four hours in a shift move every one of them to the more-than-4-hours column.', cite: '1926.1153(c)(3)' },
           { front: '"Controls at the tool beat a respirator."', verdict: 'truth',
             back: 'Water or a shroud and vac stops dust for everyone nearby. A respirator protects one person, if it fits.' }
         ],

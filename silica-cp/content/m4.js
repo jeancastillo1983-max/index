@@ -186,7 +186,7 @@ COURSE.addModule({
           { text: 'Dee: handheld wet saw indoors, 2 hours a day, about 40 days this year.', bucket: 'yes',
             fb: 'Handheld saws indoors need APF 10 even at 4 hours or less. 40 days crosses 30. <cite>Table 1 (ii); (h)(1)</cite>' },
           { text: 'Mason tuckpointing at the clinic, 3 hours a day, 20 days this year.', bucket: 'no',
-            fb: 'APF 10 is required, but only 20 days so far. Track it. If the job runs past 30 days, offer it. <cite>1926.1153(h)(1)</cite>' },
+            fb: 'APF 10 is required, but the job is expected to need it on only 20 days this year. If the schedule changes so they will need it 30 or more days, offer surveillance then. <cite>1926.1153(h)(1)</cite>' },
           { text: 'Sal: rig-mounted core drill with water, most of the year.', bucket: 'no',
             fb: 'Table 1 requires no respirator for a wet rig-mounted core drill, so there are no required days to count. <cite>Table 1 (vi)</cite>' },
           { text: 'Ray wears a PAPR by choice on Sal\'s wet coring days.', bucket: 'no',
@@ -262,7 +262,7 @@ COURSE.addModule({
         file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' },
 
       { type: 'callout', variant: 'monday', title: 'Monday',
-        body: 'Give one five-minute silica talk and say your name as the competent person. Ask Jordan for the list of everyone required to wear a respirator, and count their days toward 30.',
+        body: 'Give one five-minute silica talk and say your name as the competent person. Ask Jordan for the list of everyone required to wear a respirator, and estimate each person\'s required-respirator days for the year. Anyone expected to reach 30 gets surveillance offered.',
         narration: 'Monday. Give one five-minute silica talk, and say your name as the competent person. Then ask Jordan for the list of everyone required to wear a respirator, and count their days toward thirty.' }
     ] }
   ],

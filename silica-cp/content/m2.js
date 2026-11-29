@@ -67,7 +67,7 @@ COURSE.addModule({
           ["Saw-cutting slab joints", "Sal", "(iv) Walk-behind saw", "Water to the blade"],
           ["Cutting CMU openings", "Sal", "(ii) Handheld power saw", "Water to the blade"],
           ["Anchor holes", "Ray, Dee", "(vii) Rotary hammer", "Shroud + dust collector; HEPA vac for holes"],
-          ["Grinding slab high spots", "Wes's crew", "(xii) Handheld grinder / (xiii) floor grinder", "Shroud + collector, or water"],
+          ["Grinding slab high spots", "Wes's crew", "(xii) Handheld grinder / (xiii) floor grinder", "Handheld: shroud + collector (water is outdoors only). Floor grinder: water or the maker's collector"],
           ["Tuckpointing at the clinic", "Mason crew", "(xi) Grinder for mortar removal", "Shroud + collector, 25 cfm per inch"]
         ],
         note: "Roman numerals are the Table 1 row numbers in 1926.1153(c)(1).",
@@ -159,7 +159,7 @@ COURSE.addModule({
             ] },
           vac: { speaker: "dee", text: "Ten o'clock. The vac on my grinder sounds different and there's dust drifting off the shroud. I've only got an hour left on this. Push through?",
             choices: [
-              { text: "Stop. Pulse or clean the filter, check the hose and airflow, then restart. No visible dust leaking.", next: "hose", tone: "good", fb: "A clogged filter means you're not getting the airflow the row requires. Fix the control, then work." },
+              { text: "Stop. Pulse or clean the filter, check the hose and airflow, then restart. Dust stays at the tool.", next: "hose", tone: "good", fb: "A clogged filter means you're not getting the airflow the row requires. Fix the control, then work." },
               { text: "Push through. You've got your respirator on now.", next: "hose", tone: "bad", fb: "The respirator is one part of the row. A starved collector means the controls aren't fully and properly implemented, and Ray's patching right next to you." },
               { text: "Swap to a shop vac from the gang box", next: "hose", tone: "bad", fb: "A shop vac won't meet 99% filter efficiency with filter cleaning unless it's rated for it. Usually that's dust out the exhaust." }
             ] },
