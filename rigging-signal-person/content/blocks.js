@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Course-local block types for Rigging & Signal Person
+   Course-local block types for Rigging Competent Person
      slingcalc   — sling angle / tension calculator with a live diagram
      hitchselect — pick the hitch, see the rated-load math, compare with the load
      signals     — standard crane hand signals (29 CFR 1926 Subpart CC, Appendix A): identify / perform

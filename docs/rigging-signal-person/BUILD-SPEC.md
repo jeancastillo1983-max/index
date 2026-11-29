@@ -76,7 +76,7 @@ spreader bar and four lifting lugs, **unitized curtain-wall panels** (about 1,10
 **rebar bundles** (#5 bars, double-wrap choker). 6:45 a.m. pre-lift meeting at the crane.
 Characters: **Tasha** narrates (lead hand, newly designated rigging competent person; "I"). **Ray** foreman, 28 years — thread: "Just swing it over them, it's
 up for a second" (M1 hint → M6 branching → M8 he calls the stop himself). **Dee** apprentice on tag lines, learning to rig.
-**Marco** superintendent (schedule). **Jordan** (`safety`) safety manager, runs practical evaluations. New: **Bev** (`bev`) crane
+**Marco** superintendent (schedule). **Jordan** (`safety`) safety manager, signs the field verification. New: **Bev** (`bev`) crane
 operator, 24 years in the seat — calm, exact, will not move the hook on a signal she can't trust; stops for anyone's stop.
 **Andre** (`andre`) qualified signal person (Option 1 third-party card). **Nico** (`nico`) ironworker connector at the top of the frame.
 Signal mix-up thread: M5/M7 — Ray and Andre both signal the same lift; Bev stops. Tone: peer voice, decide first, ≤60 words per

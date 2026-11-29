@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hotspot scenes — Rigging & Signal Person (docs/rigging-signal-person/BUILD-SPEC.md §8).
+   Hotspot scenes — Rigging Competent Person (docs/rigging-signal-person/BUILD-SPEC.md §8).
    Regions are % of the 1600×900 scene: x,y = top-left corner, w,h = size.
    Hazard ids are fixed — the exam uses them. Voice: Tasha, lead hand and qualified rigger.
    "why" = why it matters, "fix" = what you do about it right now.
