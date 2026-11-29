@@ -33,20 +33,23 @@ def main():
     cast = json.load(open(cf if os.path.exists(cf) else os.path.join(ROOT, 'tools', 'voices.json')))
     kok = Kokoro(ba.MODEL, ba.VOICES)
     out_dir = os.path.join(paths.DIST, 'voice-auditions'); os.makedirs(out_dir, exist_ok=True)
-    files, lines = [], ['Voice auditions — Fall Protection Competent Person', '',
-                        'Each character reads one real line in four candidate voices. Option A is the voice used in the course now.',
-                        'To change a voice: edit tools/voices.json (voice name shown in the file name) and rerun tools/build-audio.py.', '']
+    T = paths.labels()   # README labels in the course language (tools/labels.json)
+    title = subprocess.check_output(['node', '-e', "process.stdout.write(require('./tools/load-content').loadCourse({quiet:true}).COURSE.meta.title)"],
+                                    cwd=ROOT, env=dict(os.environ, COURSE=paths.COURSE)).decode()
+    cast_rel = os.path.relpath(cf if os.path.exists(cf) else os.path.join(ROOT, 'tools', 'voices.json'), ROOT)
+    files, lines = [], [T('aud.title', title=title), '', T('aud.intro'), T('aud.howTo', cast=cast_rel), '']
     for who, voices in CANDIDATES.items():
         speed = float(cast[who]['speed'])
         lines.append(f"{who.capitalize()} — {cast[who].get('note', '')}")
         for i, v in enumerate(voices):
             name = f"{who}_{chr(65 + i)}_{v}.mp3"
-            samples, sr = kok.create(ba.spoken(LINES[who]), voice=v, speed=speed, lang='en-us')
+            lang = cast[who].get('lang', 'en-us')   # English pronunciation fixes apply to English lines only
+            samples, sr = kok.create(ba.spoken(LINES[who]) if lang == 'en-us' else LINES[who], voice=v, speed=speed, lang=lang)
             with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as t:
                 sf.write(t.name, samples, sr)
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', t.name, '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', os.path.join(out_dir, name)], check=True)
             os.unlink(t.name); files.append(name)
-            lines.append(f"  {chr(65 + i)}. {v}{'  (current)' if v == cast[who]['voice'] else ''}")
+            lines.append(f"  {chr(65 + i)}. {v}{T('aud.current') if v == cast[who]['voice'] else ''}")
         lines.append('')
     open(os.path.join(out_dir, 'README.txt'), 'w').write('\n'.join(lines))
     os.makedirs(paths.DELIV, exist_ok=True)

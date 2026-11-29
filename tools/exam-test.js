@@ -15,6 +15,7 @@ const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').
   await p.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
   await p.reload({ waitUntil: 'networkidle' });
   await p.click('.exam-actions .btn-primary');
+  const T = await p.evaluate(() => ({ moveUp: FP.t('moveUp'), submit: FP.t('exam.submit'), passed: FP.t('exam.passed'), failed: FP.t('exam.failed') }));  // UI strings in the course language
   const stats = { mc: 0, multi: 0, numeric: 0, sequence: 0, hotspot: 0, unmatched: 0 };
   const total = await p.evaluate(() => COURSE.exam.rules && COURSE.exam.rules.count || COURSE.exam.slots.length);
   for (let i = 0; i < total; i++) {
@@ -45,7 +46,7 @@ const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').
         if (mode === 'pass') {
           for (let target = 0; target < info.items.length; target++) {
             let cur = (await p.locator('.seq-t').allInnerTexts()).map(strip).indexOf(info.items[target]);
-            while (cur > target) { await p.locator('.seq-item').nth(cur).locator('button[aria-label="Move up"]').click(); cur--; }
+            while (cur > target) { await p.locator('.seq-item').nth(cur).locator(`button[aria-label="${T.moveUp}"]`).click(); cur--; }
           }
         }
         await p.locator('.exam-answer .btn-link').click();
@@ -58,7 +59,7 @@ const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').
     const next = p.locator('.exam-nav .btn-primary');
     await next.click();
   }
-  await p.locator('button:has-text("Submit attempt")').click();
+  await p.locator(`button:has-text("${T.submit}")`).click();
   await p.waitForTimeout(400);
   const wrong = await p.evaluate(() => Array.from(document.querySelectorAll('.rv-item')).filter(e => !/is-ok|is-right|is-good/.test((e.querySelector('.rv-ico')||{}).className||'')).concat([]).map(e => e.innerText.replace(/\s+/g, ' ').slice(0, 160)));
   if (mode === 'pass' && wrong.length) console.log('WRONG:\n  ' + wrong.join('\n  '));
@@ -66,6 +67,6 @@ const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').
   if (process.argv[3]) await p.screenshot({ path: process.argv[3], fullPage: false });
   console.log(mode, JSON.stringify(stats), JSON.stringify(result), 'errors:', errs.length ? errs.slice(0, 4) : 'none');
   await b.close();
-  const ok = mode === 'pass' ? /Passed/.test(result.head || '') : /Not this time/.test(result.head || '');
+  const ok = mode === 'pass' ? (result.head || '').includes(T.passed) : (result.head || '').includes(T.failed);
   process.exitCode = ok && !errs.length && !stats.unmatched ? 0 : 1;
 })().catch(e => { console.error(e.message); process.exit(1); });

@@ -20,6 +20,7 @@ fall-protection-cp/            SCORM root = the course
   css/interactions.css         interaction blocks             (engine builder B)
   js/config.js                 runtime config (videoMode, reviewMode, sequential, brand)
   js/core.js                   FP namespace: registry, h(), helpers, state API (written first)
+  js/i18n.js                   FP.t('key') player UI strings per language (en, es); lang = FP_CONFIG.lang || COURSE.meta.lang
   js/scorm.js                  SCORM 1.2 wrapper + localStorage fallback (A)
   js/art.js                    programmatic SVG: avatars, diagrams (A: avatars; B: diagrams)
   js/blocks-core.js            core block renderers (A)
@@ -95,7 +96,7 @@ Paragraph arrays: any `body` may be a string or an array of strings (one paragra
   - `complete(result)` marks the block done (opens `continue` gates, counts toward lesson completion)
   - `save/load` persist small per-block UI state (localStorage only; NOT SCORM suspend_data)
 
-Script order in index.html: tokens.css, core.css, interactions.css → config.js, core.js, scorm.js, art.js,
+Script order in index.html: tokens.css, core.css, interactions.css → config.js, core.js, i18n.js, scorm.js, art.js,
 blocks-core.js, blocks-interactions.js, exam.js, content/course.js, content/media.js, content/scenes.js,
 content/m0.js…m9.js, content/exam.js, engine.js (engine boots on DOMContentLoaded).
 
