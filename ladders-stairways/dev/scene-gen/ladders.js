@@ -59,9 +59,10 @@ function stepladder(topX, footY, h, o = {}) {
   for (let i = 1; i <= steps; i++) {
     const t = i / (steps + 1), p = at(fF, top, t);
     if (o.brokenStep === i) {
-      s += `<path d="M${r(p[0])} ${r(p[1])} l${r(-dir * 4)} 14" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><path d="M${r(p[0])} ${r(p[1])} l${r(-dir * 4)} 14" stroke="#9FA6AC" stroke-width="4" stroke-linecap="round"/>`;
-      s += `<path d="M${r(p[0] + 10)} ${r(p[1] - 6)} l${r(-dir * 12)} 3" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/><path d="M${r(p[0] + 10)} ${r(p[1] - 6)} l${r(-dir * 12)} 3" stroke="#9FA6AC" stroke-width="4" stroke-linecap="round"/>`;
-      s += `<path d="M${r(p[0] + 4)} ${r(p[1] - 9)} l3 4 l-3 3 l4 4" fill="none" stroke="#B3261E" stroke-width="2.2"/>`;
+      // cracked step: tread snapped, the outer half hanging down off the rail, splinter marks
+      s += `<path d="M${r(p[0] - 2)} ${r(p[1])} L${r(p[0] + 7)} ${r(p[1] - 3)}" stroke="${C.ink}" stroke-width="11" stroke-linecap="butt"/><path d="M${r(p[0] - 2)} ${r(p[1])} L${r(p[0] + 7)} ${r(p[1] - 3)}" stroke="#9FA6AC" stroke-width="7" stroke-linecap="butt"/>`;
+      s += `<path d="M${r(p[0] + 8)} ${r(p[1] - 2)} L${r(p[0] + 4 - dir * 6)} ${r(p[1] + 26)}" stroke="${C.ink}" stroke-width="11" stroke-linecap="butt"/><path d="M${r(p[0] + 8)} ${r(p[1] - 2)} L${r(p[0] + 4 - dir * 6)} ${r(p[1] + 26)}" stroke="#9FA6AC" stroke-width="7" stroke-linecap="butt"/>`;
+      s += `<path d="M${r(p[0] + 14)} ${r(p[1] - 10)} l7 6 l-7 5 l8 6" fill="none" stroke="#B3261E" stroke-width="3" stroke-linejoin="round"/>`;
     } else {
       s += `<path d="M${r(p[0] - 2)} ${r(p[1])} L${r(p[0] + 12)} ${r(p[1] - 6)}" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/><path d="M${r(p[0] - 2)} ${r(p[1])} L${r(p[0] + 12)} ${r(p[1] - 6)}" stroke="#9FA6AC" stroke-width="6" stroke-linecap="round"/>`;
     }
@@ -80,20 +81,23 @@ function stepladder(topX, footY, h, o = {}) {
 
 /** Closed (folded) stepladder leaned against a support — treads end up sloped. */
 function foldedStep(foot, top, o = {}) {
-  const col = o.col || FIBER, dk = o.dark || FIBER_D;
-  let s = rail([foot[0] + 8, foot[1] - 4], [top[0] + 8, top[1] - 4], dk, 6) + rail([foot[0] + 14, foot[1] - 2], [top[0] + 14, top[1] - 2], dk, 5);
+  const col = o.col || C.orange, dk = o.dark || '#B9520F';
+  const ang = Math.atan2(top[1] - foot[1], top[0] - foot[0]);
+  // rear legs folded flat against the front rails (visible as a second, darker rail pair just behind)
+  let s = rail([foot[0] + 16, foot[1] + 2], [top[0] + 16, top[1] + 2], dk, 6) + rail([foot[0] + 11, foot[1] - 5], [top[0] + 11, top[1] - 5], dk, 5);
   const pts = [];
   for (let i = 1; i <= 5; i++) {
     const p = at(foot, top, i / 6.2);
-    // treads stay square to the rails: on a leaning ladder they tilt
-    const len = 18, ang = Math.atan2(top[1] - foot[1], top[0] - foot[0]) + Math.PI / 2;
-    const q = [p[0] - Math.cos(ang) * len * 0.2 + 14, p[1] - Math.sin(ang) * len * 0.2 - 10];
-    s += `<path d="M${r(p[0])} ${r(p[1])} L${r(q[0])} ${r(q[1])}" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/><path d="M${r(p[0])} ${r(p[1])} L${r(q[0])} ${r(q[1])}" stroke="#9FA6AC" stroke-width="6" stroke-linecap="round"/>`;
+    // flat treads stay square to the rails: on a leaned ladder they tilt badly
+    const tx = Math.cos(ang + Math.PI / 2) * -16, ty = Math.sin(ang + Math.PI / 2) * -16;
+    const q = [p[0] + tx, p[1] + ty];
+    s += `<path d="M${r(p[0] - 1)} ${r(p[1])} L${r(q[0] - 1)} ${r(q[1])}" stroke="${C.ink}" stroke-width="12" stroke-linecap="butt"/><path d="M${r(p[0])} ${r(p[1])} L${r(q[0])} ${r(q[1])}" stroke="#9FA6AC" stroke-width="8" stroke-linecap="butt"/>`;
     pts.push(p);
   }
   s += rail(foot, top, col, 7);
-  s += `<rect x="${r(top[0] - 6)}" y="${r(top[1] - 10)}" width="26" height="11" rx="3" fill="${dk}" stroke="${C.ink}" stroke-width="2" transform="rotate(-18 ${r(top[0])} ${r(top[1])})"/>`;
-  s += shoe(foot, '#3A444E');
+  // top cap, tilted with the ladder
+  s += `<rect x="${r(top[0] - 4)}" y="${r(top[1] - 12)}" width="34" height="13" rx="3" fill="${dk}" stroke="${C.ink}" stroke-width="2.2" transform="rotate(${r(ang * 180 / Math.PI + 90)} ${r(top[0])} ${r(top[1])})"/>`;
+  s += shoe(foot, '#3A444E') + shoe([foot[0] + 16, foot[1] + 2], '#3A444E');
   return { svg: s, pt: t => at(foot, top, t) };
 }
 
@@ -272,9 +276,9 @@ function scene() {
 
   // ---------- broken-rung (foreground): stepladder with a cracked step, worker standing above it ----------
   {
-    const SL = stepladder(1040, 880, 190, { dir: -1, steps: 5, brokenStep: 2, col: FIBER, dark: FIBER_D });
+    const SL = stepladder(1040, 880, 210, { dir: -1, steps: 5, brokenStep: 2, col: FIBER, dark: FIBER_D });
     s += SL.svg;
-    const f = SL.steps[2];
+    const f = SL.steps[3];
     s += worker(f[0] + 4, f[1], 1.0, { dir: 1, arms: 'reachup', hat: C.white, shirt: '#3D6B6B', skin: C.skinC, lean: 4 }).svg;
   }
 
