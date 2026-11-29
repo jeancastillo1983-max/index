@@ -46,6 +46,7 @@ if (init) {
 }
 // Script tags for this course's own content files (modules m0…mN in numeric order)
 const files = ['content/course.js', 'content/media.js', 'content/scenes.js']
+  .concat(fs.existsSync(path.join(DST, 'content/blocks.js')) ? ['content/blocks.js'] : [])   // optional course-local block types (COURSE.blockTypes + FP.register)
   .concat(fs.existsSync(path.join(DST, 'content')) ? fs.readdirSync(path.join(DST, 'content')).filter(f => /^m\d+\.js$/.test(f)).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1))).map(f => `content/${f}`) : [])
   .concat(['content/exam.js', 'content/audio.js'])
   .filter(f => fs.existsSync(path.join(DST, f)) || /course|media|scenes|audio/.test(f));

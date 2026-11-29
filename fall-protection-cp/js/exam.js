@@ -121,7 +121,7 @@
     if (!ex || !ex.slots || !ex.slots.length) { col.appendChild(card('wrench', 'The assessment is not loaded in this build.', 'The question pools are still being written. Check back after the next publish.')); return; }
     if (paper) return takeView(col);
     if (st.p) {
-      col.appendChild(card('award', 'You passed the final assessment.', h('p', null, 'Best score: ', h('b', null, st.s + '%'), '. Your certificate is ready. Remember: you are not designated until your safety manager signs the field verification.'),
+      col.appendChild(card('award', 'You passed the final assessment.', h('p', null, 'Best score: ', h('b', null, st.s + '%'), '. Your certificate is ready. ' + ((C().meta || {}).passNote || 'Remember: you are not designated until your safety manager signs the field verification.')),
         [h('a', { class: 'btn btn-primary', href: '#certificate' }, FP.icon('award', 18), 'View certificate'), h('a', { class: 'btn btn-quiet', href: '#verification' }, 'Field verification', FP.icon('arrow-right', 16))], 'good'));
       return;
     }
@@ -153,7 +153,7 @@
         rule(nCrit + ' critical', 'marked with a stripe. Miss one and the attempt fails, even with a high score.'),
         rule('~' + ((C().meta || {}).examMinutes || 25) + ' min', 'no timer. You can move back and forth before you submit.')),
       h('div', { class: 'exam-formats' }, h('p', { class: 'kicker' }, 'You\'ll see'),
-        h('p', null, 'Scenario multiple choice · select all that apply · spot it on a scene · a clearance number · put a rescue plan in order')),
+        h('p', null, (C().meta || {}).examFormats || 'Scenario multiple choice · select all that apply · spot it on a scene · a clearance number · put a rescue plan in order')),
       h('p', { class: 'muted' }, 'After you submit, every question shows the right answer, the reason, and the receipt. If an attempt fails, the course reopens the modules tied to what you missed before the next try.'),
       h('div', { class: 'exam-actions' }, h('button', { class: 'btn btn-primary btn-lg', on: { click: function () { paper = drawPaper(); renderExam(host); } } }, 'Start attempt ' + (st.a + 1), FP.icon('arrow-right', 18)))));
     if (st.h && st.h.length) {
@@ -215,7 +215,7 @@
       res.forEach(function (r) { if (!r.ok) { var a = r.it.q.module || r.it.slot.area; if (a && missedAreas.indexOf(a) < 0) missedAreas.push(a); } });
       if (passed) {
         s.p = 1; s.t = new Date().toISOString().slice(0, 10);
-        s.id = 'FPCP-' + s.t.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        s.id = ((C().meta || {}).certPrefix || 'FPCP') + '-' + s.t.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
         FP.scorm.setScore(score); FP.scorm.setStatus('passed');
       } else {
         FP.scorm.setScore(score);
@@ -369,8 +369,8 @@
       h('div', { class: 'cert-meta' },
         h('div', null, h('span', null, 'Date'), h('b', null, dateStr)),
         h('div', null, h('span', null, 'Score'), h('b', null, sample ? '—' : st.s + '%')),
-        h('div', null, h('span', null, 'Certificate ID'), h('b', { class: 'mono' }, sample ? 'FPCP-SAMPLE' : st.id)),
-        h('div', null, h('span', null, 'Standards'), h('b', null, '29 CFR 1926.32(f) · Subpart M · ANSI/ASSP Z359.2')))));
+        h('div', null, h('span', null, 'Certificate ID'), h('b', { class: 'mono' }, sample ? ((meta.certPrefix || 'FPCP') + '-SAMPLE') : st.id)),
+        h('div', null, h('span', null, 'Standards'), h('b', null, meta.certStandards || '29 CFR 1926.32(f) · Subpart M · ANSI/ASSP Z359.2')))));
     var acts = [h('a', { class: 'btn btn-primary', href: '#verification' }, FP.icon('shield', 18), 'Next: field verification')];
     if (CFG.allowPrint !== false && typeof root.print === 'function') acts.push(h('button', { class: 'btn btn-quiet', on: { click: function () { root.print(); } } }, FP.icon('file', 16), 'Print certificate'));
     col.appendChild(h('div', { class: 'exam-actions' }, acts));
@@ -379,11 +379,11 @@
   /* ---------------- field verification ---------------- */
   function renderVerification(host) {
     host.innerHTML = '';
-    host.appendChild(band('Designation', 'Field verification sign-off', 'Completed by your safety manager on a live site', 'img_m9_hero'));
+    host.appendChild(band('Designation', (C().meta || {}).fieldTitle || 'Field verification sign-off', (C().meta || {}).fieldSub || 'Completed by your safety manager on a live site', (C().meta || {}).fieldHero || 'img_m9_hero'));
     var col = h('div', { class: 'col' });
     host.appendChild(col);
     var st = FP.store.get('fieldprep', {}) || {};
-    col.appendChild(h('p', { class: 'lead' }, 'The online course is the knowledge half. Your safety manager watches you do these eight things on a real site and marks each one observed, pass, or redo, with the date and a signature. You are designated only after this is signed and your employer gives you the authority to take prompt corrective measures.'));
+    col.appendChild(h('p', { class: 'lead' }, (C().meta || {}).fieldLead || 'The online course is the knowledge half. Your safety manager watches you do these eight things on a real site and marks each one observed, pass, or redo, with the date and a signature. You are designated only after this is signed and your employer gives you the authority to take prompt corrective measures.'));
     var tbl = h('table', { class: 'fv-table' },
       h('thead', null, h('tr', null, h('th', { scope: 'col' }, '#'), h('th', { scope: 'col' }, 'Task observed on site'), h('th', { scope: 'col' }, 'Practiced in'), h('th', { scope: 'col' }, 'I\'m ready'))),
       h('tbody', null, FIELD().map(function (it, i) {
@@ -398,7 +398,7 @@
     col.appendChild(h('div', { class: 'fv-sign' },
       h('div', null, h('span', null, 'Safety manager signature')), h('div', null, h('span', null, 'Date')),
       h('div', null, h('span', null, 'Candidate signature')), h('div', null, h('span', null, 'Site'))));
-    FP.renderBlock({ type: 'download', title: 'Field verification sign-off (printable)', desc: 'One page. Each item marked observed, pass, or redo, with date and signature.', file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' }, col, null, null, 'fv-dl');
+    FP.renderBlock(Object.assign({ type: 'download', title: 'Field verification sign-off (printable)', desc: 'One page. Each item marked observed, pass, or redo, with date and signature.', file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' }, (C().meta || {}).fieldForm || {}), col, null, null, 'fv-dl');
   }
 
   FP.exam = { renderExam: renderExam, renderCertificate: renderCertificate, renderVerification: renderVerification, isCorrect: isCorrect, fieldItems: FIELD() };

@@ -21,6 +21,7 @@ function loadCourse(opts) {
   sandbox.window = sandbox; sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
   const files = ['js/core.js', 'content/course.js', 'content/media.js', 'content/scenes.js']
+    .concat(fs.existsSync(path.join(ROOT, 'content/blocks.js')) ? ['content/blocks.js'] : [])   // optional course-local block types
     .concat(moduleFiles(ROOT))
     .concat(['content/exam.js', 'content/audio.js']);
   const loaded = [], missing = [], errors = [];

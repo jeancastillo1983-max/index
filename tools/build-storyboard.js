@@ -189,7 +189,7 @@ function describe(b) {
       break;
     case 'toolbox': ['stories', 'hazards', 'commitments'].forEach(k => { on.push(`<b>${k[0].toUpperCase() + k.slice(1)}:</b>`); b[k].forEach(x => on.push(`○ ${x.label} — ${FP.strip(x.text)}`)); }); logic.push('One pick from each set → 5-minute talk script assembled (open, story, hazard, fix, commitment, close).'); break;
     case 'commitment': on.push(`<b>${b.title || 'Commitment card'}</b>`); on.push(b.prompt); (b.examples || []).forEach(e => on.push(`e.g. ${e}`)); logic.push('Text entry → card with name, date, course; downloadable image.'); break;
-    default: on.push(`[${b.type}]`);
+    default: { const cb = (COURSE.blockTypes || {})[b.type]; if (cb && cb.storyboard) { const d = cb.storyboard(b) || {}; (d.on || []).forEach(x => on.push(x)); (d.logic || []).forEach(x => logic.push(x)); } else on.push(`[${b.type}]`); }
   }
   return { on, logic };
 }
@@ -246,7 +246,7 @@ function screenTable(code, b) {
   if (sb.notes) rows.push(['Notes', [sb.notes]]);
   const header = new TableRow({ tableHeader: false, cantSplit: true, children: [
     cell(P(`${code}`, { run: { bold: true, color: 'FFFFFF', size: 18 }, after: 0 }), LABEL_W, { fill: NAVY }),
-    cell(P(`${(LABEL[b.type] || b.type).toUpperCase()}${b.id ? '  ·  id ' + b.id : ''}${b.required === false ? '  ·  optional' : ''}`, { run: { bold: true, color: 'FFFFFF', size: 18 }, after: 0 }), VALUE_W, { fill: NAVY })
+    cell(P(`${(LABEL[b.type] || ((COURSE.blockTypes || {})[b.type] || {}).label || b.type).toUpperCase()}${b.id ? '  ·  id ' + b.id : ''}${b.required === false ? '  ·  optional' : ''}`, { run: { bold: true, color: 'FFFFFF', size: 18 }, after: 0 }), VALUE_W, { fill: NAVY })
   ] });
   const body = rows.map(([k, v]) => new TableRow({ children: [
     cell(P(k, { run: { bold: true, size: 17, color: MUTED }, after: 0 }), LABEL_W, { fill: SOFT }),

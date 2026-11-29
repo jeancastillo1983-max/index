@@ -406,7 +406,11 @@ function buildDeck(mod) {
         });
         break;
       }
-      default: break;
+      default: {   // course-local block types (content/blocks.js): COURSE.blockTypes[type].deck(b) → [{ title, bullets, notes }]
+        const cb = (COURSE.blockTypes || {})[b.type];
+        if (cb && cb.deck) (cb.deck(b) || []).forEach(sl => { const s = add('FP_CONTENT', sl.title || cb.label || b.title, notesOf(b, sl.notes)); s.addText(bulletsRuns((sl.bullets || []).map(x => strip(x)), sl.size || 16), { x: M, y: 1.45, w: W - 2 * M, h: 5.2, fontFace: 'Calibri', valign: 'top', isTextBox: true }); });
+        break;
+      }
     }
   };
 
