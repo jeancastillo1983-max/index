@@ -22,6 +22,10 @@
       certificate: 'Aerial Lifts & MEWPs: Operator and Occupant Knowledge Component Complete. This certificate confirms completion of the theory component only. The holder is not authorized to operate a MEWP until the employer\'s practical evaluation is signed by a qualified evaluator and the holder has been familiarized with each make and model they will use (ANSI/SAIA A92.24; 29 CFR 1926.453(b)(2)(ii)).',
       disclaimer: 'Riverside Medical Office and every character in this course are fictional composites. No real incident or company is named. This online course is the theory part of MEWP training: it does not replace hands-on training, the practical evaluation or familiarization on each machine.',
       filePrefix: 'MEWP',
+      program: 'Equipment operator program',
+      durationLabel: '5 hours',
+      homeFacts: [['5 hours', 'self-paced, 11 parts'], ['15–35 min', 'per module, bookmarked'], ['80% + 100%', 'overall + critical items'], ['Practical evaluation', 'before you operate']],
+      fieldNote: 'Passing the exam is the theory half. You operate a MEWP on our sites only after hands-on training, a practical evaluation signed by a qualified evaluator, and familiarization on each make and model.',
       examMinutes: 20,
       fieldVerification: [
         ['Performs a complete pre-start inspection and function test (ground and platform controls) on the assigned MEWP', 'Module 3'],
