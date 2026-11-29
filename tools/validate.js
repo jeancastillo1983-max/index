@@ -40,7 +40,8 @@ function checkMcq(q, where) {
 
 function checkBlock(b, where, mod) {
   if (!b || !b.type) return E(where, 'block without type');
-  const req = SPEC[b.type];
+  const custom = (COURSE.blockTypes || {})[b.type];   // course-local block types (content/blocks.js)
+  const req = SPEC[b.type] || (custom && (custom.required || []));
   if (!req) return E(where, `unknown block type "${b.type}"`);
   req.forEach(f => { if (b[f] === undefined) E(where, `${b.type} missing "${f}"`); });
   if (b.id) { if (ids.has(b.id)) E(where, `duplicate id ${b.id} (also ${ids.get(b.id)})`); ids.set(b.id, where); }
