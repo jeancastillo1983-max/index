@@ -153,7 +153,11 @@
         rule(nCrit + ' critical', 'marked with a stripe. Miss one and the attempt fails, even with a high score.'),
         rule('~' + ((C().meta || {}).examMinutes || 25) + ' min', 'no timer. You can move back and forth before you submit.')),
       h('div', { class: 'exam-formats' }, h('p', { class: 'kicker' }, 'You\'ll see'),
-        h('p', null, 'Scenario multiple choice · select all that apply · spot it on a scene · a clearance number · put a rescue plan in order')),
+        h('p', null, ex.formats || (function () {   /* list only the formats this exam's pools use */
+          var T = {}; (ex.slots || []).forEach(function (sl) { (sl.pool || []).forEach(function (q) { T[q.type] = 1; }); });
+          return [['mc', 'Scenario multiple choice'], ['multi', 'select all that apply'], ['hotspot', 'spot it on a scene'], ['numeric', 'work out a number'], ['sequence', 'put the steps in order']]
+            .filter(function (f) { return T[f[0]]; }).map(function (f) { return f[1]; }).join(' · ');
+        })())),
       h('p', { class: 'muted' }, 'After you submit, every question shows the right answer, the reason, and the receipt. If an attempt fails, the course reopens the modules tied to what you missed before the next try.'),
       h('div', { class: 'exam-actions' }, h('button', { class: 'btn btn-primary btn-lg', on: { click: function () { paper = drawPaper(); renderExam(host); } } }, 'Start attempt ' + (st.a + 1), FP.icon('arrow-right', 18)))));
     if (st.h && st.h.length) {

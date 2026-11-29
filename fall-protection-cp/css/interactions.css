@@ -308,6 +308,7 @@
 
 /* ============================================================ CHECKREVIEW */
 .ix-review-table { min-width: 560px; }
+.ix-review-table:not(:has(th:nth-child(4))) { min-width: 0; }  /* two-column reviews fit a phone without side-scrolling */
 .ix-review-row { cursor: pointer; transition: background-color .15s; }
 .ix-review-row:hover td { background: var(--surface-2); }
 .ix-flag-col { width: 40px; }

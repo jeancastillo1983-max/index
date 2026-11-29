@@ -37,7 +37,7 @@ COURSE.addModule({
         text: 'We\'re grinding the high spots today. Dry. Water wrecks my moisture numbers, and I\'m out of days.',
         narration: 'We\'re grinding the high spots today. Dry. Water wrecks my moisture numbers, and I\'m out of days.' },
 
-      { type: 'scenario', id: 'm4-crew-talk', title: 'Crew talk: the flooring sub and the schedule', scored: true,
+      { type: 'scenario', id: 'm4-crew-talk', title: 'Crew talk: the flooring sub and the schedule', scored: true, kicker: 'Scored crew talk',
         intro: 'Level 1, 7:10 a.m. Wes\'s crew has two 5-inch handheld grinders and one walk-behind floor grinder. Six hours of grinding, indoors. The clinic next door is open, with air intakes on the wall facing you. Five calls. Each one is scored.',
         start: 'w1',
         narration: 'Level one, ten after seven. Wes has six hours of grinding to do, indoors, and the clinic next door is open to patients. Five calls. Each one is scored. Wes isn\'t a villain. He just doesn\'t know there\'s a way to do this without water.',

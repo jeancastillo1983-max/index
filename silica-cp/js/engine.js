@@ -6,6 +6,8 @@
    ========================================================================== */
 (function (root) {
   'use strict';
+  /* "6 hours", "75 min", "1.5 hours" — course length label from meta.minutes */
+  function durLabel(m) { return m < 120 ? m + ' min' : (m % 60 ? (m / 60).toFixed(1) : m / 60) + ' hours'; }
   var FP = root.FP, h = FP.h;
   var CFG = root.FP_CONFIG || {};
   var COURSE = root.COURSE || { modules: [], order: [], outline: [], meta: {}, media: {}, characters: {} };
@@ -223,7 +225,7 @@
     r.appendChild(h('div', { class: 'rail-head' },
       h('p', { class: 'rail-kicker' }, 'Course outline'),
       h('p', { class: 'rail-title' }, COURSE.meta.title),
-      h('p', { class: 'rail-meta' }, Math.round((COURSE.meta.minutes || 360) / 60) + ' hours · ' + pct + '% complete')));
+      h('p', { class: 'rail-meta' }, durLabel(COURSE.meta.minutes || 360) + ' · ' + pct + '% complete')));
     r.appendChild(h('a', { class: 'rail-link' + (activeId === 'home' ? ' is-active' : ''), href: '#home' }, FP.icon('home', 18), h('span', null, 'Course home')));
 
     var ol = h('ol', { class: 'rail-mods' });
@@ -273,7 +275,7 @@
     var ex = examUnlocked();
     r.appendChild(h('div', { class: 'rail-foot' },
       h('a', { class: 'rail-link rail-exam' + (activeId === 'exam' ? ' is-active' : '') + (!ex ? ' is-locked' : ''), href: '#exam' },
-        FP.icon(S.e.p ? 'award' : ex ? 'flag' : 'lock', 18), h('span', null, 'Final assessment'), h('span', { class: 'rl-min' }, S.e.p ? 'Passed' : '25m')),
+        FP.icon(S.e.p ? 'award' : ex ? 'flag' : 'lock', 18), h('span', null, 'Final assessment'), h('span', { class: 'rl-min' }, S.e.p ? 'Passed' : ((COURSE.meta.examMinutes || 25) + 'm'))),
       S.e.p ? h('a', { class: 'rail-link' + (activeId === 'certificate' ? ' is-active' : ''), href: '#certificate' }, FP.icon('award', 18), h('span', null, 'Certificate')) : null,
       h('a', { class: 'rail-link' + (activeId === 'verification' ? ' is-active' : ''), href: '#verification' }, FP.icon('shield', 18), h('span', null, 'Field verification')),
       h('a', { class: 'rail-link' + (activeId === 'resources' ? ' is-active' : ''), href: '#resources' }, FP.icon('file', 18), h('span', null, 'Job aids & resources')),
@@ -597,7 +599,9 @@
     var wrap = h('div', { class: 'view view-home' });
     wrap.appendChild(band({ media: 'img_course_hero', kicker: (meta.org || 'Upchurch') + ' · Competent person program', title: meta.title, sub: meta.subtitle, extra: cta }));
     var col = h('div', { class: 'col' });
-    var facts = [['6 hours', 'self-paced, 11 parts'], ['15–45 min', 'per module, bookmarked'], ['80% + 100%', 'overall + critical items'], ['Field sign-off', 'before designation']];
+    var mins = COURSE.modules.map(function (m) { return m.minutes || 0; }).filter(Boolean);
+    var lo = Math.min.apply(null, mins), hi = Math.max.apply(null, mins);
+    var facts = [[durLabel(meta.minutes || 360), 'self-paced, ' + (COURSE.modules.length + (COURSE.exam ? 1 : 0)) + ' parts'], [(lo === hi ? lo : lo + '–' + hi) + ' min', 'per module, bookmarked'], ['80% + 100%', 'overall + critical items'], ['Field sign-off', 'before designation']];
     col.appendChild(h('div', { class: 'factrow' }, facts.map(function (f) { return h('div', { class: 'fact' }, h('b', null, f[0]), h('span', null, f[1])); })));
 
     col.appendChild(h('section', { class: 'home-sec' },
