@@ -4,148 +4,148 @@
    of defense in a trench; how the course works, including the field sign-off.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm0', num: 0, title: 'Start here: why you, why the dirt', minutes: 15,
+  id: 'm0', num: 0, title: 'Empieza aquí: por qué tú, por qué la tierra', minutes: 15,
   build: 'Rise',
-  tagline: 'You already know how to dig. This is about what the dirt is about to do.',
+  tagline: 'Ya sabes excavar. Esto es sobre lo que la tierra está a punto de hacer.',
   objectives: [
-    'Explain why trench cave-ins are deadly and why the excavation competent person is the last line of defense.',
-    'Describe how the course works, including the field sign-off required before designation.'
+    'Explicar por qué los derrumbes en zanjas son mortales y por qué la persona competente en excavaciones es la última línea de defensa.',
+    'Describir cómo funciona el curso, incluida la verificación en campo que se requiere antes de la designación.'
   ],
   citations: ['29 CFR 1926.650(b)', '29 CFR 1926.32(f)', '29 CFR 1926.651(k)', 'NIOSH Science Blog: Preventing Trenching Fatalities (2019)', 'NIOSH Trenching and Excavation Safety'],
-  jobAids: [{ title: 'Field verification sign-off', file: 'jobaids/field-verification-signoff.html',
-              pdf: 'jobaids/pdf/field-verification-signoff.pdf', desc: 'The eight field items your safety manager signs before you are designated.' }],
+  jobAids: [{ title: 'Firma de verificación en campo', file: 'jobaids/field-verification-signoff.html',
+              pdf: 'jobaids/pdf/field-verification-signoff.pdf', desc: 'Los ocho puntos de campo que firma tu gerente de seguridad antes de que te designen.' }],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l1', title: 'Why you', minutes: 8, blocks: [
-      { type: 'hero', kicker: 'Module 0 · Start here', title: 'Why you, why the dirt',
-        text: `You've been named the person who reads the hole before anyone climbs in. Fifteen minutes on what that means.`,
-        narration: `Welcome to Riverside. If you're here, somebody looked at your crew and decided you're the one who should be reading the dirt before anybody climbs down into it. Let's talk about why that matters, and why it's you.`,
-        sb: { visual: 'Full-bleed photo: crew laying pipe inside a trench box, everyone in full PPE, excavator in the background.', search: 'trench box pipe laying construction', build: 'Rise: Cover page + Banner block with image overlay.' } },
+    { id: 'm0-l1', title: 'Por qué tú', minutes: 8, blocks: [
+      { type: 'hero', kicker: 'Módulo 0 · Empieza aquí', title: 'Por qué tú, por qué la tierra',
+        text: `Te nombraron la persona que revisa el hoyo antes de que alguien baje. Quince minutos para entender lo que eso significa.`,
+        narration: `Bienvenido a Riverside. Si estás aquí, alguien miró a tu cuadrilla y decidió que tú eres quien debe leer la tierra antes de que alguien baje a la zanja. Vamos a hablar de por qué eso importa, y de por qué te toca a ti.`,
+        sb: { visual: 'Foto a sangre completa: cuadrilla colocando tubería dentro de una caja de zanja, todos con su equipo de protección completo, excavadora al fondo.', search: 'trench box pipe laying construction', build: 'Rise: página de portada + bloque Banner con imagen superpuesta.' } },
 
       { type: 'quote', speaker: 'ray', mood: 'pushback',
-        text: `Twenty-eight years. We've never had a cave-in. Not once.`,
-        narration: `That's Ray. Foreman. Twenty-eight years in, and he's proud of that record. You'll hear that line from Ray a lot.` },
+        text: `Veintiocho años. Nunca hemos tenido un derrumbe. Ni uno.`,
+        narration: `Ese es Ray. Capataz. Veintiocho años en el oficio, y está orgulloso de ese récord. Vas a escuchar mucho esa frase de Ray.` },
       { type: 'quote', speaker: 'tasha', mood: 'calm',
-        text: `I believe him. I also know that's exactly what everybody says the day before.`,
-        narration: `And that's me, Tasha. Lead hand, newly designated excavation competent person on this job. Ray's not lying about his record. That's not what this course is about.` },
+        text: `Le creo. También sé que eso es justo lo que todos dicen el día antes.`,
+        narration: `Y esa soy yo, Tasha. Líder de cuadrilla, recién designada persona competente en excavaciones en esta obra. Ray no miente sobre su récord. De eso no se trata este curso.` },
 
       { type: 'mcq', id: 'm0-q-depth',
-        question: `Decide first. Your crew's storm lateral is 6 feet deep in stiff clay that's been standing straight all morning. Can someone go in without a box, a slope or shoring?`,
+        question: `Decide primero. El lateral pluvial de tu cuadrilla tiene 6 pies de profundidad en arcilla dura que lleva toda la mañana parada derechita. ¿Puede alguien entrar sin caja, sin talud y sin apuntalamiento?`,
         options: [
-          { text: `Yes. Good clay stands. It's been fine all morning.`, correct: false, fb: `That's the most common last sentence in a cave-in report. Standing all morning says nothing about the next minute.` },
-          { text: `No. At 5 feet or more, everyone in the trench needs a protective system unless it's entirely in stable rock.`, correct: true, fb: `Right. Clay isn't rock. At 6 feet the trench needs sloping, shoring or a shield before anyone goes in.` },
-          { text: `Only if they're in and out in under ten minutes.`, correct: false, fb: `The wall doesn't check the clock. Short jobs get people killed because they feel too short to protect.` }
+          { text: `Sí. La buena arcilla aguanta. Ha estado bien toda la mañana.`, correct: false, fb: `Esa es la última frase más común en un informe de derrumbe. Que aguantó toda la mañana no dice nada del próximo minuto.` },
+          { text: `No. A 5 pies o más, todos en la zanja necesitan un sistema de protección, a menos que esté completamente en roca estable.`, correct: true, fb: `Correcto. La arcilla no es roca. A 6 pies, la zanja necesita talud, apuntalamiento o escudo antes de que alguien entre.` },
+          { text: `Solo si entran y salen en menos de diez minutos.`, correct: false, fb: `La pared no mira el reloj. Los trabajos cortos matan gente porque parecen demasiado cortos para protegerlos.` }
         ],
-        explain: `Protection is required at 5 feet and deeper, unless the excavation is entirely in stable rock. Under 5 feet, the competent person still has to look and decide.`,
+        explain: `Se requiere protección a 5 pies o más, a menos que la excavación esté completamente en roca estable. A menos de 5 pies, la persona competente igual tiene que revisar y decidir.`,
         cite: '1926.652(a)(1)',
-        narration: `Before I tell you anything, make a call.`,
-        sb: { build: 'Storyline: pick-one, feedback layer per option, unscored. Rise alternative: Knowledge Check block.' } },
+        narration: `Antes de decirte nada, toma una decisión.`,
+        sb: { build: 'Storyline: elegir una opción, capa de retroalimentación por opción, sin puntaje. Alternativa en Rise: bloque Knowledge Check.' } },
 
       { type: 'stats',
         items: [
-          { value: '3,000 lb', label: 'what one cubic yard of dirt can weigh: about a compact car', source: 'NIOSH, Preventing Trenching Fatalities (2019)' },
-          { value: '19 a year', label: 'average trenching deaths in construction, 2013–2017 (97 in five years)', source: 'NIOSH bulletin, from BLS CFOI data' },
-          { value: '373', label: 'trenching deaths 2003–2017; more than 80% in construction', source: 'NIOSH Trenching and Excavation Safety' }
+          { value: '3,000 lb', label: 'lo que puede pesar una yarda cúbica de tierra: más o menos un carro compacto', source: 'NIOSH, Preventing Trenching Fatalities (2019)' },
+          { value: '19 al año', label: 'promedio de muertes en zanjas en la construcción, 2013–2017 (97 en cinco años)', source: 'Boletín de NIOSH, con datos de BLS CFOI' },
+          { value: '373', label: 'muertes en zanjas de 2003 a 2017; más del 80% en la construcción', source: 'NIOSH Trenching and Excavation Safety' }
         ],
-        note: `And no downward trend from 2008 to 2018. The fixes are known, and none of them are new. They just have to be in the hole before people are.`,
-        narration: `One cubic yard of dirt can weigh three thousand pounds. That's a car, and a wall can drop several of them on someone in a second. Nineteen people a year, on average, die in construction trenches. And the number hasn't been going down. That's not because nobody knows the rule. It's because somebody looked at a straight wall and decided it would hold.`,
-        sb: { visual: 'Three stat tiles; a compact-car silhouette beside a cube of soil for the first tile.', search: 'soil cubic yard weight icon car', build: 'Rise: Statement block or three-column Image & Text. Numbers verified against NIOSH (2019 bulletin; topic page).' } },
+        note: `Y ninguna tendencia a la baja de 2008 a 2018. Las soluciones se conocen y ninguna es nueva. Solo tienen que estar en el hoyo antes que la gente.`,
+        narration: `Una yarda cúbica de tierra puede pesar tres mil libras. Eso es un carro, y una pared puede dejar caer varios encima de alguien en un segundo. Diecinueve personas al año, en promedio, mueren en zanjas de la construcción. Y el número no ha bajado. No es porque nadie conozca la regla. Es porque alguien miró una pared derecha y decidió que iba a aguantar.`,
+        sb: { visual: 'Tres recuadros de estadísticas; la silueta de un carro compacto junto a un cubo de tierra en el primer recuadro.', search: 'soil cubic yard weight icon car', build: 'Rise: bloque Statement o Image & Text de tres columnas. Números verificados contra NIOSH (boletín de 2019; página del tema).' } },
 
-      { type: 'text', heading: 'Why the competent person is the last line of defense',
-        body: [`Spoil creeps to the edge. Rain loosens a face overnight. The box gets dragged ahead and nobody's inside it.`,
-               `Trenches change by the hour. The competent person is the one there every day with the eyes to catch it and the <b>authority to fix it</b>, before anyone climbs in.`],
-        narration: `Here's the thing about a trench. It's never the same hole twice. Spoil creeps toward the edge. Rain soaks a face overnight. The box gets pulled ahead and the crew keeps working behind it. You're the one who's there every day, who can see the change, and who's allowed to stop the work until it's fixed. The engineer designs. The safety manager visits. You're the one standing at the edge at six-thirty.`,
-        sb: { visual: 'Simple three-panel strip: spoil at edge, rain overnight, box pulled ahead.', search: 'trench excavation rain spoil pile', build: 'Rise: Text block with 3-image gallery.' } },
+      { type: 'text', heading: 'Por qué la persona competente es la última línea de defensa',
+        body: [`El material excavado se va arrimando al borde. La lluvia afloja una cara durante la noche. Arrastran la caja hacia adelante y nadie queda adentro.`,
+               `Las zanjas cambian de hora en hora. La persona competente es la que está ahí todos los días, con ojo para verlo y la <b>autoridad para arreglarlo</b>, antes de que alguien baje.`],
+        narration: `Esto es lo que pasa con una zanja. Nunca es el mismo hoyo dos veces. El material excavado se arrima al borde. La lluvia empapa una cara durante la noche. Jalan la caja hacia adelante y la cuadrilla sigue trabajando detrás. Tú eres quien está ahí todos los días, quien puede ver el cambio, y quien tiene permiso de parar el trabajo hasta que se arregle. El ingeniero diseña. El gerente de seguridad visita. Tú eres quien está parado en el borde a las seis y media.`,
+        sb: { visual: 'Tira sencilla de tres paneles: material excavado en el borde, lluvia de noche, caja jalada hacia adelante.', search: 'trench excavation rain spoil pile', build: 'Rise: bloque de texto con galería de 3 imágenes.' } },
 
-      { type: 'accordion', title: 'The two halves of the title',
+      { type: 'accordion', title: 'Las dos mitades del título',
         items: [
-          { title: 'You can see it', body: `You can identify <b>existing and predictable</b> hazards: the crack that's there now, and the wall that will move when the rain hits or the truck backs up.` },
-          { title: 'You can fix it', body: `Your employer has given you the <b>authority to take prompt corrective measures</b>: stop work, pull people out, call for the box, move the spoil. Now, not at the next meeting.` }
+          { title: 'Puedes verlo', body: `Puedes identificar peligros <b>existentes y previsibles</b>: la grieta que está ahí ahora, y la pared que se va a mover cuando llegue la lluvia o el camión dé reversa.` },
+          { title: 'Puedes arreglarlo', body: `Tu empleador te dio la <b>autoridad para tomar medidas correctivas de inmediato</b>: parar el trabajo, sacar a la gente, pedir la caja, mover el material excavado. Ahora, no en la próxima junta.` }
         ],
-        narration: `OSHA's definition has two halves. You can see existing and predictable hazards. And you're authorized to fix them promptly. One without the other isn't a competent person.`,
-        sb: { build: 'Rise: Accordion, 2 items. Citation chip 1926.650(b) on the second item feedback.' } },
+        narration: `La definición de OSHA tiene dos mitades. Puedes ver los peligros existentes y previsibles. Y tienes autorización para arreglarlos de inmediato. Una sin la otra no es una persona competente.`,
+        sb: { build: 'Rise: Accordion, 2 elementos. Etiqueta de cita 1926.650(b) en la retroalimentación del segundo elemento.' } },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `Think of the last trench you saw someone climb into. Who checked it first? What did they check? Who could have stopped it?`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `Piensa en la última zanja donde viste a alguien bajar. ¿Quién la revisó primero? ¿Qué revisó? ¿Quién pudo haberlo parado?`,
         input: true,
-        narration: `Take a second with this. Not the textbook answer. The last trench you actually saw somebody climb into.` },
+        narration: `Tómate un momento con esto. No la respuesta del libro. La última zanja donde de verdad viste a alguien bajar.` },
 
       { type: 'video', media: 'vid_m0',
-        caption: `From federal trench safety outreach.`,
-        watchFor: `Watch for how fast it happens, and what was missing before anyone went in.`,
-        narration: `Watch this short video. Notice how fast a wall lets go, and what wasn't there before anyone went in.`,
-        sb: { visual: 'Embedded YouTube video with poster and caption.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed block (YouTube). Storyline alternative: Web Object.' } },
+        caption: `De la campaña federal de seguridad en zanjas (video en inglés).`,
+        watchFor: `Fíjate en lo rápido que pasa, y en lo que faltaba antes de que alguien entrara.`,
+        narration: `Mira este video corto. Fíjate en lo rápido que se viene abajo una pared, y en lo que no estaba ahí antes de que alguien entrara.`,
+        sb: { visual: 'Video de YouTube incrustado con imagen de portada y pie de foto.', search: 'n/a (web video)', build: 'Rise: Multimedia > bloque Embed (YouTube). Alternativa en Storyline: Web Object.' } },
 
-      { type: 'continue', label: 'Meet the job and the crew' }
+      { type: 'continue', label: 'Conoce la obra y la cuadrilla' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l2', title: 'How this course works', minutes: 7, blocks: [
-      { type: 'text', heading: 'Welcome to the dirt side of Riverside',
-        body: [`Same project as the rest of our training: Riverside Medical Office. This time we're below grade.`,
-               `Elevator pit. Footings. A storm lateral to the detention vault. A sanitary tie-in 11 feet down under Riverside Avenue, on a one-weekend permit that can't move.`],
-        narration: `One project runs through this whole course: Riverside Medical Office. Steel's going up, but we're working below it. An eight-foot elevator pit. Footings and grade beams. A storm lateral across the north lot. And the big one: a sanitary tie-in eleven feet down, under Riverside Avenue, on a one-weekend lane closure the city won't move.`,
-        sb: { visual: 'Site plan illustration of the Riverside lot and street with the four excavations called out.', search: 'construction site plan utilities trench', build: 'Rise: Text block + image.' } },
+    { id: 'm0-l2', title: 'Cómo funciona este curso', minutes: 7, blocks: [
+      { type: 'text', heading: 'Bienvenido al lado de la tierra en Riverside',
+        body: [`El mismo proyecto que en el resto de nuestra capacitación: Riverside Medical Office. Esta vez estamos bajo el nivel del terreno.`,
+               `La fosa del elevador. Las zapatas. Un lateral pluvial hasta la bóveda de detención. Una conexión sanitaria a 11 pies de profundidad bajo Riverside Avenue, con un permiso de un solo fin de semana que no se puede mover.`],
+        narration: `Un solo proyecto recorre todo este curso: Riverside Medical Office. El acero va subiendo, pero nosotros trabajamos debajo. Una fosa de elevador de ocho pies. Zapatas y vigas de cimentación. Un lateral pluvial que cruza el lote norte. Y la grande: una conexión sanitaria a once pies de profundidad, bajo Riverside Avenue, con un cierre de carril de un solo fin de semana que la ciudad no va a mover.`,
+        sb: { visual: 'Ilustración del plano del sitio: el lote de Riverside y la calle, con las cuatro excavaciones señaladas.', search: 'construction site plan utilities trench', build: 'Rise: bloque de texto + imagen.' } },
 
-      { type: 'table', title: 'The site work at a glance',
+      { type: 'table', title: 'El trabajo de sitio de un vistazo',
         headers: ['', 'Riverside Medical Office'],
         rows: [
-          ['Foundations', 'Spread footings and grade beams; elevator pit 8 ft below slab'],
-          ['Storm lateral', 'North lot to the detention vault; stiff clay, 6 to 7 ft deep'],
-          ['Sanitary tie-in', 'City main 11 ft deep under Riverside Ave; old fill and sand, traffic, groundwater about 9 ft'],
-          ['Schedule', '2 weeks behind; the lane-closure permit is one weekend'],
-          ['Daily rhythm', '6:30 a.m. huddle; first trench inspection before anyone goes in']
+          ['Cimentación', 'Zapatas aisladas y vigas de cimentación; fosa del elevador 8 pies bajo la losa'],
+          ['Lateral pluvial', 'Del lote norte a la bóveda de detención; arcilla dura, de 6 a 7 pies de profundidad'],
+          ['Conexión sanitaria', 'Tubería principal de la ciudad a 11 pies bajo Riverside Ave; relleno viejo y arena, tráfico, agua subterránea a unos 9 pies'],
+          ['Programa', '2 semanas de atraso; el permiso de cierre de carril es por un fin de semana'],
+          ['Ritmo diario', 'Reunión de arranque a las 6:30 a. m.; primera inspección de la zanja antes de que alguien entre']
         ],
-        note: `Riverside and everyone on it are fictional composites.`,
-        narration: `Keep a few of these in mind. Eleven feet, in old fill, next to traffic, with water at nine feet. That one will get its own weekend at the end of the course.` },
+        note: `Riverside y todas las personas en el proyecto son personajes compuestos ficticios.`,
+        narration: `Ten presentes algunos de estos datos. Once pies, en relleno viejo, junto al tráfico, con agua a nueve pies. Esa va a tener su propio fin de semana al final del curso.` },
 
       { type: 'charintro', characters: ['tasha', 'ray', 'wes', 'nina', 'dee', 'marco', 'safety'],
-        narration: `Meet the crew. Me, Tasha, the new competent person. Ray, our foreman, who's never had a cave-in and will tell you so. Wes, who's run an excavator for twenty-two years and reads dirt through the bucket. Nina, our pipe layer, who spends her whole day in the bottom of the trench. Dee, second-year apprentice, who watches everything we do. Marco, our superintendent, with the city and the owner both on his phone. And Jordan, our safety manager, who signs off on me in the field.`,
-        sb: { visual: 'Seven character cards with illustrated avatars, name, role, one line.', search: 'construction worker portrait hard hat (Content Library photo characters)', build: 'Rise: Flashcard grid or Image & Text x7. Storyline: character states for each.' } },
+        narration: `Conoce a la cuadrilla. Yo, Tasha, la nueva persona competente. Ray, nuestro capataz, que nunca ha tenido un derrumbe y te lo va a decir. Wes, que lleva veintidós años operando excavadora y lee la tierra a través del cucharón. Nina, nuestra tubera, que pasa todo el día en el fondo de la zanja. Dee, aprendiz de segundo año, que se fija en todo lo que hacemos. Marco, nuestro superintendente, con la ciudad y el dueño los dos en su teléfono. Y Jordan, nuestro gerente de seguridad, que me firma la verificación en campo.`,
+        sb: { visual: 'Siete tarjetas de personajes con avatares ilustrados, nombre, puesto y una frase.', search: 'construction worker portrait hard hat (Content Library photo characters)', build: 'Rise: cuadrícula Flashcard o Image & Text x7. Storyline: estados de personaje para cada uno.' } },
 
       { type: 'quote', speaker: 'nina', mood: 'calm',
-        text: `I'm the one at the bottom. I trust whoever checked the hole that morning. Make it worth it.`,
-        narration: `Remember that. Nina doesn't read the walls from down there. She trusts that you did.` },
+        text: `Yo soy la que está en el fondo. Confío en quien revisó el hoyo esa mañana. Que valga la pena.`,
+        narration: `Acuérdate de eso. Nina no lee las paredes desde allá abajo. Confía en que tú lo hiciste.` },
 
-      { type: 'process', title: 'How every module works',
+      { type: 'process', title: 'Cómo funciona cada módulo',
         steps: [
-          { title: 'Decide first', body: `Most lessons open with a call you have to make. You'll miss some. That's on purpose: the miss is where the learning starts.` },
-          { title: 'See the rule behind it', body: `After you decide, you see why. Subpart P citations show up as receipts, not lectures.` },
-          { title: 'Take something Monday', body: `Every module ends with something you can use on site: a checklist, a field card, words for a hard conversation.` },
-          { title: 'Prove it in a real trench', body: `Your safety manager watches you do it for real before you're designated.` }
+          { title: 'Decide primero', body: `La mayoría de las lecciones empiezan con una decisión que tienes que tomar. Vas a fallar algunas. Es a propósito: el error es donde empieza el aprendizaje.` },
+          { title: 'Ve la regla detrás', body: `Después de decidir, ves el porqué. Las citas de la Subparte P aparecen como comprobantes, no como sermones.` },
+          { title: 'Llévate algo para el lunes', body: `Cada módulo termina con algo que puedes usar en la obra: una lista de verificación, una tarjeta de campo, palabras para una conversación difícil.` },
+          { title: 'Demuéstralo en una zanja real', body: `Tu gerente de seguridad te ve hacerlo de verdad antes de que te designen.` }
         ],
-        narration: `Every module runs the same way. You decide first. Then you see the rule behind it. Then you get something you can use Monday. And at the end, you prove it in a real trench.`,
-        sb: { build: 'Rise: Process block, 4 steps, icon per step.' } },
+        narration: `Cada módulo funciona igual. Primero decides. Luego ves la regla detrás. Luego te llevas algo que puedes usar el lunes. Y al final, lo demuestras en una zanja real.`,
+        sb: { build: 'Rise: bloque Process, 4 pasos, un ícono por paso.' } },
 
       { type: 'coursemap',
-        narration: `Here's the map. Ten modules and a final exam, about six hours total. The course bookmarks where you stop, so you can do a module at lunch and pick up the next one tomorrow.`,
-        sb: { visual: 'Riverside site-work timeline: modules as phases of the dig.', search: 'construction schedule timeline', build: 'Rise: Timeline or Process block generated from the module list.' } },
+        narration: `Aquí está el mapa. Diez módulos y un examen final, unas seis horas en total. El curso guarda dónde te quedaste, así que puedes hacer un módulo a la hora de la comida y seguir con el siguiente mañana.`,
+        sb: { visual: 'Cronograma del trabajo de sitio en Riverside: los módulos como fases de la excavación.', search: 'construction schedule timeline', build: 'Rise: bloque Timeline o Process generado a partir de la lista de módulos.' } },
 
       { type: 'accordion',
         items: [
-          { title: 'Time and bookmarking', body: `About 6 hours in 11 parts. Modules run 15 to 50 minutes. The course remembers where you stopped.` },
-          { title: 'Already know it? Test out', body: `Some lessons start with a short test-out. Get every question right and that lesson is marked done. Experience counts here.` },
-          { title: 'Knowledge checks', body: `3 to 5 practice questions after Modules 1 through 8. Not graded. Feedback tells you why and cites the rule.` },
-          { title: 'Final exam', body: `40 questions, mostly Riverside scenarios. You need 80% <b>and all 8 critical items</b>, like protection at 5 feet, egress within 25 feet and stop work. 3 attempts.` },
-          { title: 'Field verification', body: `Your safety manager watches you check locates, classify soil, pick and verify a protective system, inspect a trench, walk the emergency plan and hold a stop-work talk. Eight items.` },
-          { title: 'What the certificate means', body: `It says you finished the knowledge part. It does <b>not</b> make you the competent person. Your employer does that, after the field sign-off.` }
+          { title: 'Tiempo y marcador', body: `Unas 6 horas en 11 partes. Los módulos duran de 15 a 50 minutos. El curso recuerda dónde te quedaste.` },
+          { title: '¿Ya lo sabes? Salta la lección', body: `Algunas lecciones empiezan con una prueba corta para saltar la lección. Contesta todas bien y esa lección queda terminada. Aquí la experiencia cuenta.` },
+          { title: 'Repasos de conocimientos', body: `De 3 a 5 preguntas de práctica después de los Módulos 1 al 8. No cuentan para la calificación. La retroalimentación te dice el porqué y cita la regla.` },
+          { title: 'Examen final', body: `40 preguntas, casi todas escenarios de Riverside. Necesitas 80% <b>y los 8 puntos críticos</b>, como protección a 5 pies, medio de salida a no más de 25 pies y parar el trabajo. 3 intentos.` },
+          { title: 'Verificación en campo', body: `Tu gerente de seguridad te ve revisar las localizaciones, clasificar el suelo, escoger y verificar un sistema de protección, inspeccionar una zanja, repasar el plan de emergencia y dar una charla para parar el trabajo. Ocho puntos.` },
+          { title: 'Lo que significa el certificado', body: `Dice que terminaste la parte de conocimientos. <b>No</b> te hace la persona competente. Eso lo hace tu empleador, después de la verificación en campo.` }
         ],
-        narration: `Open these when you want the details. The one to read twice is the last one. The certificate does not make you the competent person. Your employer does, after your safety manager signs off on you in the field.` },
+        narration: `Abre estas secciones cuando quieras los detalles. La que hay que leer dos veces es la última. El certificado no te hace la persona competente. Eso lo hace tu empleador, después de que tu gerente de seguridad te firme la verificación en campo.` },
 
-      { type: 'callout', variant: 'warning', title: 'The certificate is not the designation',
-        body: `You're the competent person when two things are true: you can identify existing and predictable hazards, and your employer has given you authority to fix them promptly. This course builds the first. The field sign-off and your employer grant the second.`,
+      { type: 'callout', variant: 'warning', title: 'El certificado no es la designación',
+        body: `Eres la persona competente cuando se cumplen dos cosas: puedes identificar peligros existentes y previsibles, y tu empleador te dio autoridad para arreglarlos de inmediato. Este curso construye lo primero. La verificación en campo y tu empleador te dan lo segundo.`,
         cite: '1926.650(b)',
-        narration: `I'll say it once more because people get it wrong. Passing a course doesn't make you competent. Seeing the hazards, and having the authority to fix them, does.` },
+        narration: `Lo digo una vez más porque mucha gente se equivoca. Pasar un curso no te hace competente. Ver los peligros, y tener la autoridad para arreglarlos, sí.` },
 
-      { type: 'download', title: 'Field verification sign-off',
-        desc: `The eight things your safety manager will watch you do in a real excavation. Look at it now so nothing's a surprise.`,
+      { type: 'download', title: 'Firma de verificación en campo',
+        desc: `Las ocho cosas que tu gerente de seguridad te va a ver hacer en una excavación real. Revísala ahora para que nada te tome por sorpresa.`,
         file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf',
-        narration: `Here's the sign-off sheet. Eight items. Read it now, so you know what you're working toward.` },
+        narration: `Aquí está la hoja de verificación. Ocho puntos. Léela ahora, para que sepas hacia dónde vas.` },
 
-      { type: 'callout', variant: 'monday', title: 'Before Monday',
-        body: `Ask your safety manager two things: who signs your field verification, and what you'll be authorized to stop, pull people out of and spend money on once you're designated. Write the answers down.`,
-        narration: `Before Monday, ask your safety manager two questions. Who signs your field verification? And what, exactly, will you be allowed to stop, pull people out of and spend money on once you're designated? Get it in writing if you can. You'll need it in Module 2.` }
+      { type: 'callout', variant: 'monday', title: 'Antes del lunes',
+        body: `Hazle dos preguntas a tu gerente de seguridad: quién firma tu verificación en campo, y qué vas a tener autoridad para parar, de dónde vas a poder sacar a la gente y en qué vas a poder gastar dinero una vez que te designen. Escribe las respuestas.`,
+        narration: `Antes del lunes, hazle dos preguntas a tu gerente de seguridad. ¿Quién firma tu verificación en campo? ¿Y qué, exactamente, vas a poder parar, de dónde vas a poder sacar a la gente y en qué vas a poder gastar dinero una vez que te designen? Si puedes, que te lo den por escrito. Lo vas a necesitar en el Módulo 2.` }
     ] }
   ]
 });

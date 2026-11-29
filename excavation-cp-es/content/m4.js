@@ -4,251 +4,251 @@
    Facts: docs/excavation-cp/BUILD-SPEC.md §7 (1926.651(c)–(h), (j), (l); 1926.652(f)).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm4', num: 4, title: 'Reading the open trench', minutes: 40,
+  id: 'm4', num: 4, title: 'Cómo leer la zanja abierta', minutes: 40,
   build: 'Storyline',
-  tagline: 'The wall is only one of the ways a trench hurts people.',
+  tagline: 'La pared es solo una de las formas en que una zanja lastima a la gente.',
   objectives: [
-    'Identify existing and predictable hazards in and around an open excavation: cave-in, spoil, equipment, falling loads, water, atmosphere and falls at the edge.',
-    'Place egress so no one in a trench 4 ft or deeper has more than 25 ft of lateral travel, and keep spoil, materials and equipment at least 2 ft from the edge.',
-    'Test the atmosphere before entry where a hazardous atmosphere could reasonably be expected in excavations over 4 ft, and act on the readings.'
+    'Identificar los peligros existentes y previsibles dentro y alrededor de una excavación abierta: derrumbe, material excavado, equipo, cargas que caen, agua, atmósfera y caídas en el borde.',
+    'Colocar los medios de salida para que nadie en una zanja de 4 pies o más tenga que recorrer más de 25 pies a lo largo, y mantener el material excavado, los materiales y el equipo a 2 pies del borde como mínimo.',
+    'Probar la atmósfera antes de entrar donde se pueda esperar razonablemente una atmósfera peligrosa en excavaciones de más de 4 pies, y actuar según las lecturas.'
   ],
   citations: ['1926.651(c)(2)', '1926.651(e)', '1926.651(f)', '1926.651(g)(1)–(2)', '1926.651(h)', '1926.651(j)(2)', '1926.651(l)', '1926.501(b)(7)', '1926.652(f)', '1926.1053(b)(1)'],
-  jobAids: [{ title: 'Trench toolbox talk', file: 'jobaids/trench-toolbox-talk.html', pdf: 'jobaids/pdf/trench-toolbox-talk.pdf',
-              desc: 'A five-minute talk for the crew: in and out, the 2-ft edge, the bucket, water and air.' }],
+  jobAids: [{ title: 'Charla de seguridad de zanjas', file: 'jobaids/trench-toolbox-talk.html', pdf: 'jobaids/pdf/trench-toolbox-talk.pdf',
+              desc: 'Una charla de cinco minutos para la cuadrilla: entrar y salir, los 2 pies del borde, el cucharón, el agua y el aire.' }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l1', title: 'Spot the hazards: storm lateral', minutes: 12, blocks: [
-      { type: 'hero', kicker: 'Module 4 · Reading the open trench', title: 'What you see from the edge',
-        text: `Before I explain anything, look at the storm lateral with me. Same 90 seconds I get at 7:10 before the crew goes in.`,
-        narration: `Module four. Before I explain anything, look at the storm lateral with me. You get the same ninety seconds I get at ten past seven, before the crew climbs in.`,
-        sb: { visual: 'Photo of an open utility trench with an excavator, crew in full PPE.', search: 'utility trench excavator pipe crew', build: 'Rise banner block.' } },
+    { id: 'm4-l1', title: 'Encuentra los peligros: lateral pluvial', minutes: 12, blocks: [
+      { type: 'hero', kicker: 'Módulo 4 · Cómo leer la zanja abierta', title: 'Lo que ves desde el borde',
+        text: `Antes de explicar nada, mira conmigo el lateral pluvial. Los mismos 90 segundos que tengo yo a las 7:10 antes de que entre la cuadrilla.`,
+        narration: `Módulo cuatro. Antes de explicar nada, mira conmigo el lateral pluvial. Tienes los mismos noventa segundos que tengo yo a las siete y diez, antes de que la cuadrilla se meta.`,
+        sb: { visual: 'Foto de una zanja abierta para servicios con una excavadora y la cuadrilla con todo su equipo de protección.', search: 'utility trench excavator pipe crew', build: 'Bloque Banner de Rise.' } },
 
-      { type: 'hotspot', id: 'm4-lateral', scene: 'lateral', title: 'Spot the hazard: storm lateral, 7:10 a.m.',
-        intro: `Tap every hazard you see. Some things look wrong and aren't. When you've found five, or time runs out, rank the three you'd fix first.`,
+      { type: 'hotspot', id: 'm4-lateral', scene: 'lateral', title: 'Encuentra el peligro: lateral pluvial, 7:10 a. m.',
+        intro: `Toca cada peligro que veas. Algunas cosas parecen mal y no lo están. Cuando encuentres cinco, o se acabe el tiempo, ordena los tres que corregirías primero.`,
         timeLimit: 90, minFind: 5, rank: true,
         hazards: ['unprotected-walls', 'spoil-at-edge', 'no-egress', 'under-bucket', 'tension-crack', 'water-pooling', 'pipe-rolling'],
-        narration: `Tap every hazard you see. Some things look wrong and aren't. When you've found five, or the time runs out, rank the three you'd fix first.`,
-        sb: { visual: 'Illustrated scene assets/art/scene-lateral.svg (1600×900). Regions from content/scenes.js "lateral".', search: 'n/a (custom illustration)',
-              build: 'Storyline: one slide, 7 hazard hotspots + 2 decoys (opacity 0). Variable HazFound. 90 s timer (soft). Each hotspot: Found state + layer with why/fix/cite. At HazFound ≥ 5 or time out: Rank layer (drag top 3).' } },
+        narration: `Toca cada peligro que veas. Algunas cosas parecen mal y no lo están. Cuando encuentres cinco, o se acabe el tiempo, ordena los tres que corregirías primero.`,
+        sb: { visual: 'Escena ilustrada assets/art/scene-lateral.svg (1600×900). Regiones según "lateral" en content/scenes.js.', search: 'n/a (custom illustration)',
+              build: 'Storyline: una diapositiva, 7 zonas activas de peligro + 2 señuelos (opacidad 0). Variable HazFound. Temporizador de 90 s (suave). Cada zona: estado Encontrado + capa con por qué/cómo corregir/cita. Con HazFound ≥ 5 o al acabarse el tiempo: capa de Orden (arrastrar los 3 principales).' } },
 
-      { type: 'callout', variant: 'note', title: 'What the walk is really testing',
-        body: `Nobody misses the open walls. What gets people is everything else: the pile right at the lip, the pipe that can roll, the ladder 60 feet away, the crack two feet back from the edge. A trench hurts people from every direction.`,
-        narration: `Nobody misses the open walls. What gets people is everything else. The pile right at the lip. The pipe that can roll. The ladder sixty feet away. The crack two feet back from the edge. A trench hurts people from every direction.` },
+      { type: 'callout', variant: 'note', title: 'Lo que de verdad pone a prueba el recorrido',
+        body: `Nadie pasa por alto las paredes sin protección. Lo que agarra a la gente es todo lo demás: el montón pegado al labio, el tubo que puede rodar, la escalera a 60 pies, la grieta a dos pies del borde. Una zanja lastima desde todas las direcciones.`,
+        narration: `Nadie pasa por alto las paredes sin protección. Lo que agarra a la gente es todo lo demás. El montón pegado al labio. El tubo que puede rodar. La escalera a sesenta pies. La grieta a dos pies del borde. Una zanja lastima desde todas las direcciones.` },
 
       { type: 'quote', speaker: 'ray', mood: 'pushback',
-        text: `It's six and a half feet of good clay and they'll be in there twenty minutes. Box is on the other side of the job. We've never had a cave-in.`,
-        narration: `It's six and a half feet of good clay and they'll be in there twenty minutes. The box is on the other side of the job. We've never had a cave-in.` },
+        text: `Son seis pies y medio de arcilla buena y van a estar ahí veinte minutos. La caja está del otro lado de la obra. Nunca hemos tenido un derrumbe.`,
+        narration: `Son seis pies y medio de arcilla buena y van a estar ahí veinte minutos. La caja está del otro lado de la obra. Nunca hemos tenido un derrumbe.` },
 
-      { type: 'callout', variant: 'receipt', title: 'The receipt', cite: '1926.652(a)(1)',
-        body: `Five feet or deeper, it needs a protective system unless it's entirely in stable rock. Twenty minutes or twenty days, same rule. Module 6 is how to pick one. Today: nobody goes in until it's there.`,
-        narration: `Five feet or deeper needs a protective system, unless it's entirely in stable rock. Twenty minutes or twenty days, same rule. Module six covers how to pick one. For now: nobody goes in until it's there.` },
+      { type: 'callout', variant: 'receipt', title: 'El comprobante', cite: '1926.652(a)(1)',
+        body: `De cinco pies para abajo necesita un sistema de protección, a menos que sea todo roca estable. Veinte minutos o veinte días, la regla es la misma. En el módulo 6 vemos cómo escogerlo. Hoy: nadie entra hasta que esté puesto.`,
+        narration: `De cinco pies para abajo necesita un sistema de protección, a menos que sea todo roca estable. Veinte minutos o veinte días, la regla es la misma. En el módulo seis vemos cómo escogerlo. Por ahora: nadie entra hasta que esté puesto.` },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check', input: true,
-        body: `Think about the last open trench you walked. What was sitting within two feet of the edge? Write it down.`,
-        narration: `Think about the last open trench you walked. What was sitting within two feet of the edge? Write it down. Nobody sees it but you.` },
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo', input: true,
+        body: `Piensa en la última zanja abierta que recorriste. ¿Qué había a menos de dos pies del borde? Escríbelo.`,
+        narration: `Revisión en campo. Piensa en la última zanja abierta que recorriste. ¿Qué había a menos de dos pies del borde? Escríbelo. Nadie más lo ve.` },
 
-      { type: 'continue', label: 'Continue to lesson 2' }
+      { type: 'continue', label: 'Sigue a la lección 2' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l2', title: 'Getting in and out; what sits at the edge', minutes: 10, blocks: [
+    { id: 'm4-l2', title: 'Entrar y salir; lo que hay en el borde', minutes: 10, blocks: [
       { type: 'mcq', id: 'm4-ladders',
-        question: `The storm lateral will be 100 ft long and 6½ ft deep. What's the fewest ladders that meets the egress rule, and where do they go?`,
+        question: `El lateral pluvial va a medir 100 pies de largo y 6½ pies de hondo. ¿Cuál es el mínimo de escaleras que cumple la regla del medio de salida, y dónde van?`,
         options: [
-          { text: 'Two: about 25 ft in from each end, 50 ft apart', correct: true, fb: 'Right. Nobody anywhere in the trench is more than 25 ft of lateral travel from a way out.' },
-          { text: 'One, in the middle', correct: false, fb: 'Someone at either end would have 50 ft to travel. The limit is 25.' },
-          { text: 'Two, one at each end', correct: false, fb: 'Someone in the middle would have 50 ft to travel to either one.' },
-          { text: 'None: they can climb out on the trench box', correct: false, fb: 'A box isn\'t a ladder, and climbing its walls isn\'t safe egress.' }
+          { text: 'Dos: unos 25 pies hacia adentro desde cada extremo, a 50 pies una de otra', correct: true, fb: 'Correcto. Nadie en ningún punto de la zanja está a más de 25 pies de una salida.' },
+          { text: 'Una, en medio', correct: false, fb: 'Alguien en cualquiera de los extremos tendría que recorrer 50 pies. El límite es 25.' },
+          { text: 'Dos, una en cada extremo', correct: false, fb: 'Alguien en medio tendría que recorrer 50 pies hasta cualquiera de las dos.' },
+          { text: 'Ninguna: pueden salir trepando por la caja de zanja', correct: false, fb: 'Una caja no es una escalera, y trepar por sus paredes no es un medio de salida seguro.' }
         ],
-        explain: `Trenches 4 ft or deeper need a stairway, ladder, ramp or other safe means of egress within 25 ft of lateral travel.`,
+        explain: `Las zanjas de 4 pies o más necesitan una escalera fija, escalera, rampa u otro medio de salida seguro a no más de 25 pies de recorrido.`,
         cite: '1926.651(c)(2)',
-        narration: `Decide first. The storm lateral will be a hundred feet long and six and a half feet deep. What's the fewest ladders that meets the rule, and where do they go?`,
-        sb: { build: 'Storyline multiple choice, 1 attempt, feedback layer per option.' } },
+        narration: `Decide primero. El lateral pluvial va a medir cien pies de largo y seis pies y medio de hondo. ¿Cuál es el mínimo de escaleras que cumple la regla, y dónde van?`,
+        sb: { build: 'Opción múltiple de Storyline, 1 intento, capa de retroalimentación por opción.' } },
 
       { type: 'art', src: 'assets/art/m4-egress.svg',
-        alt: 'Plan view of a 100-foot trench with two ladders, each covering 25 feet of travel in both directions, and a section showing a ladder inside a trench box extending 3 feet above the top of the trench.',
-        caption: 'Two ladders, placed right, cover 100 ft. Rails extend 3 ft above the top so people can step off safely.',
-        narration: `Here's what that looks like. Two ladders, each twenty-five feet in from an end, and nobody is ever more than twenty-five feet from a way out. And the rails go three feet above the top, so people can get on and off safely.`,
-        sb: { visual: 'Custom SVG assets/art/m4-egress.svg.', search: 'trench ladder trench box', build: 'Rise image block.' } },
+        alt: 'Vista en planta de una zanja de 100 pies con dos escaleras, cada una cubre 25 pies de recorrido hacia ambos lados, y un corte que muestra una escalera dentro de una caja de zanja que sobresale 3 pies arriba del borde de la zanja.',
+        caption: 'Dos escaleras bien colocadas cubren 100 pies. Los largueros sobresalen 3 pies arriba del borde para que la gente pueda bajarse con seguridad.',
+        narration: `Así se ve. Dos escaleras, cada una a veinticinco pies de un extremo, y nadie queda nunca a más de veinticinco pies de una salida. Y los largueros sobresalen tres pies arriba del borde, para que la gente pueda subirse y bajarse con seguridad.`,
+        sb: { visual: 'SVG a la medida assets/art/m4-egress.svg.', search: 'trench ladder trench box', build: 'Bloque de imagen de Rise.' } },
 
-      { type: 'dialogue', title: 'Ray and Nina, end of the box',
+      { type: 'dialogue', title: 'Ray y Nina, al final de la caja',
         lines: [
-          { speaker: 'nina', text: `Ladder's at the far end of the run. When I'm done at this end I just climb the spreaders.` },
-          { speaker: 'ray', text: `Everybody does. Faster.` },
-          { speaker: 'tasha', text: `It's faster till your boot slips off a pipe with a wall over your shoulder. Ladder moves with the box. Every move.` }
+          { speaker: 'nina', text: `La escalera está en el otro extremo del tramo. Cuando termino de este lado, nomás me subo por los separadores.` },
+          { speaker: 'ray', text: `Todos lo hacen. Es más rápido.` },
+          { speaker: 'tasha', text: `Es más rápido hasta que se te resbala la bota en un tubo con una pared a tu espalda. La escalera se mueve con la caja. Cada vez que se mueve.` }
         ],
-        narration: `The ladder's at the far end of the run. When I'm done at this end I just climb the spreaders. Everybody does, it's faster. It's faster till your boot slips off a pipe with a wall over your shoulder. The ladder moves with the box. Every move.`,
-        sb: { visual: 'Nina and Ray at the end of a trench box, Tasha at the edge.', search: 'pipe layer trench box ladder', build: 'Storyline dialogue slide.' } },
+        narration: `La escalera está en el otro extremo del tramo. Cuando termino de este lado, nomás me subo por los separadores. Todos lo hacen, es más rápido. Es más rápido hasta que se te resbala la bota en un tubo con una pared a tu espalda. La escalera se mueve con la caja. Cada vez que se mueve.`,
+        sb: { visual: 'Nina y Ray al final de una caja de zanja, Tasha en el borde.', search: 'pipe layer trench box ladder', build: 'Diapositiva de diálogo de Storyline.' } },
 
-      { type: 'sort', id: 'm4-edge', title: 'The edge: OK or fix it?',
-        prompt: `Everything around the lateral this morning. Tap an item, then decide.`,
+      { type: 'sort', id: 'm4-edge', title: 'El borde: ¿está bien o hay que corregirlo?',
+        prompt: `Todo lo que hay alrededor del lateral esta mañana. Toca un elemento y decide.`,
         buckets: [
-          { id: 'ok', label: 'OK as is' },
-          { id: 'fix', label: 'Fix it before anyone goes in' }
+          { id: 'ok', label: 'Está bien así' },
+          { id: 'fix', label: 'Corregir antes de que alguien entre' }
         ],
         items: [
-          { text: 'Spoil pile toe 3 ft back from the edge', bucket: 'ok', fb: 'At least 2 ft is the rule. Three is better. Watch it as the pile grows. <cite>1926.651(j)(2)</cite>' },
-          { text: '12-inch pipe stacked 1 ft from the edge, no chocks', bucket: 'fix', fb: 'Move it back 2 ft or more, or chock it so it can\'t roll in. <cite>1926.651(j)(2)</cite>' },
-          { text: 'Compactor parked right at the lip', bucket: 'fix', fb: 'Equipment stays at least 2 ft back, or behind a retaining device. Its weight also loads the wall. <cite>1926.651(j)(2)</cite>' },
-          { text: 'Spoil 2½ ft back with a row of jersey barriers between it and the edge', bucket: 'ok', fb: 'Distance plus a retaining device. That\'s doing it right. <cite>1926.651(j)(2)</cite>' },
-          { text: 'Ladder rails ending flush with the top of the trench', bucket: 'fix', fb: 'Rails extend at least 3 ft above the landing. <cite>1926.1053(b)(1)</cite>' },
-          { text: 'Plank walkway across a 7-ft-deep trench, no rails', bucket: 'fix', fb: 'Walkways over an excavation 6 ft or more above the bottom need guardrails. <cite>1926.651(l)</cite>' },
-          { text: 'Ladders 50 ft apart in a 100-ft trench, 25 ft from each end', bucket: 'ok', fb: 'Nobody more than 25 ft from a way out. <cite>1926.651(c)(2)</cite>' }
+          { text: 'Pie del montón de material excavado a 3 pies del borde', bucket: 'ok', fb: 'La regla es 2 pies como mínimo. Tres es mejor. Vigílalo conforme crece el montón. <cite>1926.651(j)(2)</cite>' },
+          { text: 'Tubo de 12 pulgadas apilado a 1 pie del borde, sin calzas', bucket: 'fix', fb: 'Muévelo a 2 pies o más, o cálzalo para que no ruede adentro. <cite>1926.651(j)(2)</cite>' },
+          { text: 'Compactadora estacionada justo en el labio', bucket: 'fix', fb: 'El equipo se queda a 2 pies como mínimo, o detrás de un dispositivo de retención. Su peso también carga la pared. <cite>1926.651(j)(2)</cite>' },
+          { text: 'Material excavado a 2½ pies con una fila de barreras de concreto entre el montón y el borde', bucket: 'ok', fb: 'Distancia más un dispositivo de retención. Así se hace. <cite>1926.651(j)(2)</cite>' },
+          { text: 'Largueros de la escalera que terminan al ras del borde de la zanja', bucket: 'fix', fb: 'Los largueros sobresalen 3 pies como mínimo arriba del descanso. <cite>1926.1053(b)(1)</cite>' },
+          { text: 'Pasarela de tablones sobre una zanja de 7 pies de hondo, sin barandales', bucket: 'fix', fb: 'Las pasarelas sobre una excavación a 6 pies o más del fondo necesitan barandales. <cite>1926.651(l)</cite>' },
+          { text: 'Escaleras a 50 pies una de otra en una zanja de 100 pies, a 25 pies de cada extremo', bucket: 'ok', fb: 'Nadie a más de 25 pies de una salida. <cite>1926.651(c)(2)</cite>' }
         ],
-        narration: `Everything around the lateral this morning. Tap an item, then decide: OK as it is, or fix it before anyone goes in.`,
-        sb: { visual: 'Seven cards with small icons (pile, pipe, compactor, barrier, ladder, plank).', build: 'Storyline drag-and-drop, 2 targets, per-item feedback.' } },
+        narration: `Todo lo que hay alrededor del lateral esta mañana. Toca un elemento y decide: está bien así, o hay que corregirlo antes de que alguien entre.`,
+        sb: { visual: 'Siete tarjetas con íconos pequeños (montón, tubo, compactadora, barrera, escalera, tablón).', build: 'Arrastrar y soltar de Storyline, 2 destinos, retroalimentación por elemento.' } },
 
 
-      { type: 'callout', variant: 'tip', title: 'Two feet is the minimum, not the target',
-        body: `Plan the spoil before the first bucket. Pick the side, mark a line 2 ft back or more, and tell the operator. A heavy pile loads the wall even when it's legal, so farther is better.`,
-        narration: `Two feet is the minimum, not the target. Plan the spoil before the first bucket. Pick the side, mark a line two feet back or more, and tell the operator. A heavy pile loads the wall even when it's legal, so farther is better.` },
+      { type: 'callout', variant: 'tip', title: 'Dos pies es el mínimo, no la meta',
+        body: `Planea el material excavado antes del primer cucharón. Escoge el lado, marca una línea a 2 pies o más y avísale al operador. Un montón pesado carga la pared aunque cumpla la regla, así que entre más lejos, mejor.`,
+        narration: `Dos pies es el mínimo, no la meta. Planea el material excavado antes del primer cucharón. Escoge el lado, marca una línea a dos pies o más y avísale al operador. Un montón pesado carga la pared aunque cumpla la regla, así que entre más lejos, mejor.` },
 
       { type: 'continue' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l3', title: 'Equipment, loads and struck-by', minutes: 8, blocks: [
+    { id: 'm4-l3', title: 'Equipo, cargas y golpes', minutes: 8, blocks: [
       { type: 'quote', speaker: 'wes', mood: 'proud',
-        text: `I've been swinging buckets over pipe crews for twenty-two years. I know where everybody is.`,
-        narration: `I've been swinging buckets over pipe crews for twenty-two years. I know where everybody is.` },
+        text: `Llevo veintidós años girando cucharones sobre cuadrillas de tubería. Sé dónde está cada quien.`,
+        narration: `Llevo veintidós años girando cucharones sobre cuadrillas de tubería. Sé dónde está cada quien.` },
 
-      { type: 'scenario', id: 'm4-bucket', title: 'Wes and the bucket',
-        intro: `The lateral, 9:30 a.m. Nina is setting pipe. Wes is loading the next section with the bucket over the trench.`,
+      { type: 'scenario', id: 'm4-bucket', title: 'Wes y el cucharón',
+        intro: `El lateral, 9:30 a. m. Nina está colocando tubo. Wes está cargando la siguiente sección con el cucharón sobre la zanja.`,
         start: 'swing',
         nodes: {
-          swing: { speaker: 'wes', text: `"Nina, hold up, I'll drop the bedding right next to you. Two seconds."`,
+          swing: { speaker: 'wes', text: `"Nina, espérate, te dejo la cama de material ahí junto. Dos segundos."`,
             choices: [
-              { text: 'Stop the swing. Nina steps clear down the trench before anything goes over her.', next: 'truck', tone: 'good', fb: 'Nobody under a load handled by digging equipment. Not for two seconds.', cite: '1926.651(e)' },
-              { text: 'Tell Nina to keep an eye on the bucket.', next: 'end_watch', tone: 'bad', fb: 'Watching a bucket doesn\'t stop rock or a failed hydraulic line.' }
+              { text: 'Para el giro. Nina se aparta zanja abajo antes de que pase algo sobre ella.', next: 'truck', tone: 'good', fb: 'Nadie debajo de una carga que maneja equipo de excavación. Ni por dos segundos.', cite: '1926.651(e)' },
+              { text: 'Dile a Nina que no le quite el ojo al cucharón.', next: 'end_watch', tone: 'bad', fb: 'Mirar el cucharón no detiene una piedra ni una manguera hidráulica que revienta.' }
             ] },
-          truck: { speaker: 'tasha', text: `Ten minutes later a dump truck backs toward the edge to take spoil. From the cab, the driver can't see where the edge is.`,
+          truck: { speaker: 'tasha', text: `Diez minutos después, un camión de volteo se echa de reversa hacia el borde para llevarse material. Desde la cabina, el chofer no ve dónde está el borde.`,
             choices: [
-              { text: 'Put a stop log down and give the driver a spotter with hand signals.', next: 'end_good', tone: 'good', fb: 'A warning system when the operator can\'t see the edge.', cite: '1926.651(f)' },
-              { text: 'Have everyone in the trench climb out until the truck leaves, then wave it back.', next: 'end_ok', tone: 'ok', fb: 'Clears the people, but the truck can still put a wheel over the edge and take the wall with it.' }
+              { text: 'Pon un tope de madera en el piso y dale al chofer un señalero con señales de mano.', next: 'end_good', tone: 'good', fb: 'Un sistema de advertencia cuando el operador no ve el borde.', cite: '1926.651(f)' },
+              { text: 'Que todos salgan de la zanja hasta que se vaya el camión, y luego hazle señas para que se eche para atrás.', next: 'end_ok', tone: 'ok', fb: 'Saca a la gente, pero el camión todavía puede meter una llanta en el borde y llevarse la pared.' }
             ] },
-          end_good: { end: true, outcome: 'good', title: 'Boring morning. Perfect.',
-            text: `Nina sets four joints without anything swinging over her head. The truck stops at the log every time. Wes grumbles about the extra swing and then gets used to it.`,
+          end_good: { end: true, outcome: 'good', title: 'Mañana aburrida. Perfecto.',
+            text: `Nina coloca cuatro tramos sin que nada le pase por encima de la cabeza. El camión se para en el tope cada vez. Wes refunfuña por el giro extra y luego se acostumbra.`,
             cite: '1926.651(e)–(f)' },
-          end_ok: { end: true, outcome: 'ok', title: 'People clear, edge exposed',
-            text: `The driver backs on a wave and drops a rear wheel close enough to crack the lip. Nobody's in the trench, so nobody's hurt. But now the wall has a crack and a load on it, and you'll be re-inspecting before anyone goes back in.`,
+          end_ok: { end: true, outcome: 'ok', title: 'La gente afuera, el borde expuesto',
+            text: `El chofer se echa de reversa con una seña y deja caer una llanta trasera tan cerca que agrieta el labio. No hay nadie en la zanja, así que nadie sale lastimado. Pero ahora la pared tiene una grieta y una carga encima, y vas a tener que volver a inspeccionar antes de que alguien entre.`,
             cite: '1926.651(f); 1926.651(k)(1)' },
-          end_watch: { end: true, outcome: 'bad', title: 'A rock out of the bucket',
-            text: `A softball-size rock rolls off the lip of the bucket and hits the pipe a foot from Nina's hand. Nobody's hurt, but she's done trusting the swing. So am I.`,
+          end_watch: { end: true, outcome: 'bad', title: 'Una piedra del cucharón',
+            text: `Una piedra del tamaño de una pelota de softbol rueda del filo del cucharón y pega en el tubo a un pie de la mano de Nina. Nadie sale lastimado, pero ella ya no confía en el giro. Yo tampoco.`,
             cite: '1926.651(e)' }
         },
-        narration: `Nine thirty. Nina is setting pipe and Wes is loading bedding with the bucket over the trench. Make the calls.`,
-        sb: { visual: 'Excavator bucket over trench; pipe layer in trench; later a dump truck backing toward the edge.', search: 'excavator bucket over trench pipe laying', build: 'Storyline branching: 2 decision slides, 3 endings.' } },
+        narration: `Nueve y media. Nina está colocando tubo y Wes está cargando material para la cama con el cucharón sobre la zanja. Toma las decisiones.`,
+        sb: { visual: 'Cucharón de excavadora sobre la zanja; tubero en la zanja; después un camión de volteo en reversa hacia el borde.', search: 'excavator bucket over trench pipe laying', build: 'Ramificación de Storyline: 2 diapositivas de decisión, 3 finales.' } },
 
-      { type: 'art', src: 'assets/art/scene-lateral.svg', alt: 'Storm lateral with the excavator working at the trench edge and a worker in the trench below the bucket.', caption: 'Swing and backing paths are planned before the first bucket, not during it.' },
+      { type: 'art', src: 'assets/art/scene-lateral.svg', alt: 'Lateral pluvial con la excavadora trabajando en el borde de la zanja y un trabajador en la zanja debajo del cucharón.', caption: 'Las rutas de giro y de reversa se planean antes del primer cucharón, no durante.' },
 
-      { type: 'accordion', title: 'Struck-by around a trench',
+      { type: 'accordion', title: 'Golpes alrededor de una zanja',
         items: [
-          { title: 'Under the bucket', body: `No one under loads handled by lifting or digging equipment. Step clear before the swing. <cite>1926.651(e)</cite>` },
-          { title: 'Loading trucks', body: `Stand away from any vehicle being loaded or unloaded: spillage and falling material. <cite>1926.651(e)</cite>` },
-          { title: 'Backing to the edge', body: `If the operator can't see the edge: barricades, hand or mechanical signals, or stop logs. Grade away from the trench when you can. <cite>1926.651(f)</cite>` },
-          { title: 'Loose rock and soil', body: `Scale loose material off the face, or put up barricades. Material that falls six feet hits like a brick. <cite>1926.651(j)(1)</cite>` },
-          { title: 'Working above someone', body: `On a sloped or benched face, nobody works above someone else unless the person below is protected from falling or rolling material. <cite>1926.652(f)</cite>` }
+          { title: 'Debajo del cucharón', body: `Nadie debajo de cargas que maneja equipo de izaje o de excavación. Apártate antes del giro. <cite>1926.651(e)</cite>` },
+          { title: 'Carga de camiones', body: `Mantente lejos de cualquier vehículo que se esté cargando o descargando: material que se derrama y que cae. <cite>1926.651(e)</cite>` },
+          { title: 'Reversa hacia el borde', body: `Si el operador no ve el borde: barricadas, señales de mano o mecánicas, o topes. Cuando se pueda, haz que el terreno baje en dirección contraria a la zanja. <cite>1926.651(f)</cite>` },
+          { title: 'Piedras y tierra sueltas', body: `Quita el material suelto de la cara, o pon barricadas. Lo que cae seis pies pega como un ladrillo. <cite>1926.651(j)(1)</cite>` },
+          { title: 'Trabajar arriba de alguien', body: `En una cara en talud o escalonada, nadie trabaja arriba de otra persona a menos que la de abajo esté protegida contra material que cae o rueda. <cite>1926.652(f)</cite>` }
         ],
-        narration: `Struck-by around a trench comes from five places: under the bucket, near trucks being loaded, equipment backing to the edge, loose rock and soil on the face, and people working above other people.`,
-        sb: { build: 'Rise accordion, 5 items.' } },
+        narration: `Los golpes alrededor de una zanja vienen de cinco lugares: debajo del cucharón, cerca de los camiones que se cargan, el equipo que se echa de reversa hacia el borde, piedras y tierra sueltas en la cara, y gente trabajando arriba de otra gente.`,
+        sb: { build: 'Acordeón de Rise, 5 elementos.' } },
 
       { type: 'continue' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l4', title: 'Water and air', minutes: 10, blocks: [
-      { type: 'hotspot', id: 'm4-pit', scene: 'pit', title: 'Spot the hazard: elevator pit',
-        intro: `The elevator pit, 8 ft deep in sand and old fill. Find at least four hazards. Watch for the ones you can't see.`,
+    { id: 'm4-l4', title: 'Agua y aire', minutes: 10, blocks: [
+      { type: 'hotspot', id: 'm4-pit', scene: 'pit', title: 'Encuentra el peligro: fosa del elevador',
+        intro: `La fosa del elevador, 8 pies de hondo en arena y relleno viejo. Encuentra por lo menos cuatro peligros. Fíjate en los que no se ven.`,
         minFind: 4,
         hazards: ['slope-too-steep', 'generator-exhaust', 'edge-no-barrier', 'worker-on-face-above', 'seepage-face', 'footing-undermined'],
-        narration: `The elevator pit, eight feet deep in sand and old fill. Find at least four hazards. Watch for the ones you can't see.`,
-        sb: { visual: 'Illustrated scene assets/art/scene-pit.svg (1600×900). Regions from content/scenes.js "pit".', search: 'n/a (custom illustration)', build: 'Storyline hotspot slide, 6 hazards + 2 decoys, no timer; feedback layer per hazard.' } },
+        narration: `La fosa del elevador, ocho pies de hondo en arena y relleno viejo. Encuentra por lo menos cuatro peligros. Fíjate en los que no se ven.`,
+        sb: { visual: 'Escena ilustrada assets/art/scene-pit.svg (1600×900). Regiones según "pit" en content/scenes.js.', search: 'n/a (custom illustration)', build: 'Diapositiva de zonas activas de Storyline, 6 peligros + 2 señuelos, sin temporizador; capa de retroalimentación por peligro.' } },
 
-      { type: 'scenario', id: 'm4-manhole', title: 'The tie-in at the manhole',
-        intro: `Saturday, 10:40 a.m. The trench reaches the sanitary manhole at 11 ft. A gas-powered pump is running at the edge. Nina is about to go down to cut in.`,
+      { type: 'scenario', id: 'm4-manhole', title: 'La conexión en el pozo de visita',
+        intro: `Sábado, 10:40 a. m. La zanja llega al pozo de visita del drenaje sanitario a 11 pies. Una bomba de gasolina está trabajando en el borde. Nina está por bajar a hacer el corte.`,
         start: 'q1',
         nodes: {
-          q1: { speaker: 'nina', text: `"Box is set, ladder's in. I'll be ten minutes on the cut-in."`,
+          q1: { speaker: 'nina', text: `"La caja está puesta, la escalera adentro. Me tardo diez minutos en el corte."`,
             choices: [
-              { text: 'Hold her. Test the air at the bottom with a calibrated four-gas meter before she goes down.', next: 'read', tone: 'good', fb: 'A live sewer and engine exhaust: a hazardous atmosphere can reasonably be expected, and the trench is over 4 ft.', cite: '1926.651(g)(1)(i)' },
-              { text: 'She\'s in the open air. Trenches don\'t have bad air.', next: 'end_bad', tone: 'bad', fb: 'Sewer gas and exhaust are heavier than air and settle in the bottom.' }
+              { text: 'Detenla. Prueba el aire en el fondo con un medidor de cuatro gases calibrado antes de que baje.', next: 'read', tone: 'good', fb: 'Un drenaje en servicio y el escape de un motor: se puede esperar razonablemente una atmósfera peligrosa, y la zanja tiene más de 4 pies.', cite: '1926.651(g)(1)(i)' },
+              { text: 'Está al aire libre. En las zanjas no hay aire malo.', next: 'end_bad', tone: 'bad', fb: 'Los gases del drenaje y el escape pesan más que el aire y se juntan en el fondo.' }
             ] },
-          read: { speaker: 'tasha', text: `The meter at the bottom reads oxygen 19.1 %, CO climbing, and a small flammable reading near the manhole.`,
+          read: { speaker: 'tasha', text: `El medidor en el fondo marca oxígeno 19.1 %, CO subiendo y una lectura baja de gas inflamable cerca del pozo.`,
             choices: [
-              { text: 'Nobody in. Move the pump downwind and away, ventilate the trench, and retest until readings are normal. Keep testing while she works.', next: 'end_good', tone: 'good', fb: 'Below 19.5 % oxygen is deficient. Control it, then keep checking.', cite: '1926.651(g)(1)(ii)–(iv)' },
-              { text: 'It\'s close to normal. Let her go fast and come right back up.', next: 'end_ok', tone: 'bad', fb: 'Close to normal is still oxygen deficient, and it was getting worse.' }
+              { text: 'Nadie entra. Mueve la bomba lejos y a favor del viento, ventila la zanja y vuelve a probar hasta que las lecturas sean normales. Sigue probando mientras ella trabaja.', next: 'end_good', tone: 'good', fb: 'Abajo de 19.5 % de oxígeno hay deficiencia de oxígeno. Contrólalo y sigue revisando.', cite: '1926.651(g)(1)(ii)–(iv)' },
+              { text: 'Está casi normal. Que baje rápido y suba luego luego.', next: 'end_ok', tone: 'bad', fb: 'Casi normal sigue siendo deficiencia de oxígeno, y estaba empeorando.' }
             ] },
-          end_good: { end: true, outcome: 'good', title: 'Fresh air, then work',
-            text: `Twenty minutes with a blower and the pump moved, and the meter reads clean. Nina wears the meter while she cuts in. It stays clean. You lost twenty minutes and nobody went down into air that was getting worse.`,
+          end_good: { end: true, outcome: 'good', title: 'Aire limpio, luego a trabajar',
+            text: `Veinte minutos con un ventilador y la bomba en otro lugar, y el medidor marca limpio. Nina trae el medidor puesto mientras hace el corte. Se mantiene limpio. Perdiste veinte minutos y nadie bajó a un aire que estaba empeorando.`,
             cite: '1926.651(g)(1)' },
-          end_ok: { end: true, outcome: 'bad', title: 'Dizzy at the bottom',
-            text: `Six minutes in, Nina says she's lightheaded. She climbs out on her own, sits on the curb, and is fine in ten minutes. The meter was right. Ventilate, retest, then go.`,
+          end_ok: { end: true, outcome: 'bad', title: 'Mareada en el fondo',
+            text: `A los seis minutos, Nina dice que se siente mareada. Sale por su cuenta, se sienta en la banqueta y a los diez minutos está bien. El medidor tenía razón. Ventila, vuelve a probar y luego entra.`,
             cite: '1926.651(g)(1)(ii)' },
-          end_bad: { end: true, outcome: 'bad', title: 'The air you can\'t see',
-            text: `The pump's exhaust has been sliding into the trench all morning and the manhole is breathing sewer gas. Nina gets a headache and climbs out early. The fix was a meter, a blower and moving the pump.`,
+          end_bad: { end: true, outcome: 'bad', title: 'El aire que no ves',
+            text: `El escape de la bomba se ha estado metiendo a la zanja toda la mañana y el pozo está soltando gas del drenaje. A Nina le da dolor de cabeza y sale antes de tiempo. La solución era un medidor, un ventilador y mover la bomba.`,
             cite: '1926.651(g)(1)(i)' }
         },
-        narration: `Saturday morning. The trench reaches the manhole at eleven feet, a gas pump is running at the edge, and Nina's about to go down. Make the call.`,
-        sb: { visual: 'Trench box at the manhole; gas pump at the edge; Tasha holding a four-gas meter.', search: 'four gas monitor confined space trench', build: 'Storyline branching: 2 decisions, 3 endings; meter readout graphic on the "read" slide.' } },
+        narration: `Sábado en la mañana. La zanja llega al pozo de visita a once pies, una bomba de gasolina está trabajando en el borde y Nina está por bajar. Toma la decisión.`,
+        sb: { visual: 'Caja de zanja en el pozo de visita; bomba de gasolina en el borde; Tasha con un medidor de cuatro gases.', search: 'four gas monitor confined space trench', build: 'Ramificación de Storyline: 2 decisiones, 3 finales; gráfico con la pantalla del medidor en la diapositiva "read".' } },
 
 
-      { type: 'table', title: 'The numbers, in one place',
-        headers: ['What', 'The rule', 'Receipt'],
+      { type: 'table', title: 'Los números, en un solo lugar',
+        headers: ['Qué', 'La regla', 'Comprobante'],
         rows: [
-          ['Egress', 'Stairway, ladder or ramp in trenches 4 ft or deeper; no more than 25 ft of lateral travel', '1926.651(c)(2)'],
-          ['Ladder', 'Side rails at least 3 ft above the landing', '1926.1053(b)(1)'],
-          ['Spoil, materials, equipment', 'At least 2 ft from the edge, or retaining devices, or both', '1926.651(j)(2)'],
-          ['Atmosphere testing', 'Before entry into excavations over 4 ft where a hazardous atmosphere could reasonably be expected', '1926.651(g)(1)(i)'],
-          ['Oxygen', 'Below 19.5 % is oxygen deficient: ventilate or respiratory protection', '1926.651(g)(1)(i)–(ii)'],
-          ['Flammable gas', 'Keep at or below 20 % of the lower flammable limit', '1926.651(g)(1)(iii)'],
-          ['Rescue equipment', 'Readily available where a hazardous atmosphere exists or may develop', '1926.651(g)(2)(i)'],
-          ['Walkways', 'Over excavations; guardrails when 6 ft or more above the lower level', '1926.651(l)']
+          ['Medio de salida', 'Escalera fija, escalera o rampa en zanjas de 4 pies o más; no más de 25 pies de recorrido', '1926.651(c)(2)'],
+          ['Escalera', 'Largueros a 3 pies como mínimo arriba del descanso', '1926.1053(b)(1)'],
+          ['Material excavado, materiales, equipo', 'A 2 pies del borde como mínimo, o dispositivos de retención, o ambos', '1926.651(j)(2)'],
+          ['Prueba de atmósfera', 'Antes de entrar a excavaciones de más de 4 pies donde se pueda esperar razonablemente una atmósfera peligrosa', '1926.651(g)(1)(i)'],
+          ['Oxígeno', 'Abajo de 19.5 % hay deficiencia de oxígeno: ventilar o usar protección respiratoria', '1926.651(g)(1)(i)–(ii)'],
+          ['Gas inflamable', 'Mantener en 20 % o menos del límite inferior de inflamabilidad', '1926.651(g)(1)(iii)'],
+          ['Equipo de rescate', 'Disponible a la mano donde exista o pueda formarse una atmósfera peligrosa', '1926.651(g)(2)(i)'],
+          ['Pasarelas', 'Sobre excavaciones; barandales cuando estén a 6 pies o más sobre el nivel de abajo', '1926.651(l)']
         ],
-        note: 'The trench toolbox talk carries the same table.',
-        narration: `Here are the numbers in one place. Egress within twenty-five feet at four feet deep. Ladder rails three feet above. Spoil and equipment two feet back. Test the air over four feet where bad air could reasonably be there. Oxygen below nineteen and a half percent is deficient. Flammable gas stays at or below twenty percent of the lower limit.`,
-        sb: { build: 'Rise table block.' } },
+        note: 'La charla de seguridad de zanjas trae la misma tabla.',
+        narration: `Aquí están los números en un solo lugar. Medio de salida a no más de veinticinco pies cuando hay cuatro pies de hondo. Largueros de la escalera tres pies arriba. Material excavado y equipo a dos pies del borde. Prueba el aire en más de cuatro pies donde se pueda esperar razonablemente aire malo. Abajo de diecinueve y medio por ciento de oxígeno hay deficiencia. El gas inflamable se mantiene en veinte por ciento o menos del límite inferior.`,
+        sb: { build: 'Bloque Table de Rise.' } },
 
-      { type: 'callout', variant: 'warning', title: 'Water in the bottom',
-        body: `No one works in a trench where water is standing or coming in unless you've taken real precautions: pumping it out with someone watching the pump, a support system built for it, or a harness and lifeline. Water also weakens the walls, so re-inspect.`,
+      { type: 'callout', variant: 'warning', title: 'Agua en el fondo',
+        body: `Nadie trabaja en una zanja donde hay agua estancada o entrando a menos que hayas tomado precauciones de verdad: sacarla con bomba con alguien vigilando la bomba, un sistema de soporte hecho para eso, o arnés y cuerda salvavidas. El agua también debilita las paredes, así que vuelve a inspeccionar.`,
         cite: '1926.651(h)(1)–(2)',
-        narration: `Water in the bottom. Nobody works where water is standing or coming in unless you've taken real precautions: pumping with someone watching the pump, a support system built for wet conditions, or a harness and lifeline. Water weakens the walls too, so re-inspect.` },
+        narration: `Agua en el fondo. Nadie trabaja donde hay agua estancada o entrando a menos que hayas tomado precauciones de verdad: sacarla con bomba con alguien vigilando la bomba, un sistema de soporte hecho para condiciones mojadas, o arnés y cuerda salvavidas. El agua también debilita las paredes, así que vuelve a inspeccionar.` },
 
-      { type: 'video', media: 'vid_m4', caption: 'Hazards in and around an open trench.',
-        watchFor: `Watch for the hazards that aren't the walls: spoil, equipment, water and air.`,
-        narration: `Watch for the hazards that aren't the walls: spoil, equipment, water and air.`,
-        sb: { visual: 'Embedded YouTube video with poster.', search: 'n/a (web video)', build: 'Rise Multimedia > Embed; Storyline Web Object.' } },
+      { type: 'video', media: 'vid_m4', caption: 'Peligros dentro y alrededor de una zanja abierta (video en inglés).',
+        watchFor: `Fíjate en los peligros que no son las paredes: material excavado, equipo, agua y aire.`,
+        narration: `Fíjate en los peligros que no son las paredes: material excavado, equipo, agua y aire.`,
+        sb: { visual: 'Video de YouTube incrustado con imagen de portada.', search: 'n/a (web video)', build: 'Rise Multimedia > Embed; Web Object de Storyline.' } },
 
-      { type: 'download', title: 'Trench toolbox talk', file: 'jobaids/trench-toolbox-talk.html', pdf: 'jobaids/pdf/trench-toolbox-talk.pdf',
-        desc: 'Five minutes at the 6:30 huddle: in and out, the 2-ft edge, the bucket, water and air. With the numbers table.',
-        sb: { build: 'Rise attachment / button linking to the PDF.' } },
+      { type: 'download', title: 'Charla de seguridad de zanjas', file: 'jobaids/trench-toolbox-talk.html', pdf: 'jobaids/pdf/trench-toolbox-talk.pdf',
+        desc: 'Cinco minutos en la reunión de arranque de las 6:30: entrar y salir, los 2 pies del borde, el cucharón, el agua y el aire. Con la tabla de números.',
+        sb: { build: 'Adjunto o botón de Rise con enlace al PDF.' } },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `At your next open trench, walk the whole length before anyone climbs in. Count the steps to each ladder, check the 2-ft line on both sides, and ask: what's in the air down there? Fix one thing before 9 a.m.`,
-        narration: `Monday. At your next open trench, walk the whole length before anyone climbs in. Count the steps to each ladder, check the two-foot line on both sides, and ask what's in the air down there. Fix one thing before nine.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `En tu próxima zanja abierta, recórrela completa antes de que alguien se meta. Cuenta los pasos hasta cada escalera, revisa la línea de 2 pies en los dos lados y pregúntate: ¿qué hay en el aire allá abajo? Corrige una cosa antes de las 9 a. m.`,
+        narration: `Para el lunes. En tu próxima zanja abierta, recórrela completa antes de que alguien se meta. Cuenta los pasos hasta cada escalera, revisa la línea de dos pies en los dos lados y pregúntate qué hay en el aire allá abajo. Corrige una cosa antes de las nueve.` }
     ]}
   ],
 
-  kc: { title: 'Knowledge check: reading the open trench', questions: [
-    { id: 'm4-kc1', question: `A trench is 5 ft deep and 80 ft long. Where is egress required?`, options: [
-      { text: 'Within 25 ft of lateral travel for everyone in the trench', correct: true, fb: 'Right: 4 ft or deeper, 25 ft max travel.' },
-      { text: 'At each end only', correct: false, fb: 'Someone in the middle would be 40 ft from a ladder.' },
-      { text: 'Not required under 6 ft', correct: false, fb: 'The trigger is 4 ft.' }],
-      explain: 'Trenches 4 ft or more deep need a stairway, ladder, ramp or other safe egress so no one has more than 25 ft of lateral travel.', cite: '1926.651(c)(2)' },
-    { id: 'm4-kc2', question: `How far from the edge must spoil, materials and equipment be kept (without retaining devices)?`, options: [
-      { text: 'At least 2 ft', correct: true, fb: 'Right.' },
-      { text: 'At least 1 ft', correct: false, fb: 'The minimum is 2 ft.' },
-      { text: 'A distance equal to the trench depth', correct: false, fb: 'Good practice for heavy loads, but the rule is 2 ft or retaining devices.' }],
-      explain: 'Keep materials and equipment at least 2 ft from the edge, use retaining devices, or both.', cite: '1926.651(j)(2)' },
-    { id: 'm4-kc3', question: `Before anyone enters an 11-ft trench at a live sewer manhole, what's required?`, options: [
-      { text: 'Test the atmosphere, because a hazardous atmosphere could reasonably be expected', correct: true, fb: 'Right.' },
-      { text: 'Nothing: trenches are open to the air', correct: false, fb: 'Gases settle in the bottom.' },
-      { text: 'Only a fan running at the top', correct: false, fb: 'Ventilation is a control. You still test first, and keep testing.' }],
-      explain: 'Where oxygen deficiency or a hazardous atmosphere could reasonably be expected, test before entry into excavations over 4 ft.', cite: '1926.651(g)(1)(i)' },
-    { id: 'm4-kc4', question: `A dump truck needs to back to the trench edge and the driver can't see the edge. What's required?`, options: [
-      { text: 'A warning system: barricades, hand or mechanical signals, or stop logs', correct: true, fb: 'Right.' },
-      { text: 'A backup alarm is enough', correct: false, fb: 'An alarm warns people behind the truck. It doesn\'t show the driver the edge.' },
-      { text: 'Nothing if the trench is empty', correct: false, fb: 'The edge can still fail under the wheel.' }],
-      explain: 'When mobile equipment approaches the edge and the operator lacks a clear view of it, use a warning system.', cite: '1926.651(f)' }
+  kc: { title: 'Repaso de conocimientos: cómo leer la zanja abierta', questions: [
+    { id: 'm4-kc1', question: `Una zanja tiene 5 pies de hondo y 80 pies de largo. ¿Dónde se necesita medio de salida?`, options: [
+      { text: 'A no más de 25 pies de recorrido para todos los que estén en la zanja', correct: true, fb: 'Correcto: 4 pies o más, 25 pies de recorrido como máximo.' },
+      { text: 'Solo en cada extremo', correct: false, fb: 'Alguien en medio quedaría a 40 pies de una escalera.' },
+      { text: 'No se necesita en menos de 6 pies', correct: false, fb: 'El límite es 4 pies.' }],
+      explain: 'Las zanjas de 4 pies o más necesitan escalera fija, escalera, rampa u otro medio de salida seguro para que nadie tenga que recorrer más de 25 pies.', cite: '1926.651(c)(2)' },
+    { id: 'm4-kc2', question: `¿A qué distancia del borde hay que mantener el material excavado, los materiales y el equipo (sin dispositivos de retención)?`, options: [
+      { text: 'A 2 pies como mínimo', correct: true, fb: 'Correcto.' },
+      { text: 'A 1 pie como mínimo', correct: false, fb: 'El mínimo es 2 pies.' },
+      { text: 'A una distancia igual a la profundidad de la zanja', correct: false, fb: 'Es buena práctica con cargas pesadas, pero la regla es 2 pies o dispositivos de retención.' }],
+      explain: 'Mantén los materiales y el equipo a 2 pies del borde como mínimo, usa dispositivos de retención, o ambos.', cite: '1926.651(j)(2)' },
+    { id: 'm4-kc3', question: `Antes de que alguien entre a una zanja de 11 pies junto a un pozo de visita de drenaje en servicio, ¿qué se requiere?`, options: [
+      { text: 'Probar la atmósfera, porque se puede esperar razonablemente una atmósfera peligrosa', correct: true, fb: 'Correcto.' },
+      { text: 'Nada: las zanjas están al aire libre', correct: false, fb: 'Los gases se juntan en el fondo.' },
+      { text: 'Solo un ventilador funcionando arriba', correct: false, fb: 'Ventilar es un control. Igual pruebas primero, y sigues probando.' }],
+      explain: 'Donde se pueda esperar razonablemente deficiencia de oxígeno o una atmósfera peligrosa, prueba antes de entrar a excavaciones de más de 4 pies.', cite: '1926.651(g)(1)(i)' },
+    { id: 'm4-kc4', question: `Un camión de volteo tiene que echarse de reversa hasta el borde de la zanja y el chofer no ve el borde. ¿Qué se requiere?`, options: [
+      { text: 'Un sistema de advertencia: barricadas, señales de mano o mecánicas, o topes', correct: true, fb: 'Correcto.' },
+      { text: 'Con la alarma de reversa basta', correct: false, fb: 'La alarma avisa a la gente detrás del camión. No le muestra el borde al chofer.' },
+      { text: 'Nada si la zanja está vacía', correct: false, fb: 'El borde igual puede fallar bajo la llanta.' }],
+      explain: 'Cuando el equipo móvil se acerca al borde y el operador no lo ve con claridad, usa un sistema de advertencia.', cite: '1926.651(f)' }
   ]}
 });

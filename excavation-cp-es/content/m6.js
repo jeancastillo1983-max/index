@@ -5,255 +5,255 @@
    Slope math: setback per side = depth × ratio (H:V); top width = bottom + 2 × setback.
    ========================================================================== */
 COURSE.addModule({
-  id: "m6", num: 6, title: "Protective systems: slope, shore or shield", minutes: 50,
+  id: "m6", num: 6, title: "Sistemas de protección: talud, apuntalamiento o escudo", minutes: 50,
   build: "Storyline",
-  tagline: "Dirt doesn't negotiate. Pick a system it can't argue with.",
+  tagline: "La tierra no negocia. Escoge un sistema con el que no pueda discutir.",
   objectives: [
-    "State when a protective system is required: 5 feet or deeper unless the cut is entirely in stable rock, and under 5 feet whenever the competent person sees signs of a potential cave-in.",
-    "Use Appendix B to set maximum allowable slopes (stable rock, Type A ¾:1, Type B 1:1, Type C 1½:1) and calculate the width a sloped excavation needs at the top.",
-    "Explain the shoring options: timber per Appendix C, aluminum hydraulic shoring per the manufacturer's tabulated data first and Appendix D only when that data can't be used.",
-    "Verify a trench shield against its tabulated data: depth and soil rating, the 2-foot rule below the box, no one inside while it moves vertically, safe entry and exit, and the 18-inch rule when the soil above is sloped.",
-    "Select a protective system with the Appendix F logic, and know that anything over 20 feet needs a registered professional engineer's design."
+    "Decir cuándo se requiere un sistema de protección: a 5 pies o más, salvo que el corte esté totalmente en roca estable, y a menos de 5 pies cuando la persona competente vea señales de un posible derrumbe.",
+    "Usar el Apéndice B para fijar los taludes máximos permitidos (roca estable, tipo A ¾:1, tipo B 1:1, tipo C 1½:1) y calcular el ancho que necesita arriba una excavación con talud.",
+    "Explicar las opciones de apuntalamiento: madera según el Apéndice C; puntales hidráulicos de aluminio según los datos tabulados del fabricante primero, y el Apéndice D solo cuando esos datos no se puedan usar.",
+    "Verificar un escudo de zanja contra sus datos tabulados: profundidad y clasificación del suelo, la regla de los 2 pies debajo de la caja, nadie adentro mientras se mueve verticalmente, entrada y salida seguras, y la regla de las 18 pulgadas cuando el suelo de arriba tiene talud.",
+    "Escoger un sistema de protección con la lógica del Apéndice F, y saber que todo lo que pase de 20 pies necesita el diseño de un ingeniero profesional registrado."
   ],
   citations: ["1926.652(a)", "1926.652(b)", "1926.652(c)", "1926.652(d)", "1926.652(e)", "1926.652(f)", "1926.652(g)", "1926.650(b)", "Subpart P App. A", "App. B", "App. C", "App. D", "App. E", "App. F"],
-  jobAids: [{ title: "Protective system selection guide", file: "jobaids/protective-system-selection.html", pdf: "jobaids/pdf/protective-system-selection.pdf",
-              desc: "Appendix F as a field flow: when you need protection, slope ratios and the top-width math, shoring and shield checks, and when to call the engineer." }],
+  jobAids: [{ title: "Guía para escoger el sistema de protección", file: "jobaids/protective-system-selection.html", pdf: "jobaids/pdf/protective-system-selection.pdf",
+              desc: "El Apéndice F como flujo de campo: cuándo necesitas protección, las proporciones de talud y la cuenta del ancho de arriba, las revisiones de apuntalamiento y escudo, y cuándo llamar al ingeniero." }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: "m6-l1", title: "When protection is required", minutes: 10, blocks: [
-      { type: "hero", kicker: "Module 6 · Protective systems", title: "Slope it, shore it, or shield it",
-        text: "Every trench at Riverside gets one of three answers. Before I explain anything, make a call.",
-        narration: "Module six. Every trench at Riverside gets one of three answers: slope it, shore it, or shield it. Before I explain anything, make a call.",
-        sb: { visual: "Photo: trench shield in a sloped utility excavation, crew in full PPE.", search: "trench box excavation utility crew" } },
+    { id: "m6-l1", title: "Cuándo se requiere protección", minutes: 10, blocks: [
+      { type: "hero", kicker: "Módulo 6 · Sistemas de protección", title: "Talud, apuntalamiento o escudo",
+        text: "Cada zanja en Riverside recibe una de tres respuestas. Antes de explicarte nada, toma una decisión.",
+        narration: "Módulo seis. Cada zanja en Riverside recibe una de tres respuestas: talud, apuntalamiento o escudo. Antes de explicarte nada, toma una decisión.",
+        sb: { visual: "Foto: escudo de zanja en una excavación de servicios con talud, cuadrilla con todo su equipo de protección personal.", search: "trench box excavation utility crew" } },
 
-      { type: "poll", id: "m6-poll-depth", question: "The storm lateral is 4½ feet deep in stiff clay. Do you need a protective system?",
+      { type: "poll", id: "m6-poll-depth", question: "El lateral pluvial tiene 4½ pies de profundidad en arcilla firme. ¿Necesitas un sistema de protección?",
         options: [
-          { label: "No. Under 5 feet, never.", pct: 41 },
-          { label: "Yes. Every trench, every time.", pct: 17 },
-          { label: "Depends on what my examination of the ground shows.", pct: 42 }
+          { label: "No. Menos de 5 pies, nunca.", pct: 41 },
+          { label: "Sí. Toda zanja, siempre.", pct: 17 },
+          { label: "Depende de lo que muestre mi revisión del terreno.", pct: 42 }
         ],
-        note: "Under 5 feet is the only depth where your judgment decides. If you see any sign of a potential cave-in, it gets protected.",
-        narration: "The storm lateral is four and a half feet deep in stiff clay. Do you need a protective system? Pick one, then see how other foremen answered.",
-        sb: { build: "Rise knowledge check (survey style) or Storyline freeform pick-one with static result bars." } },
+        note: "Menos de 5 pies es la única profundidad donde decide tu criterio. Si ves cualquier señal de un posible derrumbe, se protege.",
+        narration: "El lateral pluvial tiene cuatro pies y medio de profundidad en arcilla firme. ¿Necesitas un sistema de protección? Escoge una respuesta y luego mira qué contestaron otros capataces.",
+        sb: { build: "Repaso de conocimientos de Rise (tipo encuesta) o selección única libre en Storyline con barras de resultado fijas." } },
 
-      { type: "text", heading: "The rule, in plain words",
+      { type: "text", heading: "La regla, en palabras simples",
         body: [
-          "Everyone in an excavation is protected from cave-ins by an adequate system. Two exceptions only.",
-          "One: the cut is entirely in stable rock. Two: it's under 5 feet and <b>my examination of the ground</b> shows no sign of a potential cave-in.",
-          "Under 5 feet is a judgment call. It's mine, and I make it fresh every time."
+          "Todos los que están en una excavación tienen que estar protegidos contra derrumbes con un sistema adecuado. Solo hay dos excepciones.",
+          "Una: el corte está totalmente en roca estable. Dos: tiene menos de 5 pies y <b>mi revisión del terreno</b> no muestra ninguna señal de un posible derrumbe.",
+          "Menos de 5 pies es una decisión de criterio. Es mía, y la tomo de nuevo cada vez."
         ],
-        narration: "Here's the rule in plain words. Everyone in an excavation is protected from cave-ins by an adequate system. Two exceptions only. The cut is entirely in stable rock. Or it's under five feet and my examination of the ground shows no sign of a potential cave-in. Under five feet is a judgment call. It's mine, and I make it fresh every time." },
+        narration: "Esta es la regla en palabras simples. Todos los que están en una excavación tienen que estar protegidos contra derrumbes con un sistema adecuado. Solo hay dos excepciones. El corte está totalmente en roca estable. O tiene menos de cinco pies y mi revisión del terreno no muestra ninguna señal de un posible derrumbe. Menos de cinco pies es una decisión de criterio. Es mía, y la tomo de nuevo cada vez." },
 
       { type: "accordion", items: [
-        { title: "5 feet or deeper", body: "A protective system, period, unless it's entirely stable rock. Slope, bench, shore or shield, designed by one of the four options in the standard. <cite>1926.652(a)(1)</cite>" },
-        { title: "Under 5 feet", body: "Protection when my look at the ground shows any sign: cracks, sloughing, water, vibration, disturbed soil. No signs, no system required. I write down what I checked. <cite>1926.652(a)(1)(ii)</cite>" },
-        { title: "Over 20 feet", body: "A registered professional engineer designs it. Appendix B slopes and the Appendix C and D shoring tables stop at 20 feet. <cite>1926.652(b)–(c); App. B, F</cite>" },
-        { title: "Strong enough for the real load", body: "Whatever goes in has to resist every load it can reasonably get: soil, water, spoil, the excavator parked up top. <cite>1926.652(a)(2)</cite>" }
+        { title: "5 pies o más", body: "Un sistema de protección, y punto, salvo que sea todo roca estable. Talud, escalonado, apuntalamiento o escudo, diseñado con una de las cuatro opciones de la norma. <cite>1926.652(a)(1)</cite>" },
+        { title: "Menos de 5 pies", body: "Protección cuando mi revisión del terreno muestra cualquier señal: grietas, desprendimiento, agua, vibración, suelo removido. Sin señales, no se requiere sistema. Anoto lo que revisé. <cite>1926.652(a)(1)(ii)</cite>" },
+        { title: "Más de 20 pies", body: "Lo diseña un ingeniero profesional registrado. Los taludes del Apéndice B y las tablas de apuntalamiento de los Apéndices C y D llegan solo hasta 20 pies. <cite>1926.652(b)–(c); App. B, F</cite>" },
+        { title: "Fuerte para la carga real", body: "Lo que se ponga tiene que resistir toda carga que razonablemente pueda recibir: suelo, agua, material excavado, la excavadora estacionada arriba. <cite>1926.652(a)(2)</cite>" }
       ],
-        narration: "Four lines to remember. Five feet or deeper: a protective system unless it's all stable rock. Under five feet: protection when the ground shows any sign. Over twenty feet: an engineer designs it. And whatever goes in has to handle the real load.",
-        sb: { visual: "Depth gauge graphic: 0–5 ft (CP judgment), 5–20 ft (system required: App. A–F or tabulated data), 20 ft+ (RPE design).", build: "Rise accordion; Storyline: 4 tabs on a depth ruler." } },
+        narration: "Cuatro líneas para recordar. Cinco pies o más: un sistema de protección, salvo que sea todo roca estable. Menos de cinco pies: protección cuando el terreno muestra cualquier señal. Más de veinte pies: lo diseña un ingeniero. Y lo que se ponga tiene que aguantar la carga real.",
+        sb: { visual: "Gráfico de regla de profundidad: 0–5 pies (criterio de la persona competente), 5–20 pies (sistema requerido: Apéndices A–F o datos tabulados), más de 20 pies (diseño de ingeniero profesional registrado).", build: "Acordeón de Rise; Storyline: 4 pestañas sobre una regla de profundidad." } },
 
       { type: "quote", speaker: "ray", mood: "pushback",
-        text: "Four and a half feet? I can step out of that. We've never put a box in anything that shallow.",
-        narration: "Four and a half feet? I can step out of that. We've never put a box in anything that shallow." },
+        text: "¿Cuatro pies y medio? De ahí me salgo de un paso. Nunca hemos puesto una caja en algo tan bajito.",
+        narration: "¿Cuatro pies y medio? De ahí me salgo de un paso. Nunca hemos puesto una caja en algo tan bajito." },
 
-      { type: "callout", variant: "field-check", title: "Measure it, don't eyeball it",
-        body: "Measure depth from the top of the bank to the bottom of the cut at the deepest point a worker will stand, including any bell hole. A 4½-foot trench with a 1-foot bell hole is a 5½-foot trench.",
-        narration: "Field check. Measure depth from the top of the bank to the bottom of the cut at the deepest point a worker will stand, including any bell hole. A four and a half foot trench with a one foot bell hole is a five and a half foot trench." },
+      { type: "callout", variant: "field-check", title: "Mídela, no la calcules a ojo",
+        body: "Mide la profundidad desde el borde de arriba hasta el fondo del corte, en el punto más hondo donde se va a parar un trabajador, incluyendo cualquier hoyo de campana. Una zanja de 4½ pies con un hoyo de campana de 1 pie es una zanja de 5½ pies.",
+        narration: "Revisión en campo. Mide la profundidad desde el borde de arriba hasta el fondo del corte, en el punto más hondo donde se va a parar un trabajador, incluyendo cualquier hoyo de campana. Una zanja de cuatro pies y medio con un hoyo de campana de un pie es una zanja de cinco pies y medio." },
 
-      { type: "mcq", id: "m6-mcq-under5", question: "4½-foot trench, stiff clay. You see a hairline crack running parallel to the edge, 2 feet back. What now?",
+      { type: "mcq", id: "m6-mcq-under5", question: "Zanja de 4½ pies, arcilla firme. Ves una grieta muy fina paralela al borde, a 2 pies hacia atrás. ¿Y ahora?",
         options: [
-          { text: "Protect it: slope, shore or shield before anyone goes in", correct: true, fb: "Right. A crack parallel to the edge is a sign of a potential cave-in. Under 5 feet, that sign is what triggers protection. <cite>1926.652(a)(1)(ii)</cite>" },
-          { text: "It's under 5 feet, so no system is required", correct: false, fb: "Under 5 feet is only exempt when your examination shows no indication of a cave-in. A tension crack is one. <cite>1926.652(a)(1)(ii)</cite>" },
-          { text: "Let the crew in but keep them away from that side", correct: false, fb: "A wall that cracks on one side can fail on that side while they're bent over the pipe. Protect it first." }
+          { text: "Protegerla: talud, apuntalamiento o escudo antes de que entre nadie", correct: true, fb: "Correcto. Una grieta paralela al borde es señal de un posible derrumbe. A menos de 5 pies, esa señal es lo que obliga a proteger. <cite>1926.652(a)(1)(ii)</cite>" },
+          { text: "Tiene menos de 5 pies, así que no se requiere sistema", correct: false, fb: "Menos de 5 pies solo queda exento cuando tu revisión no muestra ninguna señal de derrumbe. Una grieta de tensión es una señal. <cite>1926.652(a)(1)(ii)</cite>" },
+          { text: "Dejar entrar a la cuadrilla, pero lejos de ese lado", correct: false, fb: "Una pared que se agrieta de un lado puede caerse de ese lado mientras están agachados sobre el tubo. Protégela primero." }
         ],
-        explain: "Under 5 feet, the competent person's examination decides. Any indication of a potential cave-in means a protective system.",
-        narration: "Four and a half feet, stiff clay, and a hairline crack running parallel to the edge. What now?" },
+        explain: "A menos de 5 pies, decide la revisión de la persona competente. Cualquier señal de un posible derrumbe significa sistema de protección.",
+        narration: "Cuatro pies y medio, arcilla firme, y una grieta muy fina paralela al borde. ¿Y ahora?" },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m6-l2", title: "Sloping and benching", minutes: 14, blocks: [
-      { type: "text", heading: "Slope = the soil type decides the angle",
-        body: "Sloping cuts the walls back so the soil has nothing to fall with. Appendix B gives the steepest slope each soil type allows. The weaker the soil, the flatter the slope and the wider the hole at the top.",
-        narration: "Sloping cuts the walls back so the soil has nothing to fall with. Appendix B gives the steepest slope each soil type allows. The weaker the soil, the flatter the slope, and the wider the hole at the top." },
+    { id: "m6-l2", title: "Talud y escalonado", minutes: 14, blocks: [
+      { type: "text", heading: "Talud = el tipo de suelo decide el ángulo",
+        body: "El talud recorta las paredes hacia atrás para que el suelo no tenga con qué caerse. El Apéndice B da el talud más empinado que permite cada tipo de suelo. Entre más débil el suelo, más tendido el talud y más ancho el hoyo arriba.",
+        narration: "El talud recorta las paredes hacia atrás para que el suelo no tenga con qué caerse. El Apéndice B da el talud más empinado que permite cada tipo de suelo. Entre más débil el suelo, más tendido el talud, y más ancho el hoyo arriba." },
 
-      { type: "table", title: "Appendix B, Table B-1: maximum allowable slopes (20 feet or less)",
-        headers: ["Soil", "Max slope (H : V)", "Angle from horizontal", "For every foot down, go back…"],
+      { type: "table", title: "Apéndice B, Tabla B-1: taludes máximos permitidos (20 pies o menos)",
+        headers: ["Suelo", "Talud máx. (horizontal : vertical)", "Ángulo desde la horizontal", "Por cada pie de bajada, retrocede…"],
         rows: [
-          ["Stable rock", "Vertical", "90°", "0 ft"],
-          ["Type A", "¾ : 1", "53°", "¾ ft (9 in)"],
-          ["Type B", "1 : 1", "45°", "1 ft"],
-          ["Type C", "1½ : 1", "34°", "1½ ft"]
+          ["Roca estable", "Vertical", "90°", "0 pies"],
+          ["Tipo A", "¾ : 1", "53°", "¾ pie (9 pulg.)"],
+          ["Tipo B", "1 : 1", "45°", "1 pie"],
+          ["Tipo C", "1½ : 1", "34°", "1½ pies"]
         ],
-        note: "Type A short-term (open 24 hours or less, 12 feet deep or less): ½ : 1 (63°). Over 20 feet: engineer-designed. Signs of distress: cut back at least another ½ : 1 flatter. <cite>App. B, Table B-1</cite>",
-        narration: "Here's Appendix B, table B-1. Stable rock can stand vertical. Type A, three quarters to one. Type B, one to one. Type C, one and a half to one. For every foot down, Type C goes back a foot and a half on each side.",
-        sb: { build: "Rise table block. Storyline: static table on the calculator base layer for reference." } },
+        note: "Tipo A de corto plazo (abierta 24 horas o menos, 12 pies de profundidad o menos): ½ : 1 (63°). Más de 20 pies: diseñado por ingeniero. Si hay señales de esfuerzo: recorta por lo menos otro ½ : 1 más tendido. <cite>App. B, Table B-1</cite>",
+        narration: "Esta es la tabla B-1 del Apéndice B. La roca estable puede quedar vertical. Tipo A, tres cuartos a uno. Tipo B, uno a uno. Tipo C, uno y medio a uno. Por cada pie de bajada, el tipo C retrocede un pie y medio de cada lado.",
+        sb: { build: "Bloque de tabla de Rise. Storyline: tabla fija en la capa base de la calculadora, como referencia." } },
 
-      { type: "art", src: "assets/art/m6-slopes.svg", alt: "Four trench cross-sections, each 8 feet deep with a 4-foot bottom: stable rock with vertical walls 4 feet wide at the top; Type A at three-quarters to one, 16 feet at the top; Type B at one to one, 20 feet at the top; Type C at one and a half to one, 28 feet at the top. A worker in full PPE stands in each.",
-        caption: "Same trench, same 8 feet, four soils. Type C needs a hole 28 feet wide at the top.",
-        narration: "Same trench, same eight feet, four soils. In stable rock it's four feet wide at the top. In Type C, it's twenty-eight.",
-        sb: { visual: "assets/art/m6-slopes.svg (flat, 4 panels).", build: "Rise image block; Storyline: image with 4 hotspots that zoom each panel." } },
+      { type: "art", src: "assets/art/m6-slopes.svg", alt: "Cuatro cortes transversales de zanja, cada uno de 8 pies de profundidad con un fondo de 4 pies: roca estable con paredes verticales y 4 pies de ancho arriba; tipo A a tres cuartos a uno, 16 pies arriba; tipo B a uno a uno, 20 pies arriba; tipo C a uno y medio a uno, 28 pies arriba. En cada uno hay un trabajador con todo su equipo de protección personal.",
+        caption: "La misma zanja, los mismos 8 pies, cuatro suelos. El tipo C necesita un hoyo de 28 pies de ancho arriba.",
+        narration: "La misma zanja, los mismos ocho pies, cuatro suelos. En roca estable mide cuatro pies de ancho arriba. En tipo C, veintiocho.",
+        sb: { visual: "assets/art/m6-slopes.svg (plano, 4 paneles).", build: "Bloque de imagen de Rise; Storyline: imagen con 4 zonas activas que amplían cada panel." } },
 
-      { type: "process", title: "The math, three steps",
+      { type: "process", title: "La cuenta, en tres pasos",
         steps: [
-          { title: "1 · Classify the soil", body: "Type A, B, C or stable rock. That gives you the ratio: ¾, 1 or 1½ feet back for every foot down. Layered? Use the weakest layer." },
-          { title: "2 · Setback per side", body: "<b>Setback = depth × ratio.</b> Type C, 8 feet deep: 8 × 1½ = 12 feet back on each side." },
-          { title: "3 · Width at the top", body: "<b>Top width = bottom width + 2 × setback.</b> 4-foot bottom: 4 + 12 + 12 = 28 feet. Now check: do you have 28 feet, and room for spoil 2 feet past that?" }
+          { title: "1 · Clasifica el suelo", body: "Tipo A, B, C o roca estable. Eso te da la proporción: ¾, 1 o 1½ pies hacia atrás por cada pie de bajada. ¿Hay capas? Usa la capa más débil." },
+          { title: "2 · Retroceso por lado", body: "<b>Retroceso = profundidad × proporción.</b> Tipo C, 8 pies de profundidad: 8 × 1½ = 12 pies hacia atrás de cada lado." },
+          { title: "3 · Ancho arriba", body: "<b>Ancho arriba = ancho del fondo + 2 × retroceso.</b> Fondo de 4 pies: 4 + 12 + 12 = 28 pies. Ahora revisa: ¿tienes 28 pies, y espacio para el material excavado 2 pies más allá?" }
         ],
-        narration: "The math is three steps. One, classify the soil to get your ratio. Two, setback equals depth times ratio. Type C, eight feet deep, is twelve feet back on each side. Three, top width equals bottom width plus two setbacks. Four plus twelve plus twelve is twenty-eight feet. Then check you actually have that room, plus two feet for spoil.",
-        sb: { build: "Rise process block (3 steps). Storyline: 3 states on one slide." } },
+        narration: "La cuenta tiene tres pasos. Uno, clasifica el suelo para sacar tu proporción. Dos, el retroceso es igual a la profundidad por la proporción. Tipo C, ocho pies de profundidad, son doce pies hacia atrás de cada lado. Tres, el ancho arriba es igual al ancho del fondo más dos retrocesos. Cuatro más doce más doce son veintiocho pies. Luego revisa que de veras tengas ese espacio, más dos pies para el material excavado.",
+        sb: { build: "Bloque de proceso de Rise (3 pasos). Storyline: 3 estados en una diapositiva." } },
 
-      { type: "scenario", id: "m6-slopecalc", title: "Slope calculator: five Riverside cuts",
-        intro: "Work each one out on your phone or in your head. Bottom width is the width you need at the bottom of the cut. Wrong answers show the worked math.",
+      { type: "scenario", id: "m6-slopecalc", title: "Calculadora de talud: cinco cortes en Riverside",
+        intro: "Calcula cada uno en tu teléfono o de cabeza. El ancho del fondo es el ancho que necesitas abajo del corte. Las respuestas incorrectas te enseñan la cuenta completa.",
         start: "c1",
         nodes: {
           c1: { speaker: "tasha", art: "assets/art/m6-slopes.svg",
-            text: "<b>Cut 1 · Sanitary lateral, sand and old fill (Type C, 1½ : 1).</b> 8 feet deep, 4-foot bottom. How wide is it at the top?",
+            text: "<b>Corte 1 · Lateral sanitario, arena y relleno viejo (tipo C, 1½ : 1).</b> 8 pies de profundidad, fondo de 4 pies. ¿Qué tan ancho queda arriba?",
             choices: [
-              { text: "28 feet", next: "c2", tone: "good", fb: "Right. Setback 8 × 1½ = 12 ft per side. Top = 4 + 12 + 12 = 28 ft. <cite>App. B, Table B-1</cite>" },
-              { text: "16 feet", next: "c2", tone: "bad", fb: "You set back only one side. Setback 8 × 1½ = 12 ft, on <b>both</b> sides: 4 + 12 + 12 = 28 ft." },
-              { text: "20 feet", next: "c2", tone: "bad", fb: "That's 1 : 1, the Type B slope. Type C is 1½ : 1: 8 × 1½ = 12 ft per side, so 4 + 24 = 28 ft." }
+              { text: "28 pies", next: "c2", tone: "good", fb: "Correcto. Retroceso 8 × 1½ = 12 pies por lado. Arriba = 4 + 12 + 12 = 28 pies. <cite>App. B, Table B-1</cite>" },
+              { text: "16 pies", next: "c2", tone: "bad", fb: "Solo retrocediste un lado. Retroceso 8 × 1½ = 12 pies, en <b>los dos</b> lados: 4 + 12 + 12 = 28 pies." },
+              { text: "20 pies", next: "c2", tone: "bad", fb: "Eso es 1 : 1, el talud del tipo B. El tipo C es 1½ : 1: 8 × 1½ = 12 pies por lado, así que 4 + 24 = 28 pies." }
             ] },
           c2: { speaker: "tasha",
-            text: "<b>Cut 2 · Roof drain line, stiff clay with a few fissures (Type B, 1 : 1).</b> 6 feet deep, 4-foot bottom. Top width?",
+            text: "<b>Corte 2 · Línea del drenaje del techo, arcilla firme con algunas fisuras (tipo B, 1 : 1).</b> 6 pies de profundidad, fondo de 4 pies. ¿Ancho arriba?",
             choices: [
-              { text: "16 feet", next: "c3", tone: "good", fb: "Right. Setback 6 × 1 = 6 ft per side. Top = 4 + 6 + 6 = 16 ft. Fissured clay can't be Type A. <cite>App. A; App. B</cite>" },
-              { text: "13 feet", next: "c3", tone: "bad", fb: "That's ¾ : 1, a Type A slope. Fissured soil is never Type A. Type B: 6 × 1 = 6 ft per side, 4 + 12 = 16 ft." },
-              { text: "22 feet", next: "c3", tone: "ok", fb: "Safe, since flatter is always allowed, but you dug 6 extra feet of width. Type B is 1 : 1: 4 + 6 + 6 = 16 ft." }
+              { text: "16 pies", next: "c3", tone: "good", fb: "Correcto. Retroceso 6 × 1 = 6 pies por lado. Arriba = 4 + 6 + 6 = 16 pies. La arcilla fisurada no puede ser tipo A. <cite>App. A; App. B</cite>" },
+              { text: "13 pies", next: "c3", tone: "bad", fb: "Eso es ¾ : 1, un talud de tipo A. El suelo fisurado nunca es tipo A. Tipo B: 6 × 1 = 6 pies por lado, 4 + 12 = 16 pies." },
+              { text: "22 pies", next: "c3", tone: "ok", fb: "Seguro, porque más tendido siempre se permite, pero excavaste 6 pies de ancho de más. El tipo B es 1 : 1: 4 + 6 + 6 = 16 pies." }
             ] },
           c3: { speaker: "tasha",
-            text: "<b>Cut 3 · Footing excavation, unfissured hard clay, no vibration, never disturbed (Type A, ¾ : 1).</b> 10 feet deep, 4-foot bottom. Top width?",
+            text: "<b>Corte 3 · Excavación para zapata, arcilla dura sin fisuras, sin vibración, nunca removida (tipo A, ¾ : 1).</b> 10 pies de profundidad, fondo de 4 pies. ¿Ancho arriba?",
             choices: [
-              { text: "19 feet", next: "c4", tone: "good", fb: "Right. Setback 10 × ¾ = 7½ ft per side. Top = 4 + 7½ + 7½ = 19 ft. <cite>App. B, Table B-1</cite>" },
-              { text: "24 feet", next: "c4", tone: "ok", fb: "That's the Type B slope, 1 : 1. Legal, just bigger than you need. Type A: 10 × ¾ = 7½ per side, 4 + 15 = 19 ft." },
-              { text: "11½ feet", next: "c4", tone: "bad", fb: "One side only. 10 × ¾ = 7½ ft on <b>each</b> side: 4 + 7½ + 7½ = 19 ft." }
+              { text: "19 pies", next: "c4", tone: "good", fb: "Correcto. Retroceso 10 × ¾ = 7½ pies por lado. Arriba = 4 + 7½ + 7½ = 19 pies. <cite>App. B, Table B-1</cite>" },
+              { text: "24 pies", next: "c4", tone: "ok", fb: "Ese es el talud del tipo B, 1 : 1. Es legal, solo que más grande de lo que necesitas. Tipo A: 10 × ¾ = 7½ por lado, 4 + 15 = 19 pies." },
+              { text: "11½ pies", next: "c4", tone: "bad", fb: "Solo un lado. 10 × ¾ = 7½ pies de <b>cada</b> lado: 4 + 7½ + 7½ = 19 pies." }
             ] },
           c4: { speaker: "tasha",
-            text: "<b>Cut 4 · Same Type A footing, but it's open less than 24 hours.</b> Appendix B allows a short-term ½ : 1 slope in Type A up to 12 feet deep. At 10 feet, what's the setback per side?",
+            text: "<b>Corte 4 · La misma zapata tipo A, pero queda abierta menos de 24 horas.</b> El Apéndice B permite un talud de corto plazo de ½ : 1 en tipo A hasta 12 pies de profundidad. A 10 pies, ¿cuál es el retroceso por lado?",
             choices: [
-              { text: "5 feet", next: "c5", tone: "good", fb: "Right. 10 × ½ = 5 ft per side, top = 4 + 10 = 14 ft. Only Type A, only 12 ft or less, only open 24 hours or less. <cite>App. B, Table B-1 note</cite>" },
-              { text: "7½ feet", next: "c5", tone: "ok", fb: "That's the regular ¾ : 1. Fine and legal. The short-term ½ : 1 gives 10 × ½ = 5 ft per side." },
-              { text: "Short-term means you can cut it vertical", next: "c5", tone: "bad", fb: "No. Short-term Type A is still ½ : 1, about 63°. Vertical is only for stable rock. 10 × ½ = 5 ft per side." }
+              { text: "5 pies", next: "c5", tone: "good", fb: "Correcto. 10 × ½ = 5 pies por lado, arriba = 4 + 10 = 14 pies. Solo tipo A, solo 12 pies o menos, solo abierta 24 horas o menos. <cite>App. B, Table B-1 note</cite>" },
+              { text: "7½ pies", next: "c5", tone: "ok", fb: "Ese es el ¾ : 1 normal. Está bien y es legal. El de corto plazo, ½ : 1, da 10 × ½ = 5 pies por lado." },
+              { text: "Corto plazo quiere decir que puedes cortarla vertical", next: "c5", tone: "bad", fb: "No. El tipo A de corto plazo sigue siendo ½ : 1, unos 63°. Vertical es solo para roca estable. 10 × ½ = 5 pies por lado." }
             ] },
           c5: { speaker: "tasha",
-            text: "<b>Cut 5 · The street tie-in on Riverside Avenue. Old fill and sand, traffic vibration, water at 9 feet (Type C).</b> 11 feet deep, 4-foot bottom. Top width?",
+            text: "<b>Corte 5 · La conexión en la calle, en Riverside Avenue. Relleno viejo y arena, vibración del tráfico, agua a 9 pies (tipo C).</b> 11 pies de profundidad, fondo de 4 pies. ¿Ancho arriba?",
             choices: [
-              { text: "37 feet", next: "fit", tone: "good", fb: "Right. 11 × 1½ = 16½ ft per side. Top = 4 + 16½ + 16½ = 37 ft." },
-              { text: "26 feet", next: "fit", tone: "bad", fb: "That's 1 : 1. The street is Type C: 11 × 1½ = 16½ ft per side, 4 + 33 = 37 ft." },
-              { text: "20½ feet", next: "fit", tone: "bad", fb: "One side only. 16½ ft on <b>each</b> side: 4 + 33 = 37 ft." }
+              { text: "37 pies", next: "fit", tone: "good", fb: "Correcto. 11 × 1½ = 16½ pies por lado. Arriba = 4 + 16½ + 16½ = 37 pies." },
+              { text: "26 pies", next: "fit", tone: "bad", fb: "Eso es 1 : 1. La calle es tipo C: 11 × 1½ = 16½ pies por lado, 4 + 33 = 37 pies." },
+              { text: "20½ pies", next: "fit", tone: "bad", fb: "Solo un lado. 16½ pies de <b>cada</b> lado: 4 + 33 = 37 pies." }
             ] },
           fit: { speaker: "marco",
-            text: "\"Thirty-seven feet? The lane closure gives us about 24, curb to centerline stripe. And there's a sidewalk and a gas main on the far side.\"",
+            text: "\"¿Treinta y siete pies? El cierre de carril nos da como 24, del bordillo a la raya del centro. Y del otro lado hay una acera y una línea principal de gas.\"",
             choices: [
-              { text: "Then sloping is off the table here. We shield it with a box rated for 11 feet in Type C, and the data sheet rides in the truck.", next: "end", tone: "good", fb: "Right call. When the slope won't fit, you shore or shield. <cite>1926.652(c)(2); App. F</cite>" },
-              { text: "Slope what fits and steepen the rest a little", next: "end_bad", tone: "bad", fb: "Steeper than 1½ : 1 in Type C isn't a slope option. It's an unprotected wall." },
-              { text: "Slope it under the sidewalk and patch it later", next: "end_bad", tone: "bad", fb: "Undermining the sidewalk needs its own support system. And the gas main sits right there. <cite>1926.651(i)(3)</cite>" }
+              { text: "Entonces aquí el talud no es opción. Ponemos un escudo, una caja clasificada para 11 pies en tipo C, y la hoja de datos va en la camioneta.", next: "end", tone: "good", fb: "Buena decisión. Cuando el talud no cabe, apuntalas o pones escudo. <cite>1926.652(c)(2); App. F</cite>" },
+              { text: "Hacer talud donde quepa y empinar un poco el resto", next: "end_bad", tone: "bad", fb: "Más empinado que 1½ : 1 en tipo C no es una opción de talud. Es una pared sin protección." },
+              { text: "Hacer el talud por debajo de la acera y parcharla después", next: "end_bad", tone: "bad", fb: "Socavar la acera necesita su propio sistema de soporte. Y la línea principal de gas está justo ahí. <cite>1926.651(i)(3)</cite>" }
             ] },
-          end: { end: true, outcome: "good", title: "You can do the math, and you know when it doesn't fit",
-            text: "Setback = depth × ratio. Top = bottom + 2 × setback. Type C at 11 feet needs 37 feet of surface. When you don't have it, the answer is shoring or a shield, not a steeper slope.",
+          end: { end: true, outcome: "good", title: "Sabes hacer la cuenta, y sabes cuándo no cabe",
+            text: "Retroceso = profundidad × proporción. Arriba = fondo + 2 × retroceso. Tipo C a 11 pies necesita 37 pies de superficie. Cuando no los tienes, la respuesta es apuntalamiento o escudo, no un talud más empinado.",
             cite: "1926.652(b); App. B, Table B-1" },
-          end_bad: { end: true, outcome: "bad", title: "A slope that doesn't fit isn't a slope",
-            text: "Appendix B gives the steepest slope allowed. Anything steeper is an unprotected wall, and undermining the sidewalk adds a second hazard. On the street, a rated shield or engineered shoring is the answer.",
+          end_bad: { end: true, outcome: "bad", title: "Un talud que no cabe no es talud",
+            text: "El Apéndice B da el talud más empinado permitido. Cualquier cosa más empinada es una pared sin protección, y socavar la acera agrega un segundo peligro. En la calle, la respuesta es un escudo clasificado o apuntalamiento diseñado por ingeniero.",
             cite: "1926.652(b)(1)–(2); 1926.651(i)(3)" }
         },
-        narration: "Slope calculator. Five Riverside cuts. Work each one out, then pick the answer. Wrong answers show you the worked math.",
-        sb: { visual: "Cross-section that redraws per node: soil color by type, depth and bottom dimension labeled, top width shown after answer.",
-              build: "Storyline: one slide per cut. Number variables Depth, Bottom, Ratio; Setback = Depth × Ratio; Top = Bottom + 2 × Setback (Adjust variable triggers on slide start). 3 choice buttons per cut; feedback layer shows worked math using %Setback% and %Top% references. Last cut branches to the Marco 'does it fit' slide. Optional free-entry version: numeric entry field with ±0.5 ft tolerance." } },
+        narration: "Calculadora de talud. Cinco cortes en Riverside. Calcula cada uno y luego escoge la respuesta. Las respuestas incorrectas te enseñan la cuenta completa.",
+        sb: { visual: "Corte transversal que se vuelve a dibujar en cada nodo: color del suelo según el tipo, profundidad y medida del fondo rotuladas, ancho de arriba mostrado después de responder.",
+              build: "Storyline: una diapositiva por corte. Variables numéricas Depth, Bottom, Ratio; Setback = Depth × Ratio; Top = Bottom + 2 × Setback (disparadores Adjust variable al iniciar la diapositiva). 3 botones de opción por corte; la capa de retroalimentación muestra la cuenta completa con las referencias %Setback% y %Top%. El último corte lleva a la diapositiva de Marco '¿cabe?'. Versión opcional de respuesta libre: campo numérico con tolerancia de ±0.5 pies." } },
 
-      { type: "text", heading: "Benching: steps instead of a ramp",
-        body: "Benching cuts the wall back in steps. It's allowed in Type A, and in Type B only in cohesive soil. The steps still have to sit inside the soil's slope line. Type C gets no benching at all.",
-        narration: "Benching cuts the wall back in steps instead of one ramp. It's allowed in Type A, and in Type B only in cohesive soil. The steps still have to sit inside the slope line for that soil. Type C gets no benching at all." },
+      { type: "text", heading: "Escalonado: escalones en vez de rampa",
+        body: "El escalonado recorta la pared hacia atrás en escalones. Se permite en tipo A, y en tipo B solo en suelo cohesivo. Los escalones tienen que quedar dentro de la línea del talud de ese suelo. El tipo C no lleva escalonado nunca.",
+        narration: "El escalonado recorta la pared hacia atrás en escalones en vez de una sola rampa. Se permite en tipo A, y en tipo B solo en suelo cohesivo. Los escalones tienen que quedar dentro de la línea del talud de ese suelo. El tipo C no lleva escalonado nunca." },
 
-      { type: "art", src: "assets/art/m6-benching.svg", alt: "Three cross-sections: Type A multiple benches inside a three-quarters to one envelope, each bench no more than 4 feet high; Type B benches in cohesive soil inside a one to one envelope; Type C benching crossed out, with a one and a half to one slope shown instead.",
-        caption: "Benches live inside the slope line. Type C: slope it 1½ : 1, or shore or shield.",
-        narration: "Benches live inside the slope line. In Type C, slope it one and a half to one, or shore or shield.",
-        sb: { visual: "assets/art/m6-benching.svg", build: "Rise image block." } },
+      { type: "art", src: "assets/art/m6-benching.svg", alt: "Tres cortes transversales: tipo A con varios escalones dentro de un talud de tres cuartos a uno, cada escalón de no más de 4 pies de alto; tipo B con escalones en suelo cohesivo dentro de un talud de uno a uno; tipo C con el escalonado tachado y, en su lugar, un talud de uno y medio a uno.",
+        caption: "Los escalones van dentro de la línea del talud. Tipo C: talud de 1½ : 1, o apuntalamiento o escudo.",
+        narration: "Los escalones van dentro de la línea del talud. En tipo C, talud de uno y medio a uno, o apuntalamiento o escudo.",
+        sb: { visual: "assets/art/m6-benching.svg", build: "Bloque de imagen de Rise." } },
 
       { type: "accordion", items: [
-        { title: "Bench height", body: "Each bench in the Appendix B drawings is 4 feet high or less. Check the figure for your soil before you cut. <cite>App. B, Figures B-1.1, B-1.2</cite>" },
-        { title: "Vertical lower portion (Type A)", body: "An unsupported vertical side at the bottom is 3½ feet max in a trench 8 feet or less. 8 to 12 feet deep: 1 : 1 above it, still 3½ feet max. <cite>App. B, Figure B-1.1</cite>" },
-        { title: "Box or shoring at the bottom, slope above", body: "The support or shield has to stick up at least 18 inches above the top of the vertical side. Then slope above it for the soil type. <cite>App. B, Figures B-1.1–B-1.3</cite>" },
-        { title: "Working on the face", body: "Nobody works on a sloped or benched face above other workers unless the people below are protected from anything that falls, rolls or slides. <cite>1926.652(f)</cite>" }
+        { title: "Altura del escalón", body: "Cada escalón en los dibujos del Apéndice B mide 4 pies de alto o menos. Revisa la figura de tu suelo antes de cortar. <cite>App. B, Figures B-1.1, B-1.2</cite>" },
+        { title: "Parte baja vertical (tipo A)", body: "Un lado vertical sin soporte en el fondo mide 3½ pies como máximo en una zanja de 8 pies o menos. De 8 a 12 pies de profundidad: 1 : 1 arriba de él, y siempre 3½ pies como máximo. <cite>App. B, Figure B-1.1</cite>" },
+        { title: "Caja o apuntalamiento abajo, talud arriba", body: "El soporte o escudo tiene que sobresalir por lo menos 18 pulgadas arriba del borde del lado vertical. Luego haces el talud arriba según el tipo de suelo. <cite>App. B, Figures B-1.1–B-1.3</cite>" },
+        { title: "Trabajar en la cara", body: "Nadie trabaja en una cara con talud o escalonada arriba de otros trabajadores, salvo que los de abajo estén protegidos de lo que caiga, ruede o se deslice. <cite>1926.652(f)</cite>" }
       ],
-        narration: "A few details. Each bench is four feet high or less in the Appendix B drawings. In Type A, an unsupported vertical side at the bottom is three and a half feet max. If you put a box or shoring at the bottom and slope above it, the box sticks up at least eighteen inches above the vertical side. And nobody works on a slope above other workers unless the people below are protected.",
-        sb: { build: "Rise accordion, 4 items." } },
+        narration: "Algunos detalles. Cada escalón mide cuatro pies de alto o menos en los dibujos del Apéndice B. En tipo A, un lado vertical sin soporte en el fondo mide tres pies y medio como máximo. Si pones una caja o apuntalamiento abajo y haces talud arriba, la caja sobresale por lo menos dieciocho pulgadas arriba del lado vertical. Y nadie trabaja en un talud arriba de otros trabajadores, salvo que los de abajo estén protegidos.",
+        sb: { build: "Acordeón de Rise, 4 elementos." } },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m6-l3", title: "Shoring", minutes: 8, blocks: [
-      { type: "text", heading: "When you can't lay it back, hold it up",
-        body: "Shoring pushes on the walls so they can't move. Timber, aluminum hydraulic, pneumatic, screw jacks. Every one of them is only as good as the data it was installed from.",
-        narration: "When you can't lay it back, you hold it up. Shoring pushes on the walls so they can't move: timber, aluminum hydraulic, pneumatic, screw jacks. Every one of them is only as good as the data it was installed from." },
+    { id: "m6-l3", title: "Apuntalamiento", minutes: 8, blocks: [
+      { type: "text", heading: "Si no la puedes tender, sostenla",
+        body: "El apuntalamiento empuja las paredes para que no se puedan mover. Madera, puntales hidráulicos de aluminio, neumáticos, gatos de tornillo. Cada uno vale lo que valen los datos con que se instaló.",
+        narration: "Si no la puedes tender, la sostienes. El apuntalamiento empuja las paredes para que no se puedan mover: madera, puntales hidráulicos de aluminio, neumáticos, gatos de tornillo. Cada uno vale lo que valen los datos con que se instaló." },
 
       { type: "tabs", items: [
-        { title: "Aluminum hydraulic", media: "img_hydraulic_shoring",
-          body: "The manufacturer's tabulated data comes first: spacing, cylinder size, sheeting, depth, soil type. Appendix D is the fallback only when the manufacturer's data can't be used. Type C needs sheeting behind the wales. <cite>1926.652(c)(1)–(2); App. D</cite>" },
-        { title: "Timber", body: "Appendix C tables size the uprights, wales and cross braces by soil type and depth, for trenches up to 20 feet. Extra surcharge, like a heavy machine at the edge, can make the table members too small. <cite>1926.652(c)(1); App. C</cite>" },
-        { title: "Other systems", body: "Pneumatic and hydraulic shores, trench jacks, shields: Appendix E shows them. Each one goes in by its own tabulated data or an engineer's design. <cite>App. E; 1926.652(c)(2)–(4)</cite>" }
+        { title: "Hidráulico de aluminio", media: "img_hydraulic_shoring",
+          body: "Primero van los datos tabulados del fabricante: espaciado, tamaño del cilindro, forro, profundidad, tipo de suelo. El Apéndice D es el respaldo solo cuando no se pueden usar los datos del fabricante. El tipo C necesita forro detrás de los largueros horizontales. <cite>1926.652(c)(1)–(2); App. D</cite>" },
+        { title: "Madera", body: "Las tablas del Apéndice C dan el tamaño de los largueros verticales, largueros horizontales y crucetas según el tipo de suelo y la profundidad, para zanjas de hasta 20 pies. Una sobrecarga extra, como una máquina pesada en el borde, puede dejar chicas las piezas de la tabla. <cite>1926.652(c)(1); App. C</cite>" },
+        { title: "Otros sistemas", body: "Puntales neumáticos e hidráulicos, gatos de zanja, escudos: el Apéndice E los muestra. Cada uno se instala según sus propios datos tabulados o el diseño de un ingeniero. <cite>App. E; 1926.652(c)(2)–(4)</cite>" }
       ],
-        narration: "Three families. Aluminum hydraulic shoring: the manufacturer's tabulated data comes first, Appendix D only when that data can't be used, and Type C needs sheeting. Timber: Appendix C tables, up to twenty feet. Everything else: its own tabulated data or an engineer's design.",
-        sb: { visual: "Photo per tab: aluminum hydraulic shores with plywood sheeting; timber uprights and cross braces; trench jacks.", search: "hydraulic trench shoring; timber shoring trench", build: "Rise tabs block, 3 tabs." } },
+        narration: "Tres familias. Puntales hidráulicos de aluminio: primero los datos tabulados del fabricante, el Apéndice D solo cuando esos datos no se pueden usar, y el tipo C necesita forro. Madera: las tablas del Apéndice C, hasta veinte pies. Todo lo demás: sus propios datos tabulados o el diseño de un ingeniero.",
+        sb: { visual: "Foto por pestaña: puntales hidráulicos de aluminio con forro de triplay; largueros verticales y crucetas de madera; gatos de zanja.", search: "hydraulic trench shoring; timber shoring trench", build: "Bloque de pestañas de Rise, 3 pestañas." } },
 
-      { type: "sequence", id: "m6-seq-shore", title: "Shoring goes in and comes out in an order",
-        prompt: "Put the steps for a hydraulic shore installation in order, from arriving at the trench to backfilling.",
+      { type: "sequence", id: "m6-seq-shore", title: "El apuntalamiento se pone y se quita en orden",
+        prompt: "Pon en orden los pasos para instalar un puntal hidráulico, desde que llegas a la zanja hasta el relleno.",
         items: [
-          "Check the manufacturer's tabulated data for this depth and soil type",
-          "Inspect the shores, cylinders and sheeting for damage",
-          "Set the shores from the top, with nobody in the unprotected trench",
-          "Pressurize and confirm each shore is tight to the wall",
-          "Crew enters inside the shored section only",
-          "Remove from the bottom up, backfilling as the shores come out"
+          "Revisar los datos tabulados del fabricante para esta profundidad y tipo de suelo",
+          "Inspeccionar los puntales, cilindros y forro para ver si hay daños",
+          "Colocar los puntales desde arriba, sin nadie dentro de la zanja sin protección",
+          "Presurizar y confirmar que cada puntal quede apretado contra la pared",
+          "La cuadrilla entra solo dentro de la sección apuntalada",
+          "Quitar de abajo hacia arriba, rellenando conforme salen los puntales"
         ],
-        fb: "Data first, then inspection, then install from outside the trench. Removal starts at the bottom and backfill follows it up. <cite>1926.652(c)(2); 1926.652(d); 1926.652(e)(1)</cite>",
-        narration: "Shoring goes in and comes out in an order. Put these steps in sequence.",
-        sb: { build: "Storyline sequence drag-and-drop (6 items) or Rise sorting." } },
+        fb: "Primero los datos, luego la inspección, luego instalar desde fuera de la zanja. El retiro empieza abajo y el relleno va subiendo detrás. <cite>1926.652(c)(2); 1926.652(d); 1926.652(e)(1)</cite>",
+        narration: "El apuntalamiento se pone y se quita en orden. Pon estos pasos en secuencia.",
+        sb: { build: "Secuencia de arrastrar y soltar en Storyline (6 elementos) u ordenamiento en Rise." } },
 
-      { type: "callout", variant: "warning", title: "Damaged? Out of service.",
-        body: "A bent rail, leaking cylinder or cracked upright gets examined by the competent person. If there's doubt, it's out of service until an engineer approves it. Tag it and set it aside.",
+      { type: "callout", variant: "warning", title: "¿Dañado? Fuera de servicio.",
+        body: "Un riel doblado, un cilindro que gotea o un larguero vertical rajado lo examina la persona competente. Si hay duda, queda fuera de servicio hasta que lo apruebe un ingeniero. Etiquétalo y ponlo aparte.",
         cite: "1926.652(d)(3)",
-        narration: "A bent rail, a leaking cylinder, a cracked upright: I examine it. If there's any doubt, it's out of service until an engineer approves it. Tag it and set it aside." },
+        narration: "Un riel doblado, un cilindro que gotea, un larguero vertical rajado: yo lo examino. Si hay cualquier duda, queda fuera de servicio hasta que lo apruebe un ingeniero. Etiquétalo y ponlo aparte." },
 
-      { type: "callout", variant: "field-check", title: "The 2-foot gap at the bottom",
-        body: "You can dig up to 2 feet below the bottom of the shores, but only if the system is rated for the full depth and there's no sign of soil coming out from behind or below it. Watch the toe.",
+      { type: "callout", variant: "field-check", title: "El hueco de 2 pies abajo",
+        body: "Puedes excavar hasta 2 pies debajo de la parte baja de los puntales, pero solo si el sistema está clasificado para la profundidad total y no hay señal de suelo saliendo por detrás o por debajo. Vigila el pie de la pared.",
         cite: "1926.652(e)(2)(i)",
-        narration: "Field check. You can dig up to two feet below the bottom of the shores, but only if the system is rated for the full depth of the trench and there's no sign of soil coming out from behind or below it. Watch the toe." },
+        narration: "Revisión en campo. Puedes excavar hasta dos pies debajo de la parte baja de los puntales, pero solo si el sistema está clasificado para la profundidad total de la zanja y no hay señal de suelo saliendo por detrás o por debajo. Vigila el pie de la pared." },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m6-l4", title: "Shields and tabulated data", minutes: 10, blocks: [
+    { id: "m6-l4", title: "Escudos y datos tabulados", minutes: 10, blocks: [
       { type: "quote", speaker: "nina", mood: "calm",
-        text: "The box is my office. I'm in there eight hours. I just want to know somebody checked the plate.",
-        narration: "The box is my office. I'm in there eight hours. I just want to know somebody checked the plate." },
+        text: "La caja es mi oficina. Paso ocho horas ahí adentro. Nomás quiero saber que alguien revisó la placa.",
+        narration: "La caja es mi oficina. Paso ocho horas ahí adentro. Nomás quiero saber que alguien revisó la placa." },
 
-      { type: "text", heading: "A shield doesn't hold the dirt back. It protects whoever is inside it.",
-        body: "A trench box lets the wall fail around it while the crew stays safe inside. That only works if it's rated for the depth and the soil, set right, and the crew stays inside it.",
-        narration: "A shield doesn't hold the dirt back. It protects whoever is inside it. A trench box lets the wall fail around it while the crew stays safe. That only works if it's rated for the depth and the soil, set right, and the crew stays inside." },
+      { type: "text", heading: "Un escudo no detiene la tierra. Protege a quien está adentro.",
+        body: "Una caja de zanja deja que la pared se caiga alrededor mientras la cuadrilla sigue segura adentro. Eso solo funciona si está clasificada para la profundidad y el suelo, bien colocada, y la cuadrilla se queda adentro.",
+        narration: "Un escudo no detiene la tierra. Protege a quien está adentro. Una caja de zanja deja que la pared se caiga alrededor mientras la cuadrilla sigue segura. Eso solo funciona si está clasificada para la profundidad y el suelo, bien colocada, y la cuadrilla se queda adentro." },
 
       { type: "labeled", src: "assets/art/m6-trench-box.svg",
-        alt: "Cross-section of a trench shield in Type C soil: steel side panels with lifting lugs, two spreaders, a data plate, a ladder inside the box, a pipe layer at work, an open gap behind the right panel, the box rising above the vertical trench side, sloped soil above, a spoil pile set back from the edge, and the floor dug a short distance below the box.",
+        alt: "Corte transversal de un escudo de zanja en suelo tipo C: paneles laterales de acero con orejas de izaje, dos separadores, una placa de datos, una escalera dentro de la caja, un tubero trabajando, un hueco abierto detrás del panel derecho, la caja sobresaliendo arriba del lado vertical de la zanja, suelo con talud arriba, un montón de material excavado retirado del borde, y el piso excavado un poco por debajo de la caja.",
         markers: [
-          { x: 38.9, y: 65, title: "Data plate and tabulated data", body: "Max depth by soil type. The manufacturer's tabulated data stays on the job, and you follow every limit in it. Deviations need the manufacturer's written approval. <cite>1926.652(c)(2)</cite>" },
-          { x: 38.9, y: 35.3, title: "Lift points", body: "Rigged at the lugs only. Nobody inside while the box is being installed, removed or moved vertically. <cite>1926.652(g)(1)(iv)</cite>" },
-          { x: 48.4, y: 42.9, title: "Spreaders", body: "The right size and pinned. Never pull one to make room for pipe unless the manufacturer's data allows it." },
-          { x: 60.6, y: 66.7, title: "Gap at the wall", body: "Set the box to limit lateral movement. A big gap lets the wall run and the box shift. Backfill it or close it up. <cite>1926.652(g)(1)(ii)</cite>" },
-          { x: 65, y: 41.3, title: "18 inches above the vertical side", body: "If the soil above is sloped, the box sticks up at least 18 inches above the top of the vertical wall. <cite>App. B</cite>" },
-          { x: 36.1, y: 87.8, title: "No more than 2 feet below", body: "Digging under the box: 2 feet max, only if rated for full depth and nothing is running from below it. <cite>1926.652(g)(2)</cite>" },
-          { x: 55.3, y: 27.8, title: "Ladder inside the box", body: "Get in and out inside the protection, within 25 feet of travel. Climbing over the end or walls is how people get caught. <cite>1926.652(g)(1)(iii); 1926.651(c)(2)</cite>" },
-          { x: 6.9, y: 21.7, title: "Spoil set back", body: "At least 2 feet from the edge, and the box's rating has to cover any surcharge it adds. <cite>1926.651(j)(2)</cite>" }
+          { x: 38.9, y: 65, title: "Placa de datos y datos tabulados", body: "Profundidad máxima según el tipo de suelo. Los datos tabulados del fabricante se quedan en la obra, y cumples cada límite que marcan. Cualquier desviación necesita la aprobación por escrito del fabricante. <cite>1926.652(c)(2)</cite>" },
+          { x: 38.9, y: 35.3, title: "Puntos de izaje", body: "Se engancha solo de las orejas. Nadie adentro mientras la caja se instala, se retira o se mueve verticalmente. <cite>1926.652(g)(1)(iv)</cite>" },
+          { x: 48.4, y: 42.9, title: "Separadores", body: "Del tamaño correcto y con su perno. Nunca quites uno para hacer espacio para el tubo, salvo que los datos del fabricante lo permitan." },
+          { x: 60.6, y: 66.7, title: "Hueco contra la pared", body: "Coloca la caja de modo que limite el movimiento lateral. Un hueco grande deja correr la pared y mover la caja. Rellénalo o ciérralo. <cite>1926.652(g)(1)(ii)</cite>" },
+          { x: 65, y: 41.3, title: "18 pulgadas arriba del lado vertical", body: "Si el suelo de arriba tiene talud, la caja sobresale por lo menos 18 pulgadas arriba del borde de la pared vertical. <cite>App. B</cite>" },
+          { x: 36.1, y: 87.8, title: "No más de 2 pies abajo", body: "Excavar debajo de la caja: 2 pies como máximo, solo si está clasificada para la profundidad total y no se está saliendo nada por debajo. <cite>1926.652(g)(2)</cite>" },
+          { x: 55.3, y: 27.8, title: "Escalera dentro de la caja", body: "Entra y sal dentro de la protección, a no más de 25 pies de recorrido. Trepar por el extremo o por las paredes es como la gente queda atrapada. <cite>1926.652(g)(1)(iii); 1926.651(c)(2)</cite>" },
+          { x: 6.9, y: 21.7, title: "Material excavado retirado", body: "Por lo menos a 2 pies del borde, y la clasificación de la caja tiene que cubrir la sobrecarga que agregue. <cite>1926.651(j)(2)</cite>" }
         ],
-        narration: "Tap each marker on the trench box. The data plate, the lift points, the spreaders, the gap at the wall, the eighteen inch rule, the two foot rule, the ladder, and the spoil.",
-        sb: { visual: "assets/art/m6-trench-box.svg", build: "Rise labeled graphic, 8 markers. Storyline: 8 hotspots with layers." } },
+        narration: "Toca cada marcador en la caja de zanja. La placa de datos, los puntos de izaje, los separadores, el hueco contra la pared, la regla de las dieciocho pulgadas, la regla de los dos pies, la escalera y el material excavado.",
+        sb: { visual: "assets/art/m6-trench-box.svg", build: "Gráfico rotulado de Rise, 8 marcadores. Storyline: 8 zonas activas con capas." } },
 
-      { type: "match", id: "m6-box", title: "Check the box",
+      { type: "match", id: "m6-box", title: "Revisa la caja",
         src: "assets/art/m6-trench-box.svg",
-        alt: "Cross-section of a trench shield with its data plate, lift lugs, spreaders, the gap behind one panel, the box top above the vertical wall, the floor below the box, the ladder and the spoil pile.",
+        alt: "Corte transversal de un escudo de zanja con su placa de datos, orejas de izaje, separadores, el hueco detrás de un panel, la parte de arriba de la caja sobre la pared vertical, el piso debajo de la caja, la escalera y el montón de material excavado.",
         targets: [
           { id: "t-plate", x: 38.9, y: 65 },
           { id: "t-lug", x: 38.9, y: 35.3 },
@@ -263,171 +263,171 @@ COURSE.addModule({
           { id: "t-ladder", x: 55.3, y: 27.8 }
         ],
         tags: [
-          { text: "Rated depth ≥ trench depth, this soil", target: "t-plate", fb: "The plate and the tabulated data set the limit. A box rated 8 ft in Type C doesn't go in an 11-ft Type C trench. 1926.652(c)(2)." },
-          { text: "Nobody inside while it moves", target: "t-lug", fb: "No one in the shield while it's installed, removed or moved vertically. 1926.652(g)(1)(iv)." },
-          { text: "Close or backfill the gap", target: "t-gap", fb: "Installed to restrict lateral movement. 1926.652(g)(1)(ii)." },
-          { text: "≥ 18 in above the vertical side", target: "t-18", fb: "Slope above a shield? The shield extends at least 18 in above the vertical side. Appendix B." },
-          { text: "≤ 2 ft below the box", target: "t-2ft", fb: "Only if rated for the full depth and no soil loss from behind or below. 1926.652(g)(2)." },
-          { text: "In and out inside the box", target: "t-ladder", fb: "Protected from cave-ins while entering and exiting; egress within 25 ft. 1926.652(g)(1)(iii); 1926.651(c)(2)." }
+          { text: "Profundidad clasificada ≥ profundidad de la zanja, en este suelo", target: "t-plate", fb: "La placa y los datos tabulados fijan el límite. Una caja clasificada para 8 pies en tipo C no entra en una zanja tipo C de 11 pies. 1926.652(c)(2)." },
+          { text: "Nadie adentro mientras se mueve", target: "t-lug", fb: "Nadie dentro del escudo mientras se instala, se retira o se mueve verticalmente. 1926.652(g)(1)(iv)." },
+          { text: "Cerrar o rellenar el hueco", target: "t-gap", fb: "Instalado para limitar el movimiento lateral. 1926.652(g)(1)(ii)." },
+          { text: "≥ 18 pulg. arriba del lado vertical", target: "t-18", fb: "¿Talud arriba de un escudo? El escudo sobresale por lo menos 18 pulgadas arriba del lado vertical. Apéndice B." },
+          { text: "≤ 2 pies debajo de la caja", target: "t-2ft", fb: "Solo si está clasificada para la profundidad total y no hay pérdida de suelo por detrás o por debajo. 1926.652(g)(2)." },
+          { text: "Entrar y salir dentro de la caja", target: "t-ladder", fb: "Protegido contra derrumbes al entrar y al salir; medio de salida a no más de 25 pies. 1926.652(g)(1)(iii); 1926.651(c)(2)." }
         ],
-        narration: "Check the box. Drag each rule onto the part of the drawing it applies to.",
-        sb: { visual: "assets/art/m6-trench-box.svg, same as the labeled graphic.", build: "Storyline drag-and-drop: 6 drag tags, 6 invisible drop targets at the % positions. Snap to center; Submit; per-tag feedback with citation." } },
+        narration: "Revisa la caja. Arrastra cada regla a la parte del dibujo donde aplica.",
+        sb: { visual: "assets/art/m6-trench-box.svg, el mismo del gráfico rotulado.", build: "Arrastrar y soltar en Storyline: 6 etiquetas arrastrables, 6 destinos invisibles en las posiciones en %. Ajustar al centro; botón Enviar; retroalimentación por etiqueta con la cita." } },
 
-      { type: "scenario", id: "m6-sc-plate", title: "Monday, 6:40 a.m.: the box that showed up",
+      { type: "scenario", id: "m6-sc-plate", title: "Lunes, 6:40 a. m.: la caja que llegó",
         start: "q",
         nodes: {
           q: { speaker: "wes", media: "img_trench_box",
-            text: "\"Rental yard sent the 8-footer. The 12 is out on another job. Street cut's 11 feet. We'll just dig it a little shallower near the box.\"",
+            text: "\"De la renta mandaron la de 8 pies. La de 12 está en otra obra. El corte de la calle es de 11 pies. Nomás lo excavamos un poco menos hondo junto a la caja.\"",
             choices: [
-              { text: "Check the tabulated data. If the 8-footer isn't rated for 11 ft in Type C, it doesn't go in. Call the yard or stack a rated extension per the data.", next: "good", tone: "good", fb: "The data sets the limit, not the box's height and not the schedule." },
-              { text: "Use it. 2 feet of digging below the box is allowed anyway.", next: "bad", tone: "bad", fb: "Only if the box is rated for the full depth. An 8-ft box in an 11-ft trench leaves 3 ft." },
-              { text: "Use it and slope the top 3 feet back", next: "ok", tone: "ok", fb: "Could work, if the data allows it and the box stands 18 in above the vertical side. You haven't checked either yet." }
+              { text: "Revisa los datos tabulados. Si la de 8 pies no está clasificada para 11 pies en tipo C, no entra. Llama a la renta o apila una extensión clasificada según los datos.", next: "good", tone: "good", fb: "Los datos fijan el límite, no la altura de la caja ni el horario." },
+              { text: "Usarla. Total, se permite excavar 2 pies debajo de la caja.", next: "bad", tone: "bad", fb: "Solo si la caja está clasificada para la profundidad total. Una caja de 8 pies en una zanja de 11 pies deja 3 pies." },
+              { text: "Usarla y hacer talud en los 3 pies de arriba", next: "ok", tone: "ok", fb: "Podría funcionar, si los datos lo permiten y la caja queda 18 pulgadas arriba del lado vertical. Todavía no has revisado ninguna de las dos cosas." }
             ] },
-          good: { end: true, outcome: "good", title: "Forty minutes late, 11 feet protected",
-            text: "The yard sends a stacking kit approved in the tabulated data. Nina's crew starts at 7:20. Marco grumbles about forty minutes. Nobody talks about it again.",
+          good: { end: true, outcome: "good", title: "Cuarenta minutos tarde, 11 pies protegidos",
+            text: "La renta manda un kit para apilar aprobado en los datos tabulados. La cuadrilla de Nina empieza a las 7:20. Marco se queja de los cuarenta minutos. Nadie vuelve a hablar de eso.",
             cite: "1926.652(c)(2); 1926.652(g)(1)(i)" },
-          bad: { end: true, outcome: "bad", title: "Three feet of unrated wall",
-            text: "The 2-foot allowance below a shield only applies when the shield is rated for the full depth of the trench. This box isn't. The bottom 3 feet are an unprotected Type C wall.",
+          bad: { end: true, outcome: "bad", title: "Tres pies de pared sin clasificar",
+            text: "Los 2 pies permitidos debajo de un escudo solo aplican cuando el escudo está clasificado para la profundidad total de la zanja. Esta caja no lo está. Los 3 pies de abajo son una pared tipo C sin protección.",
             cite: "1926.652(g)(2)" },
-          ok: { end: true, outcome: "ok", title: "Maybe. Check first.",
-            text: "Sloping above a shield is a real option. The box has to stand at least 18 inches above the vertical side, the slope above has to be 1½ : 1 in Type C, and the tabulated data has to allow that setup. Check before you dig.",
+          ok: { end: true, outcome: "ok", title: "Tal vez. Revisa primero.",
+            text: "Hacer talud arriba de un escudo es una opción real. La caja tiene que quedar por lo menos 18 pulgadas arriba del lado vertical, el talud de arriba tiene que ser 1½ : 1 en tipo C, y los datos tabulados tienen que permitir ese arreglo. Revisa antes de excavar.",
             cite: "App. B; 1926.652(c)(2)" }
         },
-        narration: "Monday, six-forty. The rental yard sent the wrong box. What do you do?",
-        sb: { build: "Storyline branching, 1 decision, 3 outcome layers." } },
+        narration: "Lunes, seis y cuarenta. De la renta mandaron la caja equivocada. ¿Qué haces?",
+        sb: { build: "Ramificación en Storyline, 1 decisión, 3 capas de resultado." } },
 
-      { type: "cards", title: "Myth or field truth?", mode: "myth",
+      { type: "cards", title: "¿Mito o verdad de campo?", mode: "myth",
         cards: [
-          { front: "\"The box makes the whole trench safe.\"", back: "Only inside it. Step past the open end to set pipe and you're in an unprotected trench.", verdict: "myth", cite: "1926.652(g)(1)(iii)" },
-          { front: "\"Tabulated data can stay at the yard.\"", back: "It stays on the jobsite while the system is in use, and you follow every limit in it.", verdict: "myth", cite: "1926.652(c)(2)" },
-          { front: "\"You can dig a little below the box.\"", back: "Up to 2 feet, only if it's rated for the full depth and nothing's coming out from under it.", verdict: "truth", cite: "1926.652(g)(2)" },
-          { front: "\"Ride the box while the operator drags it ahead. Saves time.\"", back: "Nobody inside while a shield is installed, removed or moved vertically. Get out, move it, get back in.", verdict: "myth", cite: "1926.652(g)(1)(iv)" },
-          { front: "\"Under 5 feet, no protection, no exceptions.\"", back: "Under 5 feet, your examination decides. Any sign of a cave-in and it gets protected.", verdict: "myth", cite: "1926.652(a)(1)(ii)" }
+          { front: "\"La caja hace segura toda la zanja.\"", back: "Solo adentro. Si pasas del extremo abierto para colocar tubo, estás en una zanja sin protección.", verdict: "myth", cite: "1926.652(g)(1)(iii)" },
+          { front: "\"Los datos tabulados se pueden quedar en la renta.\"", back: "Se quedan en la obra mientras el sistema esté en uso, y cumples cada límite que marcan.", verdict: "myth", cite: "1926.652(c)(2)" },
+          { front: "\"Puedes excavar un poco debajo de la caja.\"", back: "Hasta 2 pies, solo si está clasificada para la profundidad total y no se está saliendo nada por debajo.", verdict: "truth", cite: "1926.652(g)(2)" },
+          { front: "\"Quédate en la caja mientras el operador la jala hacia adelante. Ahorra tiempo.\"", back: "Nadie adentro mientras un escudo se instala, se retira o se mueve verticalmente. Sal, muévela, vuelve a entrar.", verdict: "myth", cite: "1926.652(g)(1)(iv)" },
+          { front: "\"Menos de 5 pies, sin protección, sin excepciones.\"", back: "A menos de 5 pies, decide tu revisión. Cualquier señal de derrumbe y se protege.", verdict: "myth", cite: "1926.652(a)(1)(ii)" }
         ],
-        narration: "Myth or field truth? Flip each card." },
+        narration: "¿Mito o verdad de campo? Voltea cada tarjeta." },
 
-      { type: "video", media: "vid_m6_box", caption: "Trench shields: setting, moving and working inside them.",
-        watchFor: "Watch where the crew stands while the box is lifted, and how they get in and out.",
-        narration: "Watch where the crew stands while the box is lifted, and how they get in and out." },
+      { type: "video", media: "vid_m6_box", caption: "Escudos de zanja: cómo colocarlos, moverlos y trabajar dentro de ellos (video en inglés).",
+        watchFor: "Fíjate dónde se para la cuadrilla mientras levantan la caja, y cómo entran y salen.",
+        narration: "Fíjate dónde se para la cuadrilla mientras levantan la caja, y cómo entran y salen." },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m6-l5", title: "Choosing the system", minutes: 8, blocks: [
-      { type: "process", title: "Appendix F, the way I run it in my head",
+    { id: "m6-l5", title: "Cómo escoger el sistema", minutes: 8, blocks: [
+      { type: "process", title: "El Apéndice F, como yo lo pienso",
         steps: [
-          { title: "1 · Preliminary decisions", body: "How deep? Under 5 feet with no signs? Entirely stable rock? Over 20 feet means an engineer, full stop. Otherwise, pick slope or support." },
-          { title: "2 · Sloping options", body: "Classify the soil (Appendix A). Use the Appendix B slope, the 1½ : 1 default with no classification, other tabulated data, or an engineer's design. Check you have the room." },
-          { title: "3 · Shoring and shielding", body: "No room to slope? Manufacturer's tabulated data for the shield or shores, Appendix C timber or Appendix D aluminum, other tabulated data, or an engineer's design." }
+          { title: "1 · Decisiones preliminares", body: "¿Qué tan hondo? ¿Menos de 5 pies y sin señales? ¿Totalmente en roca estable? Más de 20 pies quiere decir ingeniero, y punto. Si no, escoge talud o soporte." },
+          { title: "2 · Opciones de talud", body: "Clasifica el suelo (Apéndice A). Usa el talud del Apéndice B, el 1½ : 1 por defecto si no clasificas, otros datos tabulados, o el diseño de un ingeniero. Revisa que tengas el espacio." },
+          { title: "3 · Apuntalamiento y escudos", body: "¿No hay espacio para talud? Datos tabulados del fabricante para el escudo o los puntales, madera del Apéndice C o aluminio del Apéndice D, otros datos tabulados, o el diseño de un ingeniero." }
         ],
-        narration: "Here's Appendix F the way I run it. One: preliminary decisions. Depth, signs, stable rock. Over twenty feet means an engineer. Two: sloping options. Classify the soil, use Appendix B, or the one and a half to one default, or tabulated data, or an engineer. Three: no room to slope? Shoring or shielding from tabulated data, Appendix C or D, or an engineer.",
-        sb: { visual: "Simplified Appendix F flowchart: three columns (Preliminary, Sloping, Shoring/Shielding).", build: "Rise process block; Storyline flowchart with clickable decision diamonds." } },
+        narration: "Así manejo yo el Apéndice F. Uno: decisiones preliminares. Profundidad, señales, roca estable. Más de veinte pies quiere decir ingeniero. Dos: opciones de talud. Clasifica el suelo, usa el Apéndice B, o el uno y medio a uno por defecto, o datos tabulados, o un ingeniero. Tres: ¿no hay espacio para talud? Apuntalamiento o escudo según datos tabulados, el Apéndice C o D, o un ingeniero.",
+        sb: { visual: "Diagrama de flujo simplificado del Apéndice F: tres columnas (Preliminares, Talud, Apuntalamiento/Escudo).", build: "Bloque de proceso de Rise; diagrama de flujo en Storyline con rombos de decisión que se pueden tocar." } },
 
-      { type: "scenario", id: "m6-select", title: "Three holes, one morning",
-        intro: "Jordan asked me to sign off on the protective systems for this week's three excavations before the 6:30 huddle. You make the calls.",
+      { type: "scenario", id: "m6-select", title: "Tres hoyos, una mañana",
+        intro: "Jordan me pidió que firmara los sistemas de protección de las tres excavaciones de esta semana antes de la reunión de arranque de las 6:30. Tú tomas las decisiones.",
         start: "pit",
         nodes: {
           pit: { speaker: "tasha", media: "img_sloped_excavation",
-            text: "<b>The elevator pit.</b> 8 feet deep, sand and old fill (Type C), open site on all four sides, no traffic nearby. What goes in?",
+            text: "<b>El foso del elevador.</b> 8 pies de profundidad, arena y relleno viejo (tipo C), terreno abierto por los cuatro lados, sin tráfico cerca. ¿Qué se pone?",
             choices: [
-              { text: "Slope all four sides at 1½ : 1. We have the room: 12 feet back on each side, plus 2 feet for spoil.", next: "lateral", tone: "good", fb: "Type C at 8 ft: 8 × 1½ = 12 ft per side. Open site, so it fits. <cite>App. B, Table B-1</cite>" },
-              { text: "Bench it in 4-foot steps. Faster than sloping.", next: "pit_bench", tone: "bad", fb: "Benching isn't an Appendix B option in Type C." },
-              { text: "Cut it vertical. Sand that's been sitting there for years is tight.", next: "pit_bench", tone: "bad", fb: "Vertical is for stable rock only." }
+              { text: "Talud de 1½ : 1 en los cuatro lados. Tenemos el espacio: 12 pies hacia atrás de cada lado, más 2 pies para el material excavado.", next: "lateral", tone: "good", fb: "Tipo C a 8 pies: 8 × 1½ = 12 pies por lado. El terreno está abierto, así que cabe. <cite>App. B, Table B-1</cite>" },
+              { text: "Escalonarlo en escalones de 4 pies. Es más rápido que el talud.", next: "pit_bench", tone: "bad", fb: "El escalonado no es opción del Apéndice B en tipo C." },
+              { text: "Cortarlo vertical. Arena que lleva años ahí está bien compacta.", next: "pit_bench", tone: "bad", fb: "Vertical es solo para roca estable." }
             ] },
           pit_bench: { speaker: "safety",
-            text: "Jordan stops by: \"Type C doesn't get benched or cut vertical. Slope it at 1½ : 1, or shore or shield it. What do you want to do?\"",
+            text: "Jordan pasa por ahí: \"El tipo C no se escalona ni se corta vertical. Talud de 1½ : 1, o apuntalamiento o escudo. ¿Qué quieres hacer?\"",
             choices: [
-              { text: "Slope it at 1½ : 1. We have the room.", next: "lateral", tone: "ok", fb: "Got there, with help. Type C: slope, shore or shield. <cite>App. B</cite>" }
+              { text: "Talud de 1½ : 1. Tenemos el espacio.", next: "lateral", tone: "ok", fb: "Llegaste, con ayuda. Tipo C: talud, apuntalamiento o escudo. <cite>App. B</cite>" }
             ] },
           lateral: { speaker: "ray", media: "img_pipe_laying",
-            text: "<b>The storm lateral.</b> 5½ feet, stiff clay, a tension crack 2 feet back from the east edge. Ray: \"It's five and a half feet. Clay stands all day. No box. We'll be out by lunch.\"",
+            text: "<b>El lateral pluvial.</b> 5½ pies, arcilla firme, una grieta de tensión a 2 pies del borde este. Ray: \"Son cinco pies y medio. La arcilla aguanta todo el día. Sin caja. Salimos antes del almuerzo.\"",
             choices: [
-              { text: "\"5½ is over 5, and that crack tells me the clay is fissured, so it's Type B at best. A 1 : 1 slope or the 6-foot box. Your pick.\"", next: "street", tone: "good", fb: "Depth triggers it, the crack drops the classification, and you gave Ray two ways to say yes. <cite>1926.652(a)(1); App. A</cite>" },
-              { text: "\"Fine, no box. But nobody gets near the east wall.\"", next: "lat_bad", tone: "bad", fb: "Over 5 feet, there's no 'stay away from that wall' option." },
-              { text: "\"Dig it a foot shallower so it's under 5.\"", next: "lat_ok", tone: "ok", fb: "Under 5 feet still needs protection if you see signs. You saw a crack." }
+              { text: "\"5½ es más de 5, y esa grieta me dice que la arcilla está fisurada, así que es tipo B cuando mucho. Talud de 1 : 1 o la caja de 6 pies. Tú escoges.\"", next: "street", tone: "good", fb: "La profundidad lo exige, la grieta baja la clasificación, y le diste a Ray dos maneras de decir que sí. <cite>1926.652(a)(1); App. A</cite>" },
+              { text: "\"Está bien, sin caja. Pero que nadie se acerque a la pared este.\"", next: "lat_bad", tone: "bad", fb: "A más de 5 pies, no existe la opción de 'aléjense de esa pared'." },
+              { text: "\"Excávala un pie menos para que quede debajo de 5.\"", next: "lat_ok", tone: "ok", fb: "A menos de 5 pies también necesita protección si ves señales. Viste una grieta." }
             ] },
           lat_ok: { speaker: "ray",
-            text: "Ray: \"The grade's set by the engineer, Tasha. The pipe goes where the pipe goes.\" He's right, and the crack's still there either way. Now what?",
+            text: "Ray: \"El nivel lo fija el ingeniero, Tasha. El tubo va donde va el tubo.\" Tiene razón, y la grieta sigue ahí de todos modos. ¿Ahora qué?",
             choices: [
-              { text: "\"Then it's 1 : 1 or the 6-foot box. Pick one and we start.\"", next: "street", tone: "ok", fb: "Back on track. Depth and the crack both say protect it. <cite>1926.652(a)(1)</cite>" }
+              { text: "\"Entonces es 1 : 1 o la caja de 6 pies. Escoge una y empezamos.\"", next: "street", tone: "ok", fb: "De vuelta en el camino. La profundidad y la grieta dicen las dos que hay que protegerla. <cite>1926.652(a)(1)</cite>" }
             ] },
-          lat_bad: { end: true, outcome: "bad", title: "10:50 a.m.",
-            text: "The east wall lets go along the crack while Dee is kneeling to set the bedding. It catches her to the knees. The crew pulls her out in two minutes, bruised and shaking. A 6-foot trench box was sitting on the trailer the whole time.",
+          lat_bad: { end: true, outcome: "bad", title: "10:50 a. m.",
+            text: "La pared este se suelta a lo largo de la grieta mientras Dee está hincada colocando la cama del tubo. La agarra hasta las rodillas. La cuadrilla la saca en dos minutos, golpeada y temblando. Una caja de zanja de 6 pies estuvo en el tráiler todo el tiempo.",
             cite: "1926.652(a)(1); 1926.651(k)(2)" },
           street: { speaker: "marco", media: "img_street_work",
-            text: "<b>The street tie-in.</b> 11 feet, Type C, lane closure about 24 feet wide, gas main on the far side. Marco: \"Whatever's fastest. The permit window doesn't move.\"",
+            text: "<b>La conexión en la calle.</b> 11 pies, tipo C, cierre de carril de unos 24 pies de ancho, línea principal de gas del otro lado. Marco: \"Lo que sea más rápido. La ventana del permiso no se mueve.\"",
             choices: [
-              { text: "A trench box rated for at least 11 feet in Type C, set by its tabulated data, data sheet on site, ladder inside the box.", next: "deep", tone: "good", fb: "Slope won't fit (37 ft). A rated shield is the fast, legal answer. <cite>1926.652(c)(2); 1926.652(g)</cite>" },
-              { text: "Timber shoring from the Appendix C tables", next: "deep", tone: "ok", fb: "Legal up to 20 ft, but slow with traffic beside you, and Type C means close sheeting. The box is the better fit here." },
-              { text: "Slope it 1½ : 1 into the sidewalk", next: "street_bad", tone: "bad", fb: "37 feet doesn't fit in 24, and you'd undermine the sidewalk and the gas main." }
+              { text: "Una caja de zanja clasificada para por lo menos 11 pies en tipo C, colocada según sus datos tabulados, la hoja de datos en la obra, escalera dentro de la caja.", next: "deep", tone: "good", fb: "El talud no cabe (37 pies). Un escudo clasificado es la respuesta rápida y legal. <cite>1926.652(c)(2); 1926.652(g)</cite>" },
+              { text: "Apuntalamiento de madera con las tablas del Apéndice C", next: "deep", tone: "ok", fb: "Es legal hasta 20 pies, pero lento con el tráfico al lado, y el tipo C pide forro cerrado. Aquí la caja es mejor opción." },
+              { text: "Hacer talud de 1½ : 1 metiéndose en la acera", next: "street_bad", tone: "bad", fb: "37 pies no caben en 24, y socavarías la acera y la línea principal de gas." }
             ] },
-          street_bad: { end: true, outcome: "bad", title: "It doesn't fit",
-            text: "Type C at 11 feet needs 37 feet at the top. The street gives you 24. Cutting into the sidewalk undermines it and exposes the gas main without support. The city shuts you down before lunch.",
+          street_bad: { end: true, outcome: "bad", title: "No cabe",
+            text: "Tipo C a 11 pies necesita 37 pies arriba. La calle te da 24. Cortar dentro de la acera la socava y deja expuesta la línea principal de gas sin soporte. La ciudad te para la obra antes del almuerzo.",
             cite: "App. B; 1926.651(i)(3); 1926.651(b)(4)" },
           deep: { speaker: "marco",
-            text: "Marco calls back at 9:15: \"City says the old main's deeper at the manhole: about 22 feet. Same box, right? We'll just dig deeper.\"",
+            text: "Marco te llama a las 9:15: \"La ciudad dice que la tubería principal vieja está más honda en el pozo de visita: como 22 pies. La misma caja, ¿no? Nomás excavamos más hondo.\"",
             choices: [
-              { text: "\"Over 20 feet, a registered professional engineer designs the system. I'll call Jordan and the engineer now; we work the shallow end meanwhile.\"", next: "end_good", tone: "good", fb: "Over 20 ft, Appendices B, C and D don't apply. RPE design, in writing, on site. <cite>1926.652(b)(4), (c)(4); App. F</cite>" },
-              { text: "\"Stack a second box on top and go.\"", next: "end_ok", tone: "ok", fb: "Maybe, if the manufacturer's tabulated data covers that depth and stack. You haven't checked." },
-              { text: "\"Same box, dig 2 feet under it, close enough.\"", next: "end_bad", tone: "bad", fb: "The 2-foot rule needs a box rated for the full depth. And over 20 ft needs an engineer." }
+              { text: "\"A más de 20 pies, el sistema lo diseña un ingeniero profesional registrado. Ahorita llamo a Jordan y al ingeniero; mientras, trabajamos la parte baja.\"", next: "end_good", tone: "good", fb: "A más de 20 pies, los Apéndices B, C y D no aplican. Diseño de ingeniero profesional registrado, por escrito, en la obra. <cite>1926.652(b)(4), (c)(4); App. F</cite>" },
+              { text: "\"Apila una segunda caja encima y dale.\"", next: "end_ok", tone: "ok", fb: "Tal vez, si los datos tabulados del fabricante cubren esa profundidad y ese apilado. No lo has revisado." },
+              { text: "\"La misma caja, excava 2 pies debajo, ya casi.\"", next: "end_bad", tone: "bad", fb: "La regla de los 2 pies necesita una caja clasificada para la profundidad total. Y a más de 20 pies se necesita un ingeniero." }
             ] },
-          end_good: { end: true, outcome: "good", title: "Three holes, three right answers",
-            text: "Pit sloped at 1½ : 1. Lateral protected because of depth and the crack. Street in a rated shield. And the 22-foot manhole waits for an engineer's written design. The crew works the shallow end that day and loses nothing that matters.",
+          end_good: { end: true, outcome: "good", title: "Tres hoyos, tres respuestas correctas",
+            text: "El foso con talud de 1½ : 1. El lateral protegido por la profundidad y la grieta. La calle con un escudo clasificado. Y el pozo de visita de 22 pies espera el diseño escrito de un ingeniero. Ese día la cuadrilla trabaja la parte baja y no pierde nada importante.",
             cite: "1926.652(a)–(c); App. B, F" },
-          end_ok: { end: true, outcome: "ok", title: "Check the data first",
-            text: "Stacked shields are common, but only as the manufacturer's tabulated data allows, and at 22 feet the system has to be designed or approved by a registered professional engineer. Make the call after you've seen it in writing.",
+          end_ok: { end: true, outcome: "ok", title: "Revisa los datos primero",
+            text: "Los escudos apilados son comunes, pero solo como lo permitan los datos tabulados del fabricante, y a 22 pies el sistema lo tiene que diseñar o aprobar un ingeniero profesional registrado. Decide después de verlo por escrito.",
             cite: "1926.652(c)(2), (c)(4); App. F" },
-          end_bad: { end: true, outcome: "bad", title: "Unrated, over 20, and nobody knows",
-            text: "A box rated for 11 feet in a 22-foot cut leaves 11 feet of Type C wall unprotected. Over 20 feet, the system needs a registered professional engineer. This one has neither.",
+          end_bad: { end: true, outcome: "bad", title: "Sin clasificar, más de 20, y nadie lo sabe",
+            text: "Una caja clasificada para 11 pies en un corte de 22 pies deja 11 pies de pared tipo C sin protección. A más de 20 pies, el sistema necesita un ingeniero profesional registrado. Aquí no hay ninguna de las dos cosas.",
             cite: "1926.652(g)(2); 1926.652(c)(4); App. F" }
         },
-        narration: "Three holes, one morning. Jordan wants your protective systems before the huddle. Make the calls.",
-        sb: { visual: "Site plan of Riverside with three excavations highlighted in turn: elevator pit, storm lateral (north lot), street tie-in (Riverside Ave).",
-              build: "Storyline branching, 8 decision slides + 5 end layers. Variable M6_SelectPath. Recovery slides (pit_bench, lat_ok) return to the main path with an 'ok' tone. Replay resets to 'pit'." } },
+        narration: "Tres hoyos, una mañana. Jordan quiere tus sistemas de protección antes de la reunión de arranque. Toma las decisiones.",
+        sb: { visual: "Plano de la obra de Riverside con tres excavaciones resaltadas una por una: foso del elevador, lateral pluvial (estacionamiento norte), conexión en la calle (Riverside Ave).",
+              build: "Ramificación en Storyline, 8 diapositivas de decisión + 5 capas de final. Variable M6_SelectPath. Las diapositivas de recuperación (pit_bench, lat_ok) regresan al camino principal con tono 'ok'. Al repetir se reinicia en 'pit'." } },
 
-      { type: "video", media: "vid_m6", caption: "Protective systems: sloping, shoring and shielding.",
-        watchFor: "Watch for who decides which system goes in, and what they check first.",
-        narration: "Watch for who decides which system goes in, and what they check first." },
+      { type: "video", media: "vid_m6", caption: "Sistemas de protección: talud, apuntalamiento y escudos.",
+        watchFor: "Fíjate quién decide qué sistema se pone, y qué revisa primero.",
+        narration: "Fíjate quién decide qué sistema se pone, y qué revisa primero." },
 
-      { type: "reflect", id: "m6-gut", prompt: "Gut check: on your last trench job, could you have shown someone the tabulated data for the box or shores in use? Where was it?",
-        placeholder: "e.g. In the rental yard's office, not on site…",
-        narration: "Gut check. On your last trench job, could you have shown someone the tabulated data for the box or shores? Where was it? This is private." },
+      { type: "reflect", id: "m6-gut", prompt: "Pregúntate: en tu última obra con zanjas, ¿le podrías haber enseñado a alguien los datos tabulados de la caja o los puntales que se usaban? ¿Dónde estaban?",
+        placeholder: "p. ej., en la oficina de la renta, no en la obra…",
+        narration: "Pregúntate. En tu última obra con zanjas, ¿le podrías haber enseñado a alguien los datos tabulados de la caja o los puntales? ¿Dónde estaban? Esto es privado." },
 
-      { type: "download", title: "Protective system selection guide", file: "jobaids/protective-system-selection.html", pdf: "jobaids/pdf/protective-system-selection.pdf",
-        desc: "Appendix F as a field flow, the slope table and top-width math, shoring and shield checks, and when to call the engineer." },
+      { type: "download", title: "Guía para escoger el sistema de protección", file: "jobaids/protective-system-selection.html", pdf: "jobaids/pdf/protective-system-selection.pdf",
+        desc: "El Apéndice F como flujo de campo, la tabla de taludes y la cuenta del ancho de arriba, las revisiones de apuntalamiento y escudo, y cuándo llamar al ingeniero." },
 
-      { type: "callout", variant: "monday", title: "Monday",
-        body: "Before anyone goes in, find the tabulated data for every box and shore on site. Check rated depth against actual depth and soil type. If the data isn't on site, get it there before the crew enters.",
-        narration: "Monday. Before anyone goes in, find the tabulated data for every box and shore on site. Check rated depth against actual depth and soil type. If the data isn't on site, get it there before the crew enters." }
+      { type: "callout", variant: "monday", title: "Para el lunes",
+        body: "Antes de que entre nadie, busca los datos tabulados de cada caja y puntal en la obra. Compara la profundidad clasificada con la profundidad real y el tipo de suelo. Si los datos no están en la obra, haz que lleguen antes de que entre la cuadrilla.",
+        narration: "Para el lunes. Antes de que entre nadie, busca los datos tabulados de cada caja y puntal en la obra. Compara la profundidad clasificada con la profundidad real y el tipo de suelo. Si los datos no están en la obra, haz que lleguen antes de que entre la cuadrilla." }
     ]}
   ],
 
-  kc: { title: "Knowledge check: protective systems", questions: [
-    { id: "m6-kc1", question: "When is a protective system required?", options: [
-      { text: "5 feet or deeper unless entirely in stable rock, and under 5 feet when the competent person sees signs of a potential cave-in", correct: true, fb: "Right. Those are the only two exceptions." },
-      { text: "Only at 6 feet or deeper", correct: false, fb: "Six feet is the fall protection trigger. Cave-in protection starts at 5 feet." },
-      { text: "Only when the soil is Type C", correct: false, fb: "Every soil type needs protection at 5 feet. Only stable rock is exempt." }],
-      explain: "1926.652(a)(1): protection required except entirely stable rock, or under 5 feet with no indication of a potential cave-in.", cite: "1926.652(a)(1)" },
-    { id: "m6-kc2", question: "Type C soil, 8 feet deep, 4-foot bottom, sloped at the maximum Appendix B allows. How wide is the top?", options: [
-      { text: "28 feet", correct: true, fb: "8 × 1½ = 12 ft per side; 4 + 12 + 12 = 28 ft." },
-      { text: "16 feet", correct: false, fb: "That's one side only." },
-      { text: "20 feet", correct: false, fb: "That's 1 : 1, Type B." }],
-      explain: "Setback = depth × ratio; top width = bottom width + 2 × setback. Type C max slope 1½ : 1.", cite: "App. B, Table B-1" },
-    { id: "m6-kc3", question: "Your trench box is rated for 10 feet in Type C. The trench is 11 feet. Can the crew work inside it?", options: [
-      { text: "No. The shield has to be rated for the full depth before anyone digs below it.", correct: true, fb: "Right. The 2-foot allowance below a shield only applies if it's rated for the full trench depth." },
-      { text: "Yes. You can always dig 2 feet below a shield.", correct: false, fb: "Only if the shield is designed for the full depth and no soil is lost from behind or below." },
-      { text: "Yes, as long as they stay in the middle of the box", correct: false, fb: "Position doesn't fix an under-rated shield." }],
-      explain: "1926.652(g)(2): up to 2 ft below the shield only if it's designed to resist the forces for the full trench depth.", cite: "1926.652(g)(2)" },
-    { id: "m6-kc4", question: "Who designs the protective system for a 24-foot-deep excavation?", options: [
-      { text: "A registered professional engineer", correct: true, fb: "Right. Over 20 feet, Appendices B, C and D don't apply." },
-      { text: "The competent person, using Appendix B", correct: false, fb: "Appendix B covers 20 feet or less." },
-      { text: "The excavator operator, from experience", correct: false, fb: "Experience doesn't replace an engineer's written design." }],
-      explain: "Appendix B, C, D cover excavations of 20 feet or less; Appendix F: deeper excavations must be designed by a registered professional engineer.", cite: "1926.652(b)(4), (c)(4); App. B, F" },
-    { id: "m6-kc5", question: "Aluminum hydraulic shoring is going in. What do you install it from?", options: [
-      { text: "The manufacturer's tabulated data, with Appendix D only if that data can't be used", correct: true, fb: "Right. Manufacturer's data first." },
-      { text: "Appendix C timber tables", correct: false, fb: "Appendix C is for timber." },
-      { text: "Whatever spacing worked on the last job", correct: false, fb: "Spacing comes from the data for this depth and soil." }],
-      explain: "1926.652(c)(1)–(2): aluminum hydraulic shoring per the manufacturer's tabulated data; Appendix D when that data can't be used.", cite: "1926.652(c)(2); App. D" }
+  kc: { title: "Repaso de conocimientos: sistemas de protección", questions: [
+    { id: "m6-kc1", question: "¿Cuándo se requiere un sistema de protección?", options: [
+      { text: "5 pies o más, salvo que sea totalmente roca estable, y a menos de 5 pies cuando la persona competente ve señales de un posible derrumbe", correct: true, fb: "Correcto. Esas son las dos únicas excepciones." },
+      { text: "Solo a partir de 6 pies", correct: false, fb: "Seis pies es el límite para protección contra caídas. La protección contra derrumbes empieza a los 5 pies." },
+      { text: "Solo cuando el suelo es tipo C", correct: false, fb: "Todo tipo de suelo necesita protección a los 5 pies. Solo la roca estable está exenta." }],
+      explain: "1926.652(a)(1): se requiere protección, excepto totalmente en roca estable, o a menos de 5 pies sin señales de un posible derrumbe.", cite: "1926.652(a)(1)" },
+    { id: "m6-kc2", question: "Suelo tipo C, 8 pies de profundidad, fondo de 4 pies, con el talud máximo que permite el Apéndice B. ¿Qué tan ancho queda arriba?", options: [
+      { text: "28 pies", correct: true, fb: "8 × 1½ = 12 pies por lado; 4 + 12 + 12 = 28 pies." },
+      { text: "16 pies", correct: false, fb: "Eso es solo un lado." },
+      { text: "20 pies", correct: false, fb: "Eso es 1 : 1, tipo B." }],
+      explain: "Retroceso = profundidad × proporción; ancho arriba = ancho del fondo + 2 × retroceso. Talud máximo del tipo C: 1½ : 1.", cite: "App. B, Table B-1" },
+    { id: "m6-kc3", question: "Tu caja de zanja está clasificada para 10 pies en tipo C. La zanja tiene 11 pies. ¿Puede trabajar la cuadrilla dentro de ella?", options: [
+      { text: "No. El escudo tiene que estar clasificado para la profundidad total antes de que alguien excave debajo de él.", correct: true, fb: "Correcto. Los 2 pies permitidos debajo de un escudo solo aplican si está clasificado para la profundidad total de la zanja." },
+      { text: "Sí. Siempre puedes excavar 2 pies debajo de un escudo.", correct: false, fb: "Solo si el escudo está diseñado para la profundidad total y no se pierde suelo por detrás o por debajo." },
+      { text: "Sí, mientras se queden en medio de la caja", correct: false, fb: "La posición no arregla un escudo con clasificación insuficiente." }],
+      explain: "1926.652(g)(2): hasta 2 pies debajo del escudo solo si está diseñado para resistir las fuerzas de la profundidad total de la zanja.", cite: "1926.652(g)(2)" },
+    { id: "m6-kc4", question: "¿Quién diseña el sistema de protección para una excavación de 24 pies de profundidad?", options: [
+      { text: "Un ingeniero profesional registrado", correct: true, fb: "Correcto. A más de 20 pies, los Apéndices B, C y D no aplican." },
+      { text: "La persona competente, con el Apéndice B", correct: false, fb: "El Apéndice B cubre 20 pies o menos." },
+      { text: "El operador de la excavadora, por experiencia", correct: false, fb: "La experiencia no reemplaza el diseño escrito de un ingeniero." }],
+      explain: "Los Apéndices B, C y D cubren excavaciones de 20 pies o menos; Apéndice F: las excavaciones más hondas las tiene que diseñar un ingeniero profesional registrado.", cite: "1926.652(b)(4), (c)(4); App. B, F" },
+    { id: "m6-kc5", question: "Se van a instalar puntales hidráulicos de aluminio. ¿Con base en qué los instalas?", options: [
+      { text: "Los datos tabulados del fabricante, y el Apéndice D solo si esos datos no se pueden usar", correct: true, fb: "Correcto. Primero los datos del fabricante." },
+      { text: "Las tablas de madera del Apéndice C", correct: false, fb: "El Apéndice C es para madera." },
+      { text: "El espaciado que funcionó en la última obra", correct: false, fb: "El espaciado sale de los datos para esta profundidad y este suelo." }],
+      explain: "1926.652(c)(1)–(2): puntales hidráulicos de aluminio según los datos tabulados del fabricante; el Apéndice D cuando esos datos no se pueden usar.", cite: "1926.652(c)(2); App. D" }
   ]}
 });

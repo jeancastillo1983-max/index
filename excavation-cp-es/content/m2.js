@@ -6,289 +6,289 @@
    the operator's; use the authority when it's inconvenient.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm2', num: 2, title: 'The competent person in the hole: authority and duty', minutes: 30,
+  id: 'm2', num: 2, title: 'La persona competente en la zanja: autoridad y deber', minutes: 30,
   build: 'Rise + Storyline',
-  tagline: 'If you can\'t stop it, you\'re not the competent person. You\'re just the person who noticed.',
+  tagline: 'Si no puedes pararlo, no eres la persona competente. Nada más eres la persona que se dio cuenta.',
   objectives: [
-    'Apply the two-part definition of an excavation competent person.',
-    'List the competent person\'s duties under Subpart P, and tell them apart from the RPE\'s and the crew\'s.',
-    'Use your authority to inspect, remove workers and stop work when it\'s inconvenient.'
+    'Aplicar la definición de dos partes de la persona competente en excavaciones.',
+    'Enumerar los deberes de la persona competente según la Subparte P, y distinguirlos de los del ingeniero profesional registrado (PE) y de los de la cuadrilla.',
+    'Usar tu autoridad para inspeccionar, sacar a los trabajadores y parar el trabajo aunque no sea buen momento.'
   ],
   citations: ['1926.650(b)', '1926.32(f)', '1926.651(k)(1)', '1926.651(k)(2)', '1926.651(c)(1)(i)', '1926.651(h)(2)', '1926.652(a)(1)', '1926.652(d)', 'Appendix A (c)'],
-  jobAids: [{ title: 'Competent person authority card', file: 'jobaids/cp-authority-card.html',
-              pdf: 'jobaids/pdf/cp-authority-card.pdf', desc: 'Wallet card: what the excavation competent person must do, and what you are authorized to stop.' }],
+  jobAids: [{ title: 'Tarjeta de autoridad de la persona competente', file: 'jobaids/cp-authority-card.html',
+              pdf: 'jobaids/pdf/cp-authority-card.pdf', desc: 'Tarjeta de bolsillo: lo que la persona competente en excavaciones tiene que hacer, y lo que tiene autoridad para parar.' }],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l1', title: 'What the title actually means', minutes: 10, blocks: [
-      { type: 'hero', kicker: 'Module 2', title: 'Your authority and your duty',
-        text: `Five people at Riverside. Only some of them are an excavation competent person. Decide before I tell you the rule.`,
-        narration: `Everybody on a site thinks they know who the competent person is. Usually it's whoever's dug the most dirt. Let's test that. Five people at Riverside. You decide who meets the definition, before I tell you what it is.`,
-        sb: { visual: 'Foreman at a trench edge with a clipboard, crew and excavator behind, all in full PPE.', search: 'construction supervisor trench inspection', build: 'Rise: Banner block.' } },
+    { id: 'm2-l1', title: 'Lo que de verdad significa el título', minutes: 10, blocks: [
+      { type: 'hero', kicker: 'Módulo 2', title: 'Tu autoridad y tu deber',
+        text: `Cinco personas en Riverside. Solo algunas son persona competente en excavaciones. Decide antes de que te diga la regla.`,
+        narration: `En cualquier obra, todos creen saber quién es la persona competente. Casi siempre es el que más tierra ha sacado. Vamos a probarlo. Cinco personas en Riverside. Tú decides quién cumple la definición, antes de que te diga cuál es.`,
+        sb: { visual: 'Capataz en el borde de una zanja con una tabla de notas; cuadrilla y excavadora atrás, todos con su equipo de protección completo.', search: 'construction supervisor trench inspection', build: 'Rise: bloque Banner.' } },
 
-      { type: 'sort', id: 'm2-who-cp', title: 'Who\'s the competent person?',
-        prompt: `Read each person. Do they meet OSHA's definition of a competent person for this excavation work?`,
+      { type: 'sort', id: 'm2-who-cp', title: '¿Quién es la persona competente?',
+        prompt: `Lee cada persona. ¿Cumple la definición de OSHA de persona competente para este trabajo de excavación?`,
         buckets: [
-          { id: 'yes', label: 'Meets the definition' },
-          { id: 'no', label: 'Missing a piece' }
+          { id: 'yes', label: 'Cumple la definición' },
+          { id: 'no', label: 'Le falta una parte' }
         ],
         items: [
-          { text: `<b>Tasha</b>, lead hand. Trained in soils and protective systems, spots today's and tomorrow's trench hazards, designated in writing with authority to stop work and pull people out.`, bucket: 'yes', fb: `Both parts: she can identify existing and predictable hazards, and she's authorized to fix them promptly.` },
-          { text: `<b>Ray</b>, foreman. 28 years, can read a trench wall at a glance, and runs the crew, so he can stop work and order the box. Sometimes lets "good clay" ride.`, bucket: 'yes', fb: `Surprise: Ray meets both parts. That's exactly why the unprotected lateral is his problem too. Capability plus authority equals duty.` },
-          { text: `<b>Wes</b>, operator. 22 years, reads soil through the bucket better than anyone. No authority over the pipe crew's work or the protective system.`, bucket: 'no', fb: `Great eye, no authority. His read of the dirt is gold, so ask for it. But he can't be the one who decides.` },
-          { text: `<b>Marco</b>, superintendent. Authority over everything on site. Admits he's never done a thumb test or read a trench box tab plate.`, bucket: 'no', fb: `All authority, not the capability. Authority without the eye isn't enough.` },
-          { text: `<b>Priya</b>, the registered engineer who designed the shoring for the street tie-in. Visits once, no say over the crew's daily work.`, bucket: 'no', fb: `Priya designs the system and stamps it. She's not on site every day with authority to correct hazards. You implement her design and inspect it.` }
+          { text: `<b>Tasha</b>, líder de cuadrilla. Capacitada en suelos y sistemas de protección, detecta los peligros de la zanja de hoy y de mañana, designada por escrito con autoridad para parar el trabajo y sacar a la gente.`, bucket: 'yes', fb: `Las dos partes: puede identificar peligros existentes y previsibles, y tiene autorización para corregirlos de inmediato.` },
+          { text: `<b>Ray</b>, capataz. 28 años, lee una pared de zanja de un vistazo, y manda a la cuadrilla, así que puede parar el trabajo y pedir la caja. A veces deja pasar la "arcilla buena".`, bucket: 'yes', fb: `Sorpresa: Ray cumple las dos partes. Por eso mismo el lateral sin protección también es problema suyo. Capacidad más autoridad es igual a deber.` },
+          { text: `<b>Wes</b>, operador. 22 años, lee el suelo a través del cucharón mejor que nadie. No tiene autoridad sobre el trabajo de los tuberos ni sobre el sistema de protección.`, bucket: 'no', fb: `Gran ojo, sin autoridad. Lo que él te dice de la tierra vale oro, así que pregúntale. Pero él no puede ser el que decide.` },
+          { text: `<b>Marco</b>, superintendente. Tiene autoridad sobre todo en la obra. Admite que nunca ha hecho una prueba del pulgar ni ha leído la placa de datos de una caja de zanja.`, bucket: 'no', fb: `Toda la autoridad, pero no la capacidad. Autoridad sin el ojo no alcanza.` },
+          { text: `<b>Priya</b>, la ingeniera registrada que diseñó el apuntalamiento para la conexión en la calle. Viene una vez y no tiene voz en el trabajo diario de la cuadrilla.`, bucket: 'no', fb: `Priya diseña el sistema y lo sella. No está en la obra todos los días con autoridad para corregir peligros. Tú aplicas su diseño y lo inspeccionas.` }
         ],
-        narration: `Read each one carefully. One of these is going to surprise you.`,
-        sb: { visual: 'Five character cards dragged into two columns.', search: 'construction workers portraits hard hat; engineer with plans', build: 'Storyline drag-and-drop: 5 items, 2 targets; feedback layer per item; Ray card triggers a "twist" layer.' } },
+        narration: `Lee cada una con cuidado. Una de estas te va a sorprender.`,
+        sb: { visual: 'Cinco tarjetas de personajes que se arrastran a dos columnas.', search: 'construction workers portraits hard hat; engineer with plans', build: 'Storyline arrastrar y soltar: 5 elementos, 2 destinos; capa de retroalimentación por elemento; la tarjeta de Ray activa una capa de "giro".' } },
 
-      { type: 'text', heading: 'The two-part test',
-        body: [`A competent person is <b>capable of identifying existing and predictable hazards</b> in the surroundings or working conditions, and has <b>authorization to take prompt corrective measures</b> to eliminate them.`,
-               `Both parts. A card in your wallet isn't either one.`],
-        narration: `Here it is. Subpart P defines it in two parts. One: you can identify existing and predictable hazards. Two: you're authorized to take prompt corrective measures to eliminate them. You need both. Ray has both. That's why "this clay stands" doesn't get Ray off the hook. And it won't get you off either.`,
-        sb: { build: 'Rise: Statement block. Citation chip 1926.650(b) in the feedback layer of the sort.' } },
+      { type: 'text', heading: 'La prueba de dos partes',
+        body: [`Una persona competente es <b>capaz de identificar peligros existentes y previsibles</b> en el entorno o en las condiciones de trabajo, y tiene <b>autorización para tomar medidas correctivas inmediatas</b> para eliminarlos.`,
+               `Las dos partes. Una tarjeta en la cartera no es ninguna de las dos.`],
+        narration: `Aquí está. La Subparte P la define en dos partes. Uno: puedes identificar peligros existentes y previsibles. Dos: tienes autorización para tomar medidas correctivas inmediatas para eliminarlos. Necesitas las dos. Ray tiene las dos. Por eso "esta arcilla aguanta" no libra a Ray. Y a ti tampoco te va a librar.`,
+        sb: { build: 'Rise: bloque Statement. Etiqueta de cita 1926.650(b) en la capa de retroalimentación de la clasificación.' } },
 
       { type: 'tabs',
         items: [
-          { title: 'Existing', body: [`What's wrong <b>right now</b>.`, `Spoil at the lip. No ladder. A crack two feet back from the edge. Nina outside the box.`] },
-          { title: 'Predictable', body: [`What's going to be wrong <b>later today or tomorrow</b>.`, `The face that softens after tonight's rain. The truck that'll back to the edge at noon. The box that gets dragged ahead with the crew still behind it.`] },
-          { title: 'Prompt corrective measures', body: [`Fix it <b>now</b>, or get people out until it's fixed.`, `Pull spoil back, drop in a ladder, set the box, stop the truck. "I'll bring it up Thursday" isn't prompt.`] }
+          { title: 'Existentes', body: [`Lo que está mal <b>ahorita</b>.`, `Material excavado en el labio. Sin escalera. Una grieta a dos pies del borde. Nina fuera de la caja.`] },
+          { title: 'Previsibles', body: [`Lo que va a estar mal <b>más tarde hoy o mañana</b>.`, `La cara que se ablanda con la lluvia de esta noche. El camión que va a recular hasta el borde al mediodía. La caja que arrastran hacia adelante con la cuadrilla todavía atrás.`] },
+          { title: 'Medidas correctivas inmediatas', body: [`Arréglalo <b>ya</b>, o saca a la gente hasta que esté arreglado.`, `Retira el material excavado, mete una escalera, pon la caja, para el camión. "Lo menciono el jueves" no es inmediato.`] }
         ],
-        narration: `"Predictable" is the word most people skip. Anybody can see a crack. A competent person sees the rain coming and plans tomorrow's six-thirty inspection around it.`,
-        sb: { build: 'Rise: Tabs block (3 tabs).' } },
+        narration: `"Previsible" es la palabra que casi todos se saltan. Cualquiera ve una grieta. Una persona competente ve venir la lluvia y planea la inspección de mañana a las seis y media en torno a eso.`,
+        sb: { build: 'Rise: bloque Tabs (3 pestañas).' } },
 
-      { type: 'dialogue', title: 'Marco gets it, sort of',
+      { type: 'dialogue', title: 'Marco lo entiende, más o menos',
         lines: [
-          { speaker: 'marco', text: `So if I designate you, you can shut down the tie-in?` },
-          { speaker: 'tasha', text: `If I find signs of a cave-in or a bad atmosphere, I pull people out until it's fixed. That's the "prompt corrective measures" part.` },
-          { speaker: 'marco', text: `And if I don't give you that?` },
-          { speaker: 'tasha', text: `Then I'm not the competent person. I'm just the person who noticed.` }
+          { speaker: 'marco', text: `¿Entonces si te designo, puedes parar la conexión?` },
+          { speaker: 'tasha', text: `Si encuentro señales de un derrumbe o una atmósfera peligrosa, saco a la gente hasta que se arregle. Esa es la parte de "medidas correctivas inmediatas".` },
+          { speaker: 'marco', text: `¿Y si no te doy eso?` },
+          { speaker: 'tasha', text: `Entonces no soy la persona competente. Nada más soy la persona que se dio cuenta.` }
         ],
-        narration: `Then I'm not the competent person. I'm just the person who noticed. Keep that line. You'll need it at the end of this module.`,
-        sb: { build: 'Storyline dialogue sim, 4 lines, Next button; Marco state "skeptical" → "thinking".' } },
+        narration: `Entonces no soy la persona competente. Nada más soy la persona que se dio cuenta. Guárdate esa frase. La vas a necesitar al final de este módulo.`,
+        sb: { build: 'Simulación de diálogo en Storyline, 4 líneas, botón Siguiente; estado de Marco "escéptico" → "pensativo".' } },
 
-      { type: 'testout', id: 'm2-testout-duties', title: 'You probably already know this',
-        text: `If you've been the go-to person on trenches for years, answer these three. Get all three right and you'll skip the duties lesson.`,
+      { type: 'testout', id: 'm2-testout-duties', title: 'Probablemente ya sabes esto',
+        text: `Si llevas años siendo la persona a la que todos acuden con las zanjas, contesta estas tres. Si aciertas las tres, te saltas la lección de los deberes.`,
         questions: [
-          { question: `When does the competent person have to inspect an excavation people will work in?`,
+          { question: `¿Cuándo tiene que inspeccionar la persona competente una excavación donde va a trabajar gente?`,
             options: [
-              { text: `Daily before work starts, as needed during the shift, and after every rainstorm or other hazard-increasing event`, correct: true },
-              { text: `Once a week, and after any cave-in`, correct: false },
-              { text: `Only when the safety manager asks for it`, correct: false }
+              { text: `Todos los días antes de empezar, cuando haga falta durante el turno, y después de cada tormenta u otro evento que aumente el peligro`, correct: true },
+              { text: `Una vez por semana, y después de cualquier derrumbe`, correct: false },
+              { text: `Solo cuando el gerente de seguridad lo pide`, correct: false }
             ] },
-          { question: `During your inspection you find a fresh tension crack and the face starting to slough. What happens?`,
+          { question: `Durante tu inspección encuentras una grieta de tensión nueva y la cara empieza a desprenderse. ¿Qué pasa?`,
             options: [
-              { text: `Workers keep working and you watch it`, correct: false },
-              { text: `Exposed workers come out of the hazardous area until precautions are taken`, correct: true },
-              { text: `You write it up for tomorrow's huddle`, correct: false }
+              { text: `Los trabajadores siguen trabajando y tú lo vigilas`, correct: false },
+              { text: `Los trabajadores expuestos salen del área peligrosa hasta que se tomen precauciones`, correct: true },
+              { text: `Lo anotas para la reunión de arranque de mañana`, correct: false }
             ] },
-          { question: `Who must design sloping or a protective system for an excavation deeper than 20 feet?`,
+          { question: `¿Quién tiene que diseñar el talud o el sistema de protección de una excavación de más de 20 pies de profundidad?`,
             options: [
-              { text: `The competent person`, correct: false },
-              { text: `A registered professional engineer`, correct: true },
-              { text: `The excavator operator`, correct: false }
+              { text: `La persona competente`, correct: false },
+              { text: `Un ingeniero profesional registrado`, correct: true },
+              { text: `El operador de la excavadora`, correct: false }
             ] }
         ],
         skips: ['m2-l2'],
-        narration: `If you've been the trench person on your crew for a while, you might know the next part already. Answer three questions. Get all three and you skip ahead.`,
-        sb: { build: 'Storyline: 3-question pre-test; if Score = 100, jump past Lesson 2 and mark it complete (Rise: Continue block + Storyline block that sets completion).' } },
+        narration: `Si ya llevas un buen tiempo siendo el de las zanjas en tu cuadrilla, tal vez ya sepas lo que sigue. Contesta tres preguntas. Si aciertas las tres, te adelantas.`,
+        sb: { build: 'Storyline: prueba previa de 3 preguntas; si Score = 100, saltar la Lección 2 y marcarla como completada (Rise: bloque Continue + bloque de Storyline que fija la finalización).' } },
 
-      { type: 'continue', label: 'Next: your duties, day by day' }
+      { type: 'continue', label: 'Sigue: tus deberes, día por día' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l2', title: 'Your duties, day by day', minutes: 10, blocks: [
+    { id: 'm2-l2', title: 'Tus deberes, día por día', minutes: 10, blocks: [
       { type: 'mcq', id: 'm2-q-duties', multi: true,
-        question: `Decide first. Select every job Subpart P gives the excavation competent person.`,
+        question: `Decide primero. Selecciona cada tarea que la Subparte P le da a la persona competente en excavaciones.`,
         options: [
-          { text: `Inspect the excavation, adjacent areas and protective systems daily, and after rain or other hazard-increasing events`, correct: true, fb: `Yes. Before work starts, as needed, and after anything that makes it worse.` },
-          { text: `Remove workers when there's evidence of a possible cave-in, system failure or bad atmosphere`, correct: true, fb: `Yes. That's the authority part in action.` },
-          { text: `Classify the soil using at least one visual and one manual test`, correct: true, fb: `Yes. Appendix A puts soil classification on the competent person.` },
-          { text: `Monitor water removal equipment`, correct: true, fb: `Yes. If pumps are keeping a trench workable, you're watching them.` },
-          { text: `Design the protective system for a 22-ft deep excavation`, correct: false, fb: `Over 20 feet, a registered professional engineer designs it.` },
-          { text: `Write the manufacturer's tabulated data for the trench box`, correct: false, fb: `The manufacturer provides it, approved by an engineer. You follow it and keep it on site.` }
+          { text: `Inspeccionar la excavación, las áreas cercanas y los sistemas de protección todos los días, y después de la lluvia u otros eventos que aumenten el peligro`, correct: true, fb: `Sí. Antes de empezar, cuando haga falta, y después de cualquier cosa que lo empeore.` },
+          { text: `Sacar a los trabajadores cuando haya señales de un posible derrumbe, falla del sistema o atmósfera peligrosa`, correct: true, fb: `Sí. Esa es la parte de la autoridad en acción.` },
+          { text: `Clasificar el suelo con por lo menos una prueba visual y una manual`, correct: true, fb: `Sí. El Apéndice A le asigna la clasificación del suelo a la persona competente.` },
+          { text: `Vigilar el equipo de desagüe`, correct: true, fb: `Sí. Si las bombas son las que mantienen la zanja trabajable, tú las vigilas.` },
+          { text: `Diseñar el sistema de protección para una excavación de 22 pies de profundidad`, correct: false, fb: `Más de 20 pies: lo diseña un ingeniero profesional registrado.` },
+          { text: `Escribir los datos tabulados del fabricante para la caja de zanja`, correct: false, fb: `Los da el fabricante, aprobados por un ingeniero. Tú los sigues y los tienes en la obra.` }
         ],
-        explain: `The competent person inspects, classifies soil, monitors water removal, examines damaged system parts, designs simple employee ramps, decides whether a trench under 5 ft shows signs of a cave-in, and removes workers. The engineering belongs to the RPE or the manufacturer.`,
+        explain: `La persona competente inspecciona, clasifica el suelo, vigila el desagüe, examina las piezas dañadas del sistema, diseña rampas sencillas para el personal, decide si una zanja de menos de 5 pies muestra señales de derrumbe, y saca a los trabajadores. La ingeniería le toca al ingeniero profesional registrado o al fabricante.`,
         cite: '1926.651(k); 1926.651(h)(2); Appendix A',
-        narration: `Pick every one you think is yours.`,
-        sb: { build: 'Storyline pick-many, single feedback layer listing the correct set.' } },
+        narration: `Escoge todas las que creas que te tocan a ti.`,
+        sb: { build: 'Storyline de selección múltiple, una sola capa de retroalimentación con el conjunto correcto.' } },
 
-      { type: 'timeline', title: 'A competent person\'s day at Riverside',
+      { type: 'timeline', title: 'Un día de la persona competente en Riverside',
         items: [
-          { label: '6:15', title: 'Before the huddle', body: `Check the weather and last night's rain. Pull the trench box tab data and the locate ticket for today's cuts.` },
-          { label: '6:30', title: 'Huddle', body: `Today's cuts, depths, soil, protection, who goes in. Ask Wes what the bucket felt like yesterday.` },
-          { label: '6:45', title: 'Inspection, before anyone enters', body: `Walls, edges, spoil, box, ladder, water, air. Nobody in until it's done. <cite>1926.651(k)(1)</cite>` },
-          { label: 'All shift', title: 'As needed', body: `Each time the box moves, the cut gets deeper, a truck backs in, or the soil changes, look again.` },
-          { label: '2:10', title: 'Hazard-increasing event', body: `Rain squall, a water line weeping, vibration from a compactor. Re-inspect before people go back in.` },
-          { label: '3:30', title: 'End of shift', body: `Walk the edges, barricade or cover anything left open, set tomorrow's plan.` }
+          { label: '6:15', title: 'Antes de la reunión', body: `Revisa el clima y la lluvia de anoche. Saca los datos tabulados de la caja de zanja y el ticket de localización de las excavaciones de hoy.` },
+          { label: '6:30', title: 'Reunión de arranque', body: `Las excavaciones de hoy, profundidades, suelo, protección, quién entra. Pregúntale a Wes cómo sintió el cucharón ayer.` },
+          { label: '6:45', title: 'Inspección, antes de que nadie entre', body: `Paredes, bordes, material excavado, caja, escalera, agua, aire. Nadie entra hasta terminar. <cite>1926.651(k)(1)</cite>` },
+          { label: 'Todo el turno', title: 'Cuando haga falta', body: `Cada vez que se mueve la caja, la excavación se hace más honda, recula un camión o cambia el suelo, vuelve a mirar.` },
+          { label: '2:10', title: 'Evento que aumenta el peligro', body: `Un aguacero, una línea de agua que gotea, la vibración de una compactadora. Vuelve a inspeccionar antes de que la gente regrese.` },
+          { label: '3:30', title: 'Fin del turno', body: `Recorre los bordes, pon barricadas o tapa lo que quede abierto, deja listo el plan de mañana.` }
         ],
-        narration: `Here's what a day looks like. The part people skip is "as needed." Every time the hole changes, you look again. Not because a rule says so. Because the dirt doesn't care what you saw at six forty-five.`,
-        sb: { build: 'Rise: Timeline block (6 entries).' } },
+        narration: `Así se ve un día. La parte que la gente se salta es "cuando haga falta". Cada vez que el hoyo cambia, vuelves a mirar. No porque lo diga una regla. Porque a la tierra no le importa lo que viste a las seis cuarenta y cinco.`,
+        sb: { build: 'Rise: bloque Timeline (6 entradas).' } },
 
-      { type: 'sort', id: 'm2-duties', title: 'Whose job is it?',
-        prompt: `Tap each task, then tap who owns it on a Riverside excavation.`,
+      { type: 'sort', id: 'm2-duties', title: '¿A quién le toca?',
+        prompt: `Toca cada tarea y luego toca a quién le corresponde en una excavación de Riverside.`,
         buckets: [
-          { id: 'cp', label: 'Competent person', hint: 'Tasha' },
-          { id: 'rpe', label: 'Registered engineer or manufacturer', hint: 'Design and tabulated data' },
-          { id: 'crew', label: 'Everyone on the crew', hint: 'Operators, pipe layers, laborers' }
+          { id: 'cp', label: 'Persona competente', hint: 'Tasha' },
+          { id: 'rpe', label: 'Ingeniero registrado o fabricante', hint: 'Diseño y datos tabulados' },
+          { id: 'crew', label: 'Todos en la cuadrilla', hint: 'Operadores, tuberos, ayudantes' }
         ],
         items: [
-          { text: `Classify the street tie-in soil with a visual and a manual test`, bucket: 'cp', fb: `Yours. At least one visual and one manual test, every deposit.` },
-          { text: `Decide whether a 4½-ft footing trench shows any sign of a possible cave-in`, bucket: 'cp', fb: `Yours. Under 5 ft, your examination decides whether protection is needed.` },
-          { text: `Inspect the lateral after last night's storm, before anyone enters`, bucket: 'cp', fb: `Yours. After every rainstorm or other hazard-increasing event.` },
-          { text: `Examine a trench box with a bent spreader and decide if it stays in service`, bucket: 'cp', fb: `Yours to examine and pull. If you're in doubt, it stays out until an engineer approves it.` },
-          { text: `Design shoring for a 22-ft deep lift station pit`, bucket: 'rpe', fb: `Over 20 ft, a registered professional engineer designs it.` },
-          { text: `Approve the tabulated data plate and manual for the trench box`, bucket: 'rpe', fb: `The manufacturer's data, approved by an RPE. You follow it and keep it on site.` },
-          { text: `Stay out from under Wes's loaded bucket`, bucket: 'crew', fb: `Everyone. And you enforce it.` },
-          { text: `Speak up when the wall looks wrong`, bucket: 'crew', fb: `Everyone. The best competent people make it easy to tell them.` }
+          { text: `Clasificar el suelo de la conexión en la calle con una prueba visual y una manual`, bucket: 'cp', fb: `Tuya. Por lo menos una prueba visual y una manual, en cada depósito.` },
+          { text: `Decidir si una zanja de zapata de 4½ pies muestra alguna señal de posible derrumbe`, bucket: 'cp', fb: `Tuya. Con menos de 5 pies, tu examen decide si hace falta protección.` },
+          { text: `Inspeccionar el lateral después de la tormenta de anoche, antes de que nadie entre`, bucket: 'cp', fb: `Tuya. Después de cada tormenta u otro evento que aumente el peligro.` },
+          { text: `Examinar una caja de zanja con un separador doblado y decidir si sigue en servicio`, bucket: 'cp', fb: `Te toca examinarla y retirarla. Si tienes duda, se queda fuera hasta que un ingeniero la apruebe.` },
+          { text: `Diseñar el apuntalamiento para el pozo de una estación de bombeo de 22 pies de profundidad`, bucket: 'rpe', fb: `Más de 20 pies: lo diseña un ingeniero profesional registrado.` },
+          { text: `Aprobar la placa de datos tabulados y el manual de la caja de zanja`, bucket: 'rpe', fb: `Son los datos del fabricante, aprobados por un ingeniero profesional registrado. Tú los sigues y los tienes en la obra.` },
+          { text: `No pararse debajo del cucharón cargado de Wes`, bucket: 'crew', fb: `Todos. Y tú lo haces cumplir.` },
+          { text: `Hablar cuando la pared se ve mal`, bucket: 'crew', fb: `Todos. Las mejores personas competentes hacen fácil que se lo digan.` }
         ],
-        narration: `Some of these are yours. Some belong to an engineer or the manufacturer. Some belong to everybody.`,
-        sb: { visual: 'Eight task cards; three labeled bins with avatars (Tasha, an engineer, the crew).', search: 'engineer plans construction trench box', build: 'Storyline drag-and-drop: 8 items, 3 targets, per-item feedback.' } },
+        narration: `Algunas de estas son tuyas. Otras le tocan a un ingeniero o al fabricante. Otras le tocan a todos.`,
+        sb: { visual: 'Ocho tarjetas de tareas; tres contenedores con avatares (Tasha, un ingeniero, la cuadrilla).', search: 'engineer plans construction trench box', build: 'Storyline arrastrar y soltar: 8 elementos, 3 destinos, retroalimentación por elemento.' } },
 
-      { type: 'accordion', title: 'The fine print that matters',
+      { type: 'accordion', title: 'La letra chica que importa',
         items: [
-          { title: 'Under 5 feet is your call', body: `A trench under 5 ft needs no protective system only if <b>your examination</b> finds no indication of a potential cave-in. Shallow isn't automatically safe. <cite>1926.652(a)(1)(ii)</cite>` },
-          { title: 'Damaged gear', body: `Bent box, cracked strut, leaking hydraulic shore: you examine it. If you're in doubt, it's out of service until a registered engineer approves it. <cite>1926.652(d)</cite>` },
-          { title: 'Ramps for people', body: `A structural ramp used only by workers to get in and out is designed by a competent person. A ramp for equipment needs a competent person qualified in structural design. <cite>1926.651(c)(1)(i)</cite>` },
-          { title: 'Water', body: `If pumps are keeping a trench workable, you're monitoring the pumps. <cite>1926.651(h)(2)</cite>` },
-          { title: 'Written records', body: `Federal OSHA doesn't require a written daily inspection. Upchurch does. If it isn't written down, it's your word against the wall.` }
+          { title: 'Menos de 5 pies: tú decides', body: `Una zanja de menos de 5 pies no necesita sistema de protección solo si <b>tu examen</b> no encuentra ninguna señal de posible derrumbe. Poco profundo no quiere decir seguro. <cite>1926.652(a)(1)(ii)</cite>` },
+          { title: 'Equipo dañado', body: `Caja doblada, puntal rajado, puntal hidráulico que gotea: tú lo examinas. Si tienes duda, queda fuera de servicio hasta que lo apruebe un ingeniero registrado. <cite>1926.652(d)</cite>` },
+          { title: 'Rampas para personas', body: `Una rampa estructural que solo usan los trabajadores para entrar y salir la diseña una persona competente. Una rampa para equipo necesita una persona competente calificada en diseño estructural. <cite>1926.651(c)(1)(i)</cite>` },
+          { title: 'Agua', body: `Si las bombas son las que mantienen la zanja trabajable, tú vigilas las bombas. <cite>1926.651(h)(2)</cite>` },
+          { title: 'Registros escritos', body: `OSHA federal no exige una inspección diaria por escrito. Upchurch sí. Si no está por escrito, es tu palabra contra la pared.` }
         ],
-        narration: `Open these. The first one trips people up. Under five feet doesn't mean no protection. It means your examination decides.`,
-        sb: { build: 'Rise: Accordion, 5 items.' } },
+        narration: `Ábrelos. El primero confunde a mucha gente. Menos de cinco pies no quiere decir sin protección. Quiere decir que tu examen decide.`,
+        sb: { build: 'Rise: Accordion, 5 elementos.' } },
 
-      { type: 'cards', mode: 'myth', title: 'Myth or field truth?',
+      { type: 'cards', mode: 'myth', title: '¿Mito o verdad de campo?',
         cards: [
-          { front: `"Under 5 feet, you never need protection."`, verdict: 'myth',
-            back: `Under 5 ft, protection isn't required only if the competent person sees no sign of a potential cave-in. Cracks, sand or water can change that.`, cite: '1926.652(a)(1)(ii)' },
-          { front: `"The competent person has to be standing at the trench all day."`, verdict: 'myth',
-            back: `You inspect before work, as needed during the shift, and after hazard-increasing events. You need to be available and actually looking, not glued to one spot.`, cite: '1926.651(k)(1)' },
-          { front: `"If I see signs of a cave-in, I can pull everybody out."`, verdict: 'truth',
-            back: `Not just can: must. Exposed workers come out until precautions are taken.`, cite: '1926.651(k)(2)' },
-          { front: `"The operator decides where spoil goes."`, verdict: 'myth',
-            back: `The operator places it. You decide where it's allowed: at least 2 ft back or behind a retaining device.`, cite: '1926.651(j)(2)' }
+          { front: `"Con menos de 5 pies, nunca necesitas protección."`, verdict: 'myth',
+            back: `Con menos de 5 pies, la protección no se exige solo si la persona competente no ve ninguna señal de posible derrumbe. Grietas, arena o agua pueden cambiar eso.`, cite: '1926.652(a)(1)(ii)' },
+          { front: `"La persona competente tiene que estar parada junto a la zanja todo el día."`, verdict: 'myth',
+            back: `Inspeccionas antes del trabajo, cuando haga falta durante el turno, y después de eventos que aumenten el peligro. Tienes que estar disponible y mirando de verdad, no pegado a un solo lugar.`, cite: '1926.651(k)(1)' },
+          { front: `"Si veo señales de derrumbe, puedo sacar a todos."`, verdict: 'truth',
+            back: `No solo puedes: debes. Los trabajadores expuestos salen hasta que se tomen precauciones.`, cite: '1926.651(k)(2)' },
+          { front: `"El operador decide dónde va el material excavado."`, verdict: 'myth',
+            back: `El operador lo pone. Tú decides dónde se permite: a 2 pies del borde como mínimo o detrás de un dispositivo de contención.`, cite: '1926.651(j)(2)' }
         ],
-        narration: `Call each one before you flip it.`,
-        sb: { visual: 'Four flip cards with MYTH / FIELD TRUTH stamps.', search: 'trench inspection construction', build: 'Rise: Flashcards block (4 cards).' } },
+        narration: `Decide cada una antes de voltearla.`,
+        sb: { visual: 'Cuatro tarjetas que se voltean con sellos de MITO / VERDAD DE CAMPO.', search: 'trench inspection construction', build: 'Rise: bloque Flashcards (4 tarjetas).' } },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `On your site, who inspects excavations before the crew goes in? Is it written down? If you asked tomorrow, could they show you?`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `En tu obra, ¿quién inspecciona las excavaciones antes de que entre la cuadrilla? ¿Está por escrito? Si preguntaras mañana, ¿te lo podrían enseñar?`,
         input: true,
-        narration: `Think about your own site. Who inspects before the crew goes in? Is it written anywhere? Could they show you tomorrow?` },
+        narration: `Piensa en tu propia obra. ¿Quién inspecciona antes de que entre la cuadrilla? ¿Está escrito en algún lado? ¿Te lo podrían enseñar mañana?` },
 
-      { type: 'continue', label: 'Next: authority when it\'s inconvenient' }
+      { type: 'continue', label: 'Sigue: autoridad cuando no es buen momento' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l3', title: 'Authority when it\'s inconvenient', minutes: 10, blocks: [
-      { type: 'text', heading: '6:20 a.m., the north lot',
-        body: `Overnight rain. The pipe truck is due at 7:00 and Marco wants the crew laying pipe the minute it lands.`,
-        narration: `Six-twenty in the morning. It rained most of the night. The pipe truck is due at seven, and Marco wants the crew in the storm lateral laying pipe the minute it lands.`,
-        sb: { visual: 'Wet site at dawn, puddles at the trench edge, pipe truck arriving.', search: 'construction site rain morning trench', build: 'Rise: Text block with image.' } },
+    { id: 'm2-l3', title: 'Autoridad cuando no es buen momento', minutes: 10, blocks: [
+      { type: 'text', heading: '6:20 a. m., el lote norte',
+        body: `Llovió en la noche. El camión de tubería llega a las 7:00 y Marco quiere a la cuadrilla tendiendo tubo en cuanto llegue.`,
+        narration: `Seis y veinte de la mañana. Llovió casi toda la noche. El camión de tubería llega a las siete, y Marco quiere a la cuadrilla en el lateral pluvial tendiendo tubo en cuanto llegue.`,
+        sb: { visual: 'Obra mojada al amanecer, charcos en el borde de la zanja, llega el camión de tubería.', search: 'construction site rain morning trench', build: 'Rise: bloque de texto con imagen.' } },
 
-      { type: 'scenario', id: 'm2-marco', title: 'Skip the inspection?',
-        intro: `Marco calls before you've even reached the trench.`,
+      { type: 'scenario', id: 'm2-marco', title: '¿Saltarse la inspección?',
+        intro: `Marco te llama antes de que llegues a la zanja.`,
         start: 'n1',
         nodes: {
           n1: { speaker: 'marco',
-            text: `"Tasha, the box is in and the walls looked great yesterday. Skip the walk this morning. Get Nina's crew in so we're laying pipe when the truck lands."`,
+            text: `"Tasha, la caja está puesta y las paredes se veían muy bien ayer. Sáltate la revisión esta mañana. Mete a la cuadrilla de Nina para que estemos tendiendo tubo cuando llegue el camión."`,
             choices: [
-              { text: `"Okay. The box is in, so they're protected."`, next: 'end_skip', tone: 'bad', fb: `The box was set before a night of rain. Water, a shifted box or slumped spoil won't show up on yesterday's look.`, cite: '1926.651(k)(1)' },
-              { text: `"It rained all night. I'll walk it first. Fifteen minutes, and I'll have Nina's crew staged at the edge so we lose nothing."`, next: 'n2', tone: 'good', fb: `You held the line and protected his schedule at the same time.`, cite: '1926.651(k)(1)' },
-              { text: `"I'm not allowed to skip it. Take it up with Jordan."`, next: 'n2b', tone: 'ok', fb: `True, but handing it off to the safety manager makes you sound like you don't own it. Own it.` }
+              { text: `"Está bien. La caja está puesta, así que están protegidos."`, next: 'end_skip', tone: 'bad', fb: `La caja se puso antes de una noche de lluvia. El agua, una caja movida o material excavado que se resbaló no aparecen en lo que viste ayer.`, cite: '1926.651(k)(1)' },
+              { text: `"Llovió toda la noche. Primero la reviso. Quince minutos, y tengo a la cuadrilla de Nina lista en el borde para no perder nada."`, next: 'n2', tone: 'good', fb: `Mantuviste tu posición y al mismo tiempo cuidaste su horario.`, cite: '1926.651(k)(1)' },
+              { text: `"No tengo permitido saltármela. Háblalo con Jordan."`, next: 'n2b', tone: 'ok', fb: `Es cierto, pero pasárselo al gerente de seguridad suena a que no es tuyo. Hazlo tuyo.` }
             ] },
           n2: { speaker: 'tasha', art: 'assets/art/scene-lateral-rain.svg',
-            text: `At the trench: two inches of water in the bottom, the spoil pile slumped toward the edge, and the box sitting a few inches off-plumb. What now?`,
+            text: `En la zanja: dos pulgadas de agua en el fondo, el montón de material excavado resbalado hacia el borde, y la caja unas pulgadas fuera de plomo. ¿Y ahora qué?`,
             choices: [
-              { text: `Nobody in. Pump it out, have Wes pull the spoil back at least 2 feet, reset the box. Then inspect again.`, next: 'n3', tone: 'good', fb: `Out, fix, re-inspect, then in. In that order.`, cite: '1926.651(k)(2); 1926.651(h)(1); 1926.651(j)(2)' },
-              { text: `Let Nina's crew go in to pump it out themselves, since the box is still mostly there.`, next: 'end_inside', tone: 'bad', fb: `A shifted box in standing water is evidence of a possible failure. People stay out until it's fixed.`, cite: '1926.651(k)(2)' },
-              { text: `It's only two inches. Let them work and keep an eye on it.`, next: 'end_inside', tone: 'bad', fb: `Workers can't be in accumulating water without precautions, and the box moved overnight.`, cite: '1926.651(h)(1)' }
+              { text: `Nadie entra. Saquen el agua con la bomba, que Wes retire el material excavado a 2 pies como mínimo, y vuelvan a acomodar la caja. Luego inspecciono otra vez.`, next: 'n3', tone: 'good', fb: `Fuera, arreglar, volver a inspeccionar, y luego adentro. En ese orden.`, cite: '1926.651(k)(2); 1926.651(h)(1); 1926.651(j)(2)' },
+              { text: `Dejar que la cuadrilla de Nina entre a sacar el agua ellos mismos, ya que la caja sigue casi en su lugar.`, next: 'end_inside', tone: 'bad', fb: `Una caja movida en agua estancada es señal de una posible falla. La gente se queda afuera hasta que se arregle.`, cite: '1926.651(k)(2)' },
+              { text: `Son solo dos pulgadas. Que trabajen y lo vigilo.`, next: 'end_inside', tone: 'bad', fb: `Los trabajadores no pueden estar en agua acumulada sin precauciones, y la caja se movió en la noche.`, cite: '1926.651(h)(1)' }
             ] },
           n2b: { speaker: 'marco',
-            text: `"Jordan's not here till nine. I'm asking you." He's waiting.`,
+            text: `"Jordan no llega hasta las nueve. Te lo estoy pidiendo a ti." Se queda esperando.`,
             choices: [
-              { text: `"Then it's me. I'm walking it now. Fifteen minutes. I'll call you the second they can go in."`, next: 'n2', tone: 'good', fb: `That's ownership. Same answer, your authority.`, cite: '1926.650(b)' },
-              { text: `"Fine. I guess it's probably okay."`, next: 'end_skip', tone: 'bad', fb: `"Probably okay" is how a skipped inspection becomes a habit.` }
+              { text: `"Entonces me toca a mí. Voy a revisarla ahorita. Quince minutos. Te llamo en cuanto puedan entrar."`, next: 'n2', tone: 'good', fb: `Eso es hacerlo tuyo. La misma respuesta, con tu autoridad.`, cite: '1926.650(b)' },
+              { text: `"Bueno. Supongo que probablemente está bien."`, next: 'end_skip', tone: 'bad', fb: `"Probablemente está bien" es como una inspección que te saltas se vuelve costumbre.` }
             ] },
           n3: { speaker: 'marco',
-            text: `Marco arrives as Wes is moving spoil. "This is costing me an hour, Tasha." The pipe truck is pulling in.`,
+            text: `Marco llega mientras Wes está moviendo el material excavado. "Esto me está costando una hora, Tasha." El camión de tubería va entrando.`,
             choices: [
-              { text: `"Forty minutes. Box was off-plumb and there's water in it. If that wall had come in on Nina, the street tie-in doesn't happen this year."`, next: 'end_good', tone: 'good', fb: `Facts, the time it costs, and the cost of not doing it, in Marco's terms.` },
-              { text: `"Rules are rules, Marco."`, next: 'end_ok', tone: 'ok', fb: `It's true, and it lands like a wall. Marco needs the reason in his language.` }
+              { text: `"Cuarenta minutos. La caja estaba fuera de plomo y tiene agua. Si esa pared se le hubiera venido encima a Nina, la conexión en la calle no se hace este año."`, next: 'end_good', tone: 'good', fb: `Los hechos, el tiempo que cuesta, y lo que cuesta no hacerlo, en el idioma de Marco.` },
+              { text: `"Las reglas son las reglas, Marco."`, next: 'end_ok', tone: 'ok', fb: `Es cierto, y le pega como una pared. Marco necesita la razón en su idioma.` }
             ] },
-          end_good: { end: true, outcome: 'good', title: 'Forty minutes, and Marco learns something',
-            text: `Pipe was going in by 7:45. Marco didn't say thanks. But at the next morning's huddle he asked, "What'd the trench look like after the rain?" That question is your authority, working.`,
+          end_good: { end: true, outcome: 'good', title: 'Cuarenta minutos, y Marco aprende algo',
+            text: `A las 7:45 ya estaban tendiendo tubo. Marco no dio las gracias. Pero en la reunión de la mañana siguiente preguntó: "¿Cómo se veía la zanja después de la lluvia?" Esa pregunta es tu autoridad funcionando.`,
             cite: '1926.651(k)(1)' },
-          end_ok: { end: true, outcome: 'ok', title: 'Done right, sold badly',
-            text: `The trench got fixed and inspected. Marco walked away thinking safety is the department of "no." Next time he'll call Ray instead of you.` },
-          end_inside: { end: true, outcome: 'bad', title: 'The crew went in',
-            text: `Nothing happened. But Nina's crew worked in water, in a box that had moved, behind a slumped spoil pile. You saw it and let them in. That's what the inspection was for.`,
+          end_ok: { end: true, outcome: 'ok', title: 'Bien hecho, mal vendido',
+            text: `La zanja se arregló y se inspeccionó. Marco se fue pensando que seguridad es el departamento del "no". La próxima vez va a llamar a Ray en lugar de a ti.` },
+          end_inside: { end: true, outcome: 'bad', title: 'La cuadrilla entró',
+            text: `No pasó nada. Pero la cuadrilla de Nina trabajó en agua, en una caja que se había movido, junto a un montón de material excavado que se había resbalado. Lo viste y los dejaste entrar. Para eso era la inspección.`,
             cite: '1926.651(k)(2)' },
-          end_skip: { end: true, outcome: 'bad', title: 'Yesterday\'s inspection',
-            text: `Nina's crew climbed into water and a box that had shifted overnight. Nobody knew, because nobody looked. Inspections exist for exactly the mornings when everybody's in a hurry.`,
+          end_skip: { end: true, outcome: 'bad', title: 'La inspección de ayer',
+            text: `La cuadrilla de Nina se metió en agua y en una caja que se había movido en la noche. Nadie lo sabía, porque nadie miró. Las inspecciones existen justo para las mañanas en que todos andan con prisa.`,
             cite: '1926.651(k)(1)' }
         },
-        narration: `Your call. Marco wants to skip the morning walk. What do you say?`,
-        sb: { visual: 'Phone call node, then the after-rain trench scene (assets/art/scene-lateral-rain.svg), then Marco on site.', search: 'construction superintendent phone; trench water rain', build: 'Storyline branching: 4 decision slides, 4 endings. Variable Marco_Thread stored for M8.' } },
+        narration: `Tú decides. Marco quiere saltarse la revisión de la mañana. ¿Qué le dices?`,
+        sb: { visual: 'Nodo de llamada telefónica, luego la escena de la zanja después de la lluvia (assets/art/scene-lateral-rain.svg), luego Marco en la obra.', search: 'construction superintendent phone; trench water rain', build: 'Ramificación en Storyline: 4 diapositivas de decisión, 4 finales. Variable Marco_Thread guardada para M8.' } },
 
-      { type: 'accordion', title: 'What worked, and why',
+      { type: 'accordion', title: 'Qué funcionó, y por qué',
         items: [
-          { title: 'Hold the line, protect the schedule', body: `"I'll walk it first" plus "the crew will be staged at the edge." Marco hears that you're keeping his morning moving.` },
-          { title: 'Out, fix, re-inspect, then in', body: `When you find evidence of a problem, people stay out until precautions are taken, and you check again before they go back. <cite>1926.651(k)(2)</cite>` },
-          { title: 'Speak the boss\'s language', body: `Minutes it costs, against what a cave-in costs: the street, the permit, the job. Not "rules are rules."` },
-          { title: 'Own it', body: `"Take it up with Jordan" gives your authority away. The designation is yours.` }
+          { title: 'Mantén tu posición, cuida el horario', body: `"Primero la reviso" más "la cuadrilla va a estar lista en el borde". Marco oye que le estás cuidando la mañana.` },
+          { title: 'Fuera, arreglar, volver a inspeccionar, y luego adentro', body: `Cuando encuentras señales de un problema, la gente se queda afuera hasta que se tomen precauciones, y revisas otra vez antes de que regresen. <cite>1926.651(k)(2)</cite>` },
+          { title: 'Habla el idioma del jefe', body: `Los minutos que cuesta, contra lo que cuesta un derrumbe: la calle, el permiso, la obra. No "las reglas son las reglas".` },
+          { title: 'Hazlo tuyo', body: `"Háblalo con Jordan" regala tu autoridad. La designación es tuya.` }
         ],
-        narration: `Open these. Notice none of them is "be louder." It's facts, the fix, and the cost, said like you own it.`,
-        sb: { build: 'Rise: Accordion, 4 items.' } },
+        narration: `Ábrelos. Fíjate que ninguno dice "habla más fuerte". Son los hechos, el arreglo y el costo, dichos como alguien a quien le toca.`,
+        sb: { build: 'Rise: Accordion, 4 elementos.' } },
 
       { type: 'quote', speaker: 'marco', mood: 'calm',
-        text: `Just tell me how long and why. I can sell an hour. I can't sell a funeral.`,
-        narration: `Marco, later that week. Just tell me how long and why. I can sell an hour. I can't sell a funeral. That's the key to Marco. Bring him the time and the reason.` },
+        text: `Nada más dime cuánto tiempo y por qué. Una hora la puedo vender. Un funeral no.`,
+        narration: `Marco, más tarde esa semana. Nada más dime cuánto tiempo y por qué. Una hora la puedo vender. Un funeral no. Esa es la clave con Marco. Llévale el tiempo y la razón.` },
 
       { type: 'reflect', id: 'm2-gut-authority',
-        prompt: `Gut check: What exactly are you authorized to stop on your site? Who gave you that authority, and is it written down?`,
-        placeholder: `Only you see this. If you're not sure, that's your answer.`,
-        narration: `Gut check. What exactly are you allowed to stop? Who said so? If you're not sure, that's your answer, and it's your Monday job.`,
-        sb: { build: 'Storyline text entry (variable GutCheck_M2) or Rise open-ended Knowledge Check, ungraded.' } },
+        prompt: `Pregúntate: ¿qué tienes autoridad exactamente para parar en tu obra? ¿Quién te dio esa autoridad, y está por escrito?`,
+        placeholder: `Solo tú ves esto. Si no estás seguro, esa es tu respuesta.`,
+        narration: `Pregúntate. ¿Qué tienes permitido parar exactamente? ¿Quién lo dijo? Si no estás seguro, esa es tu respuesta, y es tu tarea para el lunes.`,
+        sb: { build: 'Entrada de texto en Storyline (variable GutCheck_M2) o Knowledge Check abierto de Rise, sin calificación.' } },
 
-      { type: 'download', title: 'Competent person authority card',
-        desc: `Wallet card: your duties under Subpart P on one side, what you're authorized to stop and who to call on the other. Fill in the blanks with your safety manager.`,
+      { type: 'download', title: 'Tarjeta de autoridad de la persona competente',
+        desc: `Tarjeta de bolsillo: de un lado tus deberes según la Subparte P; del otro, lo que tienes autoridad para parar y a quién llamar. Llena los espacios con tu gerente de seguridad.`,
         file: 'jobaids/cp-authority-card.html', pdf: 'jobaids/pdf/cp-authority-card.pdf',
-        narration: `Here's your authority card. One side is your duties. The other side is blank on purpose. Fill it in with your safety manager.` },
+        narration: `Aquí está tu tarjeta de autoridad. Un lado son tus deberes. El otro lado está en blanco a propósito. Llénalo con tu gerente de seguridad.` },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Sit down with your safety manager and fill in the back of the authority card: what you can stop, who you call, and what you can spend without asking. Both of you sign it.`,
-        narration: `Monday, sit down with your safety manager. Fill in the back of that card: what you can stop, who you call, what you can spend without asking. Both of you sign it. Then you're not just the person who noticed.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Siéntate con tu gerente de seguridad y llenen la parte de atrás de la tarjeta de autoridad: qué puedes parar, a quién llamas, y cuánto puedes gastar sin pedir permiso. Los dos la firman.`,
+        narration: `El lunes, siéntate con tu gerente de seguridad. Llenen la parte de atrás de esa tarjeta: qué puedes parar, a quién llamas, cuánto puedes gastar sin pedir permiso. Los dos la firman. Así ya no eres nada más la persona que se dio cuenta.` }
     ] }
   ],
 
-  kc: { title: 'Knowledge check: Module 2', questions: [
-    { question: `Wes can read soil better than anyone on site, but he has no authority over the pipe crew or the protective system. Is he the excavation competent person?`,
+  kc: { title: 'Repaso de conocimientos: Módulo 2', questions: [
+    { question: `Wes lee el suelo mejor que nadie en la obra, pero no tiene autoridad sobre los tuberos ni sobre el sistema de protección. ¿Es él la persona competente en excavaciones?`,
       options: [
-        { text: `Yes. Capability is what matters.`, correct: false, fb: `Capability is half of it. The other half is authority to correct hazards promptly.` },
-        { text: `No. He has the eye but not the authority to take prompt corrective measures.`, correct: true, fb: `Right. Ask for his read, but the call isn't his.` },
-        { text: `Yes, as long as he's been doing it over 10 years.`, correct: false, fb: `There's no years-of-service rule.` }
+        { text: `Sí. Lo que importa es la capacidad.`, correct: false, fb: `La capacidad es la mitad. La otra mitad es la autoridad para corregir peligros de inmediato.` },
+        { text: `No. Tiene el ojo, pero no la autoridad para tomar medidas correctivas inmediatas.`, correct: true, fb: `Correcto. Pídele su opinión, pero la decisión no es suya.` },
+        { text: `Sí, siempre que lleve más de 10 años haciéndolo.`, correct: false, fb: `No hay ninguna regla de años de servicio.` }
       ],
-      explain: `A competent person can identify existing and predictable hazards AND is authorized to take prompt corrective measures to eliminate them.`, cite: '1926.650(b)' },
-    { question: `It rained hard overnight. Before the crew enters the storm lateral at 7:00, what has to happen?`,
+      explain: `Una persona competente puede identificar peligros existentes y previsibles Y tiene autorización para tomar medidas correctivas inmediatas para eliminarlos.`, cite: '1926.650(b)' },
+    { question: `Llovió fuerte en la noche. Antes de que la cuadrilla entre al lateral pluvial a las 7:00, ¿qué tiene que pasar?`,
       options: [
-        { text: `Nothing new. Yesterday's inspection covers today.`, correct: false, fb: `Daily inspections happen before work starts, and rain is a hazard-increasing event.` },
-        { text: `The competent person inspects the excavation, adjacent areas and protective system before anyone goes in.`, correct: true, fb: `Yes. Before work, and after every rainstorm.` },
-        { text: `The crew checks the walls as they work.`, correct: false, fb: `The inspection is the competent person's job, and it happens before exposure.` }
+        { text: `Nada nuevo. La inspección de ayer cubre hoy.`, correct: false, fb: `Las inspecciones diarias se hacen antes de empezar, y la lluvia es un evento que aumenta el peligro.` },
+        { text: `La persona competente inspecciona la excavación, las áreas cercanas y el sistema de protección antes de que nadie entre.`, correct: true, fb: `Sí. Antes del trabajo, y después de cada tormenta.` },
+        { text: `La cuadrilla revisa las paredes mientras trabaja.`, correct: false, fb: `La inspección le toca a la persona competente, y se hace antes de la exposición.` }
       ],
-      explain: `Daily inspections before the start of work and as needed during the shift, and after every rainstorm or other hazard-increasing occurrence.`, cite: '1926.651(k)(1)' },
-    { question: `A footing trench is 4½ feet deep in sandy fill with water seeping from one face. What applies?`,
+      explain: `Inspecciones diarias antes de empezar el trabajo y cuando haga falta durante el turno, y después de cada tormenta u otro evento que aumente el peligro.`, cite: '1926.651(k)(1)' },
+    { question: `Una zanja de zapata tiene 4½ pies de profundidad, en relleno arenoso, con agua saliendo de una de las caras. ¿Qué aplica?`,
       options: [
-        { text: `No protection is ever needed under 5 feet.`, correct: false, fb: `Under 5 ft, protection can be skipped only if the competent person sees no indication of a potential cave-in.` },
-        { text: `The competent person's examination shows signs of a potential cave-in, so the trench needs a protective system.`, correct: true, fb: `Right. Seeping sand is a strong indication.` },
-        { text: `Only a ladder is needed.`, correct: false, fb: `Under 4 ft no ladder is required. Here the issue is the cave-in risk.` }
+        { text: `Con menos de 5 pies nunca se necesita protección.`, correct: false, fb: `Con menos de 5 pies, la protección se puede omitir solo si la persona competente no ve ninguna señal de posible derrumbe.` },
+        { text: `El examen de la persona competente muestra señales de un posible derrumbe, así que la zanja necesita un sistema de protección.`, correct: true, fb: `Correcto. Arena con filtración es una señal fuerte.` },
+        { text: `Solo se necesita una escalera.`, correct: false, fb: `Con menos de 4 pies no se exige escalera. Aquí el problema es el riesgo de derrumbe.` }
       ],
-      explain: `Protection is required unless the excavation is in stable rock or is less than 5 ft deep AND the competent person's examination provides no indication of a potential cave-in.`, cite: '1926.652(a)(1)' },
-    { question: `A trench box has a bent spreader. Tasha isn't sure it's still good. What's the rule?`,
+      explain: `Se exige protección a menos que la excavación sea en roca estable, o tenga menos de 5 pies de profundidad Y el examen de la persona competente no muestre ninguna señal de posible derrumbe.`, cite: '1926.652(a)(1)' },
+    { question: `Una caja de zanja tiene un separador doblado. Tasha no está segura de que siga sirviendo. ¿Cuál es la regla?`,
       options: [
-        { text: `Keep using it until the job is done, then send it in.`, correct: false, fb: `Damaged parts don't stay in service on a guess.` },
-        { text: `The competent person examines it; if its suitability is in doubt, it's removed from service until a registered engineer approves it.`, correct: true, fb: `Yes. Doubt means out.` },
-        { text: `The operator decides because he set the box.`, correct: false, fb: `Examining damaged protective-system parts belongs to the competent person.` }
+        { text: `Seguir usándola hasta terminar el trabajo y luego mandarla a revisar.`, correct: false, fb: `Las piezas dañadas no siguen en servicio a ojo de buen cubero.` },
+        { text: `La persona competente la examina; si hay duda de que sirva, se retira de servicio hasta que la apruebe un ingeniero registrado.`, correct: true, fb: `Sí. Si hay duda, fuera.` },
+        { text: `Decide el operador, porque él puso la caja.`, correct: false, fb: `Examinar las piezas dañadas del sistema de protección le toca a la persona competente.` }
       ],
-      explain: `Damaged materials or equipment in protective systems are examined by a competent person; if in doubt, removed from service until evaluated and approved by a registered professional engineer.`, cite: '1926.652(d)' }
+      explain: `Los materiales o equipos dañados de los sistemas de protección los examina una persona competente; si hay duda, se retiran de servicio hasta que un ingeniero profesional registrado los evalúe y apruebe.`, cite: '1926.652(d)' }
   ] }
 });

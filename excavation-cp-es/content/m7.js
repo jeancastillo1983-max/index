@@ -4,249 +4,249 @@
    Facts: docs/excavation-cp/BUILD-SPEC.md §7 (1926.651(k), (h); App. A).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm7', num: 7, title: 'Daily inspection and changing conditions', minutes: 35,
+  id: 'm7', num: 7, title: 'Inspección diaria y condiciones que cambian', minutes: 35,
   build: 'Storyline + Rise',
-  tagline: 'The trench you checked yesterday is not the trench in front of you.',
+  tagline: 'La zanja que revisaste ayer no es la zanja que tienes enfrente.',
   objectives: [
-    'Inspect the excavation, the adjacent areas and the protective system before work starts, as needed during the shift, and after every rainstorm or other hazard-increasing event.',
-    'Recognize the warning signs of a possible cave-in or protective-system failure.',
-    'Remove exposed workers on evidence of a possible cave-in and keep them out until it is fixed.',
-    'Complete the Upchurch daily excavation inspection record so it proves what you checked.'
+    'Inspeccionar la excavación, las áreas cercanas y el sistema de protección antes de empezar el trabajo, cuando haga falta durante el turno y después de cada lluvia o de cualquier evento que aumente el peligro.',
+    'Reconocer las señales de advertencia de un posible derrumbe o de una falla del sistema de protección.',
+    'Sacar a los trabajadores expuestos cuando haya señales de un posible derrumbe y no dejarlos entrar hasta que se corrija.',
+    'Llenar el registro diario de inspección de excavaciones de Upchurch para que demuestre lo que revisaste.'
   ],
   citations: ['1926.651(k)(1)', '1926.651(k)(2)', '1926.651(h)', '1926.651(j)(2)', '1926.652(g)', '1926 Subpart P App. A'],
   jobAids: [{
-    title: 'Daily excavation inspection checklist', file: 'jobaids/daily-excavation-inspection.html', pdf: 'jobaids/pdf/daily-excavation-inspection.pdf',
-    desc: 'The before-work, during-shift and after-rain inspection on one page, with the "get them out" triggers and a sign-off line.'
+    title: 'Lista de verificación de la inspección diaria de excavaciones', file: 'jobaids/daily-excavation-inspection.html', pdf: 'jobaids/pdf/daily-excavation-inspection.pdf',
+    desc: 'La inspección antes del trabajo, durante el turno y después de la lluvia en una sola página, con las señales para "sacarlos ya" y una línea para firmar.'
   }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
     {
-      id: 'm7-l1', title: 'When and what you inspect', minutes: 10,
+      id: 'm7-l1', title: 'Cuándo y qué inspeccionas', minutes: 10,
       blocks: [
-        { type: 'hero', kicker: 'Module 7 · Daily inspection', title: 'Yesterday\'s trench is gone',
-          text: 'Dirt dries, cracks, soaks, shakes and slides overnight. The trench in front of you this morning is a new trench until you\'ve looked.',
-          narration: 'Dirt dries, cracks, soaks, shakes and slides overnight. The trench in front of you this morning is a new trench until you have looked at it.',
-          sb: { visual: 'Photo: competent person at the lip of a shored trench at first light, clipboard in hand, full PPE.', search: 'construction worker inspecting trench morning', build: 'Rise banner block.' } },
+        { type: 'hero', kicker: 'Módulo 7 · Inspección diaria', title: 'La zanja de ayer ya no existe',
+          text: 'En la noche la tierra se seca, se agrieta, se empapa, se sacude y se desliza. La zanja que tienes enfrente esta mañana es una zanja nueva hasta que la revises.',
+          narration: 'En la noche la tierra se seca, se agrieta, se empapa, se sacude y se desliza. La zanja que tienes enfrente esta mañana es una zanja nueva hasta que la revises.',
+          sb: { visual: 'Foto: persona competente en el labio de una zanja apuntalada al amanecer, con portapapeles en la mano y todo su equipo de protección.', search: 'construction worker inspecting trench morning', build: 'Bloque Banner de Rise.' } },
 
-        { type: 'dialogue', title: '6:40 a.m. — storm lateral, north lot', lines: [
-          { speaker: 'nina', text: 'Box is where we left it. I\'m going down to finish the joint.' },
-          { speaker: 'tasha', text: 'Give me five minutes first.' },
-          { speaker: 'ray', text: 'You walked it at three yesterday. Nothing happened overnight.' }
+        { type: 'dialogue', title: '6:40 a. m. — lateral pluvial, lote norte', lines: [
+          { speaker: 'nina', text: 'La caja está donde la dejamos. Voy a bajar a terminar la junta.' },
+          { speaker: 'tasha', text: 'Dame cinco minutos primero.' },
+          { speaker: 'ray', text: 'La revisaste ayer a las tres. No pasó nada en la noche.' }
         ],
-          narration: 'Six forty at the storm lateral. Nina wants to go down and finish a joint. Ray says Tasha walked it at three yesterday, and nothing happened overnight.',
-          sb: { visual: 'Nina at the ladder top, Ray with coffee, Tasha with clipboard; trench box in a clay trench.', search: 'trench box pipe crew morning', build: 'Storyline dialogue slide, 3 bubble states.' } },
+          narration: 'Seis y cuarenta en el lateral pluvial. Nina quiere bajar a terminar una junta. Ray dice que Tasha la revisó ayer a las tres, y que no pasó nada en la noche.',
+          sb: { visual: 'Nina arriba de la escalera, Ray con su café, Tasha con el portapapeles; caja de zanja en una zanja de arcilla.', search: 'trench box pipe crew morning', build: 'Diapositiva de diálogo en Storyline, 3 estados de globo.' } },
 
         { type: 'mcq', id: 'm7-decide-morning',
-          question: 'Nina is at the top of the ladder. Tasha inspected the trench yesterday afternoon. What has to happen before Nina climbs down?',
+          question: 'Nina está arriba de la escalera. Tasha inspeccionó la zanja ayer en la tarde. ¿Qué tiene que pasar antes de que Nina baje?',
           options: [
-            { text: 'Nothing new. Yesterday\'s inspection covers the shift.', correct: false,
-              fb: 'Inspections are daily and before work starts. Yesterday afternoon tells you nothing about the six hours of dark since.' },
-            { text: 'Tasha inspects the trench, the area around it and the box before anyone goes in.', correct: true,
-              fb: 'Right. Before the start of work, every day, by the competent person. Then again as needed through the shift.' },
-            { text: 'Nina takes a look from the ladder and decides.', correct: false,
-              fb: 'Nina\'s eyes help, but the daily inspection is the competent person\'s job. You can\'t hand it to whoever is first down.' }
+            { text: 'Nada nuevo. La inspección de ayer cubre el turno.', correct: false,
+              fb: 'Las inspecciones son diarias y antes de empezar el trabajo. Lo de ayer en la tarde no te dice nada de las seis horas de oscuridad que pasaron.' },
+            { text: 'Tasha inspecciona la zanja, el área alrededor y la caja antes de que nadie entre.', correct: true,
+              fb: 'Correcto. Antes de empezar el trabajo, todos los días, la persona competente. Y luego otra vez cuando haga falta durante el turno.' },
+            { text: 'Nina le echa un ojo desde la escalera y decide.', correct: false,
+              fb: 'Los ojos de Nina ayudan, pero la inspección diaria le toca a la persona competente. No se la puedes pasar al primero que baje.' }
           ],
-          explain: 'A competent person inspects the excavation, adjacent areas and protective systems daily, before the start of work and as needed throughout the shift.',
+          explain: 'Una persona competente inspecciona la excavación, las áreas cercanas y los sistemas de protección todos los días, antes de empezar el trabajo y cuando haga falta durante el turno.',
           cite: '1926.651(k)(1)',
-          narration: 'Nina is at the top of the ladder. What has to happen before she climbs down?' },
+          narration: 'Nina está arriba de la escalera. ¿Qué tiene que pasar antes de que baje?' },
 
         { type: 'timeline', items: [
-          { label: 'Before work', title: 'Every day, before anyone enters', body: 'The first look of the day. Nobody goes in until you have walked it.' },
-          { label: 'During the shift', title: 'As needed', body: 'When the trench gets deeper, the box moves, a truck parks close, the weather turns or the dirt looks different.' },
-          { label: 'After rain', title: 'After every rainstorm', body: 'Water changes soil fast. Re-inspect before re-entry, even if the crew is waiting in the truck.' },
-          { label: 'After an event', title: 'Any hazard-increasing occurrence', body: 'A thaw, a vibration source nearby, a water line leak, a slough, a near miss, a heavy load set near the edge.' }
+          { label: 'Antes del trabajo', title: 'Todos los días, antes de que alguien entre', body: 'La primera revisión del día. Nadie entra hasta que tú la hayas recorrido.' },
+          { label: 'Durante el turno', title: 'Cuando haga falta', body: 'Cuando la zanja se hace más honda, se mueve la caja, se estaciona un camión cerca, cambia el clima o la tierra se ve distinta.' },
+          { label: 'Después de la lluvia', title: 'Después de cada lluvia', body: 'El agua cambia el suelo rápido. Vuelve a inspeccionar antes de que entren otra vez, aunque la cuadrilla esté esperando en la troca.' },
+          { label: 'Después de un evento', title: 'Cualquier cosa que aumente el peligro', body: 'Un deshielo, una fuente de vibración cerca, una fuga en una línea de agua, un desprendimiento, un casi accidente, una carga pesada cerca del borde.' }
         ],
-          narration: 'Four times you inspect. Before work, every day. As needed during the shift. After every rainstorm. And after anything that makes the hazard worse: a thaw, vibration, a leak, a slough, a near miss.',
-          sb: { visual: 'Horizontal timeline, clock icons, rain cloud for after-rain.', search: 'n/a', build: 'Rise Timeline block (4 items).' } },
+          narration: 'Inspeccionas en cuatro momentos. Antes del trabajo, todos los días. Cuando haga falta durante el turno. Después de cada lluvia. Y después de cualquier cosa que empeore el peligro: un deshielo, vibración, una fuga, un desprendimiento, un casi accidente.',
+          sb: { visual: 'Línea de tiempo horizontal, íconos de reloj, nube de lluvia para después de la lluvia.', search: 'n/a', build: 'Bloque Timeline de Rise (4 elementos).' } },
 
         { type: 'callout', variant: 'receipt', cite: '1926.651(k)(1)',
-          body: 'Daily, before the start of work, as needed through the shift, and after every rainstorm or other hazard-increasing occurrence. Required whenever employee exposure can reasonably be anticipated.',
-          narration: 'The receipt: daily, before work, as needed, and after every rainstorm or other hazard-increasing event. It applies whenever you can reasonably expect someone to be exposed.' },
+          body: 'Todos los días, antes de empezar el trabajo, cuando haga falta durante el turno y después de cada lluvia o de cualquier otro evento que aumente el peligro. Es obligatorio siempre que se pueda esperar razonablemente que haya trabajadores expuestos.',
+          narration: 'El respaldo: todos los días, antes del trabajo, cuando haga falta, y después de cada lluvia o de cualquier otro evento que aumente el peligro. Aplica siempre que puedas esperar razonablemente que alguien esté expuesto.' },
 
         { type: 'accordion', items: [
-          { title: 'The excavation', body: 'Walls and faces: cracks, bulges, sloughing, spalling, water seeping, soil that looks different than yesterday. The bottom: water, soft spots, heaving or boiling.' },
-          { title: 'The adjacent areas', body: 'Two to three trench-depths back from the edge: tension cracks, spoil and material at least 2 ft back, equipment and traffic, sidewalks, footings, utilities.' },
-          { title: 'The protective system', body: 'Box or shoring where it should be, rated for this depth and soil, no damage, no shifting, gaps backfilled, ladder inside. Slopes still at the angle you cut.' },
-          { title: 'The air and the water', body: 'Atmosphere tested where it could go bad. Pumps running and watched. Runoff diverted away from the edge.' }
+          { title: 'La excavación', body: 'Paredes y caras: grietas, abombamientos, desprendimientos, descascarado, agua que se filtra, tierra que se ve distinta que ayer. El fondo: agua, partes blandas, levantamiento o ebullición.' },
+          { title: 'Las áreas cercanas', body: 'De dos a tres veces la profundidad de la zanja hacia atrás del borde: grietas de tensión, material excavado y materiales a 2 pies como mínimo, equipo y tráfico, banquetas, cimientos, servicios públicos.' },
+          { title: 'El sistema de protección', body: 'Caja o apuntalamiento donde debe estar, con capacidad para esta profundidad y este suelo, sin daños, sin moverse, huecos rellenados, escalera adentro. Los taludes todavía en el ángulo que cortaste.' },
+          { title: 'El aire y el agua', body: 'Atmósfera probada donde se pueda poner mala. Bombas funcionando y vigiladas. Escurrimientos desviados lejos del borde.' }
         ],
-          narration: 'Inspect three places, plus air and water. The excavation itself. The adjacent areas, well back from the edge. And the protective system. Then check the air and the water.',
-          sb: { visual: 'Each panel with a small cut-away icon: wall, surface, box, gas meter.', search: 'trench inspection', build: 'Rise Accordion (4 panels).' } },
+          narration: 'Inspecciona tres lugares, más el aire y el agua. La excavación misma. Las áreas cercanas, bien atrás del borde. Y el sistema de protección. Luego revisa el aire y el agua.',
+          sb: { visual: 'Cada panel con un pequeño ícono en corte: pared, superficie, caja, medidor de gases.', search: 'trench inspection', build: 'Acordeón de Rise (4 paneles).' } },
 
-        { type: 'callout', variant: 'field-check', title: 'Field check',
-          body: 'On your last trench, did the first person in go before or after a competent person had looked at it that morning? Be honest.',
+        { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+          body: 'En tu última zanja, ¿el primero que entró lo hizo antes o después de que una persona competente la revisara esa mañana? Sé honesto.',
           input: true,
-          narration: 'Field check. On your last trench, did the first person in go before or after a competent person looked at it that morning? Be honest with yourself.' }
+          narration: 'Revisión en campo. En tu última zanja, ¿el primero que entró lo hizo antes o después de que una persona competente la revisara esa mañana? Sé honesto contigo mismo.' }
       ]
     },
 
     /* ------------------------------------------------------------------ */
     {
-      id: 'm7-l2', title: 'After the storm', minutes: 12,
+      id: 'm7-l2', title: 'Después de la tormenta', minutes: 12,
       blocks: [
-        { type: 'text', heading: 'An inch of rain overnight',
-          body: ['The storm lateral is 7 ft deep in clay with the box in. It rained hard from midnight to five.',
-                 'Water softens clay, opens cracks, adds weight to spoil and pushes on walls. A face that stood all week can let go on the first warm morning.'],
-          narration: 'The storm lateral is seven feet deep in clay with the box in. It rained hard from midnight to five. Water softens clay, opens cracks, adds weight to the spoil and pushes on the walls. A face that stood all week can let go on the first warm morning.' },
+        { type: 'text', heading: 'Una pulgada de lluvia en la noche',
+          body: ['El lateral pluvial tiene 7 pies de hondo en arcilla, con la caja adentro. Llovió fuerte de la medianoche a las cinco.',
+                 'El agua ablanda la arcilla, abre grietas, le pone peso al material excavado y empuja las paredes. Una cara que aguantó toda la semana puede caerse la primera mañana calurosa.'],
+          narration: 'El lateral pluvial tiene siete pies de hondo en arcilla, con la caja adentro. Llovió fuerte de la medianoche a las cinco. El agua ablanda la arcilla, abre grietas, le pone peso al material excavado y empuja las paredes. Una cara que aguantó toda la semana puede caerse la primera mañana calurosa.' },
 
         { type: 'quote', speaker: 'ray', mood: 'pushback',
-          text: 'It rained. It\'s clay. It\'ll be fine. Pump it out and get them in, we\'re burning daylight.',
-          narration: 'It rained. It is clay. It will be fine. Pump it out and get them in, we are burning daylight.' },
+          text: 'Llovió. Es arcilla. No va a pasar nada. Sácale el agua y mételos, que se nos va el día.',
+          narration: 'Llovió. Es arcilla. No va a pasar nada. Sácale el agua y mételos, que se nos va el día.' },
 
-        { type: 'hotspot', id: 'm7-rain', scene: 'lateral-rain', title: 'Spot the hazard: the lateral after the storm',
-          intro: 'Same trench as Module 4, the morning after the storm. Tap every sign that this trench is not ready for people. Some things are fine. Then rank the three you\'d act on first.',
+        { type: 'hotspot', id: 'm7-rain', scene: 'lateral-rain', title: 'Encuentra el peligro: el lateral después de la tormenta',
+          intro: 'La misma zanja del Módulo 4, la mañana después de la tormenta. Toca cada señal de que esta zanja no está lista para la gente. Algunas cosas están bien. Luego ordena las tres que atenderías primero.',
           timeLimit: 90, minFind: 4, rank: true,
           hazards: ['sloughing-face', 'crack-widened', 'water-in-box', 'bulging-wall', 'spoil-slid', 'box-shifted'],
-          narration: 'Same trench, the morning after the storm. Tap every sign that this trench is not ready for people. Some things are fine. Then rank the three you would act on first.',
-          sb: { visual: 'Illustrated scene assets/art/scene-lateral-rain.svg (1600×900). Regions from content/scenes.js "lateral-rain". Decoys ladder-ok, pump-running-ok.', search: 'n/a (custom illustration)',
-                build: 'Storyline: one slide, 6 hotspot shapes + 2 decoys. Variable M7_RainFound (number). 90 s soft timer. Found state + why/fix/cite layer per hazard. When M7_RainFound ≥ 4 or timer ends: Rank layer (drag top 3).' } },
+          narration: 'La misma zanja, la mañana después de la tormenta. Toca cada señal de que esta zanja no está lista para la gente. Algunas cosas están bien. Luego ordena las tres que atenderías primero.',
+          sb: { visual: 'Escena ilustrada assets/art/scene-lateral-rain.svg (1600×900). Regiones de content/scenes.js "lateral-rain". Distractores ladder-ok, pump-running-ok.', search: 'n/a (custom illustration)',
+                build: 'Storyline: una diapositiva, 6 formas de zona activa + 2 distractores. Variable M7_RainFound (número). Temporizador suave de 90 s. Estado de encontrado + capa por qué/corrección/cita por cada peligro. Cuando M7_RainFound ≥ 4 o se acaba el tiempo: capa de ordenar (arrastrar las 3 principales).' } },
 
         { type: 'accordion', items: [
-          { title: 'Tension cracks', body: 'Cracks parallel to the edge, usually back from the lip. A widening crack means the wall is pulling away. Get people out, then cut back or support.' },
-          { title: 'Bulging or bellying', body: 'A face pushing toward the trench. The soil behind it is moving. Out now.' },
-          { title: 'Sloughing and spalling', body: 'Chunks or sheets falling off the face. Small pieces first, big pieces next.' },
-          { title: 'Boiling or heaving at the bottom', body: 'Water and soil pushing up from below, or the floor rising. The ground is losing support under the box or shoring.' },
-          { title: 'Seeping water', body: 'Water freely seeping from a face makes that soil Type C. Reclassify before you trust yesterday\'s slope or box rating.' },
-          { title: 'Settling spoil, shifting box', body: 'Spoil sinking or sliding toward the edge; a box that has tilted or opened a gap. The loads changed. So does your plan.' }
+          { title: 'Grietas de tensión', body: 'Grietas paralelas al borde, casi siempre un poco atrás del labio. Una grieta que se abre quiere decir que la pared se está separando. Saca a la gente y luego corta en talud o apuntala.' },
+          { title: 'Abombamiento', body: 'Una cara que empuja hacia la zanja. La tierra de atrás se está moviendo. Afuera ya.' },
+          { title: 'Desprendimiento y descascarado', body: 'Pedazos o capas que se caen de la cara. Primero pedazos chicos, luego grandes.' },
+          { title: 'Ebullición o levantamiento en el fondo', body: 'Agua y tierra que empujan desde abajo, o el piso que se levanta. El suelo está perdiendo soporte debajo de la caja o del apuntalamiento.' },
+          { title: 'Agua que se filtra', body: 'Si el agua se filtra libremente de una cara, ese suelo es tipo C. Vuelve a clasificar antes de confiar en el talud o en la capacidad de la caja de ayer.' },
+          { title: 'Material que se asienta, caja que se mueve', body: 'Material excavado que se hunde o se desliza hacia el borde; una caja que se ladeó o abrió un hueco. Las cargas cambiaron. Tu plan también.' }
         ],
-          narration: 'Know the warning signs. Tension cracks. Bulging. Sloughing and spalling. Boiling or heaving at the bottom. Water seeping from a face, which makes that soil Type C. Spoil settling and a box that has shifted.',
-          sb: { visual: 'Small cut-away illustration per sign.', search: 'trench wall tension crack', build: 'Rise Accordion (6 panels); Storyline alt: labeled graphic on a trench section.' } },
+          narration: 'Conoce las señales de advertencia. Grietas de tensión. Abombamiento. Desprendimiento y descascarado. Ebullición o levantamiento en el fondo. Agua que se filtra de una cara, que hace que ese suelo sea tipo C. Material excavado que se asienta y una caja que se movió.',
+          sb: { visual: 'Una pequeña ilustración en corte por cada señal.', search: 'trench wall tension crack', build: 'Acordeón de Rise (6 paneles); alternativa en Storyline: gráfico con etiquetas sobre un corte de zanja.' } },
 
-        { type: 'scenario', id: 'm7-remove', title: 'Get them out',
-          intro: '8:10 a.m. You passed the trench after pumping. Nina and Dee are in the box setting pipe. You walk the lip again.',
+        { type: 'scenario', id: 'm7-remove', title: 'Sácalos',
+          intro: '8:10 a. m. Diste el visto bueno a la zanja después de bombearla. Nina y Dee están en la caja colocando tubo. Vuelves a recorrer el labio.',
           start: 'n1',
-          narration: 'Eight ten. You passed the trench after it was pumped. Nina and Dee are in the box setting pipe. You walk the lip again.',
-          sb: { visual: 'scene-lateral-rain.svg crop: fresh hairline crack 3 ft back from the north edge, beside the box end.', search: 'trench crack edge', build: 'Storyline branching: 2 decisions, 3 endings. Variable M7_Remove.' },
+          narration: 'Ocho y diez. Diste el visto bueno a la zanja después de bombearla. Nina y Dee están en la caja colocando tubo. Vuelves a recorrer el labio.',
+          sb: { visual: 'Recorte de scene-lateral-rain.svg: grieta fina nueva a 3 pies del borde norte, junto al extremo de la caja.', search: 'trench crack edge', build: 'Ramificación en Storyline: 2 decisiones, 3 finales. Variable M7_Remove.' },
           nodes: {
             n1: { speaker: 'tasha', art: 'assets/art/scene-lateral-rain.svg',
-              text: 'A fresh crack has opened about 3 ft back from the north edge, running alongside the open end of the box. It wasn\'t there at 7:30. Nina: "We\'re inside the box. We\'re fine."',
+              text: 'Se abrió una grieta nueva como a 3 pies del borde norte, a lo largo del extremo abierto de la caja. A las 7:30 no estaba. Nina: "Estamos dentro de la caja. Estamos bien."',
               choices: [
-                { text: 'Get both of them out now, up the ladder inside the box. Nobody goes back in until it\'s fixed.', next: 'n2', tone: 'good',
-                  fb: 'Right. Evidence of a possible cave-in means exposed workers come out. The box helps, but the crack is at its open end and you don\'t know how big it\'ll get.', cite: '1926.651(k)(2)' },
-                { text: 'Leave them in the box and tell them to stay away from the open end.', next: 'endok', tone: 'ok',
-                  fb: 'The box protects people inside it, if it\'s rated and placed right. But the crack says the ground is moving next to it. Out first, then decide.', cite: '1926.651(k)(2)' },
-                { text: 'Mark the crack with paint and check it again at lunch.', next: 'endbad', tone: 'bad',
-                  fb: 'Watching a crack grow with two people below it is not a control. Get them out.', cite: '1926.651(k)(2)' }
+                { text: 'Sacar a las dos ahora, por la escalera de adentro de la caja. Nadie vuelve a entrar hasta que se corrija.', next: 'n2', tone: 'good',
+                  fb: 'Correcto. Si hay señales de un posible derrumbe, los trabajadores expuestos salen. La caja ayuda, pero la grieta está en su extremo abierto y no sabes qué tan grande se va a hacer.', cite: '1926.651(k)(2)' },
+                { text: 'Dejarlas en la caja y decirles que se alejen del extremo abierto.', next: 'endok', tone: 'ok',
+                  fb: 'La caja protege a la gente que está adentro, si tiene la capacidad correcta y está bien colocada. Pero la grieta dice que el suelo de al lado se está moviendo. Primero afuera, luego decides.', cite: '1926.651(k)(2)' },
+                { text: 'Marcar la grieta con pintura y revisarla otra vez a la hora de la comida.', next: 'endbad', tone: 'bad',
+                  fb: 'Ver cómo crece una grieta con dos personas abajo no es un control. Sácalas.', cite: '1926.651(k)(2)' }
               ] },
             n2: { speaker: 'marco',
-              text: 'Marco on the radio: "How long? The inspector is coming at ten for the bedding."',
+              text: 'Marco por el radio: "¿Cuánto tiempo? El inspector viene a las diez a ver la cama del tubo."',
               choices: [
-                { text: '"Thirty minutes. Wes cuts the north side back and moves the spoil, I re-inspect, then they go back in. You\'ll make ten."', next: 'endgood', tone: 'good',
-                  fb: 'Specific fix, specific time, re-inspection before re-entry. That\'s an answer a superintendent can work with.', cite: '1926.651(k)(1); 1926.651(k)(2)' },
-                { text: '"I don\'t know. Maybe the rest of the day."', next: 'endok', tone: 'ok',
-                  fb: 'Safe, but vague. Give him the fix and the time and you\'ll get his help instead of his pushback.', cite: '1926.651(k)(2)' }
+                { text: '"Treinta minutos. Wes corta en talud el lado norte y mueve el material, yo vuelvo a inspeccionar y luego entran otra vez. Llegas a las diez."', next: 'endgood', tone: 'good',
+                  fb: 'Corrección concreta, tiempo concreto, nueva inspección antes de volver a entrar. Con esa respuesta un superintendente puede trabajar.', cite: '1926.651(k)(1); 1926.651(k)(2)' },
+                { text: '"No sé. A lo mejor el resto del día."', next: 'endok', tone: 'ok',
+                  fb: 'Seguro, pero vago. Dale la corrección y el tiempo, y vas a tener su ayuda en vez de su resistencia.', cite: '1926.651(k)(2)' }
               ] },
-            endgood: { end: true, outcome: 'good', title: 'Out, fixed, back in',
-              text: 'The north side was cut back, spoil moved 4 ft from the edge, the crack re-checked and logged. Nina was back on the joint at 8:45. The inspector found nothing to write.', cite: '1926.651(k)(2)' },
-            endok: { end: true, outcome: 'ok', title: 'Nobody hurt. This time.',
-              text: 'The crack held. But when the competent person sees evidence of a possible cave-in, the people exposed come out until it\'s fixed. "Stay away from that end" is a hope, not a precaution.', cite: '1926.651(k)(2)' },
-            endbad: { end: true, outcome: 'bad', title: 'The crack didn\'t wait for lunch',
-              text: 'At 10:20 the north lip slid into the open end of the box. Nina was inside the box and got out. The pipe got buried and the day was lost. Out first, every time.', cite: '1926.651(k)(2)' }
+            endgood: { end: true, outcome: 'good', title: 'Afuera, corregido, adentro otra vez',
+              text: 'Se cortó en talud el lado norte, el material se movió a 4 pies del borde y la grieta se revisó otra vez y se anotó en el registro. Nina estaba de vuelta en la junta a las 8:45. El inspector no encontró nada que anotar.', cite: '1926.651(k)(2)' },
+            endok: { end: true, outcome: 'ok', title: 'Nadie salió herido. Esta vez.',
+              text: 'La grieta aguantó. Pero cuando la persona competente ve señales de un posible derrumbe, la gente expuesta sale hasta que se corrija. "Aléjense de ese extremo" es una esperanza, no una precaución.', cite: '1926.651(k)(2)' },
+            endbad: { end: true, outcome: 'bad', title: 'La grieta no esperó a la comida',
+              text: 'A las 10:20 el labio norte se deslizó hacia el extremo abierto de la caja. Nina estaba dentro de la caja y salió. El tubo quedó sepultado y se perdió el día. Primero afuera, siempre.', cite: '1926.651(k)(2)' }
           } },
 
         { type: 'callout', variant: 'receipt', cite: '1926.651(k)(2)',
-          body: 'When the competent person finds evidence of a possible cave-in, protective-system failure, hazardous atmosphere or other hazardous condition, exposed employees are removed until the precautions are taken.',
-          narration: 'The receipt. When you find evidence of a possible cave-in, a failing system, bad air or another hazard, the people exposed come out until it is fixed. That is not a suggestion. It is your duty.' },
+          body: 'Cuando la persona competente encuentra señales de un posible derrumbe, de una falla del sistema de protección, de una atmósfera peligrosa o de otra condición peligrosa, se saca a los trabajadores expuestos hasta que se tomen las precauciones.',
+          narration: 'El respaldo. Cuando encuentras señales de un posible derrumbe, de un sistema que está fallando, de aire malo o de otro peligro, la gente expuesta sale hasta que se corrija. No es una sugerencia. Es tu obligación.' },
 
-        { type: 'callout', variant: 'tip', title: 'Water you can act on',
-          body: ['Divert runoff with a berm or ditch before the rain, not after.',
-                 'Pumps running means someone is watching them. A competent person monitors water removal.',
-                 'No one works in accumulating water without the right precautions.'],
+        { type: 'callout', variant: 'tip', title: 'Agua que sí puedes controlar',
+          body: ['Desvía los escurrimientos con un bordo o una cuneta antes de la lluvia, no después.',
+                 'Si las bombas están funcionando, alguien las está vigilando. Una persona competente supervisa el desagüe.',
+                 'Nadie trabaja en agua que se está acumulando sin las precauciones correctas.'],
           cite: '1926.651(h)',
-          narration: 'Water you can act on. Divert runoff with a berm or ditch before it rains. If pumps are running, someone is watching them. And nobody works in water that is building up without the right precautions.' }
+          narration: 'Agua que sí puedes controlar. Desvía los escurrimientos con un bordo o una cuneta antes de que llueva. Si las bombas están funcionando, alguien las está vigilando. Y nadie trabaja en agua que se está acumulando sin las precauciones correctas.' }
       ]
     },
 
     /* ------------------------------------------------------------------ */
     {
-      id: 'm7-l3', title: 'Find the errors in the log', minutes: 13,
+      id: 'm7-l3', title: 'Encuentra los errores en el registro', minutes: 13,
       blocks: [
         { type: 'poll', id: 'm7-poll-paper',
-          question: 'Does OSHA require you to write down your daily excavation inspection?',
+          question: '¿OSHA te exige anotar por escrito tu inspección diaria de la excavación?',
           options: [
-            { label: 'Yes, on an OSHA form', pct: 41 },
-            { label: 'Yes, any form', pct: 33 },
+            { label: 'Sí, en un formulario de OSHA', pct: 41 },
+            { label: 'Sí, en cualquier formulario', pct: 33 },
             { label: 'No', pct: 26 }
           ],
-          note: 'Answer: no. Subpart P requires the inspection, not the paperwork. Upchurch requires a written record on every excavation, every day, because an inspection you can\'t prove is one nobody believes you did.',
-          narration: 'Quick poll. Does OSHA require you to write down your daily excavation inspection?' },
+          note: 'Respuesta: no. La Subparte P exige la inspección, no el papeleo. Upchurch exige un registro escrito en cada excavación, todos los días, porque nadie cree en una inspección que no puedes demostrar.',
+          narration: 'Encuesta rápida. ¿OSHA te exige anotar por escrito tu inspección diaria de la excavación?' },
 
-        { type: 'text', heading: 'Why Upchurch wants it on paper',
-          body: ['OSHA requires the inspection. Upchurch requires the record. It shows who looked, when, what they found and what they did about it.',
-                 'If the log can\'t answer those four questions, it\'s not protecting anyone, including you.'],
-          narration: 'OSHA requires the inspection. Upchurch requires the record. It shows who looked, when, what they found and what they did about it. If the log cannot answer those four questions, it is not protecting anyone, including you.' },
+        { type: 'text', heading: 'Por qué Upchurch la quiere por escrito',
+          body: ['OSHA exige la inspección. Upchurch exige el registro. Muestra quién revisó, cuándo, qué encontró y qué hizo al respecto.',
+                 'Si el registro no contesta esas cuatro preguntas, no protege a nadie, ni a ti.'],
+          narration: 'OSHA exige la inspección. Upchurch exige el registro. Muestra quién revisó, cuándo, qué encontró y qué hizo al respecto. Si el registro no contesta esas cuatro preguntas, no protege a nadie, ni a ti.' },
 
-        { type: 'checkreview', id: 'm7-log', title: 'Find what\'s wrong with this week\'s log',
-          intro: 'Here is the Riverside daily excavation log for the storm lateral and the street tie-in. Five entries have a problem. Tap each row you would not sign.',
-          columns: ['Date / time', 'Excavation', 'Depth', 'Soil', 'Protective system', 'Notes', 'Inspector'],
+        { type: 'checkreview', id: 'm7-log', title: 'Encuentra lo que está mal en el registro de esta semana',
+          intro: 'Este es el registro diario de excavaciones de Riverside para el lateral pluvial y la conexión en la calle. Cinco entradas tienen un problema. Toca cada fila que no firmarías.',
+          columns: ['Fecha / hora', 'Excavación', 'Profundidad', 'Suelo', 'Sistema de protección', 'Notas', 'Inspector'],
           rows: [
-            { cells: ['Mon 6:35', 'Storm lateral', '6 ft', 'B (fissured clay)', 'Shield, rated 10 ft, Type B', 'Spoil 3 ft back, ladder in box', 'Tasha (CP)'] },
-            { cells: ['Tue 7:20', 'Storm lateral', '7 ft', 'B', 'Shield, rated 10 ft, Type B', 'Crew in since 6:45', 'Tasha (CP)'],
-              error: { text: 'Inspected 35 minutes after the crew went in. The inspection comes before the start of work, not after.', cite: '1926.651(k)(1)' } },
-            { cells: ['Tue 1:15', 'Street tie-in', '9 ft', 'A', 'Shield, rated 12 ft', 'Old fill under asphalt, traffic lane open', 'Tasha (CP)'],
-              error: { text: 'Previously disturbed fill with traffic vibration is never Type A. This is Type C until a proper classification says otherwise.', cite: '1926 Subpart P App. A (b)' } },
-            { cells: ['Wed 6:30', 'Storm lateral', '7 ft', 'B', 'Shield, rated 10 ft, Type B', 'Spoil about 1 ft from edge, OK', 'Tasha (CP)'],
-              error: { text: 'Spoil 1 ft from the edge is not OK. Materials stay at least 2 ft back, or you use retaining devices.', cite: '1926.651(j)(2)' } },
-            { cells: ['Thu 6:30', 'Storm lateral', '7 ft', 'B', 'Shield, rated 10 ft, Type B', 'Dry, no change. 1 in. of rain 12–5 a.m.', 'Dee'],
-              error: { text: 'Two problems: an apprentice signed the competent person\'s inspection, and after an inch of rain "no change" with no notes on water, cracks or soil is not an inspection.', cite: '1926.651(k)(1)' } },
-            { cells: ['Fri 6:40', 'Street tie-in', '11 ft', 'C', 'Shield, rated 8 ft, Type C', 'Ladder in box, atmosphere tested OK', 'Tasha (CP)'],
-              error: { text: 'An 8-ft rated shield in an 11-ft trench. The manufacturer\'s tabulated data sets the depth. Get a box rated for this depth and soil.', cite: '1926.652(c)(2); 1926.652(g)(1)(i)' } },
-            { cells: ['Fri 6:50', 'Storm lateral', '7 ft', 'C (seeping north face)', 'Shield, rated 10 ft, Type C', 'Reclassified, pump running and watched', 'Tasha (CP)'] },
-            { cells: ['Fri 11:30', 'Storm lateral', '7 ft', 'C', 'Shield, rated 10 ft, Type C', 'Re-inspected after box move; crew out during move', 'Tasha (CP)'] }
+            { cells: ['Lun 6:35', 'Lateral pluvial', '6 pies', 'B (arcilla fisurada)', 'Escudo, capacidad 10 pies, tipo B', 'Material a 3 pies, escalera en la caja', 'Tasha (PC)'] },
+            { cells: ['Mar 7:20', 'Lateral pluvial', '7 pies', 'B', 'Escudo, capacidad 10 pies, tipo B', 'Cuadrilla adentro desde las 6:45', 'Tasha (PC)'],
+              error: { text: 'Se inspeccionó 35 minutos después de que entró la cuadrilla. La inspección va antes de empezar el trabajo, no después.', cite: '1926.651(k)(1)' } },
+            { cells: ['Mar 1:15', 'Conexión en la calle', '9 pies', 'A', 'Escudo, capacidad 12 pies', 'Relleno viejo bajo el asfalto, carril de tráfico abierto', 'Tasha (PC)'],
+              error: { text: 'Un relleno previamente removido con vibración de tráfico nunca es tipo A. Es tipo C hasta que una clasificación correcta diga otra cosa.', cite: '1926 Subpart P App. A (b)' } },
+            { cells: ['Mié 6:30', 'Lateral pluvial', '7 pies', 'B', 'Escudo, capacidad 10 pies, tipo B', 'Material como a 1 pie del borde, OK', 'Tasha (PC)'],
+              error: { text: 'Material a 1 pie del borde no está bien. Los materiales van a 2 pies como mínimo, o usas dispositivos de retención.', cite: '1926.651(j)(2)' } },
+            { cells: ['Jue 6:30', 'Lateral pluvial', '7 pies', 'B', 'Escudo, capacidad 10 pies, tipo B', 'Seco, sin cambios. 1 pulg. de lluvia de 12 a 5 a. m.', 'Dee'],
+              error: { text: 'Dos problemas: una aprendiz firmó la inspección de la persona competente, y después de una pulgada de lluvia, "sin cambios" sin notas sobre agua, grietas o suelo no es una inspección.', cite: '1926.651(k)(1)' } },
+            { cells: ['Vie 6:40', 'Conexión en la calle', '11 pies', 'C', 'Escudo, capacidad 8 pies, tipo C', 'Escalera en la caja, atmósfera probada OK', 'Tasha (PC)'],
+              error: { text: 'Un escudo con capacidad de 8 pies en una zanja de 11 pies. Los datos tabulados del fabricante fijan la profundidad. Consigue una caja con capacidad para esta profundidad y este suelo.', cite: '1926.652(c)(2); 1926.652(g)(1)(i)' } },
+            { cells: ['Vie 6:50', 'Lateral pluvial', '7 pies', 'C (cara norte con filtración)', 'Escudo, capacidad 10 pies, tipo C', 'Reclasificado, bomba funcionando y vigilada', 'Tasha (PC)'] },
+            { cells: ['Vie 11:30', 'Lateral pluvial', '7 pies', 'C', 'Escudo, capacidad 10 pies, tipo C', 'Reinspeccionado después de mover la caja; cuadrilla afuera durante el movimiento', 'Tasha (PC)'] }
           ],
           findCount: 5,
-          narration: 'Here is the Riverside daily excavation log for the storm lateral and the street tie-in. Five entries have a problem. Tap each row you would not sign.',
-          sb: { visual: 'Clipboard-style log on the Upchurch daily excavation form; flagged rows get a red margin mark.', search: 'inspection log clipboard construction', build: 'Storyline: each row a button with Selected state; Submit compares to 5 error rows (T/F variables R2, R3, R4, R5, R6). Feedback layer lists each miss with reason and cite. Rise alt: Labeled graphic on a log image.' } },
+          narration: 'Este es el registro diario de excavaciones de Riverside para el lateral pluvial y la conexión en la calle. Cinco entradas tienen un problema. Toca cada fila que no firmarías.',
+          sb: { visual: 'Registro estilo portapapeles en el formulario diario de excavaciones de Upchurch; las filas marcadas llevan una marca roja en el margen.', search: 'inspection log clipboard construction', build: 'Storyline: cada fila es un botón con estado Seleccionado; Enviar compara con las 5 filas con error (variables V/F R2, R3, R4, R5, R6). La capa de retroalimentación lista cada error no encontrado con su razón y cita. Alternativa en Rise: Labeled graphic sobre una imagen del registro.' } },
 
-        { type: 'callout', variant: 'note', title: 'What a good entry looks like',
-          body: 'Time before work started. Depth. Soil type and why. The system and its rating. What changed. What you did about it. Your name as the competent person.',
-          narration: 'A good entry has the time, before work started. The depth. The soil type and why. The system and its rating. What changed, and what you did about it. And your name as the competent person.' },
+        { type: 'callout', variant: 'note', title: 'Cómo se ve una buena entrada',
+          body: 'La hora, antes de empezar el trabajo. La profundidad. El tipo de suelo y por qué. El sistema y su capacidad. Lo que cambió. Lo que hiciste al respecto. Tu nombre como persona competente.',
+          narration: 'Una buena entrada tiene la hora, antes de empezar el trabajo. La profundidad. El tipo de suelo y por qué. El sistema y su capacidad. Lo que cambió y lo que hiciste al respecto. Y tu nombre como persona competente.' },
 
-        { type: 'callout', variant: 'monday', title: 'Monday',
-          body: 'Print the daily inspection checklist and keep it on the clipboard in your truck. Fill it out before anyone climbs in, every morning and after every rain. Sign it yourself.',
-          narration: 'Monday. Print the daily inspection checklist and keep it on the clipboard in your truck. Fill it out before anyone climbs in, every morning and after every rain. Sign it yourself.' },
+        { type: 'callout', variant: 'monday', title: 'Para el lunes',
+          body: 'Imprime la lista de verificación de la inspección diaria y tenla en el portapapeles de tu troca. Llénala antes de que alguien baje, todas las mañanas y después de cada lluvia. Fírmala tú.',
+          narration: 'Para el lunes. Imprime la lista de verificación de la inspección diaria y tenla en el portapapeles de tu troca. Llénala antes de que alguien baje, todas las mañanas y después de cada lluvia. Fírmala tú.' },
 
-        { type: 'download', title: 'Daily excavation inspection checklist',
-          desc: 'Before-work, during-shift and after-rain checks, the get-them-out triggers, and a sign-off line.',
+        { type: 'download', title: 'Lista de verificación de la inspección diaria de excavaciones',
+          desc: 'Revisiones antes del trabajo, durante el turno y después de la lluvia, las señales para sacarlos y una línea para firmar.',
           file: 'jobaids/daily-excavation-inspection.html', pdf: 'jobaids/pdf/daily-excavation-inspection.pdf' }
       ]
     }
   ],
 
   kc: {
-    title: 'Module 7 knowledge check',
+    title: 'Repaso de conocimientos del Módulo 7',
     questions: [
-      { id: 'm7-kc1', question: 'When must the competent person inspect an excavation where people will work?',
+      { id: 'm7-kc1', question: '¿Cuándo tiene que inspeccionar la persona competente una excavación donde va a trabajar gente?',
         options: [
-          { text: 'Daily before work starts, as needed during the shift, and after every rainstorm or other hazard-increasing event', correct: true, fb: 'Right. All of those.' },
-          { text: 'Once, when the trench is first opened', correct: false, fb: 'Conditions change daily. So does the inspection.' },
-          { text: 'Weekly, and after rain', correct: false, fb: 'Weekly is far too seldom. It\'s daily, before work.' }
+          { text: 'Todos los días antes de empezar, cuando haga falta durante el turno y después de cada lluvia o evento que aumente el peligro', correct: true, fb: 'Correcto. Todas esas.' },
+          { text: 'Una vez, cuando se abre la zanja', correct: false, fb: 'Las condiciones cambian todos los días. La inspección también.' },
+          { text: 'Cada semana, y después de la lluvia', correct: false, fb: 'Cada semana es muy poco. Es todos los días, antes del trabajo.' }
         ],
-        explain: 'Daily inspections before the start of work, as needed throughout the shift, and after every rainstorm or other hazard-increasing occurrence.',
+        explain: 'Inspecciones diarias antes de empezar el trabajo, cuando haga falta durante el turno y después de cada lluvia o de cualquier otro evento que aumente el peligro.',
         cite: '1926.651(k)(1)' },
-      { id: 'm7-kc2', question: 'At 9 a.m. you see a new tension crack 3 ft from the edge next to where two workers are laying pipe. What do you do first?',
+      { id: 'm7-kc2', question: 'A las 9 a. m. ves una grieta de tensión nueva a 3 pies del borde, junto a donde dos trabajadores están colocando tubo. ¿Qué haces primero?',
         options: [
-          { text: 'Remove the workers from the hazardous area', correct: true, fb: 'Right. Out first, then fix it.' },
-          { text: 'Mark it and watch it', correct: false, fb: 'Watching doesn\'t protect anyone below it.' },
-          { text: 'Call the safety manager and wait for instructions', correct: false, fb: 'Call, yes, but after they\'re out. The removal is your call.' }
+          { text: 'Sacar a los trabajadores del área peligrosa', correct: true, fb: 'Correcto. Primero afuera, luego lo corriges.' },
+          { text: 'Marcarla y vigilarla', correct: false, fb: 'Vigilarla no protege a nadie que esté abajo.' },
+          { text: 'Llamar al gerente de seguridad y esperar instrucciones', correct: false, fb: 'Llama, sí, pero después de que salgan. Sacarlos es decisión tuya.' }
         ],
-        explain: 'Where the competent person finds evidence of a possible cave-in, exposed employees are removed until precautions are taken.',
+        explain: 'Cuando la persona competente encuentra señales de un posible derrumbe, se saca a los trabajadores expuestos hasta que se tomen las precauciones.',
         cite: '1926.651(k)(2)' },
-      { id: 'm7-kc3', question: 'Overnight, water started freely seeping from the face of a trench you classified as Type B. What changes?',
+      { id: 'm7-kc3', question: 'Durante la noche, el agua empezó a filtrarse libremente de la cara de una zanja que clasificaste como tipo B. ¿Qué cambia?',
         options: [
-          { text: 'Nothing. Classification is done once.', correct: false, fb: 'Classification follows the conditions. Re-check when they change.' },
-          { text: 'That soil is now Type C, so re-check the slope or the box rating before anyone goes in', correct: true, fb: 'Right. Freely seeping soil is Type C.' },
-          { text: 'Only the pump plan changes', correct: false, fb: 'Pumping helps, but the soil type and the protection must match too.' }
+          { text: 'Nada. La clasificación se hace una sola vez.', correct: false, fb: 'La clasificación sigue a las condiciones. Vuelve a revisar cuando cambian.' },
+          { text: 'Ese suelo ahora es tipo C, así que revisa otra vez el talud o la capacidad de la caja antes de que alguien entre', correct: true, fb: 'Correcto. El suelo con agua que se filtra libremente es tipo C.' },
+          { text: 'Solo cambia el plan de bombeo', correct: false, fb: 'Bombear ayuda, pero el tipo de suelo y la protección también tienen que coincidir.' }
         ],
-        explain: 'Soil from which water is freely seeping is Type C. Reclassify when conditions change.',
+        explain: 'El suelo del que se filtra agua libremente es tipo C. Vuelve a clasificar cuando cambian las condiciones.',
         cite: '1926 Subpart P App. A (b)' },
-      { id: 'm7-kc4', question: 'Which statement about the written inspection record is true?',
+      { id: 'm7-kc4', question: '¿Cuál afirmación sobre el registro escrito de la inspección es verdadera?',
         options: [
-          { text: 'OSHA requires it on a specific federal form', correct: false, fb: 'There is no federal form.' },
-          { text: 'OSHA requires the inspection; Upchurch requires the written record', correct: true, fb: 'Right. The record is company policy, and it proves the inspection happened.' },
-          { text: 'Nobody needs a record if the trench is under 5 ft', correct: false, fb: 'Upchurch logs every excavation people work in.' }
+          { text: 'OSHA lo exige en un formulario federal específico', correct: false, fb: 'No existe un formulario federal.' },
+          { text: 'OSHA exige la inspección; Upchurch exige el registro escrito', correct: true, fb: 'Correcto. El registro es política de la empresa, y demuestra que la inspección se hizo.' },
+          { text: 'Nadie necesita registro si la zanja tiene menos de 5 pies', correct: false, fb: 'Upchurch registra cada excavación donde trabaja gente.' }
         ],
-        explain: 'Subpart P requires daily inspections by a competent person; it does not prescribe a written record. Upchurch policy requires one.',
+        explain: 'La Subparte P exige inspecciones diarias por una persona competente; no exige un registro escrito. La política de Upchurch sí lo exige.',
         cite: '1926.651(k)(1)' }
     ]
   }
