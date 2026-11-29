@@ -21,6 +21,7 @@
       certificate: 'Persona Competente en Protección contra Caídas: componente de conocimientos completado. Este certificado confirma únicamente que se completó la capacitación en línea. El titular no queda designado como persona competente hasta que se firme la verificación en campo del empleador y el empleador le otorgue la autoridad para tomar medidas correctivas inmediatas conforme a 29 CFR 1926.32(f).',
       disclaimer: 'Riverside Medical Office y todos los personajes de este curso son composiciones ficticias. No se nombra ningún incidente ni empresa reales.',
       filePrefix: 'FallProtection-CP-ES',      // deliverable file names (tools/paths.js)
+      examFormats: 'Opción múltiple con escenarios · selecciona todas las que apliquen · señala en una escena · un número de distancia libre · ordena un plan de rescate',
       examMinutes: 25,
       fieldVerification: [
         ['Recorre un área de trabajo activa e identifica los peligros de caída existentes y previsibles', 'Módulo 3'],
