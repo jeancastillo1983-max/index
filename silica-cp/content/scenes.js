@@ -55,3 +55,37 @@ COURSE.addScene('level1', {
       why: 'Rated extractor with a HEPA filter and a filter-cleaning button. This is the vac the shop vac should have been.' }
   ]
 });
+
+COURSE.addScene('clinic', {
+  src: 'assets/art/scene-clinic.svg', w: 1600, h: 900,
+  title: 'Next door: tuckpointing the clinic, 10:40 a.m.',
+  alt: 'The open brick clinic next to Riverside: one mason grinding mortar joints with no shroud in a big dust cloud drifting into a wall air intake, across the clinic entrance and over a parked car; a second mason grinding with a shroud hooked to a HEPA vac, wearing a powered air-purifying respirator with a face shield.',
+  hazards: [
+    { id: 'grinder-no-shroud', x: 11.9, y: 46, w: 12.5, h: 30.5, severity: 3,
+      label: 'Tuckpointing grinder with no shroud, no respirator',
+      why: 'Mortar removal is one of the dustiest jobs there is. Table 1 wants a shroud and a dust collector on the grinder, plus a respirator even for a short shift.',
+      fix: 'Stop. Shroud plus a collector with 25 cfm per inch of wheel, 99% filter and a cyclone or filter cleaning. APF 10 up to 4 hours, APF 25 over 4.',
+      cite: '1926.1153(c)(1) Table 1 (xi)' },
+    { id: 'intake-near', x: 28.8, y: 25.6, w: 11.3, h: 16.7, severity: 3,
+      label: 'Dust drifting into the clinic\'s air intake',
+      why: 'That louver feeds air to exam rooms full of patients. Whatever we put in front of it ends up inside.',
+      fix: 'Get facilities to shut or cover the intake while we work this wall, or schedule this section after hours. Write it into the plan.',
+      cite: '1926.1153(g)(1)(iv)' },
+    { id: 'patients-walkway', x: 71.9, y: 27.8, w: 23.8, h: 50, severity: 2,
+      label: 'Clinic entrance and walkway in the dust, no barrier',
+      why: 'Patients and clinic staff walk right through our dust to get in the door. Nobody restricted the area or rerouted them.',
+      fix: 'Barricade and sign the work zone, reroute foot traffic to another door with the owner, and keep the dust at the tool.',
+      cite: '1926.1153(g)(1)(iv)' },
+    { id: 'dust-on-cars', x: 34.7, y: 83.9, w: 20.6, h: 15, severity: 1,
+      label: 'Dust settling on cars in the lot',
+      why: 'Dust landing 40 feet away is a sign it\'s escaping the tool. If it reaches the cars, it reached somebody\'s lungs on the way.',
+      fix: 'Treat it as a failed control: fix the capture at the tool first. Then clean up with a HEPA vac or wet methods, not a blower.',
+      cite: '1926.1153(c)(1) Table 1 (xi)' }
+  ],
+  decoys: [
+    { id: 'apf25-ok', x: 49.7, y: 46, w: 8.1, h: 30.5, label: 'Mason in a powered air-purifying respirator',
+      why: 'Loose-fitting PAPR with a face shield, rated APF 25. For tuckpointing over 4 hours, that\'s what Table 1 asks for.' },
+    { id: 'shroud-vac-ok', x: 60, y: 48.3, w: 11.3, h: 27.8, label: 'Shroud and HEPA dust collector',
+      why: 'Shrouded grinder on a rated collector. No cloud coming off this one. This is the setup the other mason should have.' }
+  ]
+});
