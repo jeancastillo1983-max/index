@@ -211,7 +211,7 @@
 
     var st;
     var found = h('b', { text: '0' });
-    var counter = h('p', { class: 'ix-hs-count' }, FP.t('hs.found'), found, ' of ' + hazards.length);
+    var counter = h('p', { class: 'ix-hs-count' }, FP.t('hs.found'), found, FP.t('hs.ofN', { n: hazards.length }));
     var ring = (b.timeLimit && FP.diagram) ? FP.diagram.timerRing(40) : null;
     var timeTxt = h('span', { class: 'ix-hs-time' });
     var revealBtn = btn(FP.t('hs.reveal'), 'is-ghost', reveal, { disabled: true });
@@ -325,7 +325,7 @@
       var nFound = hazards.filter(function (z) { return st.found[z.id] === 'found'; }).length;
       var secs = Math.round((Date.now() - st.t0) / 1000);
       var summary = feedback(nFound === hazards.length ? 'good' : (nFound >= hazards.length * 0.6 ? 'ok' : 'bad'),
-        nFound + ' of ' + hazards.length + ' found' + (b.timeLimit ? ' in ' + mmss(secs) : ''),
+        FP.t('hs.summary', { n: nFound, m: hazards.length }) + (b.timeLimit ? ' · ' + mmss(secs) : ''),
         nFound === hazards.length ? FP.t('hs.clean') : FP.t('hs.missedText'));
       after.appendChild(summary);
       var result = { found: nFound, total: hazards.length, misses: st.misses, seconds: secs, revealed: st.revealed };
