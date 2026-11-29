@@ -17,7 +17,7 @@ const init = process.argv.includes('--init');
 
 const SHARED = [
   'index.html',
-  'js/core.js', 'js/scorm.js', 'js/art.js', 'js/art-diagrams.js', 'js/blocks-core.js', 'js/blocks-interactions.js', 'js/exam.js', 'js/engine.js',
+  'js/core.js', 'js/i18n.js', 'js/scorm.js', 'js/art.js', 'js/art-diagrams.js', 'js/blocks-core.js', 'js/blocks-interactions.js', 'js/exam.js', 'js/engine.js',
   'css/tokens.css', 'css/core.css', 'css/interactions.css',
   'jobaids/jobaid.css',
   'assets/img/upchurch-logo.png', 'assets/img/upchurch-logo-white.png'
@@ -60,7 +60,8 @@ try {
   const m = (sb.COURSE && sb.COURSE.meta) || {};
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   if (m.title) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(m.title)}</title>`);
-  if (m.title) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(m.title + ' — self-paced course for ' + (m.audience || 'supervisors').replace(/^./, c => c.toLowerCase()) + (m.standards && m.standards[1] ? ' (' + m.standards[1] + ').' : '.'))}">`);
+  if (m.title) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(m.title + ({ es: ' — curso a tu ritmo para ' }[m.lang] || ' — self-paced course for ') + (m.audience || 'supervisors').replace(/^./, c => c.toLowerCase()) + (m.standards && m.standards[1] ? ' (' + m.standards[1] + ').' : '.'))}">`);
+  if (m.lang === 'es') html = html.replace('This course needs JavaScript turned on.', 'Este curso necesita JavaScript activado.').replace('<html lang="en">', '<html lang="es">');
 } catch (e) { /* no course.js yet (fresh --init): keep the template title */ }
 fs.writeFileSync(idx, html);
 console.log(`synced ${n} player files → ${target}/ · index.html loads ${files.length} content files (re-run after adding modules)`);

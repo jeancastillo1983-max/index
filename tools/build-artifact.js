@@ -48,7 +48,7 @@ window.FP_CONFIG = {
   narration: true,
   preview: true,
   allowPrint: false,
-  brand: { name: 'Upchurch', tagline: 'Safety Training', logo: 'assets/img/upchurch-logo.png', logoDark: 'assets/img/upchurch-logo-white.png' }
+  brand: { name: 'Upchurch', logo: 'assets/img/upchurch-logo.png', logoDark: 'assets/img/upchurch-logo-white.png' }   // tagline: FP.t('brand.tagline') in the course language
 };
 `);
 // Voice clips → 16 sprite files for the preview (an artifact holds at most 511 files). The LMS build keeps one file per clip.
