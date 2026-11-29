@@ -318,7 +318,7 @@ COURSE.addModule({
           sb: { visual: 'Anclaje arriba, línea de la SRL hasta el trabajador; un deslizador mueve al trabajador en horizontal; al soltar se reproduce un arco de péndulo contra una columna.',
                 build: 'Deslizador de Storyline (0–10 pies) ligado a la variable Offset; trayectoria de movimiento escogida según el rango de Offset (4 trayectorias). Texto de caída extra = R − √(R² − d²). Estado de choque con la columna cuando Offset ≥ 6.' } },
 
-        { type: 'video', media: 'vid_m5_swing', caption: 'Una caída en péndulo en cámara lenta (video en inglés).',
+        { type: 'video', media: 'vid_m5_swing', caption: 'Una caída en péndulo en cámara lenta.',
           watchFor: 'Fíjate qué tanto se mueve el trabajador hacia un lado y contra qué habría pegado.',
           narration: 'Mira una caída en péndulo en cámara lenta. Fíjate qué tanto se mueve el trabajador hacia un lado.' },
 

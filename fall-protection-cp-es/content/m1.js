@@ -86,7 +86,7 @@ COURSE.addModule({
         narration: `Y esta es la regla que lo respalda. Un sistema de detención de caídas tiene que montarse para que no puedas tener una caída libre de más de seis pies, y para que no puedas pegar en el nivel de abajo. El sistema de Luis falló en las dos.` },
 
       { type: 'video', media: 'vid_m1',
-        caption: `Luis es una composición. Los trabajadores de este video no lo son (video en inglés).`,
+        caption: `Luis es una composición. Los trabajadores de este video no lo son.`,
         watchFor: `Pon atención al momento en que cada persona se dio cuenta de que el montaje estaba mal. Casi siempre es después, no antes.`,
         narration: `Luis es una composición de muchas historias reales. Las personas del siguiente video son reales. Pon atención a cuándo se dio cuenta cada una de que algo estaba mal. Casi siempre es después.`,
         sb: { visual: 'Video de YouTube incrustado: historia real de un sobreviviente de caída / prevención.', search: 'n/a (web video)', build: 'Rise: Multimedia > bloque Embed. Storyline: Web Object.' } },

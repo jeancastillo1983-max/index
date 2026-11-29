@@ -273,7 +273,7 @@ COURSE.addModule({
         body: "Fíjate en la línea de advertencia y en la escotilla: anotó qué estaba mal, a quién le avisó y a qué hora. Ese es el hábito. Una hoja de recorrido que dice “OK” en todo casi siempre quiere decir que nadie revisó.",
         narration: "Fíjate en la línea de advertencia y en la escotilla. Anotó qué estaba mal, a quién le avisó y a qué hora. Ese es el hábito. Una hoja de recorrido que dice OK en todo casi siempre quiere decir que nadie revisó." },
 
-      { type: "video", media: "vid_m3", caption: "Peligros de caída en una obra de edificación (video en inglés).",
+      { type: "video", media: "vid_m3", caption: "Peligros de caída en una obra de edificación.",
         watchFor: "Fíjate en los peligros que parecen resueltos: cubiertas, barandales y amarres que están ahí pero mal puestos.",
         narration: "Fíjate en los peligros que parecen resueltos." },
 

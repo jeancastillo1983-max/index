@@ -253,7 +253,7 @@ COURSE.addModule({
         narration: `Si te vas a acordar de una sola regla del rescate en sí, que sea esta. Conecta antes de desconectar. Primero el trabajador se conecta al sistema de rescate. Solo entonces sueltas el sistema que lo detuvo.` },
 
       { type: 'video', media: 'vid_m7',
-        caption: `Planeación de rescate e intolerancia por suspensión (video en inglés).`,
+        caption: `Planeación de rescate e intolerancia por suspensión.`,
         watchFor: `Fíjate cuánto tarda el rescate cuando el equipo ya está listo, y qué lo retrasa cuando no lo está.`,
         narration: `En este fíjate en los tiempos. Nota qué tan rápido va un rescate cuando el equipo está listo y la gente sabe lo que le toca, y qué se come el reloj cuando no.`,
         sb: { visual: 'Video de YouTube incrustado con imagen de portada.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed. Alternativa en Storyline: Web Object.' } },
