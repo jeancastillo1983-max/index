@@ -113,6 +113,10 @@ COURSE.addModule({
         cite: '1926.1053(b)(15)',
         narration: 'Foremen, this one\'s yours. Every worker checks their ladder before they climb. On top of that, a competent person inspects periodically, and after anything that could hurt the ladder: a fall, a lift running into it, a drop off the truck. Write it down so you can prove it.' },
 
+      { type: 'video', media: 'vid_m4', caption: 'From CPWR, the Center for Construction Research and Training.',
+        watchFor: 'Listen for which ladder problems show up most in construction falls. Most of them are things a 60-second check catches.',
+        narration: `This one is from CPWR, the construction research center. Listen for which ladder problems keep showing up in construction falls. Most of them, a sixty-second check catches.`,
+        sb: { visual: 'Embedded YouTube video with branded title-card poster.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed (YouTube). Storyline: Web Object.' } },
       { type: 'continue', label: 'Up to the roof hatch' }
     ] },
 

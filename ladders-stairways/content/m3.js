@@ -134,6 +134,10 @@ COURSE.addModule({
         body: 'Duty rating counts the climber plus clothing, PPE, tools and material. A 220 lb electrician with a 35 lb bag on a Type II (225 lb) ladder is over capacity. <cite>1926.1053(b)(3)</cite>',
         narration: 'Foremen, the label is part of the setup. The duty rating counts the person plus clothes, PPE, tools and material. A two-hundred-twenty-pound electrician with a thirty-five-pound bag is over a Type Two ladder.' },
 
+      { type: 'video', media: 'vid_m3', caption: 'From the American Ladder Institute.',
+        watchFor: 'Watch how they check the angle and how far the rails run past the landing. Then compare it to the drag activity you just did.',
+        narration: `Short one from the American Ladder Institute. Watch the setup: the angle, and how far the rails run past the landing.`,
+        sb: { visual: 'Embedded YouTube video with poster and caption.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed (YouTube). Storyline: Web Object.' } },
       { type: 'continue' }
     ]},
 
@@ -221,6 +225,10 @@ COURSE.addModule({
         text: 'I don\'t care how far it is from the bus. If the cover\'s off, the aluminum stays in the hall.',
         narration: 'I don\'t care how far it is from the bus. If the cover is off, the aluminum stays in the hall.' },
 
+      { type: 'video', media: 'vid_m3_step', caption: 'From the American Ladder Institute.',
+        watchFor: 'Watch for the two places on a stepladder that are never steps, and how the spreaders lock.',
+        narration: `Stepladders next. Watch for the two places that are never steps, and how the spreaders lock.`,
+        sb: { visual: 'Embedded YouTube video with branded title-card poster.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed (YouTube). Storyline: Web Object.' } },
       { type: 'continue' }
     ]},
 
