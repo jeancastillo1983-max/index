@@ -7,6 +7,8 @@
 (function (root) {
   'use strict';
   var FP = root.FP, h = FP.h;
+  /* Course length from meta.minutes: "75 min", "4.5 hours", "6 hours" (meta.durationLabel overrides) */
+  function durLabel(m) { return m < 120 ? FP.t('unit.min', { n: m }) : FP.t('unit.hours', { n: m % 60 ? (m / 60).toFixed(1) : m / 60 }); }
   var CFG = root.FP_CONFIG || {};
   var COURSE = root.COURSE || { modules: [], order: [], outline: [], meta: {}, media: {}, characters: {} };
   var DOC = document.documentElement;
@@ -223,7 +225,7 @@
     r.appendChild(h('div', { class: 'rail-head' },
       h('p', { class: 'rail-kicker' }, FP.t('shell.outline')),
       h('p', { class: 'rail-title' }, COURSE.meta.title),
-      h('p', { class: 'rail-meta' }, COURSE.meta.durationLabel ? FP.t('rail.metaLabel', { label: COURSE.meta.durationLabel, pct: pct }) : FP.t('rail.meta', { h: Math.round((COURSE.meta.minutes || 360) / 60), pct: pct }))));
+      h('p', { class: 'rail-meta' }, FP.t('rail.metaLabel', { label: COURSE.meta.durationLabel || durLabel(COURSE.meta.minutes || 360), pct: pct }))));
     r.appendChild(h('a', { class: 'rail-link' + (activeId === 'home' ? ' is-active' : ''), href: '#home' }, FP.icon('home', 18), h('span', null, FP.t('rail.home'))));
 
     var ol = h('ol', { class: 'rail-mods' });
@@ -439,7 +441,7 @@
   /* ======================= Block rendering + gating ======================= */
   var CUR = null; // current lesson context
   function safeId(k) { return String(k).replace(/[^a-zA-Z0-9_-]/g, '_'); }
-  function isRequired(b) { return b.required === true || (b.required !== false && !!DEFAULT_REQUIRED[b.type]); }
+  function isRequired(b) { var cb = (COURSE.blockTypes || {})[b.type]; return b.required === true || (b.required !== false && !!(DEFAULT_REQUIRED[b.type] || (cb && cb.interactive))); }   // course-local types (content/blocks.js) gate when interactive
 
   function makeCtx(b, key, m, lesson) {
     return {
@@ -602,7 +604,9 @@
     var wrap = h('div', { class: 'view view-home' });
     wrap.appendChild(band({ media: 'img_course_hero', kicker: meta.program ? FP.t('home.kickerProgram', { org: meta.org || 'Upchurch', program: meta.program }) : FP.t('home.kicker', { org: meta.org || 'Upchurch' }), title: meta.title, sub: meta.subtitle, extra: cta }));
     var col = h('div', { class: 'col' });
-    var facts = meta.homeFacts || [1, 2, 3, 4].map(function (i) { return [FP.t('home.fact' + i + 'a'), FP.t('home.fact' + i + 'b')]; });
+    var mins = COURSE.modules.map(function (m) { return m.minutes || 0; }).filter(Boolean), lo = Math.min.apply(null, mins), hi = Math.max.apply(null, mins);
+    var facts = meta.homeFacts || [[meta.durationLabel || durLabel(meta.minutes || 360), FP.t('home.fact1b', { n: COURSE.modules.length + (COURSE.exam ? 1 : 0) })],
+      [FP.t('home.fact2a', { range: mins.length ? (lo === hi ? lo : lo + '–' + hi) : '15–45' }), FP.t('home.fact2b')], [FP.t('home.fact3a'), FP.t('home.fact3b')], [FP.t('home.fact4a'), FP.t('home.fact4b')]];
     col.appendChild(h('div', { class: 'factrow' }, facts.map(function (f) { return h('div', { class: 'fact' }, h('b', null, f[0]), h('span', null, f[1])); })));
 
     col.appendChild(h('section', { class: 'home-sec' },
@@ -774,7 +778,7 @@
       col.appendChild(sec);
     });
     var fv = h('section', { class: 'mod-sec' }, h('p', { class: 'kicker' }, FP.t('res.designation')));
-    FP.renderBlock({ type: 'download', title: FP.t('res.fvTitle'), desc: FP.t('res.fvDesc'), file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' }, fv, null, null, 'res-fv');
+    FP.renderBlock(Object.assign({ type: 'download', title: FP.t('res.fvTitle'), desc: FP.t('res.fvDesc'), file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' }, (COURSE.meta || {}).fieldForm || {}), fv, null, null, 'res-fv');
     col.appendChild(fv);
     if (!any) col.appendChild(h('p', { class: 'muted' }, FP.t('res.empty')));
     wrap.appendChild(col);

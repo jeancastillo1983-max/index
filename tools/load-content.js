@@ -22,6 +22,7 @@ function loadCourse(opts) {
   vm.createContext(sandbox);
   // js/i18n.js (player strings, FP.t) is optional so courses synced before it existed still load
   const files = ['js/core.js'].concat(fs.existsSync(path.join(ROOT, 'js/i18n.js')) ? ['js/i18n.js'] : []).concat(['content/course.js', 'content/media.js', 'content/scenes.js'])
+    .concat(fs.existsSync(path.join(ROOT, 'content/blocks.js')) ? ['content/blocks.js'] : [])   // optional course-local block types
     .concat(moduleFiles(ROOT))
     .concat(['content/exam.js', 'content/audio.js']);
   const loaded = [], missing = [], errors = [];
