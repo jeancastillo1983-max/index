@@ -223,7 +223,7 @@ COURSE.addModule({
           { speaker: 'tasha', text: `Ray, espérate un segundo. Vente para adentro del barandal.` },
           { speaker: 'ray', text: `Ya hice esto cien veces.` },
           { speaker: 'tasha', text: `Ya sé. Y Dee te está viendo hacerlo. Ese cable es lo único entre tú y 28 pies, y nadie revisa si quitaron un poste.` },
-          { speaker: 'tasha', text: `Guíala con una cuerda guía desde adentro. Te consigo una ahorita mismo.` },
+          { speaker: 'tasha', text: `Guía la carga con una cuerda guía desde adentro. Te consigo una ahorita mismo.` },
           { speaker: 'ray', text: `…Ándale pues. Tráeme la cuerda.` }
         ],
         narration: `El mismo momento, cinco líneas. Para la exposición. Respeta lo que sabe. Hazlo por Dee. Ofrece la solución en ese momento. No es magia, y Ray todavía refunfuña. Pero está adentro del barandal.`,
