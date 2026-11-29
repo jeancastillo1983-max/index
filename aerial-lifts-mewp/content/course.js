@@ -15,7 +15,7 @@
       minutes: 300,
       audience: 'Operators and occupants of scissor lifts and boom lifts, and the foremen who supervise them',
       standards: ['29 CFR 1926.453 (aerial lifts)', '29 CFR 1926.451–.452(w) and 1926.454 (scissor lifts as mobile scaffolds)',
-                  '29 CFR 1926.21(b)(2) (training)', '29 CFR 1926.416 / 1926.1408 Table A (power-line clearance)',
+                  '29 CFR 1926.21(b)(2) (training)', '29 CFR 1926.416(a) and OSHA aerial-lift guidance (10 ft from lines up to 50 kV)',
                   'ANSI/SAIA A92.20 (design)', 'ANSI/SAIA A92.22 (safe use)', 'ANSI/SAIA A92.24 (training)',
                   'Course design: ANSI/ASSP Z490.1'],
       passRule: '80% overall, 100% on critical items, 3 attempts',

@@ -90,7 +90,28 @@ Tone: peer voice; decide first; citations as receipts; ≤60 words per block; ev
 no gore; respect experience (test-outs). Every module ends with something usable Monday.
 
 ## 7. Facts (use only these; details and sources in FACTS-VERIFIED.md)
-See `docs/aerial-lifts-mewp/FACTS-VERIFIED.md`. Builders must not introduce a number that is not in that file. If you need
+See `docs/aerial-lifts-mewp/FACTS-VERIFIED.md`. Binding decisions from the fact check:
+- Cite 1926.453(b)(2) paragraphs as numbered there: (i) daily control test · (ii) authorized persons · (iii) no belting off to
+  adjacent structures · (iv) stand firmly on the floor, no sitting/climbing on the edge, no planks/ladders · (v) body belt/lanyard
+  attached to boom or basket (since 1998 body belts are prohibited for **fall arrest**, 1926.502(d); a belt is allowed only as restraint —
+  course rule: full-body harness + lanyard attached to the platform/manufacturer anchor) · (vi) manufacturer load limits ·
+  (vii) brakes, outriggers on pads/solid surface, wheel chocks on an incline · (viii) no moving with workers elevated unless designed for it ·
+  (ix) upper and lower controls; lower controls override upper · (x) no climbers · (xi) don't alter insulation · (xii) boom cradled/outriggers stowed before travel.
+  Field modification: (a)(2) manufacturer or equivalent entity (e.g. NRTL) certification.
+- Scissor lifts are **scaffolds** (1926.451, 1926.452(w), 1926.454 training) per OSHA letters 2000 and Hazard Alert OSHA 3842 (Feb 2016):
+  guardrails are the fall protection; 1926.451(g)(1) 10 ft trigger; top rail 38–45 in (after 1/1/2000); riding rules 1926.452(w)(6)
+  (surface within 3°, height ≤ 2× base width unless designed/tested, ≤ 1 ft/s). Follow the manufacturer if it provides anchors.
+- Power lines: cite **1926.416(a)(1),(a)(3)** (no employee near a circuit unless protected) + **OSHA Aerial Lifts fact sheet / Hazard Alert 3842:
+  at least 10 ft from energized lines (up to 50 kV)**. For lines over 50 kV use 1926.600(a)(6) as the related equipment rule
+  (10 ft + 0.4 in per kV over 50 kV) and say "call the utility, get the voltage in writing". Subpart CC (crane Table A) excludes aerial lifts
+  (1926.1400(c)(5)) — don't cite Table A as binding. Always treat lines as energized until the utility confirms otherwise.
+- ANSI: name the standards without edition years (ANSI/SAIA A92.20, A92.22, A92.24; effective June 1, 2020). Group A/B, Type 1/2/3;
+  outdoor rated wind 28 mph (12.5 m/s), indoor-only units 0 wind; frequent inspection every 3 months or 150 hours (whichever first);
+  annual inspection no later than 13 months after the last. Say "load sensing is required on most new MEWPs". Training records:
+  keep at least as long as training is valid (employer policy; Upchurch keeps 4 years). Don't quote ANSI text verbatim.
+- Stats you may use: NIOSH — 87 deaths from aerial/scissor lifts 2011–2014, 48 of them falls (all industries, BLS data);
+  CPWR — 142 construction deaths and 1,450 injuries 2011–2016 [secondary source].
+Builders must not introduce a number that is not in that file. If you need
 one, WebSearch a primary source, and add it with its source to your report so the lead adds it to the file.
 
 ## 8. Hotspot scenes (content/scenes.js; 1600×900; ids fixed — the exam uses them)
