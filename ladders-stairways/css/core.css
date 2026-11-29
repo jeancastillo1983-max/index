@@ -652,8 +652,13 @@ a.cm-row:hover { background: var(--surface-2); }
 .seq-btns { display: flex; gap: 6px; }
 .exam-hs { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface-sunk); }
 .exam-hs img { display: block; width: 100%; }
-.hs-pick { background: var(--surface); color: var(--fg); border-color: var(--steel); }
-.hs-pick.is-active { background: var(--accent); color: var(--accent-fg); border-color: var(--surface); transform: translate(-50%, -50%) scale(1.1); }
+.hs-pick { background: var(--surface); color: var(--fg); border-color: var(--steel); width: 30px; height: 30px; font-size: .82rem;
+  transform: var(--mk-t, translate(-70%, -70%)); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); z-index: 2; }
+.hs-pick:not(.is-seen)::after { display: none; }
+.hs-pick.is-active { background: var(--accent); color: var(--accent-fg); border-color: var(--surface); transform: var(--mk-t, translate(-70%, -70%)) scale(1.1); }
+.hs-pick-zone { position: absolute; border: 2px dashed var(--accent); border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 1; }
+.hs-pick-zone.is-active { opacity: 1; }
+@media (max-width: 560px) { .hs-pick { width: 22px; height: 22px; font-size: .66rem; border-width: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); } }
 .hs-pick::after { display: none; }
 .result-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; padding: 28px; border-radius: var(--radius-l); border: 1.5px solid var(--line); margin-bottom: 32px; }
 .result-hero.is-pass { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 50%, transparent); }
