@@ -6,228 +6,228 @@
    Max score: 100 (10 decisions × 10).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm9', num: 9, title: 'Capstone: one shift at Riverside', minutes: 20,
+  id: 'm9', num: 9, title: 'Prueba final práctica: un turno en Riverside', minutes: 20,
   build: 'Storyline',
-  tagline: 'Ten calls. One shift. Everything you’ve got.',
+  tagline: 'Diez decisiones. Un turno. Todo lo que tienes.',
   hero: 'img_m9_hero',
   objectives: [
-    'Apply hazard recognition, system selection, inspection, rescue and stop-work decisions in one continuous scenario.'
+    'Aplicar decisiones de reconocimiento de peligros, selección de sistemas, inspección, rescate y paro del trabajo en un solo escenario continuo.'
   ],
   citations: ['29 CFR 1926.32(f)', '29 CFR 1926.501(b)(1), (b)(2), (b)(4), (b)(14)', '29 CFR 1926.502(d)(15), (d)(16), (d)(19), (d)(20), (d)(21), (d)(23)', '29 CFR 1926.502(f), (h)', '29 CFR 1926.503', 'ANSI/ASSP Z359.2'],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm9-l1', title: 'The shift', minutes: 14, blocks: [
-      { type: 'hero', kicker: 'Module 9 · Capstone', title: 'One shift at Riverside',
-        text: `Thursday. A deck pour on Level 3, roofers on the edge after lunch, a curtain wall sub on Level 2. You’re the competent person.`,
+    { id: 'm9-l1', title: 'El turno', minutes: 14, blocks: [
+      { type: 'hero', kicker: 'Módulo 9 · Prueba final práctica', title: 'Un turno en Riverside',
+        text: `Jueves. Un colado de losa en el Nivel 3, techadores en el borde después del almuerzo, un subcontratista de muro cortina en el Nivel 2. Tú eres la persona competente.`,
         media: 'img_m9_hero',
-        narration: `This is it. One full shift at Riverside, from the six thirty huddle to the end of the day. A pour on Level 3, roofers on the edge after lunch, a curtain wall crew on Level 2. You're the competent person. Nobody's going to tell you which module a question comes from.`,
-        sb: { visual: 'Wide photo: steel-and-concrete building at dawn, 4 stories.', search: 'building under construction sunrise steel frame', build: 'Rise: Banner; Storyline capstone block embedded below.' } },
+        narration: `Llegamos. Un turno completo en Riverside, desde la reunión de arranque de las seis y media hasta el final del día. Un colado en el Nivel 3, techadores en el borde después del almuerzo, una cuadrilla de muro cortina en el Nivel 2. Tú eres la persona competente. Nadie te va a decir de qué módulo viene cada pregunta.`,
+        sb: { visual: 'Foto amplia: edificio de acero y concreto al amanecer, 4 pisos.', search: 'building under construction sunrise steel frame', build: 'Rise: Banner; bloque de prueba final de Storyline incrustado abajo.' } },
 
-      { type: 'text', heading: 'How this works',
-        body: [`About ten calls. Each one is scored. A bad call doesn’t end the shift; it makes the next call harder, just like a real day.`,
-               `At the end you get a scorecard with every decision, the reason, and the receipt.`],
-        narration: `About ten calls. Each one scored. A bad call doesn't end the shift. It makes the next one harder, just like a real day. When you're done, you'll get a scorecard showing every decision you made, why it mattered, and the citation behind it.` },
+      { type: 'text', heading: 'Cómo funciona',
+        body: [`Unas diez decisiones. Cada una tiene puntos. Una mala decisión no termina el turno; hace más difícil la siguiente, igual que en un día de verdad.`,
+               `Al final recibes una tarjeta de resultados con cada decisión, la razón y el comprobante.`],
+        narration: `Unas diez decisiones. Cada una con puntos. Una mala decisión no termina el turno. Hace más difícil la siguiente, igual que en un día de verdad. Cuando termines, vas a recibir una tarjeta de resultados con cada decisión que tomaste, por qué importaba y la cita que la respalda.` },
 
       { type: 'charintro', characters: ['ray', 'tasha', 'dee', 'marco'] },
 
-      { type: 'scenario', id: 'm9-capstone', title: 'Capstone: one shift at Riverside', scored: true,
-        intro: `Thursday at Riverside. You are the competent person. Make the calls.`,
+      { type: 'scenario', id: 'm9-capstone', title: 'Prueba final práctica: un turno en Riverside', scored: true,
+        intro: `Jueves en Riverside. Tú eres la persona competente. Toma las decisiones.`,
         start: 'd1',
-        narration: `Six thirty a.m. Coffee's hot, the trucks are scheduled, and the crew's looking at you. Go.`,
-        sb: { visual: 'Reuses scenes: scene-deck.svg (L3 deck), scene-shaft.svg (L2 openings), scene-roof.svg (roof). Time-of-day chip on each decision; score tally hidden until debrief.', search: 'construction site morning huddle; concrete deck pour; roofing crew', build: 'Storyline: one scene, ~16 slides. Number variable CapScore (+choice score). Text variables Area_m3..m8 for debrief. Consequence slides (d2x, d5x) reached only from bad/ok choices. Debrief slide lists each decision with score, area and citation (Storyline results + custom table).' },
+        narration: `Seis y media de la mañana. El café está caliente, los camiones están programados y la cuadrilla te está mirando. Adelante.`,
+        sb: { visual: 'Reutiliza escenas: scene-deck.svg (losa del N3), scene-shaft.svg (aberturas del N2), scene-roof.svg (techo). Etiqueta de hora del día en cada decisión; el conteo de puntos se oculta hasta el resumen.', search: 'construction site morning huddle; concrete deck pour; roofing crew', build: 'Storyline: una escena, ~16 diapositivas. Variable numérica CapScore (+puntos de la opción). Variables de texto Area_m3..m8 para el resumen. Las diapositivas de consecuencia (d2x, d5x) solo se alcanzan desde opciones malas/regulares. La diapositiva de resumen lista cada decisión con puntos, área y cita (resultados de Storyline + tabla personalizada).' },
         nodes: {
           d1: { speaker: 'tasha',
-            text: `6:30 a.m. huddle. Today: Level 3 pour on the north bay, roofers start the perimeter after lunch, curtain wall sub on Level 2. You get two minutes. What do you use them for?`,
+            text: `6:30 a. m., reunión de arranque. Hoy: colado del Nivel 3 en la sección norte, los techadores empiezan el perímetro después del almuerzo, subcontratista de muro cortina en el Nivel 2. Tienes dos minutos. ¿En qué los usas?`,
             choices: [
-              { text: `Name the fall protection for each task out loud, name who runs the boom lift if we need a rescue, and have Dee repeat back her tie-off point.`, next: 'd2', tone: 'good', score: 10, area: 'm8', cite: '1926.503(a)',
-                fb: `Specific assignments plus a teach-back. Two minutes that pay all day.` },
-              { text: `Walk through the pour sequence and finish with “Be safe up there.”`, next: 'd2', tone: 'ok', score: 4, area: 'm8', cite: '1926.503(a)',
-                fb: `The pour plan is useful. “Be safe” is not a fall protection plan.` },
-              { text: `Skip it. We’re two weeks behind.`, next: 'd2', tone: 'bad', score: 0, area: 'm8', cite: '1926.503(a)',
-                fb: `The huddle is the cheapest safety tool on the job. Skipping it costs you later.` }
+              { text: `Decir en voz alta la protección contra caídas de cada tarea, nombrar quién maneja la plataforma elevadora si hace falta un rescate, y pedirle a Dee que repita su punto de anclaje.`, next: 'd2', tone: 'good', score: 10, area: 'm8', cite: '1926.503(a)',
+                fb: `Asignaciones concretas más repetición. Dos minutos que rinden todo el día.` },
+              { text: `Repasar la secuencia del colado y terminar con “Cuídense allá arriba”.`, next: 'd2', tone: 'ok', score: 4, area: 'm8', cite: '1926.503(a)',
+                fb: `El plan del colado sirve. “Cuídense” no es un plan de protección contra caídas.` },
+              { text: `Saltártela. Vamos dos semanas atrasados.`, next: 'd2', tone: 'bad', score: 0, area: 'm8', cite: '1926.503(a)',
+                fb: `La reunión de arranque es la herramienta de seguridad más barata de la obra. Saltártela te cuesta después.` }
             ] },
 
           d2: { speaker: 'tasha', art: 'assets/art/scene-deck.svg',
-            text: `6:50 a.m. Level 3 deck. You have ten minutes before the pump sets up. Where do you walk first?`,
+            text: `6:50 a. m. Losa del Nivel 3. Tienes diez minutos antes de que se instale la bomba. ¿Por dónde caminas primero?`,
             choices: [
-              { text: `The edges and openings that changed since yesterday: the north bay where forms were stripped, and the route the pump hose will take across the rail.`, next: 'd3', tone: 'good', score: 10, area: 'm3', cite: '1926.32(f)',
-                fb: `Existing and predictable hazards. You looked where today’s work will change the site.` },
-              { text: `The whole deck, same route as every day.`, next: 'd3', tone: 'ok', score: 5, area: 'm3', cite: '1926.32(f)',
-                fb: `Better than nothing, but a fixed route walks past what changed.` },
-              { text: `Skip it. You walked it yesterday afternoon.`, next: 'd2x', tone: 'bad', score: 0, area: 'm3', cite: '1926.32(f)',
-                fb: `Decks change overnight. So do the people who pull rails.` }
+              { text: `Los bordes y aberturas que cambiaron desde ayer: la sección norte donde quitaron la cimbra, y la ruta que va a seguir la manguera de la bomba sobre el barandal.`, next: 'd3', tone: 'good', score: 10, area: 'm3', cite: '1926.32(f)',
+                fb: `Peligros existentes y previsibles. Miraste donde el trabajo de hoy va a cambiar la obra.` },
+              { text: `Toda la losa, la misma ruta de todos los días.`, next: 'd3', tone: 'ok', score: 5, area: 'm3', cite: '1926.32(f)',
+                fb: `Mejor que nada, pero una ruta fija pasa de largo lo que cambió.` },
+              { text: `Saltártelo. Ya la recorriste ayer en la tarde.`, next: 'd2x', tone: 'bad', score: 0, area: 'm3', cite: '1926.32(f)',
+                fb: `Las losas cambian de un día para otro. Y también la gente que quita barandales.` }
             ] },
           d2x: { speaker: 'dee', art: 'assets/art/scene-deck.svg',
-            text: `7:20 a.m. Nobody told you the pump operator pulled a cable rail section for the hose. Dee is dragging hose three feet from a 28-ft open edge.`,
+            text: `7:20 a. m. Nadie te avisó que el operador de la bomba quitó una sección del barandal de cable para la manguera. Dee está jalando manguera a tres pies de un borde abierto de 28 pies.`,
             choices: [
-              { text: `Stop the hose work now. Re-hang the cable with a hose gap gate before it restarts.`, next: 'd3', tone: 'ok', score: 6, area: 'm4', cite: '1926.501(b)(1)',
-                fb: `Good recovery. The walk would have caught it before anybody was exposed.` },
-              { text: `Tell Dee to be careful near the edge.`, next: 'd3', tone: 'bad', score: 0, area: 'm4', cite: '1926.501(b)(1)',
-                fb: `Careful is not a system. The edge is still open.` }
+              { text: `Parar ya el trabajo con la manguera. Volver a colgar el cable con una puerta para el paso de la manguera antes de reanudar.`, next: 'd3', tone: 'ok', score: 6, area: 'm4', cite: '1926.501(b)(1)',
+                fb: `Buena recuperación. El recorrido lo habría detectado antes de que alguien quedara expuesto.` },
+              { text: `Decirle a Dee que tenga cuidado cerca del borde.`, next: 'd3', tone: 'bad', score: 0, area: 'm4', cite: '1926.501(b)(1)',
+                fb: `Tener cuidado no es un sistema. El borde sigue abierto.` }
             ] },
 
           d3: { speaker: 'ray', art: 'assets/art/scene-deck.svg',
-            text: `7:30 a.m. The hose has to cross the north perimeter. Ray: “Drop the cable on that side and put a guy on the edge as a safety monitor. Done.”`,
+            text: `7:30 a. m. La manguera tiene que cruzar el perímetro norte. Ray: “Baja el cable de ese lado y pon a uno en el borde de monitor de seguridad. Listo.”`,
             choices: [
-              { text: `No. Monitoring alone isn’t allowed for deck work. Keep the edge guarded with a hose gap gate or rail under the hose.`, next: 'd4', tone: 'good', score: 10, area: 'm4', cite: '1926.501(b)(1); 1926.502(h)',
-                fb: `Right. A monitor alone is only for low-slope roofing on roofs 50 ft wide or less, or inside a written fall protection plan.` },
-              { text: `Drop the cable, run a warning line 6 ft back from the edge.`, next: 'd4', tone: 'ok', score: 3, area: 'm4', cite: '1926.502(f)',
-                fb: `Warning lines belong to low-slope roofing. On a deck edge, keep the guardrail.` },
-              { text: `Drop the cable and have everybody tie off to the rebar.`, next: 'd4', tone: 'bad', score: 0, area: 'm4', cite: '1926.502(d)(15)',
-                fb: `Rebar at your feet isn’t a rated anchor, and it doubles the free fall.` }
+              { text: `No. El monitoreo solo no está permitido en trabajo de losa. Mantén el borde protegido con una puerta para la manguera o un barandal por debajo de la manguera.`, next: 'd4', tone: 'good', score: 10, area: 'm4', cite: '1926.501(b)(1); 1926.502(h)',
+                fb: `Correcto. Un monitor solo se permite en techado de poca pendiente en techos de 50 pies de ancho o menos, o dentro de un plan escrito de protección contra caídas.` },
+              { text: `Bajar el cable y poner una línea de advertencia a 6 pies del borde.`, next: 'd4', tone: 'ok', score: 3, area: 'm4', cite: '1926.502(f)',
+                fb: `Las líneas de advertencia son para techado de poca pendiente. En el borde de una losa, deja el barandal.` },
+              { text: `Bajar el cable y que todos se amarren a la varilla.`, next: 'd4', tone: 'bad', score: 0, area: 'm4', cite: '1926.502(d)(15)',
+                fb: `La varilla a tus pies no es un anclaje con capacidad certificada, y duplica la caída libre.` }
             ] },
 
           d4: { speaker: 'dee', art: 'assets/art/scene-deck.svg',
-            text: `8:15 a.m. Dee is setting edge form at the north bay, clipped with a 6-ft lanyard to an embedded anchor at her feet. It’s 14 ft to the slab below.`,
+            text: `8:15 a. m. Dee está poniendo cimbra de borde en la sección norte, enganchada con una eslinga de 6 pies a un anclaje empotrado a sus pies. Hay 14 pies hasta la losa de abajo.`,
             choices: [
-              { text: `Move her to the overhead beam clamp with an SRL. Needed clearance drops to about 8.5 ft against 14 available.`, next: 'd5', tone: 'good', score: 10, area: 'm5', cite: '1926.502(d)(16)',
-                fb: `Foot-level with a 6-ft lanyard needs 17.5 ft: she’d hit. Overhead SRL fixes the free fall and the clearance.` },
-              { text: `Leave the anchor but have her tie a knot in the lanyard to shorten it.`, next: 'd5', tone: 'bad', score: 0, area: 'm5', cite: '1926.502(d)(16)',
-                fb: `Knots weaken webbing and defeat the energy absorber. Never modify a lanyard.` },
-              { text: `It’s a rated anchor, so she’s fine.`, next: 'd5', tone: 'bad', score: 0, area: 'm5', cite: '1926.502(d)(16)',
-                fb: `A rated anchor at her feet still gives an 11-ft free fall and a slab strike.` }
+              { text: `Pasarla a la abrazadera de viga arriba de la cabeza con una SRL. El espacio libre requerido baja a unos 8.5 pies contra 14 disponibles.`, next: 'd5', tone: 'good', score: 10, area: 'm5', cite: '1926.502(d)(16)',
+                fb: `A la altura de los pies con una eslinga de 6 pies necesita 17.5 pies: se pegaría. La SRL arriba de la cabeza corrige la caída libre y la distancia libre.` },
+              { text: `Dejar el anclaje pero que le haga un nudo a la eslinga para acortarla.`, next: 'd5', tone: 'bad', score: 0, area: 'm5', cite: '1926.502(d)(16)',
+                fb: `Los nudos debilitan la cinta y anulan el amortiguador. Nunca modifiques una eslinga.` },
+              { text: `Es un anclaje certificado, así que está bien.`, next: 'd5', tone: 'bad', score: 0, area: 'm5', cite: '1926.502(d)(16)',
+                fb: `Un anclaje certificado a sus pies todavía da una caída libre de 11 pies y un golpe contra la losa.` }
             ] },
 
           d5: { speaker: 'ray',
-            text: `9:30 a.m. Ray’s harness: webbing faded and chalky, and the energy-absorber pack shows a torn warning label. Ray: “That harness is fine. It’s my lucky one.”`,
+            text: `9:30 a. m. El arnés de Ray: la cinta descolorida y como gis, y el paquete amortiguador muestra la etiqueta de advertencia rota. Ray: “Ese arnés está bien. Es el de la suerte.”`,
             choices: [
-              { text: `Tag it out of service now and hand him a spare from the gang box. It goes back to the safety manager, not the truck.`, next: 'd6', tone: 'good', score: 10, area: 'm6', cite: '1926.502(d)(19); 1926.502(d)(21)',
-                fb: `A deployed absorber means it already arrested a fall. Out of service until a competent person clears it, and absorbers don’t come back.` },
-              { text: `Tell him to get a new one by the end of the week.`, next: 'd5x', tone: 'ok', score: 2, area: 'm6', cite: '1926.502(d)(21)',
-                fb: `Defective gear comes out of service now, not Friday.` },
-              { text: `Ray’s been doing this 28 years. His call.`, next: 'd5x', tone: 'bad', score: 0, area: 'm6', cite: '1926.502(d)(21)',
-                fb: `Inspection isn’t a seniority question. It’s yours.` }
+              { text: `Etiquetarlo fuera de servicio ya y darle uno de repuesto de la caja de herramientas. Se le regresa al gerente de seguridad, no a la camioneta.`, next: 'd6', tone: 'good', score: 10, area: 'm6', cite: '1926.502(d)(19); 1926.502(d)(21)',
+                fb: `Un amortiguador desplegado significa que ya detuvo una caída. Fuera de servicio hasta que una persona competente lo libere, y los amortiguadores no regresan.` },
+              { text: `Decirle que consiga uno nuevo antes de que termine la semana.`, next: 'd5x', tone: 'ok', score: 2, area: 'm6', cite: '1926.502(d)(21)',
+                fb: `El equipo defectuoso sale de servicio ahora, no el viernes.` },
+              { text: `Ray lleva 28 años en esto. Es su decisión.`, next: 'd5x', tone: 'bad', score: 0, area: 'm6', cite: '1926.502(d)(21)',
+                fb: `La inspección no es cosa de antigüedad. Es tuya.` }
             ] },
           d5x: { speaker: 'ray', art: 'assets/art/scene-deck.svg',
-            text: `10:40 a.m. Ray is guiding a crane load at the Level 3 edge, tied off with the harness whose absorber has already deployed once.`,
+            text: `10:40 a. m. Ray está guiando una carga de la grúa en el borde del Nivel 3, amarrado con el arnés cuyo amortiguador ya se desplegó una vez.`,
             choices: [
-              { text: `Stop the pick. Swap his harness now, then restart.`, next: 'd6', tone: 'ok', score: 5, area: 'm6', cite: '1926.502(d)(19)',
-                fb: `Recovered, at the cost of a stopped crane. Catch it at inspection next time.` },
-              { text: `Let him finish the pick, then swap it.`, next: 'd6', tone: 'bad', score: 0, area: 'm6', cite: '1926.502(d)(19)',
-                fb: `If he goes over in the next ten minutes, he’s hanging on a system with nothing left to give.` }
+              { text: `Parar el izaje. Cambiarle el arnés ya, y luego reanudar.`, next: 'd6', tone: 'ok', score: 5, area: 'm6', cite: '1926.502(d)(19)',
+                fb: `Te recuperaste, a costa de una grúa parada. La próxima vez atrápalo en la inspección.` },
+              { text: `Dejar que termine el izaje, y luego cambiarlo.`, next: 'd6', tone: 'bad', score: 0, area: 'm6', cite: '1926.502(d)(19)',
+                fb: `Si se cae en los próximos diez minutos, va a quedar colgado de un sistema que ya no tiene nada que dar.` }
             ] },
 
           d6: { speaker: 'narrator', art: 'assets/art/scene-shaft.svg',
-            text: `10:45 a.m. Level 2. A curtain wall sub’s worker leans out a window opening, sill 18 in off the floor, 14 ft to grade, no tie-off. Their foreman: “Not your guys, not your problem.”`,
+            text: `10:45 a. m. Nivel 2. Un trabajador del subcontratista de muro cortina se asoma por una abertura de ventana, el antepecho a 18 pulgadas del piso, 14 pies hasta el suelo, sin amarrarse. Su capataz: “No son tus muchachos, no es tu problema.”`,
             choices: [
-              { text: `Get him back from the opening now. Bring their foreman and Marco in, and loan two SRLs and a beam clamp until theirs arrive.`, next: 'd7', tone: 'good', score: 10, area: 'm8', cite: '1926.501(b)(14); 1926.32(f)',
-                fb: `Stop the exposure first, then fix it together.` },
-              { text: `Tell Marco at lunch.`, next: 'd7', tone: 'ok', score: 2, area: 'm8', cite: '1926.32(f)',
-                fb: `Two hours of exposure while you wait for lunch.` },
-              { text: `Walk away. Their program, their problem.`, next: 'd7', tone: 'bad', score: 0, area: 'm8', cite: '1926.32(f)',
-                fb: `Your crew walks past that opening, and it’s your site.` }
+              { text: `Retirarlo de la abertura ya. Llamar a su capataz y a Marco, y prestarles dos SRL y una abrazadera de viga hasta que lleguen las suyas.`, next: 'd7', tone: 'good', score: 10, area: 'm8', cite: '1926.501(b)(14); 1926.32(f)',
+                fb: `Primero para la exposición, luego resuélvanlo juntos.` },
+              { text: `Decirle a Marco a la hora del almuerzo.`, next: 'd7', tone: 'ok', score: 2, area: 'm8', cite: '1926.32(f)',
+                fb: `Dos horas de exposición mientras esperas el almuerzo.` },
+              { text: `Irte. Su programa, su problema.`, next: 'd7', tone: 'bad', score: 0, area: 'm8', cite: '1926.32(f)',
+                fb: `Tu cuadrilla pasa junto a esa abertura, y es tu obra.` }
             ] },
 
           d7: { speaker: 'marco', art: 'assets/art/scene-roof.svg',
-            text: `11:30 a.m. Roofers start the perimeter after lunch. Marco: “Rescue plan’s in the binder. Boom lift’s on the north lot.”`,
+            text: `11:30 a. m. Los techadores empiezan el perímetro después del almuerzo. Marco: “El plan de rescate está en la carpeta. La plataforma elevadora está en el lote norte.”`,
             choices: [
-              { text: `Walk to the lift: charged, keys in the lockbox, operator named for this afternoon. Check the rescue kit at the roof hatch.`, next: 'd8a', tone: 'good', score: 10, area: 'm7', cite: '1926.502(d)(20)',
-                fb: `Verified at the work area, today, with names. That’s a real plan.` },
-              { text: `Confirm the plan is signed and in the binder.`, next: 'd8b', tone: 'ok', score: 2, area: 'm7', cite: '1926.502(d)(20)',
-                fb: `A signed plan with a dead lift still fails.` },
-              { text: `Skip it. Roofers have their own plan.`, next: 'd8b', tone: 'bad', score: 0, area: 'm7', cite: '1926.502(d)(20)',
-                fb: `Did anybody check their plan works on this roof?` }
+              { text: `Ir hasta la plataforma: cargada, llaves en la caja de seguridad, operador asignado para esta tarde. Revisar el equipo de rescate en la escotilla del techo.`, next: 'd8a', tone: 'good', score: 10, area: 'm7', cite: '1926.502(d)(20)',
+                fb: `Verificado en el área de trabajo, hoy, con nombres. Eso es un plan de verdad.` },
+              { text: `Confirmar que el plan está firmado y en la carpeta.`, next: 'd8b', tone: 'ok', score: 2, area: 'm7', cite: '1926.502(d)(20)',
+                fb: `Un plan firmado con una plataforma sin batería igual falla.` },
+              { text: `Saltártelo. Los techadores tienen su propio plan.`, next: 'd8b', tone: 'bad', score: 0, area: 'm7', cite: '1926.502(d)(20)',
+                fb: `¿Alguien revisó que su plan funcione en este techo?` }
             ] },
 
           d8a: { speaker: 'narrator', art: 'assets/art/scene-roof.svg',
-            text: `1:05 p.m. A roofer working between the warning line and the edge trips and goes over. His SRL catches him. He’s hanging 8 ft below the roof edge, conscious.`,
+            text: `1:05 p. m. Un techador que trabaja entre la línea de advertencia y el borde se tropieza y se cae. Su SRL lo detiene. Está colgado 8 pies abajo del borde del techo, consciente.`,
             choices: [
-              { text: `Voice contact and relief straps. The named operator brings the lift. Someone calls 911 and meets EMS at the gate.`, next: 'd9', tone: 'good', score: 10, area: 'm7', cite: '1926.502(d)(20)',
-                fb: `Basket beside him at minute 4. The 11:30 check paid off.` },
-              { text: `Call 911 and wait for the fire department.`, next: 'd9', tone: 'bad', score: 0, area: 'm7', cite: '1926.502(d)(20)',
-                fb: `911 is a phone call. You had a ready lift and didn’t use it.` }
+              { text: `Contacto de voz y correas de alivio. El operador asignado trae la plataforma. Alguien llama al 911 y espera a los paramédicos en la entrada.`, next: 'd9', tone: 'good', score: 10, area: 'm7', cite: '1926.502(d)(20)',
+                fb: `La canastilla junto a él en el minuto 4. La revisión de las 11:30 valió la pena.` },
+              { text: `Llamar al 911 y esperar a los bomberos.`, next: 'd9', tone: 'bad', score: 0, area: 'm7', cite: '1926.502(d)(20)',
+                fb: `El 911 es una llamada. Tenías una plataforma lista y no la usaste.` }
             ] },
           d8b: { speaker: 'narrator', art: 'assets/art/scene-roof.svg',
-            text: `1:05 p.m. A roofer goes over the edge and his SRL catches him. He’s hanging 8 ft below the roof edge. The lift battery is dead and nobody knows where the keys are.`,
+            text: `1:05 p. m. Un techador se cae por el borde y su SRL lo detiene. Está colgado 8 pies abajo del borde del techo. La batería de la plataforma está muerta y nadie sabe dónde están las llaves.`,
             choices: [
-              { text: `Voice contact and relief straps. Switch to the rescue kit at the roof hatch. 911 in parallel, runner at the gate.`, next: 'd9', tone: 'ok', score: 6, area: 'm7', cite: '1926.502(d)(20)',
-                fb: `The backup worked. He was down at minute 13 instead of 7.` },
-              { text: `Wait for the fire department.`, next: 'd9', tone: 'bad', score: 0, area: 'm7', cite: '1926.502(d)(20)',
-                fb: `He hangs for 18 minutes. He goes to the hospital pale and barely responsive.` }
+              { text: `Contacto de voz y correas de alivio. Cambiar al equipo de rescate de la escotilla del techo. El 911 al mismo tiempo, alguien corriendo a la entrada.`, next: 'd9', tone: 'ok', score: 6, area: 'm7', cite: '1926.502(d)(20)',
+                fb: `El plan de respaldo funcionó. Lo bajaron en el minuto 13 en vez del 7.` },
+              { text: `Esperar a los bomberos.`, next: 'd9', tone: 'bad', score: 0, area: 'm7', cite: '1926.502(d)(20)',
+                fb: `Se queda colgado 18 minutos. Llega al hospital pálido y casi sin responder.` }
             ] },
 
           d9: { speaker: 'marco', art: 'assets/art/scene-roof.svg',
-            text: `2:30 p.m. The roofer is with EMS. Marco: “He’s fine. We’re behind. Get them back on the edge.”`,
+            text: `2:30 p. m. El techador está con los paramédicos. Marco: “Está bien. Vamos atrasados. Regrésalos al borde.”`,
             choices: [
-              { text: `Thirty minutes: the SRL that caught him goes out of service, we check the warning line where he tripped, and the crew hears what happened. Then they go back.`, next: 'd10', tone: 'good', score: 10, area: 'm8', cite: '1926.502(d)(19)',
-                fb: `A short, specific pause with an end time. Marco can live with that, and the crew learns from it.` },
-              { text: `Shut the roof down for the rest of the day.`, next: 'd10', tone: 'ok', score: 5, area: 'm8', cite: '1926.32(f)',
-                fb: `Safe, but nothing was fixed that needed a whole afternoon. Marco will fight you next time.` },
-              { text: `Send them back now with the same SRL. It worked, didn’t it?`, next: 'd10', tone: 'bad', score: 0, area: 'm6', cite: '1926.502(d)(19)',
-                fb: `Equipment that arrested a fall is out of service until a competent person clears it.` }
+              { text: `Treinta minutos: la SRL que lo detuvo sale de servicio, revisamos la línea de advertencia donde se tropezó y la cuadrilla escucha lo que pasó. Luego regresan.`, next: 'd10', tone: 'good', score: 10, area: 'm8', cite: '1926.502(d)(19)',
+                fb: `Una pausa corta y concreta con hora de término. Marco puede vivir con eso, y la cuadrilla aprende.` },
+              { text: `Cerrar el techo el resto del día.`, next: 'd10', tone: 'ok', score: 5, area: 'm8', cite: '1926.32(f)',
+                fb: `Seguro, pero no había nada que corregir que necesitara toda la tarde. Marco te va a pelear la próxima vez.` },
+              { text: `Mandarlos de regreso ya con la misma SRL. Funcionó, ¿no?`, next: 'd10', tone: 'bad', score: 0, area: 'm6', cite: '1926.502(d)(19)',
+                fb: `El equipo que detuvo una caída queda fuera de servicio hasta que una persona competente lo libere.` }
             ] },
 
           d10: { speaker: 'tasha', art: 'assets/art/scene-shaft.svg',
-            text: `3:30 p.m. Tomorrow the decking crew opens the next bay on Level 4, and the elevator shaft rail comes off for the rail installers. What do you do tonight?`,
+            text: `3:30 p. m. Mañana la cuadrilla de losa abre la siguiente sección en el Nivel 4, y quitan el barandal del cubo del elevador para los instaladores de rieles. ¿Qué haces hoy en la noche?`,
             choices: [
-              { text: `Plan it now: shaft opening protection during the rail install (gate plus PFAS for installers), leading-edge protection for the new bay, and brief both at tomorrow’s huddle.`, next: 'endgood', tone: 'good', score: 10, area: 'm3', cite: '1926.32(f); 1926.501(b)(2); 1926.501(b)(4)',
-                fb: `Predictable hazards. You solved tomorrow’s exposures before they exist.` },
-              { text: `Deal with it in the morning.`, next: 'endok', tone: 'ok', score: 3, area: 'm3', cite: '1926.32(f)',
-                fb: `Morning is when the shaft rail comes off. You’ll be planning while it’s open.` },
-              { text: `Elevator guys handle their own openings. Not your scope.`, next: 'endbad', tone: 'bad', score: 0, area: 'm3', cite: '1926.501(b)(4)',
-                fb: `Your crew walks past that shaft all day.` }
+              { text: `Planearlo ya: protección de la abertura del cubo durante la instalación de rieles (puerta más PFAS para los instaladores), protección de borde de avance para la nueva sección, y explicar las dos en la reunión de arranque de mañana.`, next: 'endgood', tone: 'good', score: 10, area: 'm3', cite: '1926.32(f); 1926.501(b)(2); 1926.501(b)(4)',
+                fb: `Peligros previsibles. Resolviste las exposiciones de mañana antes de que existan.` },
+              { text: `Encargarte en la mañana.`, next: 'endok', tone: 'ok', score: 3, area: 'm3', cite: '1926.32(f)',
+                fb: `En la mañana es cuando quitan el barandal del cubo. Vas a estar planeando mientras está abierto.` },
+              { text: `Los del elevador se encargan de sus propias aberturas. No te toca.`, next: 'endbad', tone: 'bad', score: 0, area: 'm3', cite: '1926.501(b)(4)',
+                fb: `Tu cuadrilla pasa junto a ese cubo todo el día.` }
             ] },
 
-          endgood: { end: true, outcome: 'good', title: 'Shift over. Everybody went home.',
-            text: `Tomorrow’s hazards are planned tonight. Check your scorecard: every call, the reason, and the receipt. Anything below 10 is the part of the job to practice next week.`, cite: '1926.32(f)' },
-          endok: { end: true, outcome: 'ok', title: 'Shift over. Tomorrow starts behind.',
-            text: `Everybody went home today. Tomorrow starts with an open shaft and no plan. Check your scorecard for the calls that cost points.`, cite: '1926.32(f)' },
-          endbad: { end: true, outcome: 'bad', title: 'Shift over. Tomorrow is already exposed.',
-            text: `Predictable hazards are half the definition of your job. Check your scorecard, then replay the shift.`, cite: '1926.32(f)' }
+          endgood: { end: true, outcome: 'good', title: 'Se acabó el turno. Todos se fueron a casa.',
+            text: `Los peligros de mañana quedaron planeados hoy. Revisa tu tarjeta de resultados: cada decisión, la razón y el comprobante. Lo que tenga menos de 10 es la parte del trabajo que hay que practicar la próxima semana.`, cite: '1926.32(f)' },
+          endok: { end: true, outcome: 'ok', title: 'Se acabó el turno. Mañana empieza atrasado.',
+            text: `Hoy todos se fueron a casa. Mañana empieza con un cubo abierto y sin plan. Revisa en tu tarjeta de resultados las decisiones que te costaron puntos.`, cite: '1926.32(f)' },
+          endbad: { end: true, outcome: 'bad', title: 'Se acabó el turno. Mañana ya está expuesto.',
+            text: `Los peligros previsibles son la mitad de la definición de tu trabajo. Revisa tu tarjeta de resultados y luego repite el turno.`, cite: '1926.32(f)' }
         } },
 
-      { type: 'callout', variant: 'note', title: 'Reading your scorecard',
-        body: `90 or more: you’re thinking like a competent person. 70–89: solid, with a gap or two. Under 70: replay it, then revisit the modules your scorecard flags.`,
-        narration: `Here's how to read your scorecard. Ninety or better, you're thinking like a competent person. Seventy to eighty-nine, solid with a gap or two. Under seventy, replay it and go back to the modules it flags. No shame in that. That's what it's for.` },
+      { type: 'callout', variant: 'note', title: 'Cómo leer tu tarjeta de resultados',
+        body: `90 o más: estás pensando como persona competente. 70–89: sólido, con una o dos fallas. Menos de 70: repítelo y luego vuelve a los módulos que marque tu tarjeta.`,
+        narration: `Así se lee tu tarjeta de resultados. Noventa o más, estás pensando como persona competente. De setenta a ochenta y nueve, sólido con una o dos fallas. Menos de setenta, repítelo y regresa a los módulos que marque. No es ninguna vergüenza. Para eso está.` },
 
-      { type: 'continue', label: 'Before you go' }
+      { type: 'continue', label: 'Antes de irte' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm9-l2', title: 'Before you go', minutes: 6, blocks: [
+    { id: 'm9-l2', title: 'Antes de irte', minutes: 6, blocks: [
       { type: 'quote', speaker: 'ray', mood: 'proud',
-        text: `Twenty-eight years and I still learned something. Don’t tell anybody.`,
-        narration: `Ray wanted the last word. Of course he did.` },
+        text: `Veintiocho años y todavía aprendí algo. No le digan a nadie.`,
+        narration: `Ray quería tener la última palabra. Claro que sí.` },
 
-      { type: 'commitment', id: 'm9-commitment', title: 'Your commitment card',
-        prompt: `What is the one thing you will do differently on Monday?`,
+      { type: 'commitment', id: 'm9-commitment', title: 'Tu tarjeta de compromiso',
+        prompt: `¿Qué es lo único que vas a hacer diferente el lunes?`,
         examples: [
-          `Walk the edges that changed before every pour, not the same route as always.`,
-          `No rail comes down on my deck unless I know and a replacement is up.`,
-          `Run the rescue check at every morning huddle: lift, keys, kit, names.`,
-          `Overhead anchors only. Clearance math before anyone ties off at their feet.`,
-          `Say “hold up” instead of “be careful.”`
+          `Recorrer los bordes que cambiaron antes de cada colado, no la misma ruta de siempre.`,
+          `Ningún barandal se quita en mi losa sin que yo sepa y sin que haya uno de reemplazo puesto.`,
+          `Hacer la revisión de rescate en cada reunión de arranque: plataforma, llaves, equipo, nombres.`,
+          `Solo anclajes arriba de la cabeza. Cálculo de distancia libre antes de que alguien se amarre a sus pies.`,
+          `Decir “espérate” en vez de “ten cuidado”.`
         ],
-        narration: `One thing. Not ten. What's the one thing you'll do differently Monday? Write it in your own words. Save the card and put it where you'll see it: the truck visor, the hard hat, the phone lock screen.`,
-        sb: { visual: 'Card preview in brand colors with learner text, name and date; download as PNG.', search: 'n/a', build: 'Storyline: text entry → variable Commitment; card layer shows variable; Rise alt: text entry block + downloadable template.' } },
+        narration: `Una cosa. No diez. ¿Qué es lo único que vas a hacer diferente el lunes? Escríbelo con tus propias palabras. Guarda la tarjeta y ponla donde la veas: en la visera de la camioneta, en el casco, en la pantalla de bloqueo del teléfono.`,
+        sb: { visual: 'Vista previa de la tarjeta con los colores de la marca, el texto del participante, nombre y fecha; se descarga como PNG.', search: 'n/a', build: 'Storyline: entrada de texto → variable Commitment; la capa de la tarjeta muestra la variable; alternativa en Rise: bloque de entrada de texto + plantilla descargable.' } },
 
-      { type: 'text', heading: 'What’s next: the final exam',
-        body: [`40 questions drawn from randomized pools, mostly Riverside scenarios. Pass with 80% and every one of the 8 critical items right. You get 3 attempts.`,
-               `Miss a critical item and the course reopens the module behind it before your next try.`],
-        narration: `Next is the final exam. Forty questions, mostly scenarios like the ones you've been doing. You need eighty percent and all eight critical items correct. Critical items are things like stop work, system selection, anchor strength, clearance, removal from service and the rescue plan. Three attempts. If you miss, the course sends you back to the module you need before the next try.` },
+      { type: 'text', heading: 'Lo que sigue: el examen final',
+        body: [`40 preguntas sacadas de bancos aleatorios, casi todas escenarios de Riverside. Apruebas con 80% y las 8 preguntas críticas correctas. Tienes 3 intentos.`,
+               `Si fallas una pregunta crítica, el curso vuelve a abrir el módulo correspondiente antes de tu siguiente intento.`],
+        narration: `Lo que sigue es el examen final. Cuarenta preguntas, casi todas escenarios como los que has estado haciendo. Necesitas ochenta por ciento y las ocho preguntas críticas correctas. Las preguntas críticas son cosas como parar el trabajo, escoger el sistema, la resistencia del anclaje, la distancia libre de caída, el retiro de servicio y el plan de rescate. Tres intentos. Si fallas, el curso te regresa al módulo que necesitas antes del siguiente intento.` },
 
-      { type: 'callout', variant: 'warning', title: 'The exam is not the finish line',
-        body: `Passing earns a knowledge certificate. You are not a designated competent person until your safety manager signs the field verification on a live site and your employer grants you authority. <cite>1926.32(f)</cite>`,
-        narration: `Important. Passing the exam gets you a certificate for the knowledge part. You are not the competent person until your safety manager watches you do it on a real site, signs the field verification, and your employer gives you the authority to fix what you find.` },
+      { type: 'callout', variant: 'warning', title: 'El examen no es la meta final',
+        body: `Aprobar te da un certificado de conocimientos. No eres persona competente designada hasta que tu gerente de seguridad firme la verificación en campo en una obra activa y tu empleador te dé la autoridad. <cite>1926.32(f)</cite>`,
+        narration: `Importante. Aprobar el examen te da un certificado por la parte de conocimientos. No eres la persona competente hasta que tu gerente de seguridad te vea hacerlo en una obra de verdad, firme la verificación en campo, y tu empleador te dé la autoridad para corregir lo que encuentres.` },
 
-      { type: 'checklist', id: 'm9-fieldprep', title: 'Get ready for your field verification',
+      { type: 'checklist', id: 'm9-fieldprep', title: 'Prepárate para tu verificación en campo',
         items: [
-          `Walk an active work area and point out existing and predictable fall hazards`,
-          `Pick a compliant system for two real tasks and explain why`,
-          `Inspect a harness, a lanyard or SRL, and an anchor; tag one item correctly`,
-          `Calculate fall clearance for an actual tie-off point`,
-          `Inspect a guardrail run and a hole cover against spec`,
-          `Walk through the site rescue plan and confirm the equipment is on hand`,
-          `Hold a stop-work conversation (role-play with the safety manager is fine)`,
-          `Review a worker’s training certification record for completeness`
+          `Recorrer un área de trabajo activa y señalar los peligros de caída existentes y previsibles`,
+          `Escoger un sistema que cumpla con la norma para dos tareas reales y explicar por qué`,
+          `Inspeccionar un arnés, una eslinga o SRL, y un anclaje; etiquetar un artículo correctamente`,
+          `Calcular la distancia libre de caída para un punto de anclaje real`,
+          `Inspeccionar un tramo de barandal y una cubierta de hueco según las especificaciones`,
+          `Repasar el plan de rescate de la obra y confirmar que el equipo está disponible`,
+          `Tener una conversación para parar el trabajo (está bien hacerla como juego de roles con el gerente de seguridad)`,
+          `Revisar que el registro de certificación de capacitación de un trabajador esté completo`
         ],
-        narration: `These are the eight things your safety manager will watch you do. Tick off the ones you could do tomorrow. The ones you can't tick are the ones to practice this week.`,
-        sb: { visual: 'Checklist styled like the field verification form.', search: 'safety manager clipboard site walk', build: 'Rise: Checklist; mirrors the field verification sign-off job aid.' } },
+        narration: `Estas son las ocho cosas que tu gerente de seguridad te va a ver hacer. Marca las que podrías hacer mañana. Las que no puedas marcar son las que tienes que practicar esta semana.`,
+        sb: { visual: 'Lista de verificación con el estilo del formato de verificación en campo.', search: 'safety manager clipboard site walk', build: 'Rise: Checklist; refleja la ayuda de trabajo de firma de verificación en campo.' } },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Do your commitment once before 10 a.m. Then book your field verification walk with the safety manager.`,
-        narration: `Monday. Do the thing on your commitment card once before ten in the morning. Then call your safety manager and book your field verification walk. See you at the exam.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Cumple tu compromiso una vez antes de las 10 a. m. Luego agenda tu recorrido de verificación en campo con el gerente de seguridad.`,
+        narration: `El lunes. Haz lo de tu tarjeta de compromiso una vez antes de las diez de la mañana. Luego llámale a tu gerente de seguridad y agenda tu recorrido de verificación en campo. Nos vemos en el examen.` }
     ] }
   ]
 });
