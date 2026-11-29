@@ -299,15 +299,30 @@ leave it out or ask the lead.
   name, social security number and job classification of all employees represented by the monitoring, indicating which
   employees were actually monitored); objective data records; medical surveillance records (name and SSN, copies of the
   PLHCP's and specialist's written opinions, info provided to the PLHCP). Maintain and make available per **1910.1020**.
-- **Dates**: construction standard effective June 23, 2016; enforcement of most provisions began **September 23, 2017**.
+- **Dates**: standard effective June 23, 2016; construction obligations from June 23, 2017; OSHA began enforcing on
+  **September 23, 2017** (30-day good-faith phase-in, full enforcement October 23, 2017); lab-analysis provisions June 23, 2018.
+- **Scope examples (OSHA construction FAQ)**: tasks OSHA says are typically below 25 µg/m³ under any foreseeable conditions:
+  mixing small amounts of mortar or concrete, mixing bagged silica-free drywall compound, removing concrete formwork,
+  block/tile splitters, manual chisels, shears and utility knives. (Not "drywall finishing" in general.) OSHA treats
+  failure of engineering controls as "reasonably foreseeable".
 - **Health**: RCS causes silicosis (incurable, can be disabling and fatal), lung cancer, COPD and kidney disease; it also
-  raises the risk of tuberculosis. Respirable particles are very small — much smaller than ordinary sand; you can't see
-  the harmful fraction. About 2.3 million U.S. workers are exposed, about 2 million of them in construction (OSHA).
-  OSHA estimated the rule would save over 600 lives and prevent more than 900 new silicosis cases each year.
-  (These statistics are pending the facts pass — use only after the log below confirms them.)
+  raises the risk of tuberculosis. OSHA: respirable particles are "at least 100 times smaller than ordinary sand you
+  might find on beaches and playgrounds" (do NOT compare to a human hair — no OSHA source). About 2.3 million U.S. workers
+  are exposed; "about two million construction workers" in over 600,000 workplaces (OSHA FS-3681). Silicosis forms:
+  chronic (usually after ≥10 years), accelerated (5–10 years of high exposure), acute (months to <2 years; "almost always
+  fatal") — OSHA compliance guide medical appendix. DO NOT use the "600 lives / 900 cases" estimate (not verifiable here).
 
 ### Verification log
-(filled in by the lead from the facts pass — sources and anything corrected)
+Facts pass (Nov 29 2026): regulation text read on osha.gov (1926.1153) and checked word-for-word against OSHA Small Entity
+Compliance Guide for Construction (OSHA 3902-02R 2024, Appendix I); all 18 Table 1 rows confirmed as listed above. Health
+and statistics: OSHA construction FAQ (osha.gov/silica-crystalline/construction-info), FS-3681, osha.gov/silica-crystalline.
+Corrections made: PEL is set in (d)(1) not (b); copy of the standard is (i)(2)(ii); enclosed cab has six requirements
+(c)(2)(iii)(A)–(F); scope examples = silica-free drywall *compound mixing*; particle-size wording; enforcement dates;
+"600 lives / 900 cases" removed (press release unreachable). Full notes: facts report kept by the lead.
+Verified videos (oEmbed 200): -kQmLYqIR2A (DOL, Protecting Workers from Silica Hazards), pfYI31pF4Ng (DOL, handheld
+saws), e2uRD2dJ8vs (DOL, jackhammers), Yzo-sZ_PSic (DOL, drills), Eu0s4-ZLw9I (DOL, stationary masonry saws),
+tbvVaXl30Iw (CPWR, enclosed cabs), EiNb09TyIGk (Makita, mortar removal), EqjKhLmC3Uk (DEWALT, dust containment),
+HAByIIzQSuU (DOL, "Stop Silicosis"), z8ZbbxRqBhU (CPWR, Ask OSHA 1926.1153).
 
 ---------------------------------------------------------------------------------------------------
 ## 8. Hotspot scene (content/scenes.js — scene/art builder; ids fixed so the exam can reference them)
@@ -336,8 +351,8 @@ Optional second scene `clinic` — tuckpointing on the adjacent brick clinic (ex
 `intake-near`, `patients-walkway`, `dust-on-cars`; decoys `shroud-vac-ok`, `apf25-ok`. Build only if time allows.
 
 Illustrations wanted (scene/art builder, flat style, 1600×900 or 800×450 unless noted, PPE on every person):
-- `assets/art/m1-dust-size.svg` — "dust you can't see": a scaled comparison (beach sand grain vs. respirable dust
-  particle vs. a human hair cross-section), no numbers baked in except optional "sand / hair / respirable dust" labels.
+- `assets/art/m1-dust-size.svg` — "dust you can't see": a scaled comparison (a beach sand grain vs. a respirable dust
+  particle "at least 100 times smaller"; NO human hair), no numbers baked in except optional "sand / respirable dust" labels.
 - `assets/art/m2-table1-row.svg` — anatomy of a Table 1 row: tool icon → control (water / shroud+vac) → respirator
   columns ≤4 hr | >4 hr (for a `labeled` block; markers placed by the M2 builder).
 - `assets/art/m3-restricted-area.svg` — plan view of Level 1 with the grinding zone, a restricted-access boundary,
