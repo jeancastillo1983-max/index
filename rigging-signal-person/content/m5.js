@@ -109,7 +109,7 @@ COURSE.addModule({
         narration: 'A short video on crane hand signals. Watch how long each signal is held, and where the signal person stands.' },
 
       { type: 'signals', id: 'm5-sig-identify', mode: 'identify', title: 'Name it: all 19 signals',
-        intro: 'Here\'s every signal in Appendix A. Name each one. Some, like crawler and trolley travel, won\'t come up with our truck crane.',
+        intro: 'Here\'s every signal in Appendix A. Name each one. Some, like crawler and trolley travel, won\'t come up with our wheeled hydraulic crane.',
         rounds: [
           { signal: 'stop' }, { signal: 'emergency-stop' }, { signal: 'hoist' }, { signal: 'lower' },
           { signal: 'move-slowly' }, { signal: 'dog-everything' }, { signal: 'swing' }, { signal: 'raise-boom' },

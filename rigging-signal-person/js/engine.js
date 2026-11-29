@@ -223,7 +223,7 @@
     r.appendChild(h('div', { class: 'rail-head' },
       h('p', { class: 'rail-kicker' }, 'Course outline'),
       h('p', { class: 'rail-title' }, COURSE.meta.title),
-      h('p', { class: 'rail-meta' }, Math.round((COURSE.meta.minutes || 360) / 60) + ' hours · ' + pct + '% complete')));
+      h('p', { class: 'rail-meta' }, hoursLabel() + ' · ' + pct + '% complete')));
     r.appendChild(h('a', { class: 'rail-link' + (activeId === 'home' ? ' is-active' : ''), href: '#home' }, FP.icon('home', 18), h('span', null, 'Course home')));
 
     var ol = h('ol', { class: 'rail-mods' });
@@ -434,6 +434,8 @@
   /* ======================= Block rendering + gating ======================= */
   var CUR = null; // current lesson context
   function safeId(k) { return String(k).replace(/[^a-zA-Z0-9_-]/g, '_'); }
+  /* '6 hours', '4.5 hours' from COURSE.meta.minutes */
+  function hoursLabel() { var hr = Math.round(((COURSE.meta || {}).minutes || 360) / 30) / 2; return hr + (hr === 1 ? ' hour' : ' hours'); }
   function isRequired(b) { var cb = (COURSE.blockTypes || {})[b.type]; return b.required === true || (b.required !== false && !!(DEFAULT_REQUIRED[b.type] || (cb && cb.interactive))); }
 
   function makeCtx(b, key, m, lesson) {
@@ -597,7 +599,8 @@
     var wrap = h('div', { class: 'view view-home' });
     wrap.appendChild(band({ media: 'img_course_hero', kicker: (meta.org || 'Upchurch') + ' · ' + (meta.program || 'Competent person program'), title: meta.title, sub: meta.subtitle, extra: cta }));
     var col = h('div', { class: 'col' });
-    var facts = [['6 hours', 'self-paced, 11 parts'], ['15–45 min', 'per module, bookmarked'], ['80% + 100%', 'overall + critical items'], ['Field sign-off', 'before designation']];
+    var mins = (COURSE.outline || []).filter(function (o) { return o.num !== 'Exam'; }).map(function (o) { return o.minutes; });
+    var facts = [[hoursLabel(), 'self-paced, ' + (COURSE.outline || []).length + ' parts'], [(mins.length ? Math.min.apply(null, mins) + '–' + Math.max.apply(null, mins) : '15–45') + ' min', 'per module, bookmarked'], ['80% + 100%', 'overall + critical items'], ['Field sign-off', 'before designation']];
     col.appendChild(h('div', { class: 'factrow' }, facts.map(function (f) { return h('div', { class: 'fact' }, h('b', null, f[0]), h('span', null, f[1])); })));
 
     col.appendChild(h('section', { class: 'home-sec' },
