@@ -4,170 +4,170 @@
    of defense; how the course works, including the field sign-off.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm0', num: 0, title: 'Start here: why you, why now', minutes: 15,
+  id: 'm0', num: 0, title: 'Para empezar: por qué tú, por qué ahora', minutes: 15,
   build: 'Rise',
-  tagline: 'You already know how to tie off. This is about what you stop seeing.',
+  tagline: 'Ya sabes cómo amarrarte. Esto es sobre lo que dejas de ver.',
   hero: 'img_m0_hero',
   objectives: [
-    'Explain why falls remain the leading cause of construction deaths and why the competent person is the last line of defense.',
-    'Describe how the course works, including the field sign-off required before designation.'
+    'Explicar por qué las caídas siguen siendo la causa número uno de muertes en la construcción y por qué la persona competente es la última línea de defensa.',
+    'Describir cómo funciona el curso, incluida la verificación en campo que se requiere antes de la designación.'
   ],
   citations: ['29 CFR 1926.32(f)', '29 CFR 1926.500(a)', 'BLS Census of Fatal Occupational Injuries 2024', 'OSHA Top 10 Most Frequently Cited Standards, FY2026 (preliminary)'],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l1', title: 'Why you', minutes: 6, blocks: [
-      { type: 'hero', kicker: 'Module 0 · Start here', title: 'Why you, why now',
-        text: `You've been named the person who sees it first and fixes it fastest. Fifteen minutes to see what that means.`,
+    { id: 'm0-l1', title: 'Por qué tú', minutes: 6, blocks: [
+      { type: 'hero', kicker: 'Módulo 0 · Para empezar', title: 'Por qué tú, por qué ahora',
+        text: `Te nombraron la persona que lo ve primero y lo arregla más rápido. Quince minutos para entender lo que eso significa.`,
         media: 'img_m0_hero',
-        narration: `Welcome to Riverside. If you're here, somebody looked at your crew and decided you're the one who should be watching the edges. Let's talk about why that matters, and why it's you.`,
-        sb: { visual: 'Full-bleed photo: steel frame building, worker tied off at height, morning light.', search: 'construction worker harness steel beam', build: 'Rise: Cover page + Banner block with image overlay.' } },
+        narration: `Bienvenido a Riverside. Si estás aquí, alguien miró a tu cuadrilla y decidió que tú eres quien debe vigilar los bordes. Vamos a hablar de por qué eso importa, y de por qué te toca a ti.`,
+        sb: { visual: 'Foto a sangre completa: edificio de estructura de acero, trabajador amarrado en altura, luz de la mañana.', search: 'construction worker harness steel beam', build: 'Rise: página de portada + bloque Banner con imagen superpuesta.' } },
 
       { type: 'quote', speaker: 'ray', mood: 'pushback',
-        text: `I've been doing this 28 years. What's a course going to tell me?`,
-        narration: `That's Ray. Foreman. Twenty-eight years in. You'll be hearing a lot from Ray.` },
+        text: `Llevo 28 años haciendo esto. ¿Qué me va a enseñar un curso?`,
+        narration: `Ese es Ray. Capataz. Veintiocho años en el oficio. Vas a escuchar mucho a Ray.` },
       { type: 'quote', speaker: 'tasha', mood: 'calm',
-        text: `Probably nothing about tying off. A lot about what you stop seeing.`,
-        narration: `And that's me, Tasha. Lead hand on the concrete crew, newly designated competent person on this job. Ray's not wrong that he knows the work. Neither are you. That's not what this course is about.` },
+        text: `Seguramente nada sobre cómo amarrarte. Mucho sobre lo que dejas de ver.`,
+        narration: `Y esa soy yo, Tasha. Líder de cuadrilla en el equipo de concreto, recién designada persona competente en esta obra. Ray no se equivoca: conoce el trabajo. Tú también. De eso no se trata este curso.` },
 
-      { type: 'text', heading: 'What this course is really about',
-        body: [`Most of you can rig a harness in the dark. Knowing how was never the problem.`,
-               `This course is about three things: what you <b>notice</b>, what you <b>tolerate</b>, and what you <b>say</b> when the schedule is pushing.`],
-        narration: `Most falls on our jobs don't happen because nobody knew the rule. They happen because everybody walked past the open edge for a week, and nobody said anything when the schedule got tight. Notice, tolerate, say. Keep those three words in your back pocket.` },
+      { type: 'text', heading: 'De qué se trata de verdad este curso',
+        body: [`Casi todos ustedes pueden ponerse un arnés a oscuras. Saber cómo nunca fue el problema.`,
+               `Este curso trata de tres cosas: lo que <b>notas</b>, lo que <b>toleras</b> y lo que <b>dices</b> cuando el programa aprieta.`],
+        narration: `La mayoría de las caídas en nuestras obras no pasan porque nadie conocía la regla. Pasan porque todos pasaron junto al borde abierto durante una semana, y nadie dijo nada cuando el programa se puso apretado. Notar, tolerar, decir. Guarda esas tres palabras en el bolsillo.` },
 
       { type: 'poll', id: 'm0-poll-exposed',
-        question: `Be honest. How many times this year did you see someone working exposed at 6 feet or more?`,
+        question: `Sé honesto. ¿Cuántas veces este año viste a alguien trabajando expuesto a 6 pies o más?`,
         options: [
-          { label: 'Never', pct: 7 },
-          { label: '1 to 5 times', pct: 29 },
-          { label: '6 to 20 times', pct: 38 },
-          { label: 'More than I can count', pct: 26 }
+          { label: 'Nunca', pct: 7 },
+          { label: 'De 1 a 5 veces', pct: 29 },
+          { label: 'De 6 a 20 veces', pct: 38 },
+          { label: 'Más de las que puedo contar', pct: 26 }
         ],
-        note: `Scripted peer results for this course. Most foremen who answer honestly land in the middle. Every one of those was a fall that didn't happen. That time.`,
-        narration: `Pick the one that's true, not the one that sounds good. Nobody sees your answer but you.`,
-        sb: { visual: 'Four large tap targets; bar chart animates in after choice.', search: 'construction foreman thinking', build: 'Storyline: freeform pick-one, no scoring. Results layer shows static bars (7/29/38/26). Variable Poll_M0 stores choice for the M9 debrief.' } },
+        note: `Resultados de compañeros preparados para este curso. La mayoría de los capataces que contestan con honestidad quedan en medio. Cada una de esas veces fue una caída que no pasó. Esa vez.`,
+        narration: `Escoge la que es cierta, no la que suena bien. Nadie ve tu respuesta más que tú.`,
+        sb: { visual: 'Cuatro botones grandes; una gráfica de barras se anima después de elegir.', search: 'construction foreman thinking', build: 'Storyline: elección libre de una opción, sin puntaje. La capa de resultados muestra barras fijas (7/29/38/26). La variable Poll_M0 guarda la respuesta para el repaso de M9.' } },
 
       { type: 'stats',
         items: [
-          { value: '389', label: 'construction workers killed by falls, slips and trips in one year', source: 'BLS Census of Fatal Occupational Injuries, 2024 (private construction industry)' },
-          { value: '1 in 3', label: 'construction deaths are falls, slips or trips; 96% of those are falls to a lower level', source: 'BLS CFOI 2024' },
-          { value: '#1', label: 'most-cited OSHA standard, 16 years running: Fall Protection, 1926.501', source: 'OSHA Top 10, FY2026 preliminary (Oct 2025 to Aug 2026)' }
+          { value: '389', label: 'trabajadores de la construcción murieron por caídas, resbalones y tropiezos en un año', source: 'BLS Census of Fatal Occupational Injuries, 2024 (industria de la construcción privada)' },
+          { value: '1 de cada 3', label: 'muertes en la construcción son por caídas, resbalones o tropiezos; el 96% de ellas son caídas a un nivel inferior', source: 'BLS CFOI 2024' },
+          { value: 'N.º 1', label: 'norma de OSHA más citada, 16 años seguidos: protección contra caídas, 1926.501', source: 'OSHA Top 10, año fiscal 2026 preliminar (oct. 2025 a ago. 2026)' }
         ],
-        note: `Behind each number is a crew that went home one short. The good news: falls are the most preventable killer on site. The fixes are known and cheap.`,
-        narration: `Three hundred eighty-nine. That's one year, just in construction. Over a third of everybody we lose on our sites, lost to falls, slips and trips, and almost all of those are falls to a lower level. And fall protection has been the number one OSHA citation sixteen years running. That isn't because nobody knows the rule. It's because somebody saw the hazard and let it ride.`,
-        sb: { visual: 'Three stat tiles, numbers count up.', search: 'safety statistics icons', build: 'Rise: Statement block (note) or three-column Image & Text; numbers verified against BLS CFOI 2024 release (Dec 2025) and OSHA FY2026 preliminary list.' } },
+        note: `Detrás de cada número hay una cuadrilla que regresó a casa con uno menos. La buena noticia: las caídas son el asesino más prevenible en la obra. Las soluciones se conocen y son baratas.`,
+        narration: `Trescientos ochenta y nueve. Eso es un solo año, solo en la construcción. Más de un tercio de todos los que perdemos en nuestras obras se pierden por caídas, resbalones y tropiezos, y casi todas son caídas a un nivel inferior. Y la protección contra caídas lleva dieciséis años seguidos como la citación número uno de OSHA. No es porque nadie conozca la regla. Es porque alguien vio el peligro y lo dejó pasar.`,
+        sb: { visual: 'Tres recuadros de estadísticas; los números van subiendo.', search: 'safety statistics icons', build: 'Rise: bloque Statement (nota) o Image & Text de tres columnas; números verificados contra la publicación BLS CFOI 2024 (dic. 2025) y la lista preliminar de OSHA del año fiscal 2026.' } },
 
-      { type: 'text', heading: 'Why the competent person is the last line of defense',
-        body: [`Guardrails get pulled for a pump hose. Covers get kicked aside. Anchors get picked because they're close.`,
-               `Systems don't fail on their own. They drift, one small decision at a time. The competent person is the one on site every day with the eyes to catch the drift and the <b>authority to fix it</b> before somebody pays for it. <cite>1926.32(f)</cite>`],
-        narration: `Here's the thing about every fall protection system on a job: it was fine the day it went in. Then someone pulls a cable for the pump hose. Someone kicks a cover aside to drop a sleeve. Someone ties off to whatever's closest. You're the person who's there every day, who can see that drift, and who's allowed to stop it. The safety manager visits. The engineer designs. You're the one standing on the deck.` },
+      { type: 'text', heading: 'Por qué la persona competente es la última línea de defensa',
+        body: [`Se quitan barandales para pasar una manguera de bomba. Se patean cubiertas a un lado. Se escogen anclajes porque están cerca.`,
+               `Los sistemas no fallan solos. Se van desviando, una pequeña decisión a la vez. La persona competente es quien está en la obra todos los días con los ojos para detectar ese desvío y la <b>autoridad para corregirlo</b> antes de que alguien lo pague. <cite>1926.32(f)</cite>`],
+        narration: `Esto pasa con cualquier sistema de protección contra caídas en una obra: estaba bien el día que se instaló. Luego alguien quita un cable para pasar la manguera de la bomba. Alguien patea una cubierta para meter una camisa. Alguien se amarra a lo que tiene más cerca. Tú eres quien está ahí todos los días, quien puede ver ese desvío y quien tiene permiso para pararlo. El gerente de seguridad viene de visita. El ingeniero diseña. Tú eres quien está parado en la losa.` },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `Think of the last time someone on your crew worked at an open edge. Who noticed? Did anyone say something? What happened next?`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `Piensa en la última vez que alguien de tu cuadrilla trabajó junto a un borde abierto. ¿Quién se dio cuenta? ¿Alguien dijo algo? ¿Qué pasó después?`,
         input: true,
-        narration: `Take a second with this one. Not the textbook answer. The last time you actually saw it on your site.` },
+        narration: `Tómate un segundo con esta. No la respuesta de libro. La última vez que de verdad lo viste en tu obra.` },
 
       { type: 'video', media: 'vid_m0',
-        caption: `From the national fall prevention campaign.`,
-        watchFor: `Watch for the three words the campaign keeps coming back to. They're also the three jobs you're taking on.`,
-        narration: `This short video comes from the national campaign to stop construction falls. Watch for the three words they keep repeating: plan, provide, train. Those are about to be your job.`,
-        sb: { visual: 'Embedded YouTube video with poster and caption.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed block (YouTube). Storyline alternative: Web Object.' } },
+        caption: `De la campaña nacional de prevención de caídas (video en inglés).`,
+        watchFor: `Fíjate en las tres palabras a las que la campaña vuelve una y otra vez. También son los tres trabajos que estás asumiendo.`,
+        narration: `Este video corto viene de la campaña nacional para detener las caídas en la construcción. Fíjate en las tres palabras que repiten: planear, proveer, capacitar. Ese va a ser tu trabajo.`,
+        sb: { visual: 'Video de YouTube incrustado con imagen de portada y pie de foto.', search: 'n/a (web video)', build: 'Rise: Multimedia > bloque Embed (YouTube). Alternativa en Storyline: Web Object.' } },
 
-      { type: 'continue', label: 'Meet the job' }
+      { type: 'continue', label: 'Conoce la obra' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l2', title: 'Your job, your crew', minutes: 5, blocks: [
-      { type: 'text', heading: 'Welcome to Riverside Medical Office',
-        body: [`One project runs through this whole course. The hazards on it build on each other, the same way they do on yours.`,
-               `Four stories of steel and concrete. Two weeks behind. An owner who wants it done before flu season.`],
-        narration: `Every module in this course happens on one job: Riverside Medical Office. Four stories, structural steel, metal deck and concrete. We're two weeks behind because steel showed up late, and the owner, a regional health system, wants the keys before flu season. Sound familiar? The hazards you'll find here build on each other, the same way they do on your job.` },
+    { id: 'm0-l2', title: 'Tu trabajo, tu cuadrilla', minutes: 5, blocks: [
+      { type: 'text', heading: 'Bienvenido a Riverside Medical Office',
+        body: [`Un solo proyecto recorre todo este curso. Sus peligros se van sumando unos a otros, igual que en tu obra.`,
+               `Cuatro pisos de acero y concreto. Dos semanas de atraso. Un dueño que lo quiere terminado antes de la temporada de gripe.`],
+        narration: `Cada módulo de este curso pasa en una sola obra: Riverside Medical Office. Cuatro pisos, acero estructural, deck metálico y concreto. Vamos dos semanas atrasados porque el acero llegó tarde, y el dueño, un sistema de salud regional, quiere las llaves antes de la temporada de gripe. ¿Te suena conocido? Los peligros que vas a encontrar aquí se suman unos a otros, igual que en tu obra.` },
 
       { type: 'labeled', src: 'assets/art/riverside-elevation.svg',
-        alt: 'Side elevation of Riverside Medical Office under construction: tower crane, four levels, roof with skylights, elevator core.',
+        alt: 'Vista lateral de Riverside Medical Office en construcción: grúa torre, cuatro niveles, techo con tragaluces, núcleo del elevador.',
         markers: [
-          { x: 88, y: 51, title: 'Level 3 deck edge', body: `Perimeter cable rail, crane picks landing at the edge. Ray's "hundred times" shortcut happens here. <em>Modules 1, 3, 8</em>` },
-          { x: 59, y: 19, title: 'Roof and skylights', body: `Low-slope TPO roof, 96 ft wide. Two atrium skylights. A 24-inch parapet on the east side only. <em>Modules 3, 4, 7</em>` },
-          { x: 53, y: 50, title: 'Elevator shaft and stairs', body: `One shaft, two stair openings, MEP holes on every deck. <em>Module 3</em>` },
-          { x: 36, y: 38, title: 'Level 4 metal deck', body: `Steel above you, deck under you. Where you'll pick anchors and do the clearance math. <em>Module 5</em>` },
-          { x: 22, y: 12, title: 'Tower crane', body: `Every pick that lands at an edge pulls someone toward it.` }
+          { x: 88, y: 51, title: 'Borde de la losa del nivel 3', body: `Barandal de cable perimetral; las cargas de la grúa aterrizan en el borde. Aquí es donde Ray toma su atajo de "cien veces". <em>Módulos 1, 3, 8</em>` },
+          { x: 59, y: 19, title: 'Techo y tragaluces', body: `Techo TPO de poca pendiente, 96 pies de ancho. Dos tragaluces del atrio. Un pretil de 24 pulgadas solo en el lado este. <em>Módulos 3, 4, 7</em>` },
+          { x: 53, y: 50, title: 'Cubo del elevador y escaleras', body: `Un cubo, dos aberturas de escalera, huecos de instalaciones (MEP) en cada losa. <em>Módulo 3</em>` },
+          { x: 36, y: 38, title: 'Deck metálico del nivel 4', body: `Acero arriba de ti, deck debajo. Aquí vas a escoger anclajes y hacer las cuentas de distancia libre. <em>Módulo 5</em>` },
+          { x: 22, y: 12, title: 'Grúa torre', body: `Cada carga que aterriza en un borde jala a alguien hacia él.` }
         ],
-        caption: `Tap each marker. You'll work every one of these spots before the course is done.`,
-        narration: `Tap through the job. The deck edge where the crane lands bundles. The roof with its two skylights and a parapet that only runs along one side. The elevator shaft and stair openings. The fourth-floor deck, where you'll be picking anchors. You'll work every one of these spots before we're done.`,
-        sb: { visual: 'Riverside elevation illustration (assets/art/riverside-elevation.svg) with 5 hotspot markers.', search: 'construction site building steel frame crane', build: 'Rise: Labeled Graphic block, 5 markers.' } },
+        caption: `Toca cada marcador. Vas a trabajar en cada uno de estos puntos antes de terminar el curso.`,
+        narration: `Recorre la obra. El borde de la losa donde la grúa baja los paquetes. El techo con sus dos tragaluces y un pretil que solo va por un lado. El cubo del elevador y las aberturas de escalera. La losa del cuarto piso, donde vas a escoger anclajes. Vas a trabajar en cada uno de estos puntos antes de terminar.`,
+        sb: { visual: 'Ilustración de la vista lateral de Riverside (assets/art/riverside-elevation.svg) con 5 marcadores.', search: 'construction site building steel frame crane', build: 'Rise: bloque Labeled Graphic, 5 marcadores.' } },
 
-      { type: 'table', title: 'The job at a glance',
+      { type: 'table', title: 'La obra de un vistazo',
         headers: ['', 'Riverside Medical Office'],
         rows: [
-          ['Frame', 'Structural steel, composite metal deck, cast-in-place slabs'],
-          ['Height', '4 stories, 14 ft floor to floor'],
-          ['Roof', 'Low-slope TPO, 180 ft × 96 ft, 24 in parapet on the east side only, two skylights'],
-          ['Openings', '1 elevator shaft, 2 stair openings, MEP penetrations on every deck'],
-          ['Schedule', '2 weeks behind after a steel delivery slip'],
-          ['Daily rhythm', '6:30 a.m. huddle, pours start at 7:00']
+          ['Estructura', 'Acero estructural, deck metálico compuesto, losas coladas en sitio'],
+          ['Altura', '4 pisos, 14 pies de piso a piso'],
+          ['Techo', 'TPO de poca pendiente, 180 pies × 96 pies, pretil de 24 pulgadas solo en el lado este, dos tragaluces'],
+          ['Aberturas', '1 cubo de elevador, 2 aberturas de escalera, pasos de instalaciones (MEP) en cada losa'],
+          ['Programa', '2 semanas de atraso por un retraso en la entrega del acero'],
+          ['Ritmo diario', 'Reunión de arranque a las 6:30 a. m., los colados empiezan a las 7:00']
         ],
-        note: `Riverside and everyone on it are fictional composites.`,
-        narration: `Keep these numbers in mind. Fourteen feet floor to floor will matter a lot when we get to clearance. Ninety-six feet wide will matter on the roof.` },
+        note: `Riverside y todos los que trabajan ahí son composiciones ficticias.`,
+        narration: `Ten presentes estos números. Catorce pies de piso a piso va a importar mucho cuando lleguemos a la distancia libre de caída. Noventa y seis pies de ancho va a importar en el techo.` },
 
       { type: 'charintro', characters: ['ray', 'tasha', 'dee', 'marco'],
-        narration: `Meet the crew. Ray, our foreman, who's earned some shortcuts and will tell you so. Me, Tasha, the new competent person, who's going to make some calls and get some of them wrong. Dee, second-year apprentice, who watches everything we do. And Marco, our superintendent, who isn't a bad guy. He's just got the owner, the schedule and the money all landing on his desk.`,
-        sb: { visual: 'Four character cards with illustrated avatars, name, role, one line.', search: 'construction worker portrait hard hat (Content Library photo characters)', build: 'Rise: Flashcard grid or Image & Text x4. Storyline: character states for each.' } },
+        narration: `Conoce a la cuadrilla. Ray, nuestro capataz, que se ha ganado algunos atajos y te lo va a decir. Yo, Tasha, la nueva persona competente, que va a tomar decisiones y se va a equivocar en algunas. Dee, aprendiz de segundo año, que se fija en todo lo que hacemos. Y Marco, nuestro superintendente, que no es mala persona. Nomás le cae encima el dueño, el programa y el dinero.`,
+        sb: { visual: 'Cuatro tarjetas de personaje con avatares ilustrados, nombre, puesto y una frase.', search: 'construction worker portrait hard hat (Content Library photo characters)', build: 'Rise: cuadrícula de Flashcards o Image & Text x4. Storyline: estados de personaje para cada uno.' } },
 
       { type: 'quote', speaker: 'dee', mood: 'calm',
-        text: `Honestly? I watch what Ray does. Ray's been doing this forever.`,
-        narration: `Remember that line. Dee isn't learning the job from the safety manual. Dee is learning it from Ray. And from you.` },
+        text: `¿La verdad? Yo me fijo en lo que hace Ray. Ray lleva toda la vida haciendo esto.`,
+        narration: `Acuérdate de esa frase. Dee no está aprendiendo el trabajo del manual de seguridad. Dee lo está aprendiendo de Ray. Y de ti.` },
 
-      { type: 'callout', variant: 'note', title: 'Follow the thread',
-        body: `Ray has a shortcut at the Level 3 deck edge that's "worked a hundred times." Watch it. It shows up in almost every module, and so does the moment someone could have said something.`,
-        narration: `One more thing. Ray has a habit at the deck edge he says has worked a hundred times. Keep an eye on it. It runs through this whole course.` }
+      { type: 'callout', variant: 'note', title: 'Sigue el hilo',
+        body: `Ray tiene un atajo en el borde de la losa del nivel 3 que "ha funcionado cien veces". Obsérvalo. Aparece en casi todos los módulos, y también el momento en que alguien pudo haber dicho algo.`,
+        narration: `Una cosa más. Ray tiene una costumbre en el borde de la losa que, según él, ha funcionado cien veces. No le quites el ojo. Recorre todo este curso.` }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l3', title: 'How this course works', minutes: 4, blocks: [
+    { id: 'm0-l3', title: 'Cómo funciona este curso', minutes: 4, blocks: [
       { type: 'mcq', id: 'm0-q-when',
-        question: `Quick gut check before we explain anything. You pass the final exam on Friday. When can you act as the competent person at Riverside?`,
+        question: `Una pregunta rápida antes de explicar nada. Pasas el examen final el viernes. ¿Cuándo puedes actuar como persona competente en Riverside?`,
         options: [
-          { text: 'Friday afternoon. The certificate makes it official.', correct: false, fb: `Close, but no. The certificate covers the online part only.` },
-          { text: 'After the safety manager signs your field verification and your employer gives you the authority.', correct: true, fb: `Right. Knowledge, then proof on a real site, then authority.` },
-          { text: 'After 30 days of working under another competent person.', correct: false, fb: `There's no waiting period in the rule. What matters is capability plus authority.` }
+          { text: 'El viernes en la tarde. El certificado lo hace oficial.', correct: false, fb: `Cerca, pero no. El certificado cubre solo la parte en línea.` },
+          { text: 'Después de que el gerente de seguridad firme tu verificación en campo y tu empleador te dé la autoridad.', correct: true, fb: `Correcto. Conocimiento, luego demostrarlo en una obra real, luego la autoridad.` },
+          { text: 'Después de 30 días de trabajar bajo otra persona competente.', correct: false, fb: `La regla no tiene periodo de espera. Lo que cuenta es la capacidad más la autoridad.` }
         ],
-        explain: `OSHA's definition has two parts: you can identify existing and predictable hazards, and you're authorized to take prompt corrective measures. This course builds the first part. Your employer grants the second, after a field verification.`,
+        explain: `La definición de OSHA tiene dos partes: puedes identificar peligros existentes y previsibles, y tienes autorización para tomar medidas correctivas inmediatas. Este curso construye la primera parte. Tu empleador otorga la segunda, después de una verificación en campo.`,
         cite: '1926.32(f)',
-        narration: `Before I explain how this works, take a guess.`,
-        sb: { build: 'Storyline: pick-one, feedback layers per option, unscored. Rise alternative: Knowledge Check block.' } },
+        narration: `Antes de explicarte cómo funciona esto, adivina.`,
+        sb: { build: 'Storyline: elegir una opción, capas de retroalimentación por opción, sin puntaje. Alternativa en Rise: bloque Knowledge Check.' } },
 
       { type: 'coursemap',
-        narration: `Here's the map. Ten modules and a final exam, about six hours total. Each one is fifteen to forty-five minutes, and the course bookmarks where you stop, so you can do a module in the truck at lunch and pick up the next one tomorrow.`,
-        sb: { visual: 'Riverside project timeline: modules as phases of the job.', search: 'construction schedule timeline', build: 'Rise: Timeline block or Process block generated from module list; shape timeline.' } },
+        narration: `Este es el mapa. Diez módulos y un examen final, unas seis horas en total. Cada uno dura de quince a cuarenta y cinco minutos, y el curso marca dónde te quedaste, así que puedes hacer un módulo en la troca a la hora de la comida y seguir con el siguiente mañana.`,
+        sb: { visual: 'Línea de tiempo del proyecto Riverside: los módulos como fases de la obra.', search: 'construction schedule timeline', build: 'Rise: bloque Timeline o Process generado a partir de la lista de módulos; línea de tiempo con formas.' } },
 
-      { type: 'process', title: 'How every module works',
+      { type: 'process', title: 'Cómo funciona cada módulo',
         steps: [
-          { title: 'Decide first', body: `Most lessons open with a call you have to make. You'll get some wrong. That's on purpose: the miss is where the learning starts.` },
-          { title: 'See the standard behind it', body: `After you decide, you see why. OSHA and ANSI citations show up as receipts, not lectures.` },
-          { title: 'Take something Monday', body: `Every module ends with something you can use on site: a checklist, a pocket card, words for a hard conversation.` },
-          { title: 'Prove it on a real site', body: `A safety manager watches you do it for real before you're designated. Then you're the one people call.` }
+          { title: 'Primero decides', body: `Casi todas las lecciones empiezan con una decisión que tienes que tomar. Vas a fallar algunas. Es a propósito: el error es donde empieza el aprendizaje.` },
+          { title: 'Ve la norma que la respalda', body: `Después de decidir, ves el porqué. Las citas de OSHA y ANSI aparecen como comprobantes, no como sermones.` },
+          { title: 'Llévate algo para el lunes', body: `Cada módulo termina con algo que puedes usar en la obra: una lista de verificación, una tarjeta de bolsillo, palabras para una conversación difícil.` },
+          { title: 'Demuéstralo en una obra real', body: `Un gerente de seguridad te observa hacerlo de verdad antes de que te designen. Después, tú eres a quien llaman.` }
         ],
-        narration: `Every module runs the same way. You decide first, before anybody tells you the answer. Then you see the standard behind it. Then you get something you can actually use Monday. And at the end, you prove it on a real site.`,
-        sb: { build: 'Rise: Process block, 4 steps, icon per step.' } },
+        narration: `Cada módulo funciona igual. Primero decides, antes de que nadie te diga la respuesta. Luego ves la norma que la respalda. Luego te llevas algo que de verdad puedes usar el lunes. Y al final, lo demuestras en una obra real.`,
+        sb: { build: 'Rise: bloque Process, 4 pasos, un ícono por paso.' } },
 
       { type: 'accordion',
         items: [
-          { title: 'Time and bookmarking', body: `About 6 hours in 11 parts. Modules run 15 to 45 minutes. The course remembers where you stopped.` },
-          { title: 'Knowledge checks', body: `3 to 5 practice questions at the end of Modules 1 through 8. Not graded. Feedback tells you why and cites the rule.` },
-          { title: 'Final exam', body: `40 scenario questions from Riverside. You need 80% overall <b>and every one of the 8 critical items</b>, like stop work and anchor strength. 3 attempts. Miss one and the course sends you back to the module first.` },
-          { title: 'Field verification', body: `Your safety manager watches you walk a live area, pick systems, inspect gear, run clearance math, check a rescue plan, and hold a stop-work conversation. Eight items. Pass or redo.` },
-          { title: 'What the certificate means', body: `It says you finished the knowledge part. It does <b>not</b> make you the competent person. Your employer does that, after the field sign-off.` }
+          { title: 'Tiempo y marcador', body: `Unas 6 horas en 11 partes. Los módulos duran de 15 a 45 minutos. El curso recuerda dónde te quedaste.` },
+          { title: 'Repasos de conocimientos', body: `De 3 a 5 preguntas de práctica al final de los módulos 1 a 8. No cuentan para la calificación. La retroalimentación te dice el porqué y cita la regla.` },
+          { title: 'Examen final', body: `40 preguntas de situaciones en Riverside. Necesitas 80% en total <b>y todas las 8 preguntas críticas</b>, como parar el trabajo y la resistencia del anclaje. 3 intentos. Si fallas una, el curso primero te manda de regreso al módulo.` },
+          { title: 'Verificación en campo', body: `Tu gerente de seguridad te observa recorrer un área activa, escoger sistemas, inspeccionar equipo, hacer las cuentas de distancia libre, revisar un plan de rescate y tener una conversación para parar el trabajo. Ocho puntos. Pasas o lo repites.` },
+          { title: 'Lo que significa el certificado', body: `Dice que terminaste la parte de conocimientos. <b>No</b> te convierte en la persona competente. Eso lo hace tu empleador, después de la verificación en campo.` }
         ],
-        narration: `Open these when you want the details. The one to read twice is the last one. The certificate you get at the end of this course does not make you the competent person. Your employer does, after your safety manager signs off on you in the field.` },
+        narration: `Abre estos cuando quieras los detalles. El que hay que leer dos veces es el último. El certificado que recibes al final de este curso no te convierte en la persona competente. Eso lo hace tu empleador, después de que tu gerente de seguridad te apruebe en campo.` },
 
-      { type: 'callout', variant: 'warning', title: 'The certificate is not the designation',
-        body: `You become the competent person when two things are true: you can identify existing and predictable hazards, and your employer has given you authority to fix them promptly. This course builds the first. The field sign-off and your employer grant the second.`,
+      { type: 'callout', variant: 'warning', title: 'El certificado no es la designación',
+        body: `Te conviertes en la persona competente cuando se cumplen dos cosas: puedes identificar peligros existentes y previsibles, y tu empleador te ha dado la autoridad para corregirlos de inmediato. Este curso construye la primera. La verificación en campo y tu empleador otorgan la segunda.`,
         cite: '1926.32(f)',
-        narration: `I'll say it one more time because people get this wrong. Passing a course does not make you competent. Being able to spot the hazards, and having the authority to fix them, does.` },
+        narration: `Lo voy a decir una vez más porque la gente se confunde. Pasar un curso no te hace competente. Lo que te hace competente es poder detectar los peligros y tener la autoridad para corregirlos.` },
 
-      { type: 'callout', variant: 'monday', title: 'Before Monday',
-        body: `Ask your safety manager two things: who signs your field verification, and what you'll be authorized to stop and spend once you're designated. Write the answers down.`,
-        narration: `Before Monday, ask your safety manager two questions. Who signs your field verification? And what, exactly, will you be allowed to stop and spend money on once you're designated? Get it in writing if you can. You'll need it in Module 2.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Pregúntale dos cosas a tu gerente de seguridad: quién firma tu verificación en campo, y qué vas a tener autorización para parar y para gastar una vez que te designen. Anota las respuestas.`,
+        narration: `Antes del lunes, hazle dos preguntas a tu gerente de seguridad. ¿Quién firma tu verificación en campo? Y exactamente, ¿qué vas a poder parar y en qué vas a poder gastar dinero una vez que te designen? Si puedes, pídelo por escrito. Lo vas a necesitar en el módulo 2.` }
     ] }
   ]
 });

@@ -5,306 +5,306 @@
    (Z359.2); the CP's duties under Subpart M and Z359.2.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm2', num: 2, title: 'The competent person: your authority and your duty', minutes: 30,
+  id: 'm2', num: 2, title: 'La persona competente: tu autoridad y tu deber', minutes: 30,
   build: 'Rise + Storyline',
-  tagline: 'Seeing it is half the job. Being allowed to fix it is the other half.',
+  tagline: 'Verlo es la mitad del trabajo. Tener permiso para arreglarlo es la otra mitad.',
   hero: 'img_m2_hero',
   objectives: [
-    'Define the competent person using the two-part OSHA test: can identify hazards and has authority to take prompt corrective action.',
-    'Separate the roles of competent person, qualified person and authorized person under ANSI/ASSP Z359.2.',
-    'List the competent person\'s duties under Subpart M and Z359.2: inspection, supervision, training, removal from service.'
+    'Definir a la persona competente con la prueba de dos partes de OSHA: puede identificar peligros y tiene autoridad para tomar medidas correctivas de inmediato.',
+    'Distinguir los papeles de persona competente, persona calificada y persona autorizada según ANSI/ASSP Z359.2.',
+    'Enumerar los deberes de la persona competente según la Subparte M y Z359.2: inspección, supervisión, capacitación y retiro de servicio.'
   ],
   citations: ['1926.32(f)', '1926.32(m)', '1926.502(k)', '1926.502(d)(8)', '1926.502(d)(15)', '1926.502(d)(19)', '1926.502(h)', '1926.503(a)(2)', '1926.503(b)', 'ANSI/ASSP Z359.2'],
   jobAids: [
-    { title: 'Competent vs. qualified: who signs what', file: 'jobaids/competent-vs-qualified.html',
+    { title: 'Persona competente vs. persona calificada', file: 'jobaids/competent-vs-qualified.html',
       pdf: 'jobaids/pdf/competent-vs-qualified.pdf',
-      desc: 'One page: the two-part test, the three roles, and 14 common fall protection decisions with who owns each one.' }
+      desc: 'Una página: la prueba de dos partes, los tres papeles y 14 decisiones comunes de protección contra caídas con quién es responsable de cada una.' }
   ],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l1', title: 'Who\'s the competent person?', minutes: 8, blocks: [
-      { type: 'hero', kicker: 'Module 2', title: 'Your authority and your duty',
-        text: `Five people at Riverside. Only some of them are a competent person. Decide before we tell you the rule.`,
+    { id: 'm2-l1', title: '¿Quién es la persona competente?', minutes: 8, blocks: [
+      { type: 'hero', kicker: 'Módulo 2', title: 'Tu autoridad y tu deber',
+        text: `Cinco personas en Riverside. Solo algunas son persona competente. Decide antes de que te digamos la regla.`,
         media: 'img_m2_hero',
-        narration: `Everybody on a jobsite thinks they know who the competent person is. Usually it's whoever's been there longest. Let's test that. Five people at Riverside. You decide who meets the definition, before I tell you what it is.`,
-        sb: { visual: 'Foreman with clipboard on deck, crew behind.', search: 'construction supervisor clipboard site', build: 'Rise: Banner block.' } },
+        narration: `En la obra todos creen que saben quién es la persona competente. Casi siempre es el que lleva más tiempo. Vamos a ponerlo a prueba. Cinco personas en Riverside. Tú decides quién cumple la definición, antes de que yo te diga cuál es.`,
+        sb: { visual: 'Capataz con tabla sujetapapeles en la losa, cuadrilla detrás.', search: 'construction supervisor clipboard site', build: 'Rise: bloque Banner.' } },
 
-      { type: 'sort', id: 'm2-who-cp', title: 'Who\'s the competent person?',
-        prompt: `Read each person. Do they meet OSHA's definition of a competent person for fall protection on this job?`,
+      { type: 'sort', id: 'm2-who-cp', title: '¿Quién es la persona competente?',
+        prompt: `Lee cada persona. ¿Cumple la definición de OSHA de persona competente en protección contra caídas para esta obra?`,
         buckets: [
-          { id: 'yes', label: 'Meets the definition' },
-          { id: 'no', label: 'Missing a piece' }
+          { id: 'yes', label: 'Cumple la definición' },
+          { id: 'no', label: 'Le falta una parte' }
         ],
         items: [
-          { text: `<b>Tasha</b>, lead hand. Trained, spots existing and upcoming fall hazards, and is designated in writing with authority to stop work and order fixes.`, bucket: 'yes', fb: `Both parts: she can identify the hazards and she's authorized to fix them promptly.` },
-          { text: `<b>Ray</b>, foreman. 28 years; can spot every hazard on the deck. As foreman he can stop his crew and order fixes. He lets the deck edge ride.`, bucket: 'yes', fb: `Surprise: Ray meets both parts. That's exactly why the deck edge is his problem too. Capability plus authority equals duty.` },
-          { text: `<b>Dee</b>, apprentice. Will flag an open hole when she sees one. No authority over anyone's work; still learning what hazards are coming.`, bucket: 'no', fb: `Spotting an open hole is a start. She lacks the authority and the eye for predictable hazards. Yet.` },
-          { text: `<b>Marco</b>, superintendent. Has authority over everything on site. Admits he couldn't inspect an SRL or run a clearance calc.`, bucket: 'no', fb: `All authority, not the capability. Authority without the eye isn't enough.` },
-          { text: `<b>Priya</b>, the engineer who designed the roof's horizontal lifeline. Licensed PE, visits monthly, no say over the crew's daily work.`, bucket: 'no', fb: `Priya is a qualified person: she designs and certifies. She's not on site with authority to correct hazards day to day.` }
+          { text: `<b>Tasha</b>, líder de cuadrilla. Capacitada, detecta peligros de caída actuales y los que vienen, y está designada por escrito con autoridad para parar el trabajo y ordenar correcciones.`, bucket: 'yes', fb: `Las dos partes: puede identificar los peligros y tiene autorización para corregirlos de inmediato.` },
+          { text: `<b>Ray</b>, capataz. 28 años; ve todos los peligros de la losa. Como capataz puede parar a su cuadrilla y ordenar correcciones. Deja pasar lo del borde de la losa.`, bucket: 'yes', fb: `Sorpresa: Ray cumple las dos partes. Por eso mismo el borde de la losa también es su problema. Capacidad más autoridad es igual a deber.` },
+          { text: `<b>Dee</b>, aprendiz. Avisa si ve un hueco abierto. No tiene autoridad sobre el trabajo de nadie; todavía está aprendiendo qué peligros vienen.`, bucket: 'no', fb: `Ver un hueco abierto es un comienzo. Le falta la autoridad y el ojo para los peligros previsibles. Por ahora.` },
+          { text: `<b>Marco</b>, superintendente. Tiene autoridad sobre todo en la obra. Admite que no sabría inspeccionar una SRL ni calcular la distancia libre de caída.`, bucket: 'no', fb: `Toda la autoridad, pero no la capacidad. Autoridad sin el ojo no alcanza.` },
+          { text: `<b>Priya</b>, la ingeniera que diseñó la línea de vida horizontal del techo. Ingeniera con licencia (PE), viene una vez al mes, no tiene voz en el trabajo diario de la cuadrilla.`, bucket: 'no', fb: `Priya es persona calificada: diseña y certifica. No está en la obra con autoridad para corregir peligros día a día.` }
         ],
-        narration: `Read each one carefully. One of these is going to surprise you.`,
-        sb: { visual: 'Five character cards (Content Library photo characters) dragged into two columns.', search: 'construction workers diverse portraits hard hat; engineer with plans', build: 'Storyline drag-and-drop: 5 items, 2 targets; feedback layer per item; Ray card triggers "twist" layer.' } },
+        narration: `Lee cada una con cuidado. Una de estas te va a sorprender.`,
+        sb: { visual: 'Cinco tarjetas de personajes (personajes fotográficos de Content Library) que se arrastran a dos columnas.', search: 'construction workers diverse portraits hard hat; engineer with plans', build: 'Arrastrar y soltar en Storyline: 5 elementos, 2 destinos; capa de retroalimentación por elemento; la tarjeta de Ray activa la capa "giro".' } },
 
-      { type: 'text', heading: 'The two-part test',
-        body: [`A competent person is <b>capable of identifying existing and predictable hazards</b> and has <b>authorization to take prompt corrective measures</b> to eliminate them. <cite>1926.32(f)</cite>`,
-               `Both parts. A card in your wallet isn't either one.`],
-        narration: `Here it is. OSHA's definition has two parts. One: you're capable of identifying existing and predictable hazards. Two: you're authorized to take prompt corrective measures to eliminate them. You need both. Ray has both. That's why "I just let it ride" doesn't work for Ray. And it won't work for you.` },
+      { type: 'text', heading: 'La prueba de dos partes',
+        body: [`Una persona competente es <b>capaz de identificar peligros existentes y previsibles</b> y tiene <b>autorización para tomar medidas correctivas inmediatas</b> para eliminarlos. <cite>1926.32(f)</cite>`,
+               `Las dos partes. Una tarjeta en la cartera no es ninguna de las dos.`],
+        narration: `Aquí está. La definición de OSHA tiene dos partes. Uno: eres capaz de identificar peligros existentes y previsibles. Dos: tienes autorización para tomar medidas correctivas inmediatas para eliminarlos. Necesitas las dos. Ray tiene las dos. Por eso a Ray no le sirve decir "yo nomás lo dejé pasar". Y a ti tampoco.` },
 
       { type: 'tabs',
         items: [
-          { title: 'Existing', body: [`What's wrong <b>right now</b>.`, `The stair opening with only caution tape. The cover that got kicked aside. Ray outside the cable.`] },
-          { title: 'Predictable', body: [`What's going to be wrong <b>later today or tomorrow</b>.`, `The holes that open when the forms come off. The edge that moves when the next bay of deck goes down. The rail the pump crew will want to pull at 7:00.`] },
-          { title: 'Prompt corrective measures', body: [`Fix it <b>now</b>, or stop the exposure until it's fixed.`, `Move people back, reset the rail, cover the hole, pick a better anchor. "I'll mention it at Thursday's meeting" isn't prompt.`] }
+          { title: 'Existentes', body: [`Lo que está mal <b>ahorita</b>.`, `La abertura de la escalera con pura cinta de precaución. La cubierta que alguien movió de una patada. Ray afuera del cable.`] },
+          { title: 'Previsibles', body: [`Lo que va a estar mal <b>más tarde hoy o mañana</b>.`, `Los huecos que se abren cuando quitan la cimbra. El borde que se mueve cuando ponen la siguiente sección de losa. El barandal que la cuadrilla de la bomba va a querer quitar a las 7:00.`] },
+          { title: 'Medidas correctivas inmediatas', body: [`Corrígelo <b>ya</b>, o para la exposición hasta que esté corregido.`, `Retira a la gente, vuelve a poner el barandal, tapa el hueco, escoge un mejor anclaje. "Lo menciono en la junta del jueves" no es inmediato.`] }
         ],
-        narration: `"Predictable" is the word most people skip. Anybody can see an open hole. A competent person sees the hole that's going to open tomorrow, and has a cover ready.`,
-        sb: { build: 'Rise: Tabs block (3 tabs).' } },
+        narration: `"Previsible" es la palabra que casi todos se saltan. Cualquiera ve un hueco abierto. Una persona competente ve el hueco que se va a abrir mañana, y ya tiene la cubierta lista.`,
+        sb: { build: 'Rise: bloque Tabs (3 pestañas).' } },
 
-      { type: 'dialogue', title: 'Marco gets it, sort of',
+      { type: 'dialogue', title: 'Marco lo entiende, más o menos',
         lines: [
-          { speaker: 'marco', text: `So if I designate you, you can stop my pour?` },
-          { speaker: 'tasha', text: `If there's a fall hazard I can't fix fast, I can stop the work that's exposed to it. That's the "prompt corrective measures" part.` },
-          { speaker: 'marco', text: `And if I don't give you that?` },
-          { speaker: 'tasha', text: `Then I'm not the competent person. I'm just the person who noticed.` }
+          { speaker: 'marco', text: `¿O sea que si te designo, puedes parar mi colado?` },
+          { speaker: 'tasha', text: `Si hay un peligro de caída que no puedo corregir rápido, puedo parar el trabajo que está expuesto. Esa es la parte de "medidas correctivas inmediatas".` },
+          { speaker: 'marco', text: `¿Y si no te doy esa autoridad?` },
+          { speaker: 'tasha', text: `Entonces no soy la persona competente. Nomás soy la que se dio cuenta.` }
         ],
-        narration: `Then I'm not the competent person. I'm just the person who noticed. Remember that line when we get to the end of this module.`,
-        sb: { build: 'Storyline dialogue sim, 4 lines, Next button; Marco state "skeptical" → "thinking".' } },
+        narration: `Entonces no soy la persona competente. Nomás soy la que se dio cuenta. Acuérdate de esa frase cuando lleguemos al final de este módulo.`,
+        sb: { build: 'Simulación de diálogo en Storyline, 4 líneas, botón Siguiente; estado de Marco "escéptico" → "pensando".' } },
 
-      { type: 'testout', id: 'm2-testout-roles', title: 'You probably already know this',
-        text: `If you already know competent vs. qualified vs. authorized, answer these three. Get all three right and you'll skip the roles lesson.`,
+      { type: 'testout', id: 'm2-testout-roles', title: 'Probablemente ya sabes esto',
+        text: `Si ya conoces la diferencia entre persona competente, calificada y autorizada, contesta estas tres. Si aciertas las tres, te saltas la lección de los papeles.`,
         questions: [
-          { question: `Who must design an anchorage that isn't a known 5,000-lb point?`,
+          { question: `¿Quién debe diseñar un anclaje que no es un punto conocido de 5,000 libras?`,
             options: [
-              { text: `A qualified person`, correct: true },
-              { text: `The competent person`, correct: false },
-              { text: `The foreman on that crew`, correct: false }
+              { text: `Una persona calificada`, correct: true },
+              { text: `La persona competente`, correct: false },
+              { text: `El capataz de esa cuadrilla`, correct: false }
             ] },
-          { question: `Who decides whether a lanyard that arrested a fall can go back in service?`,
+          { question: `¿Quién decide si una eslinga que detuvo una caída puede volver a usarse?`,
             options: [
-              { text: `The worker who was wearing it`, correct: false },
-              { text: `A competent person, after inspection (and the manufacturer's instructions)`, correct: true },
-              { text: `Anyone, if it looks fine`, correct: false }
+              { text: `El trabajador que la traía puesta`, correct: false },
+              { text: `Una persona competente, después de inspeccionarla (y según las instrucciones del fabricante)`, correct: true },
+              { text: `Cualquiera, si se ve bien`, correct: false }
             ] },
-          { question: `Who writes a fall protection plan under 1926.502(k)?`,
+          { question: `¿Quién escribe un plan de protección contra caídas según 1926.502(k)?`,
             options: [
-              { text: `The competent person`, correct: false },
-              { text: `A qualified person`, correct: true },
-              { text: `The superintendent`, correct: false }
+              { text: `La persona competente`, correct: false },
+              { text: `Una persona calificada`, correct: true },
+              { text: `El superintendente`, correct: false }
             ] }
         ],
         skips: ['m2-l2'],
-        narration: `If you've been doing this a while, you might already know the next part. Answer three questions. Get all three and you skip ahead.`,
-        sb: { build: 'Storyline: 3-question pre-test; if Score = 100, trigger jumps past Lesson 2 and marks it complete (Rise: use Continue block + Storyline block that sets completion).' } },
+        narration: `Si ya llevas tiempo en esto, a lo mejor ya sabes lo que sigue. Contesta tres preguntas. Si aciertas las tres, te saltas esa parte.`,
+        sb: { build: 'Storyline: prueba previa de 3 preguntas; si Score = 100, un desencadenador salta la Lección 2 y la marca como completada (Rise: usar bloque Continue + bloque Storyline que fija la finalización).' } },
 
-      { type: 'continue', label: 'Next: competent, qualified, authorized' }
+      { type: 'continue', label: 'Sigue: competente, calificada, autorizada' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l2', title: 'Competent, qualified, authorized', minutes: 7, blocks: [
+    { id: 'm2-l2', title: 'Competente, calificada, autorizada', minutes: 7, blocks: [
       { type: 'mcq', id: 'm2-q-hll',
-        question: `Marco wants a horizontal lifeline across the roof using leftover wire rope from the yard. Tasha has rigged hundreds of lifelines. Can she approve it?`,
+        question: `Marco quiere poner una línea de vida horizontal a lo largo del techo con cable de acero que sobró en el patio. Tasha ha armado cientos de líneas de vida. ¿Puede aprobarla ella?`,
         options: [
-          { text: `Yes. She's the competent person and she's done it a hundred times.`, correct: false, fb: `Experience doesn't cover this one. Horizontal lifelines need engineering.` },
-          { text: `No. A horizontal lifeline has to be designed, installed and used under the supervision of a qualified person, with a safety factor of at least two.`, correct: true, fb: `Right. This is Priya's signature, not Tasha's.` },
-          { text: `Yes, if the wire rope is rated for 5,000 lb.`, correct: false, fb: `Rope strength isn't the whole story. Sag, span and end loads multiply forces. It needs a design.` }
+          { text: `Sí. Es la persona competente y lo ha hecho cien veces.`, correct: false, fb: `La experiencia no cubre esto. Las líneas de vida horizontales necesitan ingeniería.` },
+          { text: `No. Una línea de vida horizontal se tiene que diseñar, instalar y usar bajo la supervisión de una persona calificada, con un factor de seguridad de por lo menos dos.`, correct: true, fb: `Correcto. Esta firma es de Priya, no de Tasha.` },
+          { text: `Sí, si el cable aguanta 5,000 libras.`, correct: false, fb: `La resistencia del cable no lo es todo. La comba, el claro y las cargas en los extremos multiplican las fuerzas. Necesita un diseño.` }
         ],
-        explain: `Horizontal lifelines see forces far higher than the falling worker's weight. They must be designed by a qualified person.`,
+        explain: `Las líneas de vida horizontales reciben fuerzas mucho mayores que el peso del trabajador que cae. Las debe diseñar una persona calificada.`,
         cite: '1926.502(d)(8)',
-        narration: `Decide first. Marco's trying to save a few hundred bucks.`,
-        sb: { build: 'Storyline pick-one with feedback layers.' } },
+        narration: `Decide primero. Marco quiere ahorrarse unos cientos de dólares.`,
+        sb: { build: 'Storyline: opción única con capas de retroalimentación.' } },
 
-      { type: 'table', title: 'Three roles, three jobs (ANSI/ASSP Z359.2)',
-        headers: ['Role', 'At Riverside', 'What they do', 'What they sign'],
+      { type: 'table', title: 'Tres papeles, tres trabajos (ANSI/ASSP Z359.2)',
+        headers: ['Papel', 'En Riverside', 'Qué hace', 'Qué firma'],
         rows: [
-          ['<b>Authorized person</b>', 'Dee and the crew', 'Uses the equipment. Inspects their own gear before each use. Reports problems.', 'Nothing. They flag and tag.'],
-          ['<b>Competent person</b>', 'Tasha (and Ray, like it or not)', 'Identifies existing and predictable hazards. Inspects systems. Supervises. Trains. Removes gear from service. Stops exposed work.', 'Inspection records, training certifications, removal-from-service tags.'],
-          ['<b>Qualified person</b>', 'Priya, PE', 'Designs and certifies anchorages and horizontal lifelines. Writes fall protection plans. Solves engineering problems.', 'Anchor designs, HLL designs, fall protection plans.'],
-          ['Program administrator', 'Jordan, safety manager', 'Runs the managed program and signs your field verification.', 'Program, designations, field sign-off.']
+          ['<b>Persona autorizada</b>', 'Dee y la cuadrilla', 'Usa el equipo. Inspecciona su propio equipo antes de cada uso. Reporta problemas.', 'Nada. Avisa y etiqueta.'],
+          ['<b>Persona competente</b>', 'Tasha (y Ray, le guste o no)', 'Identifica peligros existentes y previsibles. Inspecciona sistemas. Supervisa. Capacita. Retira equipo de servicio. Para el trabajo expuesto.', 'Registros de inspección, certificaciones de capacitación, etiquetas de retiro de servicio.'],
+          ['<b>Persona calificada</b>', 'Priya, PE', 'Diseña y certifica anclajes y líneas de vida horizontales. Escribe planes de protección contra caídas. Resuelve problemas de ingeniería.', 'Diseños de anclajes, diseños de líneas de vida horizontales, planes de protección contra caídas.'],
+          ['Administrador del programa', 'Jordan, gerente de seguridad', 'Maneja el programa administrado y firma tu verificación en campo.', 'Programa, designaciones, firma en campo.']
         ],
-        note: `Z359.2 also defines a competent rescuer. You'll meet that role in Module 7. <cite>1926.32(m)</cite> defines a qualified person for OSHA.`,
-        narration: `Three roles, three jobs. Authorized people use the gear and inspect their own before every use. The competent person, that's you, sees the hazards, inspects, supervises, trains, pulls bad gear and stops exposed work. The qualified person is the engineer: designs, calculations, written plans. When you're not sure who owns a call, ask: does this need math or a stamp? That's qualified. Does it need eyes and authority today? That's you.`,
-        sb: { visual: 'Role comparison built in shapes: three columns with icons (glove, hard hat with CP sticker, rolled plans).', search: 'engineer with blueprints construction site', build: 'Rise: Table block, or Storyline slide with three shape columns.' } },
+        note: `Z359.2 también define al rescatista competente. Vas a conocer ese papel en el Módulo 7. <cite>1926.32(m)</cite> define a la persona calificada para OSHA.`,
+        narration: `Tres papeles, tres trabajos. Las personas autorizadas usan el equipo e inspeccionan el suyo antes de cada uso. La persona competente, o sea tú, ve los peligros, inspecciona, supervisa, capacita, retira el equipo malo y para el trabajo expuesto. La persona calificada es el ingeniero: diseños, cálculos, planes escritos. Cuando no sepas de quién es la decisión, pregúntate: ¿necesita cálculos o un sello? Eso es de la calificada. ¿Necesita ojos y autoridad hoy? Eso es tuyo.`,
+        sb: { visual: 'Comparación de papeles hecha con formas: tres columnas con íconos (guante, casco con calcomanía de PC, planos enrollados).', search: 'engineer with blueprints construction site', build: 'Rise: bloque Table, o diapositiva de Storyline con tres columnas de formas.' } },
 
-      { type: 'accordion', title: 'Who signs what',
+      { type: 'accordion', title: 'Quién firma qué',
         items: [
-          { title: 'An anchor that isn\'t a known 5,000-lb point', body: `Qualified person designs it with a safety factor of at least 2. You make sure the crew uses only approved anchors. <cite>1926.502(d)(15)</cite>` },
-          { title: 'A horizontal lifeline', body: `Qualified person designs it. You inspect it and supervise its use. <cite>1926.502(d)(8)</cite>` },
-          { title: 'A written fall protection plan', body: `Qualified person writes it, only for leading edge, precast or residential work where conventional protection is infeasible. A competent person implements and supervises it. <cite>1926.502(k)</cite>` },
-          { title: 'Gear that arrested a fall', body: `Out of service immediately. Back in use only if a competent person determines it's undamaged, and only if the manufacturer allows it. Most say destroy it. <cite>1926.502(d)(19)</cite>` },
-          { title: 'Training the crew', body: `A competent person trains. The certification record carries the trainer's or employer's signature. <cite>1926.503(a)(2)</cite> <cite>1926.503(b)</cite>` },
-          { title: 'Safety monitor', body: `Has to be a competent person, on the same surface, in sight and earshot, with no other duties. <cite>1926.502(h)</cite>` }
+          { title: 'Un anclaje que no es un punto conocido de 5,000 libras', body: `La persona calificada lo diseña con un factor de seguridad de por lo menos 2. Tú te aseguras de que la cuadrilla use solo anclajes aprobados. <cite>1926.502(d)(15)</cite>` },
+          { title: 'Una línea de vida horizontal', body: `La persona calificada la diseña. Tú la inspeccionas y supervisas su uso. <cite>1926.502(d)(8)</cite>` },
+          { title: 'Un plan escrito de protección contra caídas', body: `Lo escribe la persona calificada, solo para trabajo de borde de avance, prefabricados o residencial donde la protección convencional no es factible. Una persona competente lo pone en práctica y lo supervisa. <cite>1926.502(k)</cite>` },
+          { title: 'Equipo que detuvo una caída', body: `Fuera de servicio de inmediato. Vuelve a usarse solo si una persona competente determina que no tiene daño, y solo si el fabricante lo permite. Casi todos dicen que se destruya. <cite>1926.502(d)(19)</cite>` },
+          { title: 'Capacitar a la cuadrilla', body: `Capacita una persona competente. El registro de certificación lleva la firma del capacitador o del empleador. <cite>1926.503(a)(2)</cite> <cite>1926.503(b)</cite>` },
+          { title: 'Monitor de seguridad', body: `Tiene que ser persona competente, en la misma superficie, a la vista y al alcance de la voz, sin otras tareas. <cite>1926.502(h)</cite>` }
         ],
-        narration: `These are the calls that come up every week. Open the ones you've seen argued about on your jobs.`,
-        sb: { build: 'Rise: Accordion block (6 items).' } },
+        narration: `Estas son las decisiones que salen cada semana. Abre las que hayas visto causar discusiones en tus obras.`,
+        sb: { build: 'Rise: bloque Accordion (6 elementos).' } },
 
-      { type: 'download', title: 'Competent vs. qualified: who signs what',
-        desc: `One page for your truck: the two-part test, three roles, and 14 common calls with who owns each.`,
+      { type: 'download', title: 'Persona competente vs. persona calificada',
+        desc: `Una página para tu camioneta: la prueba de dos partes, los tres papeles y 14 decisiones comunes con quién es responsable de cada una.`,
         file: 'jobaids/competent-vs-qualified.html', pdf: 'jobaids/pdf/competent-vs-qualified.pdf',
-        narration: `Grab this one-pager. Keep it in the truck. Next time someone asks "is that your call or the engineer's," it's on there.`,
-        sb: { build: 'Rise: Attachment in a Text block (PDF).' } }
+        narration: `Llévate esta hoja. Tenla en la camioneta. La próxima vez que alguien pregunte "¿eso lo decides tú o el ingeniero?", ahí está.`,
+        sb: { build: 'Rise: archivo adjunto en un bloque Text (PDF).' } }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l3', title: 'Your four duties', minutes: 6, blocks: [
+    { id: 'm2-l3', title: 'Tus cuatro deberes', minutes: 6, blocks: [
       { type: 'mcq', id: 'm2-q-duties', multi: true,
-        question: `Select every duty that belongs to the competent person for fall protection at Riverside.`,
+        question: `Selecciona todos los deberes que le tocan a la persona competente en protección contra caídas en Riverside.`,
         options: [
-          { text: `Inspecting fall protection systems and equipment`, correct: true, fb: `Yes. Daily eyes, plus the periodic inspections.` },
-          { text: `Supervising setups and stopping exposed work`, correct: true, fb: `Yes. That's the authority part.` },
-          { text: `Training workers on fall hazards and systems`, correct: true, fb: `Yes. Subpart M requires a competent person to train.` },
-          { text: `Removing damaged or fall-arrested gear from service`, correct: true, fb: `Yes, and deciding whether it ever comes back.` },
-          { text: `Calculating loads for a horizontal lifeline`, correct: false, fb: `That's the qualified person.` },
-          { text: `Writing the site's fall protection plan`, correct: false, fb: `A qualified person writes it. You implement and supervise it.` }
+          { text: `Inspeccionar los sistemas y el equipo de protección contra caídas`, correct: true, fb: `Sí. Ojos todos los días, más las inspecciones periódicas.` },
+          { text: `Supervisar las instalaciones y parar el trabajo expuesto`, correct: true, fb: `Sí. Esa es la parte de la autoridad.` },
+          { text: `Capacitar a los trabajadores sobre peligros de caída y sistemas`, correct: true, fb: `Sí. La Subparte M exige que capacite una persona competente.` },
+          { text: `Retirar de servicio el equipo dañado o que detuvo una caída`, correct: true, fb: `Sí, y decidir si algún día vuelve.` },
+          { text: `Calcular las cargas de una línea de vida horizontal`, correct: false, fb: `Eso es de la persona calificada.` },
+          { text: `Escribir el plan de protección contra caídas de la obra`, correct: false, fb: `Lo escribe una persona calificada. Tú lo pones en práctica y lo supervisas.` }
         ],
-        explain: `Inspection, supervision, training and removal from service. The engineering belongs to the qualified person.`,
+        explain: `Inspección, supervisión, capacitación y retiro de servicio. La ingeniería le toca a la persona calificada.`,
         cite: '1926.503(a)(2); ANSI/ASSP Z359.2',
-        sb: { build: 'Storyline pick-many, single feedback layer listing correct set.' } },
+        sb: { build: 'Storyline: opción múltiple, una sola capa de retroalimentación con el conjunto correcto.' } },
 
-      { type: 'process', title: 'The four duties, Monday version',
+      { type: 'process', title: 'Los cuatro deberes, versión lunes',
         steps: [
-          { title: 'Inspect', body: `Make sure every user checks gear before each use. You do the periodic inspections at the interval your program and the manufacturer set, at least yearly, and you sign the log. <cite>1926.502(d)(21)</cite>` },
-          { title: 'Supervise', body: `Walk the work before it starts and again when conditions change. Look for the predictable: tomorrow's openings, the rail that will get pulled, the anchor nobody approved.` },
-          { title: 'Train', body: `Workers exposed to falls must be trained by a competent person, and certified in writing. Retrain when the job, the gear or the worker's habits change. <cite>1926.503</cite>` },
-          { title: 'Remove from service', body: `Defective or fall-arrested gear comes off the job immediately. Tag it, bag it, log it. You decide if it ever comes back. Usually it doesn't. <cite>1926.502(d)(19)</cite>` }
+          { title: 'Inspeccionar', body: `Asegúrate de que cada usuario revise su equipo antes de cada uso. Tú haces las inspecciones periódicas con la frecuencia que fijan tu programa y el fabricante, por lo menos una vez al año, y firmas el registro. <cite>1926.502(d)(21)</cite>` },
+          { title: 'Supervisar', body: `Recorre el trabajo antes de que empiece y otra vez cuando cambien las condiciones. Busca lo previsible: las aberturas de mañana, el barandal que van a quitar, el anclaje que nadie aprobó.` },
+          { title: 'Capacitar', body: `Los trabajadores expuestos a caídas deben ser capacitados por una persona competente, y certificados por escrito. Vuelve a capacitar cuando cambien el trabajo, el equipo o los hábitos del trabajador. <cite>1926.503</cite>` },
+          { title: 'Retirar de servicio', body: `El equipo defectuoso o que detuvo una caída sale de la obra de inmediato. Etiquétalo, embólsalo, regístralo. Tú decides si algún día vuelve. Casi nunca vuelve. <cite>1926.502(d)(19)</cite>` }
         ],
-        narration: `Four duties. Inspect, supervise, train, remove from service. Each one comes with something you can do Monday. Click through them. Supervise is the one that slips first when the job gets behind, because it looks like you're not doing anything. You are.`,
-        sb: { visual: 'Icon per step: magnifier, eye, chalkboard, red tag.', search: 'safety inspection harness tag', build: 'Rise: Process block, 4 steps.' } },
+        narration: `Cuatro deberes. Inspeccionar, supervisar, capacitar, retirar de servicio. Cada uno trae algo que puedes hacer el lunes. Revísalos uno por uno. Supervisar es el primero que se cae cuando la obra va atrasada, porque parece que no estás haciendo nada. Sí lo estás haciendo.`,
+        sb: { visual: 'Un ícono por paso: lupa, ojo, pizarrón, etiqueta roja.', search: 'safety inspection harness tag', build: 'Rise: bloque Process, 4 pasos.' } },
 
-      { type: 'image', media: 'img_toolbox_talk', caption: `Training counts when it changes what the crew does at the edge, not when it fills a sign-in sheet.`, size: 'wide' },
+      { type: 'image', media: 'img_toolbox_talk', caption: `La capacitación cuenta cuando cambia lo que hace la cuadrilla en el borde, no cuando llena una hoja de asistencia.`, size: 'wide' },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `Which of the four do you already do without being asked? Which one slips first when you're behind?`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `¿Cuál de los cuatro ya haces sin que te lo pidan? ¿Cuál es el primero que se te cae cuando vas atrasado?`,
         input: true,
-        narration: `Be honest with yourself here. Which of these four do you already do without anybody asking? And which one is the first to go when the job gets behind?` },
+        narration: `Sé honesto contigo mismo aquí. ¿Cuál de estos cuatro ya haces sin que nadie te lo pida? ¿Y cuál es el primero que se te olvida cuando la obra va atrasada?` },
 
-      { type: 'continue', label: 'Next: "Not your call"' }
+      { type: 'continue', label: 'Sigue: "No es tu decisión"' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l4', title: 'Not your call', minutes: 9, blocks: [
-      { type: 'text', heading: '6:52 a.m., Level 3 east edge',
-        body: `Pump truck booming up. Pour at 7:00. Tasha walks the edge and finds 12 feet of perimeter cable down: the pump crew pulled two stanchions for the hose. Dee and two laborers are setting screed rails four feet from the open edge.`,
-        narration: `Six fifty-two. The pump's booming up, pour's at seven. I walk the east edge and find twelve feet of cable lying on the deck. The pump crew pulled two stanchions to run the hose. And Dee and two laborers are setting screed rails four feet from the open edge. This is where it gets real.`,
-        sb: { visual: 'Deck scene from M3 (scene-deck.svg) with the open rail section highlighted.', search: 'concrete pump truck boom deck pour', build: 'Storyline: reuse M3 deck scene background.' } },
+    { id: 'm2-l4', title: 'No es tu decisión', minutes: 9, blocks: [
+      { type: 'text', heading: '6:52 a. m., Nivel 3, borde este',
+        body: `La bomba está levantando la pluma. El colado es a las 7:00. Tasha recorre el borde y encuentra 12 pies de cable perimetral en el piso: la cuadrilla de la bomba quitó dos postes para pasar la manguera. Dee y dos ayudantes están poniendo reglas de nivelación a cuatro pies del borde abierto.`,
+        narration: `Seis cincuenta y dos. La bomba está levantando la pluma, el colado es a las siete. Recorro el borde este y encuentro doce pies de cable tirados en la losa. La cuadrilla de la bomba quitó dos postes para pasar la manguera. Y Dee y dos ayudantes están poniendo reglas de nivelación a cuatro pies del borde abierto. Aquí es donde se pone en serio.`,
+        sb: { visual: 'Escena de la losa del M3 (scene-deck.svg) con la sección de barandal abierta resaltada.', search: 'concrete pump truck boom deck pour', build: 'Storyline: reutilizar el fondo de la escena de la losa del M3.' } },
 
-      { type: 'scenario', id: 'm2-notyourcall', title: 'Not your call',
-        intro: `You're Tasha. Make the calls. There's no timer, but the pump is running.`,
+      { type: 'scenario', id: 'm2-notyourcall', title: 'No es tu decisión',
+        intro: `Eres Tasha. Toma las decisiones. No hay cronómetro, pero la bomba está prendida.`,
         start: 'n1',
         nodes: {
           n1: { speaker: 'tasha',
-            text: `Twelve feet of cable down. Dee's crew is four feet from the edge. Pour in eight minutes. What do I do first?`,
+            text: `Doce pies de cable en el piso. La cuadrilla de Dee está a cuatro pies del borde. El colado es en ocho minutos. ¿Qué hago primero?`,
             choices: [
-              { text: `Move Dee's crew back from the edge, then find Marco.`, next: 'n2', tone: 'good', fb: `People first. Nobody's exposed while you sort out the rest.` },
-              { text: `Radio Marco and ask what he wants to do.`, next: 'n2b', tone: 'ok', fb: `He needs to know, but the crew is still four feet from the edge while you wait.` },
-              { text: `String caution tape across the gap and deal with it after the pour.`, next: 'end_tape', tone: 'bad', fb: `Tape is a warning, not protection.` }
+              { text: `Retirar a la cuadrilla de Dee del borde, y luego buscar a Marco.`, next: 'n2', tone: 'good', fb: `Primero la gente. Nadie queda expuesto mientras arreglas lo demás.` },
+              { text: `Llamar a Marco por radio y preguntarle qué quiere hacer.`, next: 'n2b', tone: 'ok', fb: `Él tiene que saberlo, pero la cuadrilla sigue a cuatro pies del borde mientras esperas.` },
+              { text: `Poner cinta de precaución a lo ancho del hueco y encargarse después del colado.`, next: 'end_tape', tone: 'bad', fb: `La cinta es una advertencia, no una protección.` }
             ] },
           n2: { speaker: 'marco',
-            text: `Marco comes up the stairs. "The pump needs that gap. We pour at seven. Not your call, Tasha."`,
+            text: `Marco sube por la escalera. "La bomba necesita ese hueco. Colamos a las siete. No es tu decisión, Tasha."`,
             choices: [
-              { text: `"It is. I'm designated for fall protection here. I'm not stopping the pour. I'm stopping work near that edge until it's closed. Ten minutes."`, next: 'n3', tone: 'good', fb: `Calm, specific, and you named what you're stopping and for how long.`, cite: '1926.32(f)' },
-              { text: `"If somebody goes over, OSHA is going to ask who saw it. That's me, and you."`, next: 'n3b', tone: 'ok', fb: `True, but it lands as a threat. Marco digs in.` },
-              { text: `"You're the boss."`, next: 'end_backdown', tone: 'bad', fb: `You just handed back the authority you were designated to use.` }
+              { text: `"Sí lo es. Estoy designada para protección contra caídas aquí. No estoy parando el colado. Estoy parando el trabajo cerca de ese borde hasta que se cierre. Diez minutos."`, next: 'n3', tone: 'good', fb: `Tranquila, concreta, y dijiste qué estás parando y por cuánto tiempo.`, cite: '1926.32(f)' },
+              { text: `"Si alguien se cae, OSHA va a preguntar quién lo vio. Fui yo, y tú."`, next: 'n3b', tone: 'ok', fb: `Es cierto, pero suena a amenaza. Marco se pone terco.` },
+              { text: `"Tú eres el jefe."`, next: 'end_backdown', tone: 'bad', fb: `Acabas de regresar la autoridad que te designaron para usar.` }
             ] },
           n2b: { speaker: 'marco',
-            text: `On the radio: "Pump needs the gap. Leave it, we're pouring at seven. Not your call."`,
+            text: `Por radio: "La bomba necesita el hueco. Déjalo así, colamos a las siete. No es tu decisión."`,
             choices: [
-              { text: `"Copy. I'm moving the crew back now, and I need you up here for two minutes. I've got a fix that keeps your pour on time."`, next: 'n2c', tone: 'good', fb: `Crew's safe, and you offered a fix instead of a fight.` },
-              { text: `"Copy." And go back to your screed rails.`, next: 'end_backdown', tone: 'bad', fb: `The crew is still four feet from an open edge.` }
+              { text: `"Entendido. Estoy retirando a la cuadrilla ahorita, y necesito que subas dos minutos. Tengo una solución para que tu colado salga a tiempo."`, next: 'n2c', tone: 'good', fb: `La cuadrilla está a salvo, y ofreciste una solución en vez de un pleito.` },
+              { text: `"Entendido." Y regresas a tus reglas de nivelación.`, next: 'end_backdown', tone: 'bad', fb: `La cuadrilla sigue a cuatro pies de un borde abierto.` }
             ] },
           n2c: { speaker: 'marco',
-            text: `Marco shows up, arms crossed. "Two minutes. Go."`,
+            text: `Marco llega con los brazos cruzados. "Dos minutos. Dale."`,
             choices: [
-              { text: `"I'm designated for fall protection on this job. Nobody works near that edge until it's closed. Here's how we close it without losing the pour."`, next: 'n3', tone: 'good', fb: `Authority plus a plan.`, cite: '1926.32(f)' },
-              { text: `"Never mind. It's probably fine for one pour."`, next: 'end_backdown', tone: 'bad', fb: `You had him listening and let it go.` }
+              { text: `"Estoy designada para protección contra caídas en esta obra. Nadie trabaja cerca de ese borde hasta que se cierre. Así lo cerramos sin perder el colado."`, next: 'n3', tone: 'good', fb: `Autoridad más un plan.`, cite: '1926.32(f)' },
+              { text: `"Olvídalo. Seguro no pasa nada por un colado."`, next: 'end_backdown', tone: 'bad', fb: `Ya te estaba escuchando y lo dejaste ir.` }
             ] },
           n3b: { speaker: 'marco',
-            text: `"Don't threaten me with OSHA. You want to stop my pour over a cable?"`,
+            text: `"No me amenaces con OSHA. ¿Quieres parar mi colado por un cable?"`,
             choices: [
-              { text: `"I'm not threatening you. I want ten minutes so nobody on your job goes over that edge. Here's the fix."`, next: 'n3', tone: 'good', fb: `You reset the tone and got back to the fix.` },
-              { text: `"Fine. Pour. I'll keep an eye on it."`, next: 'end_backdown', tone: 'bad', fb: `"Keeping an eye on it" isn't a corrective measure.` }
+              { text: `"No te estoy amenazando. Quiero diez minutos para que nadie de tu obra se caiga por ese borde. Esta es la solución."`, next: 'n3', tone: 'good', fb: `Bajaste el tono y regresaste a la solución.` },
+              { text: `"Está bien. Cuela. Yo le echo un ojo."`, next: 'end_backdown', tone: 'bad', fb: `"Echarle un ojo" no es una medida correctiva.` }
             ] },
           n3: { speaker: 'marco',
-            text: `"Ten minutes is ten minutes of pump time. What's the fix?"`,
+            text: `"Diez minutos son diez minutos de bomba. ¿Cuál es la solución?"`,
             choices: [
-              { text: `"Reset the cable. The boom can feed over the top rail. We land the end hose inside, and nobody works within reach of the edge."`, next: 'n4', tone: 'good', fb: `The pump crew pulled the rail out of habit. The boom never needed the gap.`, cite: '1926.501(b)(1)' },
-              { text: `"Leave the gap and have the crew tie off to the rebar mat."`, next: 'end_rebar', tone: 'bad', fb: `Rebar isn't an approved anchor, and a foot-level tie-off means a long free fall.` },
-              { text: `"Leave the gap and put Dee there as a safety monitor."`, next: 'end_monitor', tone: 'bad', fb: `Monitoring alone isn't allowed for this work, and Dee isn't a competent person.` }
+              { text: `"Volver a poner el cable. La pluma puede pasar por encima del riel superior. Bajamos la manguera de punta por dentro, y nadie trabaja al alcance del borde."`, next: 'n4', tone: 'good', fb: `La cuadrilla de la bomba quitó el barandal por costumbre. La pluma nunca necesitó el hueco.`, cite: '1926.501(b)(1)' },
+              { text: `"Dejar el hueco y que la cuadrilla se amarre a la parrilla de varilla."`, next: 'end_rebar', tone: 'bad', fb: `La varilla no es un anclaje aprobado, y amarrarse a la altura de los pies significa una caída libre larga.` },
+              { text: `"Dejar el hueco y poner a Dee ahí como monitor de seguridad."`, next: 'end_monitor', tone: 'bad', fb: `El monitoreo solo no está permitido para este trabajo, y Dee no es persona competente.` }
             ] },
           n4: { speaker: 'ray',
-            text: `7:06, cable's back, pour's on. At 10:30 the pump crew wants it down again for cleanup. Ray: "Just leave it down till we're done, Tasha."`,
+            text: `7:06, el cable está puesto, el colado sigue. A las 10:30 la cuadrilla de la bomba lo quiere quitar otra vez para la limpieza. Ray: "Nomás déjalo abajo hasta que terminemos, Tasha."`,
             choices: [
-              { text: `"It stays up. If it has to come down, nobody's within reach of that edge unless they're tied off overhead, and I'm standing there."`, next: 'end_good', tone: 'good', fb: `You held the line when the pressure came back. That's the hard part.`, cite: '1926.501(b)(1)' },
-              { text: `"Fine, but string some tape across it."`, next: 'end_ok', tone: 'ok', fb: `You won the morning and gave it back at cleanup.` }
+              { text: `"Se queda arriba. Si tiene que bajarse, nadie está al alcance de ese borde a menos que esté amarrado arriba de la cabeza, y yo voy a estar parada ahí."`, next: 'end_good', tone: 'good', fb: `Te mantuviste firme cuando regresó la presión. Esa es la parte difícil.`, cite: '1926.501(b)(1)' },
+              { text: `"Está bien, pero pongan cinta de lado a lado."`, next: 'end_ok', tone: 'ok', fb: `Ganaste en la mañana y lo regresaste en la limpieza.` }
             ] },
-          end_good: { end: true, outcome: 'good', title: 'Edge closed, pour done by 11:40',
-            text: `The pump crew lost six minutes. Marco grumbled, then told the owner's rep the deck was "locked down." Next week he asked you to walk the Level 4 setup before the pump shows up. That's what authority looks like when you use it early.`,
+          end_good: { end: true, outcome: 'good', title: 'Borde cerrado, colado terminado a las 11:40',
+            text: `La cuadrilla de la bomba perdió seis minutos. Marco refunfuñó, y luego le dijo al representante del dueño que la losa estaba "bien asegurada". La semana siguiente te pidió que revisaras la instalación del Nivel 4 antes de que llegara la bomba. Así se ve la autoridad cuando la usas temprano.`,
             cite: '1926.32(f)' },
-          end_ok: { end: true, outcome: 'ok', title: 'Good morning, shaky afternoon',
-            text: `The cable stayed down through cleanup with tape across the gap. Nobody fell. A laborer leaned on the tape to hand down a hose section. You won the big argument and lost the small one, and the small ones are where people go over.`,
+          end_ok: { end: true, outcome: 'ok', title: 'Buena mañana, tarde dudosa',
+            text: `El cable se quedó abajo durante la limpieza, con cinta atravesada en el hueco. Nadie se cayó. Un ayudante se recargó en la cinta para pasar un tramo de manguera. Ganaste la discusión grande y perdiste la chica, y en las chicas es donde la gente se cae.`,
             cite: '1926.502(b)(3)' },
-          end_tape: { end: true, outcome: 'bad', title: 'Tape across an open edge',
-            text: `Caution tape can't hold 200 pounds. Dee's crew kept working four feet from the gap for the whole pour, and the tape was down by 8:15. You saw the hazard and protected nobody.`,
+          end_tape: { end: true, outcome: 'bad', title: 'Cinta en un borde abierto',
+            text: `La cinta de precaución no aguanta 200 libras. La cuadrilla de Dee siguió trabajando a cuatro pies del hueco todo el colado, y a las 8:15 la cinta ya estaba en el piso. Viste el peligro y no protegiste a nadie.`,
             cite: '1926.502(b)(3)' },
-          end_backdown: { end: true, outcome: 'bad', title: 'Your designation is a sticker',
-            text: `The pour went fine. Dee spent two hours four feet from an open edge and learned that the competent person backs down when the super says so. Next time, she won't bother calling you.`,
+          end_backdown: { end: true, outcome: 'bad', title: 'Tu designación es una calcomanía',
+            text: `El colado salió bien. Dee pasó dos horas a cuatro pies de un borde abierto y aprendió que la persona competente se echa para atrás cuando el súper lo dice. La próxima vez ni se va a molestar en llamarte.`,
             cite: '1926.32(f)' },
-          end_rebar: { end: true, outcome: 'bad', title: 'Tied off to the rebar',
-            text: `Rebar isn't a 5,000-lb anchor, and a 6-ft lanyard clipped at foot level allows up to 11 feet of free fall: almost twice the limit. Fourteen feet to the slab below isn't enough. You traded an open edge for a fall nobody could survive cleanly.`,
+          end_rebar: { end: true, outcome: 'bad', title: 'Amarrados a la varilla',
+            text: `La varilla no es un anclaje de 5,000 libras, y una eslinga de 6 pies enganchada a la altura de los pies permite hasta 11 pies de caída libre: casi el doble del límite. Catorce pies hasta la losa de abajo no alcanzan. Cambiaste un borde abierto por una caída de la que nadie sale bien.`,
             cite: '1926.502(d)(15), (d)(16)' },
-          end_monitor: { end: true, outcome: 'bad', title: 'A monitor isn\'t a rail',
-            text: `Safety monitoring alone is allowed only for roofing on low-slope roofs 50 feet wide or less, or under a written fall protection plan. The monitor must be a competent person with no other duties. Dee is none of that, and this is a concrete deck.`,
+          end_monitor: { end: true, outcome: 'bad', title: 'Un monitor no es un barandal',
+            text: `El monitoreo de seguridad solo se permite para trabajo de techado en techos de poca pendiente de 50 pies de ancho o menos, o bajo un plan escrito de protección contra caídas. El monitor debe ser persona competente sin otras tareas. Dee no es nada de eso, y esto es una losa de concreto.`,
             cite: '1926.502(h); 1926.501(b)(10)' }
         },
-        narration: `You're me now. Make the calls.`,
-        sb: { visual: 'Deck scene background; Marco and Ray avatars per node; outcome screens with green/amber/red banner.', search: 'construction superintendent radio; concrete pump boom', build: 'Storyline branching: 7 decision slides, 6 endings. Variables: M2_Path (text), M2_Outcome. Each ending shows the citation receipt. Replay button resets to n1.' } },
+        narration: `Ahora tú eres yo. Toma las decisiones.`,
+        sb: { visual: 'Fondo de la escena de la losa; avatares de Marco y Ray en cada nodo; pantallas de resultado con banda verde/ámbar/roja.', search: 'construction superintendent radio; concrete pump boom', build: 'Ramificación en Storyline: 7 diapositivas de decisión, 6 finales. Variables: M2_Path (texto), M2_Outcome. Cada final muestra el comprobante de la cita. El botón Repetir regresa a n1.' } },
 
-      { type: 'accordion', title: 'What worked, and why',
+      { type: 'accordion', title: 'Qué funcionó, y por qué',
         items: [
-          { title: 'Move people first, argue second', body: `Get the crew away from the edge before the conversation. Then nobody is exposed while you talk.` },
-          { title: 'Name your authority plainly', body: `"I'm designated for fall protection on this job." No apology, no threat.` },
-          { title: 'Bring the fix with the problem', body: `Marco responds to schedule. "Ten minutes, the boom goes over the rail" beats "you can't do that."` },
-          { title: 'Hold the line when the pressure comes back', body: `Cleanup, end of shift, Friday afternoon: that's when rails stay down. Your call doesn't expire at 7:06.` }
+          { title: 'Primero retira a la gente, luego discute', body: `Aleja a la cuadrilla del borde antes de la conversación. Así nadie está expuesto mientras hablan.` },
+          { title: 'Di tu autoridad con claridad', body: `"Estoy designada para protección contra caídas en esta obra." Sin disculpas, sin amenazas.` },
+          { title: 'Trae la solución con el problema', body: `Marco responde al calendario. "Diez minutos, la pluma pasa por encima del barandal" le gana a "no puedes hacer eso".` },
+          { title: 'Mantente firme cuando regrese la presión', body: `La limpieza, el final del turno, el viernes en la tarde: ahí es cuando los barandales se quedan abajo. Tu decisión no se vence a las 7:06.` }
         ],
-        narration: `Four things worked in that scenario. Move people first. Say your authority plainly. Bring a fix, not just a problem. And hold the line when the pressure comes back, because it always comes back.` },
+        narration: `Cuatro cosas funcionaron en ese escenario. Primero retira a la gente. Di tu autoridad con claridad. Trae una solución, no solo un problema. Y mantente firme cuando regrese la presión, porque siempre regresa.` },
 
       { type: 'quote', speaker: 'marco', mood: 'calm',
-        text: `Don't tell me what I can't do. Tell me how we pour on time without anybody going over. I can work with that.`,
-        narration: `Marco's not the bad guy. He's got the owner on the phone every morning. Give him something he can work with.` },
+        text: `No me digas lo que no puedo hacer. Dime cómo colamos a tiempo sin que nadie se caiga. Con eso sí puedo trabajar.`,
+        narration: `Marco no es el malo. Tiene al dueño en el teléfono todas las mañanas. Dale algo con lo que pueda trabajar.` },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Ask for your designation in writing. It should say what you can stop, what you can order fixed, and what you can spend without calling anyone. If it doesn't, you're "just the person who noticed."`,
-        narration: `Your Monday job: get your designation in writing. It should say what you can stop, what you can order fixed, and what you can spend without asking. If it doesn't, you're just the person who noticed.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Pide tu designación por escrito. Debe decir qué puedes parar, qué puedes ordenar que se corrija y cuánto puedes gastar sin llamarle a nadie. Si no lo dice, eres "nomás la persona que se dio cuenta".`,
+        narration: `Tu tarea del lunes: consigue tu designación por escrito. Debe decir qué puedes parar, qué puedes ordenar que se corrija y cuánto puedes gastar sin pedir permiso. Si no lo dice, eres nomás la persona que se dio cuenta.` }
     ] }
   ],
 
-  kc: { title: 'Knowledge check: Module 2', questions: [
-    { question: `Under 1926.32(f), what two things make someone a competent person?`,
+  kc: { title: 'Repaso de conocimientos: Módulo 2', questions: [
+    { question: `Según 1926.32(f), ¿qué dos cosas hacen que alguien sea persona competente?`,
       options: [
-        { text: `A training certificate and five years of experience`, correct: false, fb: `Neither is in the definition.` },
-        { text: `Capable of identifying existing and predictable hazards, and authorized to take prompt corrective measures`, correct: true, fb: `Both parts, every time.` },
-        { text: `A designation letter and a signed exam`, correct: false, fb: `Paperwork helps prove it. It isn't the definition.` }
+        { text: `Un certificado de capacitación y cinco años de experiencia`, correct: false, fb: `Ninguna de las dos está en la definición.` },
+        { text: `Ser capaz de identificar peligros existentes y previsibles, y tener autorización para tomar medidas correctivas inmediatas`, correct: true, fb: `Las dos partes, siempre.` },
+        { text: `Una carta de designación y un examen firmado`, correct: false, fb: `Los papeles ayudan a comprobarlo. No son la definición.` }
       ],
-      explain: `Capability plus authorization. Either one alone isn't enough.`, cite: '1926.32(f)' },
-    { question: `A worker's shock-absorbing lanyard arrested a short fall. The pack looks fine. What happens next?`,
+      explain: `Capacidad más autorización. Una sola no alcanza.`, cite: '1926.32(f)' },
+    { question: `La eslinga con amortiguador de un trabajador detuvo una caída corta. El paquete se ve bien. ¿Qué sigue?`,
       options: [
-        { text: `The worker inspects it and keeps using it if it looks okay.`, correct: false, fb: `Users inspect before use, but arrested gear needs more than a user's look.` },
-        { text: `It comes out of service immediately and stays out unless a competent person determines it's undamaged and the manufacturer allows reuse.`, correct: true, fb: `Right. Most manufacturers say destroy it.` },
-        { text: `Send it to the engineer to recalculate its rating.`, correct: false, fb: `Not a qualified-person call.` }
+        { text: `El trabajador la inspecciona y la sigue usando si se ve bien.`, correct: false, fb: `Los usuarios inspeccionan antes de usar, pero el equipo que detuvo una caída necesita más que una mirada del usuario.` },
+        { text: `Sale de servicio de inmediato y se queda fuera a menos que una persona competente determine que no tiene daño y el fabricante permita volver a usarla.`, correct: true, fb: `Correcto. Casi todos los fabricantes dicen que se destruya.` },
+        { text: `Mandarla al ingeniero para que recalcule su capacidad.`, correct: false, fb: `No es una decisión de la persona calificada.` }
       ],
-      explain: `Components subjected to impact loading come out of service immediately.`, cite: '1926.502(d)(19)' },
-    { question: `Who must design an anchorage that hasn't been rated for 5,000 lb per worker?`,
+      explain: `Los componentes que recibieron una carga de impacto salen de servicio de inmediato.`, cite: '1926.502(d)(19)' },
+    { question: `¿Quién debe diseñar un anclaje que no tiene capacidad de 5,000 libras por trabajador?`,
       options: [
-        { text: `A qualified person, with a safety factor of at least two`, correct: true, fb: `Right.` },
-        { text: `The competent person, using judgment`, correct: false, fb: `Judgment isn't a design.` },
-        { text: `The worker using it`, correct: false, fb: `Never.` }
+        { text: `Una persona calificada, con un factor de seguridad de por lo menos dos`, correct: true, fb: `Correcto.` },
+        { text: `La persona competente, usando su criterio`, correct: false, fb: `El criterio no es un diseño.` },
+        { text: `El trabajador que lo usa`, correct: false, fb: `Nunca.` }
       ],
-      explain: `Anchorages must hold 5,000 lb per worker or be designed, installed and used under a qualified person with SF ≥ 2.`, cite: '1926.502(d)(15)' },
-    { question: `Marco says "Not your call" about an open edge with workers four feet away. What's the best first move?`,
+      explain: `Los anclajes deben aguantar 5,000 libras por trabajador o estar diseñados, instalados y usados bajo una persona calificada con FS ≥ 2.`, cite: '1926.502(d)(15)' },
+    { question: `Marco dice "No es tu decisión" sobre un borde abierto con trabajadores a cuatro pies. ¿Cuál es la mejor primera acción?`,
       options: [
-        { text: `Argue the rule with Marco until he agrees.`, correct: false, fb: `The crew is exposed the whole time you argue.` },
-        { text: `Move the workers away from the edge, then explain your authority and offer a fix.`, correct: true, fb: `People first, then the conversation, then the fix.` },
-        { text: `Document it and report it at the weekly meeting.`, correct: false, fb: `That's not prompt.` }
+        { text: `Discutir la regla con Marco hasta que esté de acuerdo.`, correct: false, fb: `La cuadrilla está expuesta todo el tiempo que discutes.` },
+        { text: `Retirar a los trabajadores del borde, y luego explicar tu autoridad y ofrecer una solución.`, correct: true, fb: `Primero la gente, luego la conversación, luego la solución.` },
+        { text: `Documentarlo y reportarlo en la junta semanal.`, correct: false, fb: `Eso no es inmediato.` }
       ],
-      explain: `Prompt corrective measures start with removing the exposure.`, cite: '1926.32(f)' }
+      explain: `Las medidas correctivas inmediatas empiezan por quitar la exposición.`, cite: '1926.32(f)' }
   ] }
 });

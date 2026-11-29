@@ -7,353 +7,354 @@
    quickly as possible, not a standard; NIOSH: suspension trauma may develop in
    5–30 min in an unconscious/immobilized worker; ANSI/ASSP Z359.2 program
    guidance commonly cited as "reach the fallen worker within ~6 minutes".
+   Spanish edition: learner-facing strings translated; ids/cites unchanged.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm7', num: 7, title: 'Rescue: the plan before the fall', minutes: 30,
+  id: 'm7', num: 7, title: 'Rescate: el plan antes de la caída', minutes: 30,
   build: 'Rise + Storyline',
-  tagline: 'The harness caught her. Now the clock starts.',
+  tagline: 'El arnés la detuvo. Ahora empieza a correr el reloj.',
   hero: 'img_m7_hero',
   objectives: [
-    'Explain why prompt rescue is required and the danger of suspension intolerance.',
-    'Write a site-specific rescue plan: self-rescue, assisted rescue, and when to call emergency services.',
-    'Verify the rescue plan works before work starts.'
+    'Explicar por qué se exige un rescate inmediato y el peligro de la intolerancia por suspensión.',
+    'Escribir un plan de rescate para cada sitio: autorrescate, rescate asistido y cuándo llamar a los servicios de emergencia.',
+    'Verificar que el plan de rescate funciona antes de empezar el trabajo.'
   ],
   citations: ['29 CFR 1926.502(d)(20)', '29 CFR 1926.502(d)(19)', 'OSHA SHIB 03-24-2004 (Suspension Trauma/Orthostatic Intolerance, rev. 2011)', 'NIOSH suspension trauma research (5–30 min onset when immobile)', 'ANSI/ASSP Z359.2', 'ANSI/ASSP Z359.4'],
   jobAids: [
-    { title: 'Site rescue plan template', file: 'jobaids/rescue-plan-template.html', pdf: 'jobaids/pdf/rescue-plan-template.pdf',
-      desc: 'One-page rescue plan for any work area, plus a filled-in Riverside roof example.' }
+    { title: 'Plantilla de plan de rescate', file: 'jobaids/rescue-plan-template.html', pdf: 'jobaids/pdf/rescue-plan-template.pdf',
+      desc: 'Plan de rescate de una página para cualquier área de trabajo, más un ejemplo lleno del techo de Riverside.' }
   ],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm7-l1', title: 'Dee is hanging', minutes: 9, blocks: [
-      { type: 'hero', kicker: 'Module 7 · Rescue', title: 'The plan before the fall',
-        text: `Everybody plans to stop the fall. Almost nobody plans what happens after the harness catches.`,
+    { id: 'm7-l1', title: 'Dee está colgando', minutes: 9, blocks: [
+      { type: 'hero', kicker: 'Módulo 7 · Rescate', title: 'El plan antes de la caída',
+        text: `Todos planean cómo detener la caída. Casi nadie planea qué pasa después de que el arnés la detiene.`,
         media: 'img_m7_hero',
-        narration: `Here's a question most crews never ask until it's too late. The harness worked. The SRL locked. Your worker is alive, hanging off the side of the building. Now what? Who goes, with what, and how fast?`,
-        sb: { visual: 'Full-bleed photo: boom lift basket beside a building edge, worker in harness.', search: 'aerial lift construction rescue harness', build: 'Rise: Banner (image overlay) as lesson opener.' } },
+        narration: `Esta es una pregunta que casi ninguna cuadrilla se hace hasta que es demasiado tarde. El arnés funcionó. La línea autorretráctil se trabó. Tu trabajador está vivo, colgando del costado del edificio. ¿Y ahora qué? ¿Quién va, con qué y qué tan rápido?`,
+        sb: { visual: 'Foto a sangre completa: canasta de plataforma elevadora junto al borde de un edificio, trabajador con arnés.', search: 'aerial lift construction rescue harness', build: 'Rise: Banner (imagen con texto encima) como apertura de la lección.' } },
 
       { type: 'quote', speaker: 'tasha', mood: 'serious',
-        text: `I used to think the rescue plan was a page in the binder. Then I watched someone hang.`,
-        narration: `I'll be straight with you. For years I thought the rescue plan was a page in the site binder that the safety guy filled out. Then I watched someone hang. That changes how you think about it.` },
+        text: `Yo pensaba que el plan de rescate era una hoja en la carpeta. Luego vi a alguien colgando.`,
+        narration: `Te lo voy a decir derecho. Por años pensé que el plan de rescate era una hoja en la carpeta de la obra que llenaba el de seguridad. Luego vi a alguien colgando. Eso te cambia la forma de pensar.` },
 
-      { type: 'text', heading: 'You run this one',
-        body: [`Dee is on the Level 3 deck, east side, stripping edge forms. She's tied to an overhead SRL, the right way.`,
-               `Make the calls. The clock runs on every choice, and it doesn't stop because you're thinking.`],
-        narration: `You're Tasha in this one. Dee is tied off the right way, to an overhead self-retracting lifeline. The fall still happens. Every decision you make costs time, and the clock up top doesn't stop while you think. Go.` },
+      { type: 'text', heading: 'Esta te toca a ti',
+        body: [`Dee está en la losa del Nivel 3, lado este, quitando cimbra de borde. Está amarrada a una SRL por encima de la cabeza, como debe ser.`,
+               `Tú tomas las decisiones. El reloj corre con cada opción y no se detiene porque estés pensando.`],
+        narration: `En esta tú eres Tasha. Dee está amarrada como debe ser, a una línea de vida autorretráctil por encima de la cabeza. Aun así, la caída pasa. Cada decisión que tomas cuesta tiempo, y el reloj de arriba no se detiene mientras piensas. Adelante.` },
 
-      { type: 'scenario', id: 'm7-clock', title: 'Clock scenario: Dee is hanging',
-        intro: `Riverside, Level 3, east edge. Every choice costs time. Watch the clock.`,
-        clock: { label: 'Time Dee has been hanging', unit: 'min', limit: 15, warnAt: 6 },
+      { type: 'scenario', id: 'm7-clock', title: 'Escenario con reloj: Dee está colgando',
+        intro: `Riverside, Nivel 3, borde este. Cada opción cuesta tiempo. Fíjate en el reloj.`,
+        clock: { label: 'Tiempo que Dee lleva colgando', unit: 'min', limit: 15, warnAt: 6 },
         start: 'n0',
-        narration: `Six forty-five in the morning. Before anybody goes near the edge, you get one chance to check the rescue plan. Then the day happens.`,
-        sb: { visual: 'Storyline scene: L3 east edge. Clock graphic top right (mm). Dee avatar hanging beside deck edge; lift, rescue kit, phone icons.', search: 'construction worker hanging harness illustration; boom lift', build: 'Storyline: number variable Clock (min) +time on each choice; Clock>=6 changes timer state to amber, >=15 red. Branch on variable LiftChecked (true/false) set at n0. Ends on separate layers with Replay.' },
+        narration: `Seis cuarenta y cinco de la mañana. Antes de que alguien se acerque al borde, tienes una sola oportunidad para revisar el plan de rescate. Después, el día sigue su curso.`,
+        sb: { visual: 'Escena de Storyline: borde este del N3. Reloj arriba a la derecha (mm). Avatar de Dee colgando junto al borde de la losa; íconos de plataforma elevadora, equipo de rescate y teléfono.', search: 'construction worker hanging harness illustration; boom lift', build: 'Storyline: variable numérica Clock (min) +time en cada opción; Clock>=6 cambia el reloj a estado ámbar, >=15 rojo. Bifurca con la variable LiftChecked (true/false) definida en n0. Los finales van en capas separadas con Volver a jugar.' },
         nodes: {
           n0: { speaker: 'ray',
-            text: `6:45 a.m. Ray waves you off: “Rescue’s covered. Boom lift’s on the east side, keys are in the trailer. We’re fine.” The crew starts in ten minutes.`,
+            text: `6:45 a. m. Ray te hace una seña para que no te preocupes: “El rescate está cubierto. La plataforma elevadora está en el lado este, las llaves están en la oficina de obra. Estamos bien”. La cuadrilla empieza en diez minutos.`,
             choices: [
-              { text: `Walk to the lift now. Keys there? Battery charged? Who can run it today?`, next: 'n0check', tone: 'good', time: 0,
-                fb: `Two minutes before work beats ten minutes during a rescue. Ray rolls his eyes and walks with you.` },
-              { text: `Trust Ray. He’s run that lift for years.`, next: 'fall_u', tone: 'bad', time: 0,
-                fb: `Maybe he’s right. You’ll find out at the worst possible moment.` }
+              { text: `Ir ahora a la plataforma. ¿Están las llaves? ¿Tiene carga la batería? ¿Quién la puede operar hoy?`, next: 'n0check', tone: 'good', time: 0,
+                fb: `Dos minutos antes del trabajo valen más que diez minutos durante un rescate. Ray pone los ojos en blanco y camina contigo.` },
+              { text: `Confiar en Ray. Lleva años operando esa plataforma.`, next: 'fall_u', tone: 'bad', time: 0,
+                fb: `A lo mejor tiene razón. Lo vas a averiguar en el peor momento posible.` }
             ] },
           n0check: { speaker: 'tasha',
-            text: `Battery reads 20%. You plug it in. The keys go in the lockbox on the lift, and you and Ray both know the code. Ray will run it; you ride the basket.`,
+            text: `La batería marca 20%. La conectas. Las llaves van a la caja con candado de la plataforma, y tú y Ray saben la clave. Ray la opera; tú vas en la canasta.`,
             choices: [
-              { text: `Back to work.`, next: 'fall_c', tone: 'good', time: 0,
-                fb: `That’s the whole trick: the plan only works if somebody checked it today.` }
+              { text: `A trabajar.`, next: 'fall_c', tone: 'good', time: 0,
+                fb: `Ese es todo el truco: el plan solo funciona si alguien lo revisó hoy.` }
             ] },
           fall_c: { speaker: 'dee',
-            text: `10:12 a.m. A form panel kicks and Dee goes over the edge. The SRL locks. She’s hanging about 8 ft below the deck edge, conscious, breathing hard. The clock starts.`,
+            text: `10:12 a. m. Un panel de cimbra se bota y Dee cae por el borde. La SRL se traba. Queda colgando unos 8 pies abajo del borde de la losa, consciente, respirando agitada. El reloj empieza.`,
             choices: [
-              { text: `Get eyes and voice on her. Tell her help is coming and to get her feet in her relief straps. Radio: “Fall, east side Level 3, rescue plan now.”`, next: 'n2c', tone: 'good', time: 1,
-                fb: `Voice contact first. A talking worker you can see is a worker you can coach. Relief straps take pressure off her legs.` },
-              { text: `Call 911 and wait for the fire department. They’re the pros.`, next: 'wait911', tone: 'bad', time: 1,
-                fb: `Call 911, yes. But 911 is a phone call, not a rescue plan.` },
-              { text: `Lean over the edge and try to grab her harness.`, next: 'hero', tone: 'bad', time: 1,
-                fb: `You’re now the second person near an open edge with no tie-off.` }
+              { text: `Verla y hablarle. Decirle que ya va la ayuda y que meta los pies en sus correas de alivio. Por radio: “Caída, lado este, Nivel 3, plan de rescate ya”.`, next: 'n2c', tone: 'good', time: 1,
+                fb: `Primero el contacto de voz. A un trabajador que ves y que te habla lo puedes guiar. Las correas de alivio le quitan presión a las piernas.` },
+              { text: `Llamar al 911 y esperar a los bomberos. Ellos son los expertos.`, next: 'wait911', tone: 'bad', time: 1,
+                fb: `Llama al 911, sí. Pero el 911 es una llamada, no un plan de rescate.` },
+              { text: `Asomarte por el borde y tratar de agarrarla del arnés.`, next: 'hero', tone: 'bad', time: 1,
+                fb: `Ahora eres la segunda persona junto a un borde abierto sin estar amarrada.` }
             ] },
           fall_u: { speaker: 'dee',
-            text: `10:12 a.m. A form panel kicks and Dee goes over the edge. The SRL locks. She’s hanging about 8 ft below the deck edge, conscious, breathing hard. The clock starts.`,
+            text: `10:12 a. m. Un panel de cimbra se bota y Dee cae por el borde. La SRL se traba. Queda colgando unos 8 pies abajo del borde de la losa, consciente, respirando agitada. El reloj empieza.`,
             choices: [
-              { text: `Get eyes and voice on her. Tell her help is coming and to get her feet in her relief straps. Radio: “Fall, east side Level 3, rescue plan now.”`, next: 'n2u', tone: 'good', time: 1,
-                fb: `Voice contact first. A talking worker you can see is a worker you can coach.` },
-              { text: `Call 911 and wait for the fire department. They’re the pros.`, next: 'wait911', tone: 'bad', time: 1,
-                fb: `Call 911, yes. But 911 is a phone call, not a rescue plan.` },
-              { text: `Lean over the edge and try to grab her harness.`, next: 'hero', tone: 'bad', time: 1,
-                fb: `You’re now the second person near an open edge with no tie-off.` }
+              { text: `Verla y hablarle. Decirle que ya va la ayuda y que meta los pies en sus correas de alivio. Por radio: “Caída, lado este, Nivel 3, plan de rescate ya”.`, next: 'n2u', tone: 'good', time: 1,
+                fb: `Primero el contacto de voz. A un trabajador que ves y que te habla lo puedes guiar.` },
+              { text: `Llamar al 911 y esperar a los bomberos. Ellos son los expertos.`, next: 'wait911', tone: 'bad', time: 1,
+                fb: `Llama al 911, sí. Pero el 911 es una llamada, no un plan de rescate.` },
+              { text: `Asomarte por el borde y tratar de agarrarla del arnés.`, next: 'hero', tone: 'bad', time: 1,
+                fb: `Ahora eres la segunda persona junto a un borde abierto sin estar amarrada.` }
             ] },
           wait911: { speaker: 'marco',
-            text: `Marco’s on the phone with dispatch. They have to find the gate, the stairs, the right side of the building. Dee keeps asking how long.`,
+            text: `Marco está al teléfono con la central de emergencias. Tienen que encontrar el portón, las escaleras, el lado correcto del edificio. Dee no deja de preguntar cuánto falta.`,
             choices: [
-              { text: `Keep waiting for the fire department.`, next: 'end911', tone: 'bad', time: 12,
-                fb: `Twelve minutes of waiting. Dee has been hanging the whole time.` }
+              { text: `Seguir esperando a los bomberos.`, next: 'end911', tone: 'bad', time: 12,
+                fb: `Doce minutos de espera. Dee estuvo colgando todo ese tiempo.` }
             ] },
           n2c: { speaker: 'dee',
-            text: `Minute 1. Dee’s talking. One foot is in a relief strap. The plan says: boom lift from the east side, Ray operates, you ride. Who does what right now?`,
+            text: `Minuto 1. Dee está hablando. Tiene un pie en una correa de alivio. El plan dice: plataforma elevadora por el lado este, Ray la opera, tú vas en la canasta. ¿Quién hace qué ahorita?`,
             choices: [
-              { text: `Ray runs the lift. Marco calls 911 and sends someone to the gate to meet them. You keep talking to Dee.`, next: 'lift_c', tone: 'good', time: 3,
-                fb: `Rescue and 911 run at the same time. Someone meets EMS at the gate so they don’t wander the site.` },
-              { text: `Everybody stops until 911 is called, then start the lift.`, next: 'lift_c', tone: 'ok', time: 5,
-                fb: `You got there, but you burned two minutes. Call 911 in parallel, never first-and-wait.` },
-              { text: `Grab three guys and haul her up by the SRL line.`, next: 'haul', tone: 'bad', time: 3,
-                fb: `Hand-hauling a person over a sharp deck edge is how lines get cut and rescuers get hurt.` }
+              { text: `Ray opera la plataforma. Marco llama al 911 y manda a alguien al portón a recibirlos. Tú sigues hablando con Dee.`, next: 'lift_c', tone: 'good', time: 3,
+                fb: `El rescate y el 911 van al mismo tiempo. Alguien recibe a los paramédicos en el portón para que no anden perdidos en la obra.` },
+              { text: `Todos se detienen hasta que se llame al 911, y luego arrancan la plataforma.`, next: 'lift_c', tone: 'ok', time: 5,
+                fb: `Llegaste, pero quemaste dos minutos. Llama al 911 en paralelo, nunca primero y a esperar.` },
+              { text: `Agarrar a tres trabajadores y subirla jalando la línea de la SRL.`, next: 'haul', tone: 'bad', time: 3,
+                fb: `Jalar a una persona a mano sobre el filo de una losa es como se cortan las líneas y se lastiman los rescatistas.` }
             ] },
           haul: { speaker: 'ray',
-            text: `You gain a foot. The line is sawing on the deck edge and Dee is crying out that the harness is crushing her. Ray: “This isn’t working.”`,
+            text: `Ganan un pie. La línea se está tallando contra el borde de la losa y Dee grita que el arnés la está apretando. Ray: “Esto no está funcionando”.`,
             choices: [
-              { text: `Stop. Work the plan: Ray to the lift, Marco on 911.`, next: 'lift_c', tone: 'ok', time: 3,
-                fb: `Good recovery. Improvised rescues waste the minutes the plan was built to save.` }
+              { text: `Paren. Sigan el plan: Ray a la plataforma, Marco al 911.`, next: 'lift_c', tone: 'ok', time: 3,
+                fb: `Buena corrección. Los rescates improvisados gastan los minutos que el plan estaba hecho para salvar.` }
             ] },
           lift_c: { speaker: 'ray',
-            text: `Lift’s charged, keys are in the lockbox. Ray puts the basket beside Dee. You’re in the basket, tied to its anchor. What’s next?`,
+            text: `La plataforma tiene carga y las llaves están en la caja con candado. Ray pone la canasta junto a Dee. Tú vas en la canasta, amarrada a su anclaje. ¿Qué sigue?`,
             choices: [
-              { text: `Clip Dee’s harness to the basket anchor with a rescue lanyard first. Then release the SRL, bring her in and lower to grade.`, next: 'after_c', tone: 'good', time: 3,
-                fb: `Connect before you disconnect. She is never attached to nothing, not even for a second.` },
-              { text: `Unclip her SRL first so she can climb in faster.`, next: 'endunclip', tone: 'bad', time: 1,
-                fb: `For a few seconds she was attached to nothing, 25 ft up.` }
+              { text: `Primero conectar el arnés de Dee al anclaje de la canasta con una eslinga de rescate. Luego soltar la SRL, meterla y bajarla al nivel del suelo.`, next: 'after_c', tone: 'good', time: 3,
+                fb: `Conecta antes de desconectar. Ella nunca queda sin estar conectada a algo, ni por un segundo.` },
+              { text: `Desconectar primero su SRL para que se suba más rápido.`, next: 'endunclip', tone: 'bad', time: 1,
+                fb: `Por unos segundos no estuvo conectada a nada, a 25 pies de altura.` }
             ] },
           after_c: { speaker: 'dee',
-            text: `Dee’s on the ground. She says she’s fine and wants to finish her shift so nobody thinks she’s soft.`,
+            text: `Dee ya está en el suelo. Dice que está bien y quiere terminar su turno para que nadie piense que es débil.`,
             choices: [
-              { text: `EMS checks her out. The SRL comes out of service and gets tagged. You call the safety manager and write it up.`, next: 'endgood', tone: 'good', time: 1,
-                fb: `Anyone who hung in a harness gets a medical evaluation. Gear that arrested a fall is out of service until a competent person says otherwise.`, cite: '1926.502(d)(19)' },
-              { text: `If she says she’s fine, she’s fine. Water, a break, back at it.`, next: 'endfine', tone: 'bad', time: 1,
-                fb: `“I’m fine” is adrenaline talking.` }
+              { text: `Los paramédicos la revisan. La SRL se retira de servicio y se etiqueta. Llamas al gerente de seguridad y haces el reporte.`, next: 'endgood', tone: 'good', time: 1,
+                fb: `Cualquiera que haya colgado en un arnés recibe una evaluación médica. El equipo que detuvo una caída queda fuera de servicio hasta que una persona competente diga lo contrario.`, cite: '1926.502(d)(19)' },
+              { text: `Si dice que está bien, está bien. Agua, un descanso y de vuelta al trabajo.`, next: 'endfine', tone: 'bad', time: 1,
+                fb: `“Estoy bien” es la adrenalina hablando.` }
             ] },
           n2u: { speaker: 'dee',
-            text: `Minute 1. Dee’s talking, one foot in a relief strap. You radio Ray to bring the boom lift around.`,
+            text: `Minuto 1. Dee está hablando, con un pie en una correa de alivio. Le pides a Ray por radio que traiga la plataforma elevadora.`,
             choices: [
-              { text: `Ray runs the lift. Marco calls 911 and sends someone to the gate. You keep talking to Dee.`, next: 'nokeys', tone: 'good', time: 3,
-                fb: `Right roles. Now find out whether the plan was real.` },
-              { text: `Grab three guys and haul her up by the SRL line.`, next: 'nokeys', tone: 'bad', time: 4,
-                fb: `You gain a foot, the line saws on the edge, and you lose four minutes before you go for the lift.` }
+              { text: `Ray opera la plataforma. Marco llama al 911 y manda a alguien al portón. Tú sigues hablando con Dee.`, next: 'nokeys', tone: 'good', time: 3,
+                fb: `Los papeles correctos. Ahora vas a ver si el plan era real.` },
+              { text: `Agarrar a tres trabajadores y subirla jalando la línea de la SRL.`, next: 'nokeys', tone: 'bad', time: 4,
+                fb: `Ganan un pie, la línea se talla contra el borde y pierdes cuatro minutos antes de ir por la plataforma.` }
             ] },
           nokeys: { speaker: 'ray',
-            text: `Ray’s at the lift. No keys. They’re in the trailer, and the trailer is locked. The battery reads 20% anyway. It’s minute 5.`,
+            text: `Ray está en la plataforma. No hay llaves. Están en la oficina de obra, y la oficina está cerrada con llave. De todos modos, la batería marca 20%. Es el minuto 5.`,
             choices: [
-              { text: `Switch to the backup: the rescue kit in the Level 3 gang box. You and Ray rig it to the beam and lower Dee to Level 2.`, next: 'downlate', tone: 'ok', time: 6,
-                fb: `The backup worked because somebody stocked it. Too close.` },
-              { text: `Send someone running for the trailer key and wait for the lift.`, next: 'downlate', tone: 'bad', time: 9,
-                fb: `Nine more minutes. Every one of them with Dee hanging.` }
+              { text: `Pasar al respaldo: el equipo de rescate en la caja de herramientas del Nivel 3. Tú y Ray lo arman en la viga y bajan a Dee al Nivel 2.`, next: 'downlate', tone: 'ok', time: 6,
+                fb: `El respaldo funcionó porque alguien lo tenía surtido. Estuvo demasiado cerca.` },
+              { text: `Mandar a alguien corriendo por la llave de la oficina y esperar la plataforma.`, next: 'downlate', tone: 'bad', time: 9,
+                fb: `Nueve minutos más. Todos con Dee colgando.` }
             ] },
           downlate: { speaker: 'dee',
-            text: `Dee is finally down. She’s pale, sweating, and says she feels sick and dizzy.`,
+            text: `Por fin bajan a Dee. Está pálida, sudando, y dice que tiene náuseas y mareo.`,
             choices: [
-              { text: `EMS takes her. The SRL is tagged out of service. You call the safety manager and fix the plan today.`, next: 'endlate', tone: 'ok', time: 1,
-                fb: `Right aftercare. But the plan failed at the one step nobody checked.`, cite: '1926.502(d)(20)' },
-              { text: `Sit her in the trailer until she feels better.`, next: 'endlatebad', tone: 'bad', time: 1,
-                fb: `Pale, sweating and dizzy after hanging is a medical emergency, not a break.` }
+              { text: `Los paramédicos se la llevan. La SRL se etiqueta fuera de servicio. Llamas al gerente de seguridad y corriges el plan hoy mismo.`, next: 'endlate', tone: 'ok', time: 1,
+                fb: `La atención posterior fue correcta. Pero el plan falló en el único paso que nadie revisó.`, cite: '1926.502(d)(20)' },
+              { text: `Sentarla en la oficina de obra hasta que se sienta mejor.`, next: 'endlatebad', tone: 'bad', time: 1,
+                fb: `Pálida, sudando y mareada después de colgar es una emergencia médica, no un descanso.` }
             ] },
-          endgood: { end: true, outcome: 'good', title: 'Dee is down, checked and safe',
-            text: `Voice contact in a minute, the lift beside her by minute 4, down by about 8. That happened because someone checked the lift before work, not because the day went well.`, cite: '1926.502(d)(20)' },
-          endfine: { end: true, outcome: 'ok', title: 'Good rescue, bad finish',
-            text: `The rescue was fast. Then you sent a worker who just hung in a harness back to work without a medical check, and the SRL that caught her went back into service. Both are on you now.`, cite: '1926.502(d)(19)' },
-          endunclip: { end: true, outcome: 'bad', title: 'Attached to nothing',
-            text: `She made it into the basket. For three seconds, 25 feet up, the only thing holding her was her grip. Connect to the rescue system before you disconnect from the arrest system. Every time.`, cite: 'ANSI/ASSP Z359.4' },
-          endlate: { end: true, outcome: 'ok', title: 'She’s down. Too close.',
-            text: `The plan said “boom lift.” Nobody checked that the lift could actually go. The backup saved the day. Five minutes at 6:45 would have saved most of the clock.`, cite: '1926.502(d)(20)' },
-          endlatebad: { end: true, outcome: 'bad', title: 'The plan failed twice',
-            text: `The lift wasn’t ready, and the aftercare wasn’t there. Dee spends the night in the hospital. Rescue isn’t done when the feet touch the ground.`, cite: 'OSHA SHIB 03-24-2004' },
-          end911: { end: true, outcome: 'bad', title: '911 is not a plan',
-            text: `The engine company arrives at minute 13 and still has to find a way up. Dee has been hanging for a quarter of an hour, pale and fading. Call 911, always. But your crew is the rescue.`, cite: '1926.502(d)(20)' },
-          hero: { end: true, outcome: 'bad', title: 'Almost two falls',
-            text: `Ray grabs your vest and yanks you back from the edge. Improvised rescues are how one fall becomes two. Replay and work the plan.`, cite: '1926.502(d)(20)' }
+          endgood: { end: true, outcome: 'good', title: 'Dee está abajo, revisada y a salvo',
+            text: `Contacto de voz en un minuto, la plataforma junto a ella para el minuto 4, abajo como en el 8. Eso pasó porque alguien revisó la plataforma antes del trabajo, no porque el día saliera bien.`, cite: '1926.502(d)(20)' },
+          endfine: { end: true, outcome: 'ok', title: 'Buen rescate, mal final',
+            text: `El rescate fue rápido. Luego mandaste de vuelta al trabajo, sin revisión médica, a una trabajadora que acababa de colgar en un arnés, y la SRL que la detuvo volvió a usarse. Las dos cosas ahora son tu responsabilidad.`, cite: '1926.502(d)(19)' },
+          endunclip: { end: true, outcome: 'bad', title: 'Conectada a nada',
+            text: `Logró meterse a la canasta. Por tres segundos, a 25 pies de altura, lo único que la sostenía eran sus manos. Conéctala al sistema de rescate antes de desconectarla del sistema de detención. Siempre.`, cite: 'ANSI/ASSP Z359.4' },
+          endlate: { end: true, outcome: 'ok', title: 'Ya está abajo. Demasiado cerca.',
+            text: `El plan decía “plataforma elevadora”. Nadie revisó que la plataforma de verdad pudiera arrancar. El respaldo salvó el día. Cinco minutos a las 6:45 te habrían ahorrado casi todo el reloj.`, cite: '1926.502(d)(20)' },
+          endlatebad: { end: true, outcome: 'bad', title: 'El plan falló dos veces',
+            text: `La plataforma no estaba lista, y la atención posterior no estuvo. Dee pasa la noche en el hospital. El rescate no termina cuando los pies tocan el suelo.`, cite: 'OSHA SHIB 03-24-2004' },
+          end911: { end: true, outcome: 'bad', title: 'El 911 no es un plan',
+            text: `Los bomberos llegan en el minuto 13 y todavía tienen que encontrar cómo subir. Dee lleva un cuarto de hora colgando, pálida y apagándose. Llama al 911, siempre. Pero tu cuadrilla es el rescate.`, cite: '1926.502(d)(20)' },
+          hero: { end: true, outcome: 'bad', title: 'Casi dos caídas',
+            text: `Ray te agarra del chaleco y te jala lejos del borde. Los rescates improvisados son como una caída se vuelve dos. Vuelve a jugar y sigue el plan.`, cite: '1926.502(d)(20)' }
         } },
 
-      { type: 'callout', variant: 'tip', title: 'What the best run had in common',
-        body: [`Voice contact in the first minute. Rescue and 911 at the same time. Someone at the gate.`,
-               `And one boring thing at 6:45: somebody checked the lift.`],
-        narration: `Look at the run that went well. Nothing heroic. Voice contact right away, the rescue and the 911 call running at the same time, somebody at the gate for EMS. And one boring check before the shift started. That's what rescue really looks like.` },
+      { type: 'callout', variant: 'tip', title: 'Lo que tuvo la mejor jugada',
+        body: [`Contacto de voz en el primer minuto. Rescate y 911 al mismo tiempo. Alguien en el portón.`,
+               `Y una cosa aburrida a las 6:45: alguien revisó la plataforma.`],
+        narration: `Fíjate en la jugada que salió bien. Nada heroico. Contacto de voz de inmediato, el rescate y la llamada al 911 al mismo tiempo, alguien en el portón para los paramédicos. Y una revisión aburrida antes de empezar el turno. Así se ve un rescate de verdad.` },
 
-      { type: 'continue', label: 'Why minutes matter' }
+      { type: 'continue', label: 'Por qué importan los minutos' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm7-l2', title: 'Why minutes matter', minutes: 6, blocks: [
-      { type: 'text', heading: 'The harness worked. Hanging is a new problem.',
-        body: [`Leg straps press on big veins. If a worker can’t move their legs, blood pools there and less gets back to the heart and brain.`,
-               `That’s suspension, or orthostatic, intolerance. Faint, then worse, and it can happen in minutes. <cite>OSHA SHIB 03-24-2004</cite>`],
-        narration: `A harness that catches you is doing its job. Hanging in it is a different problem. The leg straps press on big veins. If you can't move your legs, blood pools down there and less of it makes it back to your heart and your brain. OSHA calls it orthostatic intolerance. You'll hear it called suspension trauma. Either way, it can take someone out in minutes.`,
-        sb: { visual: 'Simple body outline in harness, leg straps highlighted, downward arrows at legs.', search: 'full body harness diagram', build: 'Rise: Text block + Image (diagram built in shapes).' } },
+    { id: 'm7-l2', title: 'Por qué importan los minutos', minutes: 6, blocks: [
+      { type: 'text', heading: 'El arnés funcionó. Colgar es otro problema.',
+        body: [`Las correas de las piernas aprietan venas grandes. Si el trabajador no puede mover las piernas, la sangre se acumula ahí y llega menos al corazón y al cerebro.`,
+               `Eso es la intolerancia por suspensión, u ortostática. Primero el desmayo, luego algo peor, y puede pasar en minutos. <cite>OSHA SHIB 03-24-2004</cite>`],
+        narration: `Un arnés que te detiene está haciendo su trabajo. Colgar en él es otro problema. Las correas de las piernas aprietan venas grandes. Si no puedes mover las piernas, la sangre se acumula ahí abajo y menos sangre regresa al corazón y al cerebro. OSHA le llama intolerancia ortostática. También lo vas a oír como trauma por suspensión. Como le llames, puede tumbar a alguien en minutos.`,
+        sb: { visual: 'Silueta simple de un cuerpo con arnés, correas de las piernas resaltadas, flechas hacia abajo en las piernas.', search: 'full body harness diagram', build: 'Rise: bloque de texto + imagen (diagrama hecho con formas).' } },
 
       { type: 'stats',
         items: [
-          { value: '5–30 min', label: 'how fast suspension trauma may develop in a worker who is unconscious or can’t move', source: 'NIOSH research summary (CDC Stacks)' },
-          { value: '≈6 min', label: 'common program target to reach a fallen worker by voice or touch', source: 'ANSI/ASSP Z359.2 managed-program guidance' },
-          { value: 'Prompt', label: 'what the rule requires: rescue them, or make sure they can rescue themselves', source: '29 CFR 1926.502(d)(20)' }
+          { value: '5–30 min', label: 'qué tan rápido puede aparecer el trauma por suspensión en un trabajador inconsciente o que no se puede mover', source: 'Resumen de investigación de NIOSH (CDC Stacks)' },
+          { value: '≈6 min', label: 'meta común de los programas para llegar a un trabajador caído con la voz o con la mano', source: 'Guía de programas administrados ANSI/ASSP Z359.2' },
+          { value: 'Inmediato', label: 'lo que exige la regla: rescatarlos, o asegurarte de que puedan rescatarse solos', source: '29 CFR 1926.502(d)(20)' }
         ],
-        note: `Nobody gets a medal for a 40-minute rescue. Plan for minutes.`,
-        narration: `Three numbers to carry. Five to thirty minutes: that's how fast it can turn serious for someone who's knocked out or can't move. About six minutes: that's the target most fall programs use to reach a worker by voice or by hand. And prompt: that's the word in the OSHA rule. Not eventually. Prompt.`,
-        sb: { visual: 'Three stat tiles with a stopwatch icon.', search: 'stopwatch icon', build: 'Rise: three-column Statement/Image & Text; sources in captions.' } },
+        note: `Nadie se gana una medalla por un rescate de 40 minutos. Planea en minutos.`,
+        narration: `Tres números para llevar contigo. De cinco a treinta minutos: así de rápido se puede poner grave para alguien que está inconsciente o no se puede mover. Unos seis minutos: esa es la meta que usan casi todos los programas de protección contra caídas para llegar al trabajador con la voz o con la mano. E inmediato: esa es la palabra en la regla de OSHA. No tarde o temprano. Inmediato.`,
+        sb: { visual: 'Tres recuadros de cifras con un ícono de cronómetro.', search: 'stopwatch icon', build: 'Rise: Statement/Image & Text de tres columnas; fuentes en los pies de foto.' } },
 
       { type: 'accordion',
         items: [
-          { title: 'Signs to watch while they hang', body: `Pale or gray skin, sweating, dizziness, nausea, confusion, going quiet. If they stop answering, it just got urgent.` },
-          { title: 'What the hanging worker does', body: `Stay calm. Deploy the trauma relief straps and stand in them. Keep pumping the legs. Keep talking to whoever is on the deck.` },
-          { title: 'What you never do', body: `Go to the edge without a tie-off. Cut the line. Hand-haul them over a sharp edge. Unclip them from the arrest system before they’re clipped to the rescue system.` },
-          { title: 'After they’re down', body: `Treat it as a medical emergency: EMS evaluation even if they say they’re fine, and follow EMS direction. The gear that caught them comes out of service. <cite>1926.502(d)(19)</cite>` }
+          { title: 'Señales a vigilar mientras cuelgan', body: `Piel pálida o grisácea, sudor, mareo, náuseas, confusión, quedarse callado. Si deja de contestar, ya es urgente.` },
+          { title: 'Lo que hace el trabajador que cuelga', body: `Mantener la calma. Sacar las correas de alivio contra trauma y pararse en ellas. Seguir moviendo las piernas. Seguir hablando con quien esté en la losa.` },
+          { title: 'Lo que nunca haces', body: `Ir al borde sin estar amarrado. Cortar la línea. Jalarlo a mano sobre un filo. Desconectarlo del sistema de detención antes de conectarlo al sistema de rescate.` },
+          { title: 'Cuando ya está abajo', body: `Trátalo como emergencia médica: evaluación de los paramédicos aunque diga que está bien, y sigue sus indicaciones. El equipo que lo detuvo se retira de servicio. <cite>1926.502(d)(19)</cite>` }
         ],
-        narration: `Open each of these. The signs to watch for while someone hangs. What the worker in the harness should be doing. What you never do, no matter how bad it looks. And what happens after they're down.`,
-        sb: { visual: 'Accordion with icons: eye, person, stop hand, ambulance.', search: 'first aid icon', build: 'Rise: Accordion block (4 tabs).' } },
+        narration: `Abre cada uno. Las señales a vigilar mientras alguien cuelga. Lo que el trabajador en el arnés debe estar haciendo. Lo que nunca haces, por más feo que se vea. Y lo que pasa cuando ya está abajo.`,
+        sb: { visual: 'Acordeón con íconos: ojo, persona, mano de alto, ambulancia.', search: 'first aid icon', build: 'Rise: bloque Accordion (4 pestañas).' } },
 
-      { type: 'cards', title: 'Myth or field truth?', mode: 'myth',
+      { type: 'cards', title: '¿Mito o verdad de campo?', mode: 'myth',
         cards: [
-          { front: `“The fire department will get them down.”`, back: `Maybe, eventually. Add the call, the drive, the gate, the stairs and their setup, all while your worker hangs. OSHA puts prompt rescue on the employer, not the 911 dispatcher.`, verdict: 'myth', cite: '1926.502(d)(20)' },
-          { front: `“If the harness held, the hard part’s over.”`, back: `The harness bought time. Hanging motionless can turn deadly in minutes. The rescue is the second half of fall protection.`, verdict: 'myth', cite: 'OSHA SHIB 03-24-2004' },
-          { front: `“Trauma relief straps buy time.”`, back: `True. Standing in them takes pressure off the leg straps and lets the legs pump blood. They buy minutes. They don’t replace a rescue.`, verdict: 'truth' },
-          { front: `“Once they’re down and talking, they can finish the shift.”`, back: `Anyone who hung in a harness gets a medical evaluation, and the gear that caught them is out of service until a competent person clears it.`, verdict: 'myth', cite: '1926.502(d)(19)' }
+          { front: `“Los bomberos lo van a bajar”.`, back: `Tal vez, tarde o temprano. Suma la llamada, el trayecto, el portón, las escaleras y su preparación, todo mientras tu trabajador cuelga. OSHA le pone el rescate inmediato al empleador, no a la central del 911.`, verdict: 'myth', cite: '1926.502(d)(20)' },
+          { front: `“Si el arnés aguantó, ya pasó lo difícil”.`, back: `El arnés compró tiempo. Colgar sin moverse puede volverse mortal en minutos. El rescate es la segunda mitad de la protección contra caídas.`, verdict: 'myth', cite: 'OSHA SHIB 03-24-2004' },
+          { front: `“Las correas de alivio contra trauma compran tiempo”.`, back: `Cierto. Pararse en ellas le quita presión a las correas de las piernas y deja que las piernas bombeen sangre. Compran minutos. No reemplazan un rescate.`, verdict: 'truth' },
+          { front: `“Ya que está abajo y hablando, puede terminar el turno”.`, back: `Cualquiera que haya colgado en un arnés recibe una evaluación médica, y el equipo que lo detuvo queda fuera de servicio hasta que una persona competente lo libere.`, verdict: 'myth', cite: '1926.502(d)(19)' }
         ],
-        narration: `Flip each card. Decide first: myth or field truth? Then check yourself.`,
-        sb: { visual: 'Flip cards, front: quote in hand-lettered style; back: verdict stamp MYTH / FIELD TRUTH.', search: 'firefighter ladder truck', build: 'Rise: Flashcard grid (4 cards), front text + back text with verdict label.' } },
+        narration: `Voltea cada tarjeta. Decide primero: ¿mito o verdad de campo? Luego compruébalo.`,
+        sb: { visual: 'Tarjetas que se voltean; frente: cita con letra estilo manuscrito; reverso: sello MITO / VERDAD DE CAMPO.', search: 'firefighter ladder truck', build: 'Rise: cuadrícula de Flashcards (4 tarjetas), texto al frente + texto al reverso con etiqueta de veredicto.' } },
 
       { type: 'reflect', id: 'm7-gut-rescue',
-        prompt: `Gut check: if someone on your site were hanging right now, who would get them down, and with what?`,
-        placeholder: `Name the person and the equipment. “Somebody would figure it out” doesn’t count.`,
-        narration: `Gut check. Private, nobody grades it. If somebody on your site was hanging right now, this minute, who gets them down? With what? Be honest.` },
+        prompt: `Pregúntate: si alguien en tu obra estuviera colgando ahorita, ¿quién lo bajaría y con qué?`,
+        placeholder: `Di el nombre de la persona y el equipo. “Alguien lo resolvería” no cuenta.`,
+        narration: `Pregúntate. Es privado, nadie lo califica. Si alguien en tu obra estuviera colgando ahorita, en este minuto, ¿quién lo baja? ¿Con qué? Sé honesto.` },
 
-      { type: 'continue', label: 'Rescue options' }
+      { type: 'continue', label: 'Opciones de rescate' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm7-l3', title: 'Rescue options and your plan', minutes: 8, blocks: [
+    { id: 'm7-l3', title: 'Opciones de rescate y tu plan', minutes: 8, blocks: [
       { type: 'quote', speaker: 'ray', mood: 'pushback',
-        text: `Twenty-eight years and we’ve never needed a rescue plan.`,
-        narration: `Ray says it like it's proof. Twenty-eight years, never needed a rescue plan.` },
+        text: `Veintiocho años y nunca hemos necesitado un plan de rescate.`,
+        narration: `Ray lo dice como si fuera prueba. Veintiocho años y nunca ha necesitado un plan de rescate.` },
       { type: 'quote', speaker: 'tasha', mood: 'calm',
-        text: `Twenty-eight years and you’ve never needed one yet. That’s the whole point of having one.`,
-        narration: `And I tell him what I'd tell you. Yet. You've never needed one yet. A rescue plan is like a fire extinguisher. Nobody wants to need it, and nobody wants to find out it's empty.` },
+        text: `Veintiocho años y todavía no lo has necesitado. Para eso es tener uno.`,
+        narration: `Y le digo lo que te diría a ti. Todavía. Todavía no lo has necesitado. Un plan de rescate es como un extintor. Nadie quiere necesitarlo, y nadie quiere descubrir que está vacío.` },
 
-      { type: 'process', title: 'Your rescue options, fastest first',
+      { type: 'process', title: 'Tus opciones de rescate, de la más rápida a la más lenta',
         steps: [
-          { title: 'Self-rescue', body: `A conscious, uninjured worker gets themselves to a safe surface: a nearby deck, a ladder you place, or an SRL with built-in descent. Only plan on it if the worker is trained and the setup allows it.` },
-          { title: 'Assisted rescue from a lift', body: `A boom or scissor lift brings a basket to the worker. Fast and controlled, if the lift is on site, charged, keyed, can reach, and someone trained runs it.` },
-          { title: 'Assisted rescue with a rescue kit', body: `A pre-rigged haul or lowering system at the anchor lets trained crew raise or lower the worker to a safe level. Great backup where a lift can’t reach. <cite>ANSI/ASSP Z359.4</cite>` },
-          { title: 'Ladder rescue', body: `Only at low heights with a conscious worker who can help. Never ask a dizzy worker to climb down on their own.` },
-          { title: 'Emergency services, every time, in parallel', body: `Call 911 the moment it happens and send someone to the gate. EMS treats the worker. Your crew gets them down.` }
+          { title: 'Autorrescate', body: `Un trabajador consciente y sin lesiones llega por su cuenta a una superficie segura: una losa cercana, una escalera que tú pones o una SRL con descenso integrado. Cuenta con esto solo si el trabajador está capacitado y el arreglo lo permite.` },
+          { title: 'Rescate asistido con plataforma elevadora', body: `Una plataforma de pluma o de tijera lleva una canasta hasta el trabajador. Rápido y controlado, si la plataforma está en la obra, cargada, con llaves, alcanza y la opera alguien capacitado.` },
+          { title: 'Rescate asistido con equipo de rescate', body: `Un sistema de izado o descenso ya armado en el anclaje permite que personal capacitado suba o baje al trabajador a un nivel seguro. Excelente respaldo donde la plataforma no alcanza. <cite>ANSI/ASSP Z359.4</cite>` },
+          { title: 'Rescate con escalera', body: `Solo a poca altura y con un trabajador consciente que pueda ayudar. Nunca le pidas a un trabajador mareado que baje solo.` },
+          { title: 'Servicios de emergencia, siempre, en paralelo', body: `Llama al 911 en el momento en que pasa y manda a alguien al portón. Los paramédicos atienden al trabajador. Tu cuadrilla lo baja.` }
         ],
-        narration: `Here are your options, roughly fastest to slowest. Self-rescue, if the worker can do it. A lift, if it's ready. A rescue kit, as a backup where the lift can't reach. A ladder, only low and only with someone who can help. And 911, every single time, but running alongside your rescue, not instead of it.`,
-        sb: { visual: 'Process steps with simple icons: person, boom lift, pulley, ladder, phone.', search: 'boom lift; rescue pulley system; ladder', build: 'Rise: Process block, 5 steps + summary.' } },
+        narration: `Estas son tus opciones, más o menos de la más rápida a la más lenta. Autorrescate, si el trabajador puede hacerlo. Una plataforma elevadora, si está lista. Un equipo de rescate, como respaldo donde la plataforma no alcanza. Una escalera, solo a poca altura y solo con alguien que pueda ayudar. Y el 911, cada vez, sin falta, pero al mismo tiempo que tu rescate, no en lugar de él.`,
+        sb: { visual: 'Pasos del proceso con íconos simples: persona, plataforma de pluma, polea, escalera, teléfono.', search: 'boom lift; rescue pulley system; ladder', build: 'Rise: bloque Process, 5 pasos + resumen.' } },
 
       { type: 'labeled', src: 'assets/art/m7-rescue-options.svg',
-        alt: 'Cutaway of the Riverside building: a worker hangs below the Level 3 edge on an SRL; a boom lift approaches from the east lot; a rescue kit is staged on the Level 3 deck near the anchor; a crew member waits at the gate for EMS.',
+        alt: 'Corte del edificio de Riverside: una trabajadora cuelga de una SRL debajo del borde del Nivel 3; una plataforma de pluma se acerca desde el estacionamiento este; un equipo de rescate está listo en la losa del Nivel 3 cerca del anclaje; un miembro de la cuadrilla espera a los paramédicos en el portón.',
         markers: [
-          { x: 47, y: 68, title: 'The fallen worker', body: `Conscious, talking, standing in relief straps. Your first job is voice contact.` },
-          { x: 41, y: 45, title: 'Overhead anchor + SRL', body: `The system that caught her. After the rescue it comes out of service. <cite>1926.502(d)(19)</cite>` },
-          { x: 35, y: 53, title: 'Rescue kit, staged on Level 3', body: `Pre-rigged lowering system in the gang box near the anchor: the backup when the lift can’t reach.` },
-          { x: 68, y: 81, title: 'Boom lift', body: `Primary plan. Checked today: charged, keys in the lockbox, operator named.` },
-          { x: 90, y: 77, title: 'Gate runner', body: `One person meets EMS at the gate and walks them in. It saves minutes every time.` }
+          { x: 47, y: 68, title: 'La trabajadora caída', body: `Consciente, hablando, parada en sus correas de alivio. Tu primer trabajo es el contacto de voz.` },
+          { x: 41, y: 45, title: 'Anclaje por encima + SRL', body: `El sistema que la detuvo. Después del rescate se retira de servicio. <cite>1926.502(d)(19)</cite>` },
+          { x: 35, y: 53, title: 'Equipo de rescate, listo en el Nivel 3', body: `Sistema de descenso ya armado en la caja de herramientas cerca del anclaje: el respaldo cuando la plataforma no alcanza.` },
+          { x: 68, y: 81, title: 'Plataforma de pluma', body: `Plan principal. Revisada hoy: cargada, llaves en la caja con candado, operador asignado.` },
+          { x: 90, y: 77, title: 'Corredor al portón', body: `Una persona recibe a los paramédicos en el portón y los guía adentro. Ahorra minutos cada vez.` }
         ],
-        narration: `Tap each marker. This is what a real rescue setup looks like on Riverside. The worker, the anchor that caught her, the backup kit, the lift, and the one person most crews forget: the runner at the gate.`,
-        sb: { visual: 'Custom SVG cutaway (assets/art/m7-rescue-options.svg) with 5 numbered markers.', search: 'construction site boom lift building edge', build: 'Rise: Labeled graphic block, 5 markers. Storyline alt: markers with hover layers.' } },
+        narration: `Toca cada marcador. Así se ve un arreglo de rescate de verdad en Riverside. La trabajadora, el anclaje que la detuvo, el equipo de respaldo, la plataforma y la persona que casi todas las cuadrillas olvidan: el que corre al portón.`,
+        sb: { visual: 'Corte en SVG a la medida (assets/art/m7-rescue-options.svg) con 5 marcadores numerados.', search: 'construction site boom lift building edge', build: 'Rise: bloque Labeled graphic, 5 marcadores. Alternativa en Storyline: marcadores con capas al pasar el cursor.' } },
 
-      { type: 'callout', variant: 'warning', title: 'Connect before you disconnect',
-        body: `The fallen worker is clipped to the rescue system first. Only then does the arrest system let go. Never a second attached to nothing.`,
-        narration: `If you remember one rule from the rescue itself, make it this one. Connect before you disconnect. The worker gets clipped to the rescue system first. Only then do you release the system that caught them.` },
+      { type: 'callout', variant: 'warning', title: 'Conecta antes de desconectar',
+        body: `Primero el trabajador caído se conecta al sistema de rescate. Solo entonces se suelta el sistema de detención. Ni un segundo conectado a nada.`,
+        narration: `Si te vas a acordar de una sola regla del rescate en sí, que sea esta. Conecta antes de desconectar. Primero el trabajador se conecta al sistema de rescate. Solo entonces sueltas el sistema que lo detuvo.` },
 
       { type: 'video', media: 'vid_m7',
-        caption: `Rescue planning and suspension intolerance.`,
-        watchFor: `Watch for how long the rescue takes once the equipment is already staged, and what slows it down when it isn’t.`,
-        narration: `Watch this one for timing. Notice how fast a rescue goes when the gear is staged and the people know their jobs, and what eats the clock when they don't.`,
-        sb: { visual: 'Embedded YouTube video with poster.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed. Storyline alt: Web Object.' } },
+        caption: `Planeación de rescate e intolerancia por suspensión (video en inglés).`,
+        watchFor: `Fíjate cuánto tarda el rescate cuando el equipo ya está listo, y qué lo retrasa cuando no lo está.`,
+        narration: `En este fíjate en los tiempos. Nota qué tan rápido va un rescate cuando el equipo está listo y la gente sabe lo que le toca, y qué se come el reloj cuando no.`,
+        sb: { visual: 'Video de YouTube incrustado con imagen de portada.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed. Alternativa en Storyline: Web Object.' } },
 
-      { type: 'sequence', id: 'm7-build-plan', title: 'Build-a-plan: Riverside roof',
-        prompt: `The roofers start on the 96-ft-wide TPO roof Monday. Put the rescue plan steps in the order they have to happen.`,
+      { type: 'sequence', id: 'm7-build-plan', title: 'Arma el plan: techo de Riverside',
+        prompt: `Los techadores empiezan el lunes en el techo de TPO de 96 pies de ancho. Pon los pasos del plan de rescate en el orden en que tienen que pasar.`,
         items: [
-          `Walk the roof and mark every spot where someone could end up hanging`,
-          `Pick the primary rescue for each spot, and a backup`,
-          `Stage the gear and check it: lift charged, keys in the lockbox, rescue kit inspected at the hatch`,
-          `Assign names: lift operator, basket rider, 911 caller, gate runner`,
-          `Run a drill at low height before roof work starts`,
-          `On a fall: voice contact, relief straps, start the rescue and call 911 at the same time`,
-          `After: medical evaluation, gear out of service, report, and fix the plan`
+          `Recorrer el techo y marcar cada lugar donde alguien podría quedar colgando`,
+          `Escoger el rescate principal para cada lugar, y un respaldo`,
+          `Preparar el equipo y revisarlo: plataforma cargada, llaves en la caja con candado, equipo de rescate inspeccionado en la escotilla`,
+          `Asignar nombres: operador de la plataforma, quien va en la canasta, quien llama al 911, quien corre al portón`,
+          `Hacer un simulacro a poca altura antes de empezar el trabajo en el techo`,
+          `Si hay una caída: contacto de voz, correas de alivio, arrancar el rescate y llamar al 911 al mismo tiempo`,
+          `Después: evaluación médica, equipo fuera de servicio, reporte y corregir el plan`
         ],
-        fb: `Plan, stage, assign, drill, then respond. Most failed rescues skip the boring middle: checking the gear and naming the people.`,
-        narration: `Your turn. The roofers start Monday on the Riverside roof. Put these rescue plan steps in the order they have to happen. Think about what has to be true before anyone walks out to the edge.`,
-        sb: { visual: 'Seven step cards with drag handles over a faded roof plan.', search: 'roof plan drawing', build: 'Storyline: Sequence drag-and-drop (7 items), 2 attempts, feedback layer shows correct order. Rise alt: Sorting activity is not ordered—use Storyline block.' } },
+        fb: `Planear, preparar, asignar, practicar y luego responder. Casi todos los rescates que fallan se saltan la parte aburrida de en medio: revisar el equipo y nombrar a la gente.`,
+        narration: `Te toca. Los techadores empiezan el lunes en el techo de Riverside. Pon estos pasos del plan de rescate en el orden en que tienen que pasar. Piensa qué tiene que estar listo antes de que alguien salga al borde.`,
+        sb: { visual: 'Siete tarjetas de pasos con agarraderas para arrastrar, sobre un plano del techo desvanecido.', search: 'roof plan drawing', build: 'Storyline: secuencia de arrastrar y soltar (7 elementos), 2 intentos, la capa de retroalimentación muestra el orden correcto. Alternativa en Rise: la actividad Sorting no ordena—usar bloque de Storyline.' } },
 
-      { type: 'continue', label: 'Prove it works' }
+      { type: 'continue', label: 'Demuestra que funciona' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm7-l4', title: 'Prove it before work starts', minutes: 7, blocks: [
-      { type: 'text', heading: 'A plan on paper is a hope',
-        body: [`The binder said “boom lift.” It didn’t say the battery was at 20% and the keys were in a locked trailer.`,
-               `A rescue plan is only real when it’s checked today, at this work area, with these people.`],
-        narration: `In the clock scenario, the plan said boom lift. What it didn't say was that the battery was low and the keys were locked in the trailer. Paper doesn't fail you. The gap between the paper and the site does. Your job is to close that gap before anyone goes near the edge.` },
+    { id: 'm7-l4', title: 'Demuéstralo antes de empezar', minutes: 7, blocks: [
+      { type: 'text', heading: 'Un plan en papel es una esperanza',
+        body: [`La carpeta decía “plataforma elevadora”. No decía que la batería estaba al 20% y las llaves en una oficina cerrada.`,
+               `Un plan de rescate solo es real cuando se revisa hoy, en esta área de trabajo, con esta gente.`],
+        narration: `En el escenario con reloj, el plan decía plataforma elevadora. Lo que no decía era que la batería estaba baja y las llaves estaban encerradas en la oficina de obra. El papel no te falla. Lo que te falla es la diferencia entre el papel y la obra. Tu trabajo es cerrar esa diferencia antes de que alguien se acerque al borde.` },
 
       { type: 'mcq', id: 'm7-binder',
-        question: `Marco: “Rescue plan’s in the binder in the trailer. We’re good.” The roofers go out in 20 minutes. What do you check first?`,
+        question: `Marco: “El plan de rescate está en la carpeta de la oficina. Estamos bien”. Los techadores salen en 20 minutos. ¿Qué revisas primero?`,
         options: [
-          { text: `That the lift named in the plan can reach the roof edge today, is charged, is keyed, and someone on shift can run it.`, correct: true, fb: `Yes. Equipment, access and people, checked at the work area today.` },
-          { text: `That the plan has a signature and a date on it.`, correct: false, fb: `Nice to have. A signed plan with a dead lift still fails.` },
-          { text: `That everybody has 911 in their phone.`, correct: false, fb: `911 is part of every plan, never the whole plan.` },
-          { text: `Nothing. If it’s in the binder, it’s been approved.`, correct: false, fb: `Approved isn’t the same as ready.` }
+          { text: `Que la plataforma que dice el plan pueda alcanzar el borde del techo hoy, tenga carga, tenga llaves y que alguien del turno la pueda operar.`, correct: true, fb: `Sí. Equipo, acceso y gente, revisados hoy en el área de trabajo.` },
+          { text: `Que el plan tenga firma y fecha.`, correct: false, fb: `Está bien tenerlo. Un plan firmado con la plataforma sin batería igual falla.` },
+          { text: `Que todos tengan el 911 en su teléfono.`, correct: false, fb: `El 911 es parte de todo plan, nunca el plan completo.` },
+          { text: `Nada. Si está en la carpeta, ya está aprobado.`, correct: false, fb: `Aprobado no es lo mismo que listo.` }
         ],
-        explain: `Verify the plan where the work is: equipment staged and working, path clear, people named and trained.`,
+        explain: `Verifica el plan donde está el trabajo: equipo listo y funcionando, camino despejado, gente asignada y capacitada.`,
         cite: '1926.502(d)(20)',
-        narration: `Quick one. Marco says the plan's in the binder. You've got twenty minutes. What do you check first?` },
+        narration: `Una rápida. Marco dice que el plan está en la carpeta. Tienes veinte minutos. ¿Qué revisas primero?` },
 
-      { type: 'checklist', id: 'm7-precheck', title: 'Pre-task rescue check (before anyone goes to the edge)',
+      { type: 'checklist', id: 'm7-precheck', title: 'Revisión de rescate antes de la tarea (antes de que alguien vaya al borde)',
         items: [
-          `Rescue method named for this work area, plus a backup`,
-          `Lift on site, can reach the spot, charged or fueled, keys where everyone knows`,
-          `Lift operator and basket rider named and on shift today`,
-          `Rescue kit inspected and staged at the work area`,
-          `Trauma relief straps on every harness`,
-          `Radio channel or phone with signal at the work area`,
-          `Site address and gate posted; someone named to meet EMS`,
-          `Path for the lift is clear today (no crane mats, deliveries or trenches)`,
-          `Drill done for this work area, with this crew`
+          `Método de rescate definido para esta área de trabajo, más un respaldo`,
+          `Plataforma en la obra, alcanza el lugar, con carga o combustible, llaves donde todos saben`,
+          `Operador de la plataforma y quien va en la canasta asignados y en el turno de hoy`,
+          `Equipo de rescate inspeccionado y listo en el área de trabajo`,
+          `Correas de alivio contra trauma en cada arnés`,
+          `Canal de radio o teléfono con señal en el área de trabajo`,
+          `Dirección de la obra y portón a la vista; alguien asignado para recibir a los paramédicos`,
+          `Camino de la plataforma despejado hoy (sin tapetes de grúa, entregas ni zanjas)`,
+          `Simulacro hecho para esta área de trabajo, con esta cuadrilla`
         ],
-        narration: `This is the check I run before anyone walks out to an edge. Nine items. It takes about five minutes. Tick through it and think about whether your site would pass today.`,
-        sb: { visual: 'Clipboard-style checklist with tick boxes.', search: 'clipboard checklist construction', build: 'Rise: Checklist (or Storyline checkboxes). Mirrors page 1 of the rescue plan job aid.' } },
+        narration: `Esta es la revisión que hago antes de que alguien salga a un borde. Nueve puntos. Toma unos cinco minutos. Ve marcándolos y piensa si tu obra pasaría hoy.`,
+        sb: { visual: 'Lista de verificación estilo tabla con clip, con casillas.', search: 'clipboard checklist construction', build: 'Rise: Checklist (o casillas en Storyline). Refleja la página 1 de la ayuda de trabajo del plan de rescate.' } },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `On your current job, where would a rescue be hardest? What’s in the way: reach, access, a locked gate, a lift that can’t get there?`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `En tu trabajo actual, ¿dónde sería más difícil un rescate? ¿Qué estorba: el alcance, el acceso, un portón cerrado, una plataforma que no puede llegar?`,
         input: true,
-        narration: `Think about your own site right now. Where would getting somebody down be hardest? Name the spot, and name what's in the way.` },
+        narration: `Piensa en tu propia obra ahorita. ¿Dónde sería más difícil bajar a alguien? Di el lugar, y di qué estorba.` },
 
-      { type: 'download', title: 'Site rescue plan template',
-        desc: `One page per work area: rescue method, backup, gear, names, drill date. Page 2 is the Riverside roof plan filled in as an example.`,
+      { type: 'download', title: 'Plantilla de plan de rescate',
+        desc: `Una página por área de trabajo: método de rescate, respaldo, equipo, nombres, fecha del simulacro. La página 2 es el plan del techo de Riverside lleno como ejemplo.`,
         file: 'jobaids/rescue-plan-template.html', pdf: 'jobaids/pdf/rescue-plan-template.pdf',
-        narration: `Here's the template I use. One page per work area. The second page is the Riverside roof plan, filled in, so you can see what good looks like.` },
+        narration: `Esta es la plantilla que uso yo. Una página por área de trabajo. La segunda página es el plan del techo de Riverside, ya lleno, para que veas cómo se ve uno bien hecho.` },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Pick one work area where people are tied off. Run the nine-point rescue check before the crew goes out, and fix the first thing that fails.`,
-        narration: `Here's your Monday. Pick one area where people are tied off. Run the nine-point check before they go out. Something will fail. Fix it. That's the job.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Escoge un área de trabajo donde la gente esté amarrada. Haz la revisión de rescate de nueve puntos antes de que salga la cuadrilla, y corrige lo primero que falle.`,
+        narration: `Esto es para tu lunes. Escoge un área donde la gente esté amarrada. Haz la revisión de nueve puntos antes de que salgan. Algo va a fallar. Corrígelo. Ese es el trabajo.` }
     ] }
   ],
 
-  kc: { title: 'Knowledge check: rescue', questions: [
-    { question: `Dee is hanging on her SRL, conscious and talking. What happens first?`,
+  kc: { title: 'Repaso de conocimientos: rescate', questions: [
+    { question: `Dee está colgando de su SRL, consciente y hablando. ¿Qué pasa primero?`,
       options: [
-        { text: `Voice contact: tell her help is coming and to use her relief straps, then start the rescue plan.`, correct: true, fb: `Yes. Contact first, then the plan, with 911 in parallel.` },
-        { text: `Call 911 and wait for the fire department.`, correct: false, fb: `Call 911, but don’t wait. Your crew is the rescue.` },
-        { text: `Reach over the edge and pull her up by the line.`, correct: false, fb: `That’s how one fall becomes two.` }
+        { text: `Contacto de voz: decirle que ya va la ayuda y que use sus correas de alivio, y luego arrancar el plan de rescate.`, correct: true, fb: `Sí. Primero el contacto, luego el plan, con el 911 en paralelo.` },
+        { text: `Llamar al 911 y esperar a los bomberos.`, correct: false, fb: `Llama al 911, pero no esperes. Tu cuadrilla es el rescate.` },
+        { text: `Asomarte por el borde y subirla jalando la línea.`, correct: false, fb: `Así es como una caída se vuelve dos.` }
       ],
-      explain: `Prompt rescue is the employer’s job. 911 runs in parallel.`, cite: '1926.502(d)(20)' },
-    { question: `Why is hanging in a harness dangerous even if the worker isn’t hurt by the fall?`,
+      explain: `El rescate inmediato es trabajo del empleador. El 911 va en paralelo.`, cite: '1926.502(d)(20)' },
+    { question: `¿Por qué es peligroso colgar en un arnés aunque la caída no haya lastimado al trabajador?`,
       options: [
-        { text: `Leg straps restrict blood flow; a motionless worker can lose consciousness within minutes.`, correct: true, fb: `Right. That’s suspension (orthostatic) intolerance.` },
-        { text: `The harness can stretch until the worker slips out.`, correct: false, fb: `A properly fitted harness holds. The danger is circulation.` },
-        { text: `It isn’t dangerous if the SRL locked properly.`, correct: false, fb: `The SRL stopped the fall. The clock still runs.` }
+        { text: `Las correas de las piernas restringen la circulación; un trabajador inmóvil puede perder el conocimiento en minutos.`, correct: true, fb: `Correcto. Eso es la intolerancia por suspensión (ortostática).` },
+        { text: `El arnés se puede estirar hasta que el trabajador se resbale fuera de él.`, correct: false, fb: `Un arnés bien ajustado aguanta. El peligro es la circulación.` },
+        { text: `No es peligroso si la SRL se trabó bien.`, correct: false, fb: `La SRL detuvo la caída. El reloj sigue corriendo.` }
       ],
-      explain: `Pooled blood in the legs means less returns to the heart and brain.`, cite: 'OSHA SHIB 03-24-2004' },
-    { question: `During a lift rescue, the worker is beside the basket. What is the correct order?`,
+      explain: `La sangre acumulada en las piernas significa que menos regresa al corazón y al cerebro.`, cite: 'OSHA SHIB 03-24-2004' },
+    { question: `Durante un rescate con plataforma, el trabajador está junto a la canasta. ¿Cuál es el orden correcto?`,
       options: [
-        { text: `Connect the worker to the basket anchor, then release the SRL.`, correct: true, fb: `Connect before you disconnect.` },
-        { text: `Release the SRL, then connect the worker to the basket.`, correct: false, fb: `That leaves the worker attached to nothing.` },
-        { text: `Order doesn’t matter if the worker is holding the rail.`, correct: false, fb: `It always matters.` }
+        { text: `Conectar al trabajador al anclaje de la canasta y luego soltar la SRL.`, correct: true, fb: `Conecta antes de desconectar.` },
+        { text: `Soltar la SRL y luego conectar al trabajador a la canasta.`, correct: false, fb: `Eso deja al trabajador sin estar conectado a nada.` },
+        { text: `El orden no importa si el trabajador se agarra del barandal.`, correct: false, fb: `Siempre importa.` }
       ],
-      explain: `The worker must never be unattached during the transfer.`, cite: 'ANSI/ASSP Z359.4' },
-    { question: `Which item shows a rescue plan was actually verified before work started? (Select all that apply.)`, multi: true,
+      explain: `El trabajador nunca debe quedar desconectado durante el traslado.`, cite: 'ANSI/ASSP Z359.4' },
+    { question: `¿Qué muestra que un plan de rescate de verdad se verificó antes de empezar el trabajo? (Selecciona todas las que apliquen.)`, multi: true,
       options: [
-        { text: `The lift was charged and keyed at the work area this morning.`, correct: true, fb: `Yes.` },
-        { text: `The operator and basket rider are named and on shift today.`, correct: true, fb: `Yes.` },
-        { text: `The plan has been in the site binder since mobilization.`, correct: false, fb: `Age in a binder proves nothing.` },
-        { text: `The crew ran a low-height drill for this work area.`, correct: true, fb: `Yes. A drill finds the gaps.` }
+        { text: `La plataforma tenía carga y llaves en el área de trabajo esta mañana.`, correct: true, fb: `Sí.` },
+        { text: `El operador y quien va en la canasta están asignados y en el turno de hoy.`, correct: true, fb: `Sí.` },
+        { text: `El plan ha estado en la carpeta de la obra desde la movilización.`, correct: false, fb: `Lo viejo que esté en una carpeta no prueba nada.` },
+        { text: `La cuadrilla hizo un simulacro a poca altura para esta área de trabajo.`, correct: true, fb: `Sí. Un simulacro encuentra las fallas.` }
       ],
-      explain: `Verified means equipment, access and people checked at the work area, ideally proven with a drill.`, cite: '1926.502(d)(20)' }
+      explain: `Verificado significa equipo, acceso y gente revisados en el área de trabajo, idealmente comprobado con un simulacro.`, cite: '1926.502(d)(20)' }
   ] }
 });
