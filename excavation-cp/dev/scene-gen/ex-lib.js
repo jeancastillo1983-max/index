@@ -22,8 +22,8 @@ function horizon(y, x0 = 380, wet = false) {
   for (let i = 0; i <= 4; i++) s += `<line x1="${bx}" y1="${y - i * bh / 4}" x2="${bx + bw}" y2="${y - i * bh / 4}" stroke="#7F8E9C" stroke-width="${i === 0 ? 0 : 4}"/>`;
   for (let k = 0; k <= 8; k++) s += `<line x1="${bx + k * bw / 8}" y1="${y - bh}" x2="${bx + k * bw / 8}" y2="${y}" stroke="#7F8E9C" stroke-width="4"/>`;
   // tower crane
-  s += `<path d="M${bx + bw + 60} ${y} L${bx + bw + 60} ${y - 260} M${bx + bw - 140} ${y - 250} L${bx + bw + 200} ${y - 250}" stroke="#E0A92B" stroke-width="7"/>`;
-  s += `<path d="M${bx + bw + 60} ${y - 290} L${bx + bw - 140} ${y - 250} M${bx + bw + 60} ${y - 290} L${bx + bw + 200} ${y - 250}" stroke="#E0A92B" stroke-width="2.5"/>`;
+  s += `<path d="M${bx + bw + 60} ${y} L${bx + bw + 60} ${y - 200} M${bx + bw - 140} ${y - 190} L${bx + bw + 200} ${y - 190}" stroke="#E0A92B" stroke-width="7"/>`;
+  s += `<path d="M${bx + bw + 60} ${y - 225} L${bx + bw - 140} ${y - 190} M${bx + bw + 60} ${y - 225} L${bx + bw + 200} ${y - 190}" stroke="#E0A92B" stroke-width="2.5"/>`;
   return s;
 }
 
@@ -143,7 +143,6 @@ function excavator(x, base, bx, by, o = {}) {
   s += rect(x + 30, base - 152, 80, 92, '#BFD6E6');                       // cab glass
   s += line(x + 70, base - 152, x + 70, base - 60, C.ink, 3);
   s += rect(x + 170, base - 110, 70, 14, '#3A4550');                       // counterweight grill
-  s += `<text x="${x + 190}" y="${base - 70}" font-family="Arial Black, Arial" font-size="16" fill="${C.ink}">UP</text>`;
   // boom: pivot → elbow → bucket
   const px = x + 40, py = base - 100;
   const ex = o.elbowX != null ? o.elbowX : (px + bx) / 2 - 30, ey = o.elbowY != null ? o.elbowY : Math.min(py, by) - 170;

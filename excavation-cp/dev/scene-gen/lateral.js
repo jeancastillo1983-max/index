@@ -30,7 +30,7 @@ function lateral() {
   s += X.farWall(T0, T1, G, F);
   // water-pooling: water on the floor, pump sitting idle on the surface hose dangling
   s += X.puddle(170, F - 10, 330, 26);
-  s += `<path d="M300 ${G - 2} C 296 ${G + 60} 330 ${F - 60} 340 ${F - 14}" fill="none" stroke="${C.ink}" stroke-width="9"/><path d="M300 ${G - 2} C 296 ${G + 60} 330 ${F - 60} 340 ${F - 14}" fill="none" stroke="#3A4550" stroke-width="5"/>`;
+  for (let i = 0; i < 5; i++) s += `<path d="M${190 + i * 60} ${G + 120 + (i % 2) * 20} q4 22 0 44" stroke="${S.waterD}" stroke-width="4" fill="none" opacity=".8"/>`;
   // pipe being laid along the floor
   s += X.pipeSide(560, F - 12, 360, 30);
   // unprotected-walls: two workers in a vertical 6½-ft cut, no box, no slope
@@ -41,8 +41,8 @@ function lateral() {
   // near soil in section
   s += X.section(G, T0, T1, F);
   // locate marks decoy on the near-left ground + flags
-  s += X.flagStake(30, G, '#2F7D3A') + X.flagStake(80, G, '#FFC629');
-  s += X.paintMark(14, G - 6, '#3DAA4F', 60);
+  s += X.paintMark(8, G - 8, '#3DAA4F', 70);
+  s += X.flagStake(26, G - 2, '#3DAA4F') + X.flagStake(66, G - 2, '#3DAA4F') + X.flagStake(100, G - 2, '#FFC629');
   // cones + barricade right end
   s += X.cone(1508, G) + X.cone(1580, G) + X.barricade(1494, G - 2, 100);
   return s;
@@ -52,7 +52,9 @@ function lateralRain() {
   let s = base(true);
   const B0 = 520, B1 = 1060, BT = F - 8 * 26;          // box 8 ft panels (26 px/ft at this depth)
   // spoil-slid: spoil slumped down toward the lip (wet, flattened)
-  s += path(`M240 ${G + 2} C 280 ${G - 40} 380 ${G - 60} 470 ${G - 30} C 520 ${G - 14} 560 ${G - 2} 600 ${G + 2} Z`, S.wet);
+  s += path(`M200 ${G + 2} C 240 ${G - 34} 330 ${G - 52} 410 ${G - 34} C 470 ${G - 20} 500 ${G - 6} 520 ${G + 2} Z`, S.wet);
+  s += path(`M470 ${G - 2} C 490 ${G + 6} 500 ${G + 24} 488 ${G + 40} C 470 ${G + 30} 452 ${G + 10} 470 ${G - 2} Z`, S.wet);
+  for (let i = 0; i < 4; i++) s += `<ellipse cx="${492 + i * 6}" cy="${G + 54 + i * 26}" rx="8" ry="6" fill="#4E3A2B"/>`;
   s += `<path d="M250 ${G} q40 -10 80 4 q40 10 90 -2" stroke="#4A3A2C" stroke-width="5" fill="none"/>`;
   // crack-widened: wide open crack back from the lip, water in it
   s += `<path d="M640 444 L680 438 L720 446 L760 437 L800 445 L840 438" stroke="#1E150F" stroke-width="11" fill="none" stroke-linejoin="round"/>`;
@@ -72,17 +74,21 @@ function lateralRain() {
   // ladder-ok: ladder inside the box extending ~3 ft above grade
   s += X.ladder(980, F - 30, 1000, G - 80, 30);
   // sloughing-face: a slab of the far wall has fallen onto the floor (left, open trench)
-  s += path(`M200 ${G + 40} L330 ${G + 30} L360 ${G + 110} L300 ${G + 140} L210 ${G + 120} Z`, '#5C4333');
+  s += path(`M190 ${G + 34} C 240 ${G + 20} 330 ${G + 24} 370 ${G + 44} C 380 ${G + 90} 350 ${G + 140} 300 ${G + 150} C 250 ${G + 150} 200 ${G + 120} 190 ${G + 34} Z`, '#4A3528');
+  s += `<path d="M200 ${G + 44} C 250 ${G + 34} 320 ${G + 36} 360 ${G + 52}" stroke="#2E2118" stroke-width="5" fill="none"/>`;
   s += path(`M170 ${F - 6} C 200 ${F - 70} 330 ${F - 80} 400 ${F - 6} Z`, S.wet);
   for (let i = 0; i < 7; i++) s += `<ellipse cx="${200 + i * 28}" cy="${F - 24 - (i % 3) * 12}" rx="12" ry="7" fill="#4E3A2B"/>`;
   // bulging-wall: far wall bulging beyond the open end of the box
-  s += path(`M1150 ${G + 40} C 1210 ${G + 70} 1230 ${G + 150} 1160 ${F - 30} C 1300 ${F - 60} 1320 ${G + 80} 1300 ${G + 40} Z`, '#B88560');
-  s += `<path d="M1162 ${G + 60} C 1220 ${G + 90} 1236 ${G + 140} 1190 ${F - 50}" stroke="#5C4333" stroke-width="4" fill="none"/>`;
-  s += `<path d="M1270 ${G + 70} l14 30 M1250 ${G + 150} l20 20" stroke="#3A2A1F" stroke-width="4"/>`;
+  s += `<ellipse cx="1235" cy="${G + 110}" rx="85" ry="72" fill="#B98762" stroke="${C.ink}" stroke-width="2.5"/>`;
+  s += `<ellipse cx="1215" cy="${G + 92}" rx="40" ry="28" fill="#CB9A73"/>`;
+  s += `<path d="M1235 ${G + 110} l-50 -40 M1235 ${G + 110} l60 -34 M1235 ${G + 110} l-58 44 M1235 ${G + 110} l52 50 M1235 ${G + 110} l4 -66" stroke="#3A2A1F" stroke-width="3.5"/>`;
+  s += `<path d="M1170 ${F - 8} q20 -26 40 -4 q16 -18 34 0 Z" fill="#8E6145" stroke="${C.ink}" stroke-width="2"/>`;
   // pump-running-ok: pump on the surface running, discharge hose led away from the trench
   s += X.pump(1440, G - 6, true);
   s += `<path d="M1450 ${G - 30} C 1420 ${G - 80} 1500 ${G - 110} 1560 ${G - 120}" fill="none" stroke="#3A4550" stroke-width="7"/>`;
   s += `<path d="M1470 ${G - 10} C 1474 ${G + 80} 1440 ${F - 80} 1430 ${F - 16}" fill="none" stroke="#3A4550" stroke-width="7"/>`;
+  // Tasha at the lip with the inspection log, before anyone goes in
+  s += worker(70, G - 2, 1.0, { dir: 1, arms: 'hold', tool: 'clipboard', hat: C.white, sticker: true, shirt: '#2B3A4A', skin: '#8A5A3C' }).svg;
   // near soil in section (wet)
   s += X.section(G, T0, T1, F, { top: '#4F3E30', body: '#8E6145', deep: '#6E4B34' });
   // rain streaks
