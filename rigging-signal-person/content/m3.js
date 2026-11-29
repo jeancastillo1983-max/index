@@ -94,7 +94,7 @@ COURSE.addModule({
         { type: 'poll', id: 'm3-poll-choker',
           question: 'When you choke a sling around a load, how much of its vertical rating do you think you keep?',
           options: [{ label: 'All of it', pct: 22 }, { label: 'About three quarters', pct: 51 }, { label: 'About half', pct: 19 }, { label: 'No idea', pct: 8 }],
-          note: 'Peer results from Upchurch pilot crews. Choker ratings typically run about 75–80 % of vertical. The tag gives the real number.',
+          note: 'Illustrative peer results. Choker ratings typically run about 75–80 % of vertical. The tag gives the real number.',
           narration: 'Quick poll. Choke a sling around a load. How much of its vertical rating do you keep?' },
 
         { type: 'process', title: 'Four hitches you\'ll rig at Riverside', steps: [
