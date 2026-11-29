@@ -223,7 +223,7 @@
     r.appendChild(h('div', { class: 'rail-head' },
       h('p', { class: 'rail-kicker' }, 'Course outline'),
       h('p', { class: 'rail-title' }, COURSE.meta.title),
-      h('p', { class: 'rail-meta' }, hoursLabel() + ' · ' + pct + '% complete')));
+      h('p', { class: 'rail-meta' }, (COURSE.meta.durationLabel || (Math.round((COURSE.meta.minutes || 360) / 60) + ' hours')) + ' · ' + pct + '% complete')));
     r.appendChild(h('a', { class: 'rail-link' + (activeId === 'home' ? ' is-active' : ''), href: '#home' }, FP.icon('home', 18), h('span', null, 'Course home')));
 
     var ol = h('ol', { class: 'rail-mods' });
@@ -273,7 +273,7 @@
     var ex = examUnlocked();
     r.appendChild(h('div', { class: 'rail-foot' },
       h('a', { class: 'rail-link rail-exam' + (activeId === 'exam' ? ' is-active' : '') + (!ex ? ' is-locked' : ''), href: '#exam' },
-        FP.icon(S.e.p ? 'award' : ex ? 'flag' : 'lock', 18), h('span', null, 'Final assessment'), h('span', { class: 'rl-min' }, S.e.p ? 'Passed' : '25m')),
+        FP.icon(S.e.p ? 'award' : ex ? 'flag' : 'lock', 18), h('span', null, 'Final assessment'), h('span', { class: 'rl-min' }, S.e.p ? 'Passed' : ((COURSE.meta.examMinutes || 25) + 'm'))),
       S.e.p ? h('a', { class: 'rail-link' + (activeId === 'certificate' ? ' is-active' : ''), href: '#certificate' }, FP.icon('award', 18), h('span', null, 'Certificate')) : null,
       h('a', { class: 'rail-link' + (activeId === 'verification' ? ' is-active' : ''), href: '#verification' }, FP.icon('shield', 18), h('span', null, 'Field verification')),
       h('a', { class: 'rail-link' + (activeId === 'resources' ? ' is-active' : ''), href: '#resources' }, FP.icon('file', 18), h('span', null, 'Job aids & resources')),
@@ -434,8 +434,6 @@
   /* ======================= Block rendering + gating ======================= */
   var CUR = null; // current lesson context
   function safeId(k) { return String(k).replace(/[^a-zA-Z0-9_-]/g, '_'); }
-  /* '6 hours', '4.5 hours' from COURSE.meta.minutes */
-  function hoursLabel() { var hr = Math.round(((COURSE.meta || {}).minutes || 360) / 30) / 2; return hr + (hr === 1 ? ' hour' : ' hours'); }
   function isRequired(b) { var cb = (COURSE.blockTypes || {})[b.type]; return b.required === true || (b.required !== false && !!(DEFAULT_REQUIRED[b.type] || (cb && cb.interactive))); }
 
   function makeCtx(b, key, m, lesson) {
@@ -599,8 +597,7 @@
     var wrap = h('div', { class: 'view view-home' });
     wrap.appendChild(band({ media: 'img_course_hero', kicker: (meta.org || 'Upchurch') + ' · ' + (meta.program || 'Competent person program'), title: meta.title, sub: meta.subtitle, extra: cta }));
     var col = h('div', { class: 'col' });
-    var mins = (COURSE.outline || []).filter(function (o) { return o.num !== 'Exam'; }).map(function (o) { return o.minutes; });
-    var facts = [[hoursLabel(), 'self-paced, ' + (COURSE.outline || []).length + ' parts'], [(mins.length ? Math.min.apply(null, mins) + '–' + Math.max.apply(null, mins) : '15–45') + ' min', 'per module, bookmarked'], ['80% + 100%', 'overall + critical items'], ['Field sign-off', 'before designation']];
+    var facts = meta.homeFacts || [['6 hours', 'self-paced, 11 parts'], ['15–45 min', 'per module, bookmarked'], ['80% + 100%', 'overall + critical items'], ['Field sign-off', 'before designation']];
     col.appendChild(h('div', { class: 'factrow' }, facts.map(function (f) { return h('div', { class: 'fact' }, h('b', null, f[0]), h('span', null, f[1])); })));
 
     col.appendChild(h('section', { class: 'home-sec' },
@@ -610,7 +607,7 @@
         how('target', 'Decide first', 'Most lessons open with a call you have to make on the Riverside job. Getting it wrong is part of the design.'),
         how('chat', 'Peer voice', 'Crew members narrate. OSHA citations show up as receipts in the feedback, not as headlines.'),
         how('wrench', 'Usable Monday', 'Every module ends with a job aid, checklist or script you can use on your next shift.'),
-        how('shield', meta.fieldTitle || 'Field verification', meta.fieldHow || 'Passing the exam is the knowledge half. Your safety manager signs the field half before you are designated.'))));
+        how('shield', 'Field verification', meta.fieldNote || 'Passing the exam is the knowledge half. Your safety manager signs the field half before you are designated.'))));
 
     var proj = COURSE.project || {};
     col.appendChild(h('section', { class: 'home-sec project' },
