@@ -13,7 +13,7 @@
   function cite(c) {
     if (!c) return null;
     var list = Array.isArray(c) ? c : [c];
-    return h('p', { class: 'cite-row' }, h('span', { class: 'cite-label' }, 'Receipt'), list.map(function (x) { return h('cite', { html: x }); }));
+    return h('p', { class: 'cite-row' }, h('span', { class: 'cite-label' }, FP.t('receipt')), list.map(function (x) { return h('cite', { html: x }); }));
   }
   var LETTERS = 'ABCDEFGHIJ';
 
@@ -45,8 +45,8 @@
     var lines = b.lines || [];
     var shown = ctx.isComplete() ? lines.length : 1;
     var ol = h('ol', { class: 'dl-lines', 'aria-live': 'polite' });
-    var nextBtn = h('button', { class: 'btn btn-secondary dl-next' }, 'Next', FP.icon('arrow-right', 16));
-    var allBtn = h('button', { class: 'btn-link dl-all' }, 'Show the whole conversation');
+    var nextBtn = h('button', { class: 'btn btn-secondary dl-next' }, FP.t('next'), FP.icon('arrow-right', 16));
+    var allBtn = h('button', { class: 'btn-link dl-all' }, FP.t('dl.showAll'));
     function line(l) {
       var c = FP.char(l.speaker), right = l.speaker === 'tasha';
       return h('li', { class: 'dl-line' + (right ? ' is-right' : '') + ' who-' + l.speaker },
@@ -87,16 +87,16 @@
     var url = md.url || ('https://www.youtube.com/watch?v=' + md.youtube);
     var poster = md.poster ? h('img', { class: 'vid-poster', src: md.poster, alt: '', loading: 'lazy' }) : h('div', { class: 'vid-poster vid-poster--blank' }, FP.art.frame());
     var play = h('span', { class: 'vid-play', 'aria-hidden': 'true' }, FP.icon('play', 30));
-    var label = 'Play video: ' + (md.title || 'video');
+    var label = FP.t('vid.play', { title: md.title || FP.t('vid.video') });
     var frame;
     if (CFG.videoMode === 'link') {
-      frame = h('a', { class: 'vid-frame', href: url, target: '_blank', rel: 'noopener', 'aria-label': label + ' (opens YouTube in a new tab)' }, poster, play,
-        h('span', { class: 'vid-chip' }, FP.icon('external', 14), ' Opens on YouTube'));
+      frame = h('a', { class: 'vid-frame', href: url, target: '_blank', rel: 'noopener', 'aria-label': label + FP.t('vid.newTab') }, poster, play,
+        h('span', { class: 'vid-chip' }, FP.icon('external', 14), ' ' + FP.t('vid.opensOn')));
     } else {
       frame = h('button', { class: 'vid-frame', 'aria-label': label }, poster, play);
       frame.addEventListener('click', function () {
         var ifr = h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(md.youtube) + '?autoplay=1&rel=0&modestbranding=1' + (md.start ? '&start=' + (+md.start) : ''),
-          title: md.title || 'Video', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' });
+          title: md.title || FP.t('vid.Video'), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' });
         var holder = h('div', { class: 'vid-frame is-playing' }, ifr);
         frame.replaceWith(holder);
       });
@@ -105,31 +105,31 @@
       h('figcaption', { class: 'vid-cap' },
         h('p', { class: 'vid-title', html: md.title || '' }),
         h('p', { class: 'vid-meta' }, [md.channel, md.duration, 'YouTube'].filter(Boolean).join(' · '), ' ',
-          h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Open on YouTube', FP.icon('external', 12))),
-        (b.watchFor || md.why) ? h('p', { class: 'vid-watch' }, h('b', null, 'Watch for: '), h('span', { html: String(b.watchFor || md.why).replace(/^\s*watch for:?\s*/i, '') })) : null,
+          h('a', { href: url, target: '_blank', rel: 'noopener' }, FP.t('vid.openOn'), FP.icon('external', 12))),
+        (b.watchFor || md.why) ? h('p', { class: 'vid-watch' }, h('b', null, FP.t('vid.watchFor')), h('span', { html: String(b.watchFor || md.why).replace(/^\s*watch for:?\s*/i, '') })) : null,
         b.caption ? html('p', 'cap', b.caption) : null));
   });
 
   /* ---------- callout ---------- */
   var CV = {
-    'field-check': ['eye', 'Field check'], receipt: ['file', 'The receipt'], warning: ['alert', 'Watch out'],
-    tip: ['star', 'Pro tip'], skip: ['target', 'You probably already know this'], note: ['book', 'Note'], monday: ['wrench', 'Use it Monday']
+    'field-check': ['eye', 'cv.field-check'], receipt: ['file', 'cv.receipt'], warning: ['alert', 'cv.warning'],
+    tip: ['star', 'cv.tip'], skip: ['target', 'cv.skip'], note: ['book', 'cv.note'], monday: ['wrench', 'cv.monday']
   };
   reg('callout', function (b, ctx) {
     var v = CV[b.variant] || CV.note;
     var box = h('aside', { class: 'b-callout cv-' + (b.variant || 'note') },
-      h('p', { class: 'cv-label' }, FP.icon(v[0], 18), h('span', null, v[1])),
+      h('p', { class: 'cv-label' }, FP.icon(v[0], 18), h('span', null, FP.t(v[1]))),
       b.title ? h('h4', { class: 'cv-title', html: b.title }) : null,
       html('div', 'prose cv-body', P(b.body)),
       cite(b.cite));
     if (b.input) {
       var saved = ctx.load() || {};
       var id = 'in-' + String(ctx.key).replace(/[^a-z0-9_-]/gi, '_');
-      var ta = h('textarea', { id: id, class: 'field', rows: '3', placeholder: b.placeholder || 'Jot it down. Only you can see this.' });
+      var ta = h('textarea', { id: id, class: 'field', rows: '3', placeholder: b.placeholder || FP.t('cv.placeholder') });
       ta.value = saved.text || '';
-      var st = h('span', { class: 'saved-note' }, saved.text ? 'Saved on this device.' : 'Private. Saved only on this device.');
-      ta.addEventListener('input', function () { ctx.save({ text: ta.value }); st.textContent = 'Saved on this device.'; });
-      box.appendChild(h('div', { class: 'cv-input' }, h('label', { for: id, class: 'sr-only' }, 'Your answer'), ta, st));
+      var st = h('span', { class: 'saved-note' }, saved.text ? FP.t('savedDevice') : FP.t('cv.private'));
+      ta.addEventListener('input', function () { ctx.save({ text: ta.value }); st.textContent = FP.t('savedDevice'); });
+      box.appendChild(h('div', { class: 'cv-input' }, h('label', { for: id, class: 'sr-only' }, FP.t('yourAnswer')), ta, st));
     }
     return box;
   });
@@ -151,25 +151,25 @@
     var count = h('p', { class: 'cards-count' });
     function upd() {
       var n = Object.keys(st.flipped).length;
-      count.textContent = n + ' of ' + total + ' flipped';
+      count.textContent = FP.t('cards.flipped', { n: n, m: total });
       if (n >= total) ctx.complete();
     }
     var grid = h('div', { class: 'cards-grid' });
     (b.cards || []).forEach(function (c, i) {
       var card = h('div', { class: 'fcard' + (st.flipped[i] ? ' is-flipped' : '') });
-      var verdict = c.verdict === 'myth' ? 'Myth' : 'Field truth';
+      var verdict = c.verdict === 'myth' ? FP.t('cards.myth') : FP.t('cards.truth');
       function flip(call) {
         st.flipped[i] = 1; if (call) st.calls[i] = call; ctx.save(st);
         card.classList.add('is-flipped'); drawBack(); upd();
         var b2 = card.querySelector('.fcard-back'); if (b2) b2.focus({ preventScroll: true });
       }
       var front = h('div', { class: 'fcard-face fcard-front' },
-        h('p', { class: 'fcard-tag' }, myth ? 'Myth or field truth?' : 'Card ' + (i + 1)),
+        h('p', { class: 'fcard-tag' }, myth ? FP.t('cards.mythOrTruth') : FP.t('cards.card', { n: i + 1 })),
         html('p', 'fcard-text', c.front),
         myth ? h('div', { class: 'fcard-calls' },
-          h('button', { class: 'btn btn-chip call-myth', on: { click: function () { flip('myth'); } } }, 'Myth'),
-          h('button', { class: 'btn btn-chip call-truth', on: { click: function () { flip('truth'); } } }, 'Field truth'))
-          : h('button', { class: 'btn btn-chip', on: { click: function () { flip(); } } }, 'Flip', FP.icon('refresh', 14)));
+          h('button', { class: 'btn btn-chip call-myth', on: { click: function () { flip('myth'); } } }, FP.t('cards.myth')),
+          h('button', { class: 'btn btn-chip call-truth', on: { click: function () { flip('truth'); } } }, FP.t('cards.truth')))
+          : h('button', { class: 'btn btn-chip', on: { click: function () { flip(); } } }, FP.t('cards.flip'), FP.icon('refresh', 14)));
       var back = h('div', { class: 'fcard-face fcard-back', tabindex: '-1' });
       function drawBack() {
         back.innerHTML = '';
@@ -177,11 +177,11 @@
           var call = st.calls[i];
           var right = call ? call === c.verdict : null;
           back.appendChild(h('p', { class: 'fcard-verdict v-' + c.verdict }, verdict,
-            right === null ? null : h('span', { class: 'fcard-you ' + (right ? 'is-right' : 'is-wrong') }, right ? 'You called it' : 'Not this time')));
+            right === null ? null : h('span', { class: 'fcard-you ' + (right ? 'is-right' : 'is-wrong') }, right ? FP.t('cards.calledIt') : FP.t('cards.notThisTime'))));
         }
         back.appendChild(html('div', 'fcard-text', P(c.back)));
         if (c.cite) back.appendChild(cite(c.cite));
-        back.appendChild(h('button', { class: 'btn-link fcard-again', on: { click: function () { card.classList.remove('is-flipped'); } } }, FP.icon('refresh', 13), ' Front'));
+        back.appendChild(h('button', { class: 'btn-link fcard-again', on: { click: function () { card.classList.remove('is-flipped'); } } }, FP.icon('refresh', 13), ' ' + FP.t('cards.front')));
       }
       if (st.flipped[i]) drawBack();
       card.appendChild(h('div', { class: 'fcard-inner' }, front, back));
@@ -189,7 +189,7 @@
     });
     upd();
     return h('div', { class: 'b-cards mode-' + (myth ? 'myth' : 'plain') },
-      title(b.title), myth ? h('p', { class: 'hint' }, 'Make your call on each card, then read the back.') : h('p', { class: 'hint' }, 'Select a card to flip it.'),
+      title(b.title), myth ? h('p', { class: 'hint' }, FP.t('cards.hintMyth')) : h('p', { class: 'hint' }, FP.t('cards.hint')),
       grid, count);
   });
 
@@ -248,18 +248,18 @@
     var i = 0;
     var stage = h('div', { class: 'pr-stage', 'aria-live': 'polite' });
     var dots = h('div', { class: 'pr-dots' });
-    var prev = h('button', { class: 'btn btn-quiet pr-prev', 'aria-label': 'Previous step' }, FP.icon('arrow-left', 18));
-    var next = h('button', { class: 'btn btn-secondary pr-next' }, 'Next step', FP.icon('arrow-right', 16));
+    var prev = h('button', { class: 'btn btn-quiet pr-prev', 'aria-label': FP.t('pr.prevStep') }, FP.icon('arrow-left', 18));
+    var next = h('button', { class: 'btn btn-secondary pr-next' }, FP.t('pr.nextStep'), FP.icon('arrow-right', 16));
     function draw() {
       var s = steps[i]; var md = FP.media(s.media);
       stage.innerHTML = '';
       stage.appendChild(h('div', { class: 'pr-card' },
-        h('p', { class: 'pr-num' }, h('b', null, String(i + 1)), h('span', null, 'of ' + steps.length)),
+        h('p', { class: 'pr-num' }, h('b', null, String(i + 1)), h('span', null, FP.t('pr.of', { n: steps.length }))),
         h('h4', { class: 'pr-title', html: s.title }),
         md && md.type === 'image' ? h('img', { class: 'pr-img', src: md.src, alt: md.alt || '', loading: 'lazy' }) : null,
         html('div', 'prose', P(s.body))));
       dots.innerHTML = '';
-      steps.forEach(function (_, j) { dots.appendChild(h('button', { class: 'pr-dot' + (j === i ? ' is-on' : '') + (j < i ? ' is-past' : ''), 'aria-label': 'Step ' + (j + 1), on: { click: function () { i = j; draw(); } } })); });
+      steps.forEach(function (_, j) { dots.appendChild(h('button', { class: 'pr-dot' + (j === i ? ' is-on' : '') + (j < i ? ' is-past' : ''), 'aria-label': FP.t('pr.step', { n: j + 1 }), on: { click: function () { i = j; draw(); } } })); });
       prev.disabled = i === 0;
       next.hidden = i >= steps.length - 1;
       if (i >= steps.length - 1) ctx.complete();
@@ -283,7 +283,7 @@
     var src = b.src || (md && md.src);
     var seen = {};
     var markers = b.markers || [];
-    var detail = h('div', { class: 'lg-detail', 'aria-live': 'polite' }, h('p', { class: 'hint' }, 'Select each numbered marker. ' + markers.length + ' to explore.'));
+    var detail = h('div', { class: 'lg-detail', 'aria-live': 'polite' }, h('p', { class: 'hint' }, FP.t('lg.hint', { n: markers.length })));
     var stage = h('div', { class: 'lg-stage' }, src ? h('img', { src: src, alt: b.alt || (md && md.alt) || '' }) : null);
     var btns = [];
     markers.forEach(function (mk, i) {
@@ -334,7 +334,7 @@
     }
     draw();
     return h('div', { class: 'b-pyramid' }, title(b.title),
-      h('div', { class: 'py-wrap' }, h('div', { class: 'py-col' }, h('p', { class: 'py-end' }, 'Most effective'), stack, h('p', { class: 'py-end' }, 'Least effective')), detail));
+      h('div', { class: 'py-wrap' }, h('div', { class: 'py-col' }, h('p', { class: 'py-end' }, FP.t('py.most')), stack, h('p', { class: 'py-end' }, FP.t('py.least'))), detail));
   });
 
   /* ---------- poll (static peer results) ---------- */
@@ -348,16 +348,16 @@
       (b.options || []).forEach(function (o, i) {
         var me = i === choice;
         res.appendChild(h('div', { class: 'poll-row' + (me ? ' is-me' : '') },
-          h('div', { class: 'poll-lab' }, h('span', { html: o.label }), me ? h('span', { class: 'badge' }, 'You') : null, h('b', null, o.pct + '%')),
+          h('div', { class: 'poll-lab' }, h('span', { html: o.label }), me ? h('span', { class: 'badge' }, FP.t('poll.you')) : null, h('b', null, o.pct + '%')),
           h('div', { class: 'poll-track' }, h('span', { class: 'poll-fill', style: { width: '0%' }, 'data-w': o.pct + '%' }))));
       });
-      res.appendChild(h('p', { class: 'poll-note', html: b.note || 'Peer results are scripted for this course from foremen\'s typical answers.' }));
+      res.appendChild(h('p', { class: 'poll-note', html: b.note || FP.t('poll.note') }));
       requestAnimationFrame(function () { requestAnimationFrame(function () { res.querySelectorAll('.poll-fill').forEach(function (f) { f.style.width = f.getAttribute('data-w'); }); }); });
     }
     (b.options || []).forEach(function (o, i) {
       opts.appendChild(h('button', { class: 'opt', on: { click: function () { ctx.save({ c: i }); show(i); ctx.complete({ choice: i }); } } }, h('span', { class: 'opt-dot' }), h('span', { html: o.label })));
     });
-    box.appendChild(h('p', { class: 'kicker' }, FP.icon('list', 16), ' Quick poll'));
+    box.appendChild(h('p', { class: 'kicker' }, FP.icon('list', 16), ' ' + FP.t('poll.kicker')));
     box.appendChild(html('p', 'poll-q', b.question));
     box.appendChild(opts); box.appendChild(res);
     if (st && st.c != null) show(st.c);
@@ -368,14 +368,14 @@
   reg('reflect', function (b, ctx) {
     var saved = ctx.load() || {};
     var id = 'rf-' + String(ctx.key).replace(/[^a-z0-9_-]/gi, '_');
-    var ta = h('textarea', { id: id, class: 'field', rows: '3', placeholder: b.placeholder || 'One line is plenty.' });
+    var ta = h('textarea', { id: id, class: 'field', rows: '3', placeholder: b.placeholder || FP.t('rf.placeholder') });
     ta.value = saved.text || '';
-    var st = h('span', { class: 'saved-note' }, saved.text ? 'Saved on this device.' : 'Private: not graded, not sent anywhere.');
-    var btn = h('button', { class: 'btn btn-secondary' }, FP.icon('check', 16), 'Save');
-    btn.addEventListener('click', function () { ctx.save({ text: ta.value }); st.textContent = 'Saved on this device.'; ctx.complete(); });
+    var st = h('span', { class: 'saved-note' }, saved.text ? FP.t('savedDevice') : FP.t('rf.private'));
+    var btn = h('button', { class: 'btn btn-secondary' }, FP.icon('check', 16), FP.t('save'));
+    btn.addEventListener('click', function () { ctx.save({ text: ta.value }); st.textContent = FP.t('savedDevice'); ctx.complete(); });
     ta.addEventListener('input', function () { ctx.save({ text: ta.value }); });
     return h('div', { class: 'b-reflect' },
-      h('p', { class: 'kicker' }, FP.icon('chat', 16), ' Gut check · just for you'),
+      h('p', { class: 'kicker' }, FP.icon('chat', 16), ' ' + FP.t('rf.kicker')),
       h('label', { for: id, class: 'rf-prompt', html: b.prompt }),
       ta, h('div', { class: 'rf-actions' }, btn, st));
   });
@@ -389,8 +389,8 @@
     var box = h('div', { class: 'b-mcq' + (multi ? ' is-multi' : '') });
     var optsEl = h('div', { class: 'mcq-opts', role: multi ? 'group' : 'radiogroup', 'aria-label': FP.strip(b.question) });
     var fb = h('div', { class: 'mcq-fb', 'aria-live': 'polite', hidden: true });
-    var submit = h('button', { class: 'btn btn-primary mcq-submit', disabled: true }, 'Submit');
-    var retry = h('button', { class: 'btn btn-quiet mcq-retry', hidden: true }, FP.icon('refresh', 16), 'Try again');
+    var submit = h('button', { class: 'btn btn-primary mcq-submit', disabled: true }, FP.t('mcq.submit'));
+    var retry = h('button', { class: 'btn btn-quiet mcq-retry', hidden: true }, FP.icon('refresh', 16), FP.t('mcq.retry'));
     var btns = (b.options || []).map(function (o, i) {
       var bt = h('button', { class: 'opt', role: multi ? 'checkbox' : 'radio', 'aria-checked': 'false' },
         h('span', { class: 'opt-key' }, LETTERS[i]), h('span', { class: 'opt-text', html: o.text }));
@@ -420,7 +420,7 @@
       fb.hidden = false; fb.innerHTML = '';
       var cls = allRight ? 'good' : anyRight ? 'ok' : 'bad';
       fb.className = 'mcq-fb fb-' + cls;
-      fb.appendChild(h('p', { class: 'fb-head' }, FP.icon(allRight ? 'check' : 'alert', 18), allRight ? 'Right call.' : anyRight ? 'Partly right.' : 'Not this time.'));
+      fb.appendChild(h('p', { class: 'fb-head' }, FP.icon(allRight ? 'check' : 'alert', 18), allRight ? FP.t('mcq.right') : anyRight ? FP.t('mcq.partly') : FP.t('notThisTime')));
       if (b.explain) fb.appendChild(html('div', 'prose', P(b.explain)));
       if (b.cite) fb.appendChild(cite(b.cite));
       submit.hidden = true; retry.hidden = !!opts.noRetry;
@@ -433,9 +433,9 @@
       submitted = false; picked = {}; fb.hidden = true; submit.hidden = false; submit.disabled = true; retry.hidden = true;
       btns.forEach(function (x) { x.disabled = false; x.classList.remove('is-picked', 'is-correct', 'is-wrong'); x.setAttribute('aria-checked', 'false'); var f = x.querySelector('.opt-fb'); if (f) f.remove(); });
     });
-    box.appendChild(h('p', { class: 'kicker' }, FP.icon('target', 16), ' ' + (b.kicker || 'Your call')));
+    box.appendChild(h('p', { class: 'kicker' }, FP.icon('target', 16), ' ' + (b.kicker || FP.t('mcq.kicker'))));
     box.appendChild(html('p', 'mcq-q', b.question || b.stem));
-    if (multi) box.appendChild(h('p', { class: 'hint' }, 'Select all that apply.'));
+    if (multi) box.appendChild(h('p', { class: 'hint' }, FP.t('selectAll')));
     box.appendChild(optsEl);
     box.appendChild(h('div', { class: 'mcq-actions' }, submit, retry));
     box.appendChild(fb);
@@ -455,11 +455,11 @@
     var box = h('div', { class: 'b-testout' });
     var body = h('div', { class: 'to-body', hidden: true });
     var result = h('div', { class: 'to-result', 'aria-live': 'polite' });
-    var take = h('button', { class: 'btn btn-primary' }, 'Take the test-out', FP.icon('arrow-right', 16));
-    var skip = h('button', { class: 'btn btn-quiet' }, 'No thanks, I\'ll take the lessons');
+    var take = h('button', { class: 'btn btn-primary' }, FP.t('to.take'), FP.icon('arrow-right', 16));
+    var skip = h('button', { class: 'btn btn-quiet' }, FP.t('to.skip'));
     var answers = {};
     take.addEventListener('click', function () { body.hidden = false; take.hidden = true; skip.hidden = true; body.querySelector('.opt') && body.querySelector('.opt').focus(); });
-    skip.addEventListener('click', function () { take.hidden = true; skip.hidden = true; result.innerHTML = ''; result.appendChild(h('p', { class: 'muted' }, 'Got it. The lessons below cover it all.')); ctx.complete({ skipped: true }); });
+    skip.addEventListener('click', function () { take.hidden = true; skip.hidden = true; result.innerHTML = ''; result.appendChild(h('p', { class: 'muted' }, FP.t('to.skipped'))); ctx.complete({ skipped: true }); });
     qs.forEach(function (q, qi) {
       var multi = !!q.multi || q.options.filter(function (o) { return o.correct; }).length > 1;
       var row = h('fieldset', { class: 'to-q' }, h('legend', { html: (qi + 1) + '. ' + q.question }));
@@ -476,7 +476,7 @@
       row._btns = obtns;
       body.appendChild(row);
     });
-    var check = h('button', { class: 'btn btn-primary' }, 'Check my answers');
+    var check = h('button', { class: 'btn btn-primary' }, FP.t('to.check'));
     check.addEventListener('click', function () {
       var allRight = true, missed = [];
       qs.forEach(function (q, qi) {
@@ -491,19 +491,19 @@
       result.innerHTML = '';
       if (allRight) {
         var href = FP.engine && FP.engine.skipLessons ? FP.engine.skipLessons(ctx.module, b.skips || []) : null;
-        result.appendChild(h('div', { class: 'to-pass' }, FP.icon('check', 20), h('div', null, h('p', null, h('b', null, 'You know this. '), 'The next ' + (b.skips || []).length + ' lesson' + ((b.skips || []).length === 1 ? ' is' : 's are') + ' marked complete. Skim them later if you want.'),
-          href ? h('a', { class: 'btn btn-primary', href: href }, 'Skip ahead', FP.icon('arrow-right', 16)) : null)));
+        result.appendChild(h('div', { class: 'to-pass' }, FP.icon('check', 20), h('div', null, h('p', null, h('b', null, FP.t('to.knowThis')), FP.t('to.marked', { n: (b.skips || []).length })),
+          href ? h('a', { class: 'btn btn-primary', href: href }, FP.t('to.skipAhead'), FP.icon('arrow-right', 16)) : null)));
       } else {
-        result.appendChild(h('p', { class: 'to-fail' }, 'You missed question' + (missed.length > 1 ? 's ' : ' ') + missed.join(', ') + '. No problem. The lessons below fill those gaps.'));
+        result.appendChild(h('p', { class: 'to-fail' }, FP.t('to.missed', { n: missed.length, list: missed.join(', ') })));
       }
       ctx.complete({ passed: allRight });
     });
     body.appendChild(check);
     box.appendChild(h('div', { class: 'to-head' }, h('span', { class: 'to-ico' }, FP.icon('target', 22)),
-      h('div', null, h('p', { class: 'kicker' }, 'You probably already know this'), h('h3', { class: 'blk-title', html: b.title || 'Test out of the basics' }), b.text ? html('div', 'prose', P(b.text)) : null)));
+      h('div', null, h('p', { class: 'kicker' }, FP.t('to.kicker')), h('h3', { class: 'blk-title', html: b.title || FP.t('to.title') }), b.text ? html('div', 'prose', P(b.text)) : null)));
     box.appendChild(h('div', { class: 'to-actions' }, take, skip));
     box.appendChild(body); box.appendChild(result);
-    if (ctx.isComplete()) { take.hidden = true; skip.hidden = true; result.appendChild(h('p', { class: 'muted' }, FP.icon('check', 14), ' Done. You can take it again by reloading this lesson.')); }
+    if (ctx.isComplete()) { take.hidden = true; skip.hidden = true; result.appendChild(h('p', { class: 'muted' }, FP.icon('check', 14), ' ' + FP.t('to.done'))); }
     return box;
   });
 
@@ -518,13 +518,13 @@
     function draw() {
       var i = st.at, chap = ch[i];
       stage.innerHTML = '';
-      stage.appendChild(h('p', { class: 'st-num' }, 'Chapter ' + (i + 1) + ' of ' + ch.length));
+      stage.appendChild(h('p', { class: 'st-num' }, FP.t('st.chapterOf', { i: i + 1, n: ch.length })));
       stage.appendChild(h('h3', { class: 'st-title', html: chap.title }));
       stage.appendChild(html('div', 'prose st-text', P(chap.text)));
-      if (FP.voiceButton) { var vb = FP.voiceButton(function () { return FP.chapterScript(b, chap); }, 'Hear ' + c.name); if (vb) stage.appendChild(vb); }
+      if (FP.voiceButton) { var vb = FP.voiceButton(function () { return FP.chapterScript(b, chap); }, FP.t('voice.hearName', { name: c.name })); if (vb) stage.appendChild(vb); }
       var hasChoice = chap.choice && chap.choice.options && chap.choice.options.length;
       if (hasChoice) {
-        var q = h('div', { class: 'st-choice' }, h('p', { class: 'st-q', html: chap.choice.question || 'Where would you have stopped this?' }));
+        var q = h('div', { class: 'st-choice' }, h('p', { class: 'st-q', html: chap.choice.question || FP.t('st.question') }));
         var fbEl = h('div', { class: 'st-fb', 'aria-live': 'polite' });
         chap.choice.options.forEach(function (o, oi) {
           var bt = h('button', { class: 'opt opt--compact' + (st.picks[i] === oi ? ' is-picked' : '') }, h('span', { class: 'opt-key' }, LETTERS[oi]), h('span', { class: 'opt-text', html: o.text }));
@@ -534,9 +534,9 @@
         if (st.picks[i] != null) {
           var o = chap.choice.options[st.picks[i]];
           var best = chap.choice.options.filter(function (x) { return x.best; });
-          fbEl.appendChild(h('div', { class: 'st-fbcard ' + (o.best ? 'is-best' : '') }, h('p', { class: 'fb-head' }, FP.icon(o.best ? 'check' : 'eye', 16), o.best ? 'That\'s where it could have stopped.' : 'That would have helped. Here\'s another angle.'),
+          fbEl.appendChild(h('div', { class: 'st-fbcard ' + (o.best ? 'is-best' : '') }, h('p', { class: 'fb-head' }, FP.icon(o.best ? 'check' : 'eye', 16), o.best ? FP.t('st.best') : FP.t('st.other')),
             html('div', 'prose', P(o.fb || '')),
-            (!o.best && best.length) ? h('p', { class: 'st-best' }, h('b', null, 'Strongest stop: '), h('span', { html: best[0].text })) : null));
+            (!o.best && best.length) ? h('p', { class: 'st-best' }, h('b', null, FP.t('st.strongest')), h('span', { html: best[0].text })) : null));
           q.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; });
         }
         q.appendChild(fbEl);
@@ -545,14 +545,14 @@
       dots.innerHTML = '';
       ch.forEach(function (_, j) {
         var reached = j <= st.max;
-        dots.appendChild(h('button', { class: 'st-dot' + (j === i ? ' is-on' : '') + (reached ? ' is-reached' : ''), disabled: !reached, 'aria-label': 'Chapter ' + (j + 1), on: { click: function () { st.at = j; ctx.save(st); draw(); } } }));
+        dots.appendChild(h('button', { class: 'st-dot' + (j === i ? ' is-on' : '') + (reached ? ' is-reached' : ''), disabled: !reached, 'aria-label': FP.t('st.chapter', { n: j + 1 }), on: { click: function () { st.at = j; ctx.save(st); draw(); } } }));
       });
       nav.innerHTML = '';
       var canNext = !hasChoice || st.picks[i] != null;
       if (i < ch.length - 1) {
-        nav.appendChild(h('button', { class: 'btn btn-secondary', disabled: !canNext, on: { click: function () { st.at = i + 1; st.max = Math.max(st.max || 0, st.at); ctx.save(st); draw(); stage.scrollIntoView({ block: 'nearest' }); } } }, 'Next chapter', FP.icon('arrow-right', 16)));
+        nav.appendChild(h('button', { class: 'btn btn-secondary', disabled: !canNext, on: { click: function () { st.at = i + 1; st.max = Math.max(st.max || 0, st.at); ctx.save(st); draw(); stage.scrollIntoView({ block: 'nearest' }); } } }, FP.t('st.nextChapter'), FP.icon('arrow-right', 16)));
       } else if (canNext) {
-        nav.appendChild(h('p', { class: 'st-end' }, FP.icon('check', 16), ' End of ' + c.name + '\'s story'));
+        nav.appendChild(h('p', { class: 'st-end' }, FP.icon('check', 16), ' ' + FP.t('st.end', { name: c.name })));
         ctx.complete();
       }
     }
@@ -560,7 +560,7 @@
     draw();
     return h('div', { class: 'b-story' },
       h('div', { class: 'st-head' }, FP.avatar(b.speaker, 64, 'serious'),
-        h('div', null, h('p', { class: 'kicker' }, 'In his own words'), h('p', { class: 'st-who' }, h('b', null, c.name), h('span', null, c.role || ''))), dots),
+        h('div', null, h('p', { class: 'kicker' }, FP.t('st.ownWords')), h('p', { class: 'st-who' }, h('b', null, c.name), h('span', null, c.role || ''))), dots),
       stage, nav);
   });
 
@@ -580,7 +580,7 @@
     var eng = FP.engine;
     var start = 0;
     var ticks = h('div', { class: 'cm-ticks', 'aria-hidden': 'true' });
-    for (var t = 0; t <= total; t += 60) ticks.appendChild(h('span', { style: { left: (t / total * 100) + '%' } }, t === 0 ? 'Start' : 'Hr ' + (t / 60)));
+    for (var t = 0; t <= total; t += 60) ticks.appendChild(h('span', { style: { left: (t / total * 100) + '%' } }, t === 0 ? FP.t('cm.start') : FP.t('cm.hr', { n: t / 60 })));
     var rows = outline.map(function (o) {
       var mod = C.getModule ? C.getModule(o.id) : null;
       var isExam = o.id === 'exam';
@@ -595,8 +595,8 @@
         h('span', { class: 'cm-min' }, o.minutes + 'm'));
       return row;
     });
-    return h('div', { class: 'b-coursemap' }, h('div', { class: 'cm-head' }, h('span', null, 'Part'), h('span', null, 'Riverside look-ahead'), ticks), rows,
-      h('p', { class: 'cm-foot' }, total + ' minutes · stop between modules anytime; the course remembers where you were.'));
+    return h('div', { class: 'b-coursemap' }, h('div', { class: 'cm-head' }, h('span', null, FP.t('cm.part')), h('span', null, FP.t('cm.lookahead')), ticks), rows,
+      h('p', { class: 'cm-foot' }, FP.t('cm.foot', { n: total })));
   });
 
   /* ---------- checklist ---------- */
@@ -604,7 +604,7 @@
     var st = ctx.load() || {};
     var items = b.items || [];
     var count = h('p', { class: 'cl-count' });
-    function upd() { var n = items.filter(function (_, i) { return st[i]; }).length; count.textContent = n + ' of ' + items.length + ' checked'; if (n === items.length) ctx.complete(); }
+    function upd() { var n = items.filter(function (_, i) { return st[i]; }).length; count.textContent = FP.t('cl.checked', { n: n, m: items.length }); if (n === items.length) ctx.complete(); }
     var list = h('ul', { class: 'cl-list' }, items.map(function (it, i) {
       var id = 'cl-' + String(ctx.key).replace(/[^a-z0-9_-]/gi, '_') + '-' + i;
       var cb = h('input', { type: 'checkbox', id: id });
@@ -620,10 +620,10 @@
   reg('download', function (b) {
     return h('div', { class: 'b-download' },
       h('span', { class: 'dl-ico' }, FP.icon('file', 26)),
-      h('div', { class: 'dl-copy' }, h('p', { class: 'dl-kicker' }, 'Job aid'), h('p', { class: 'dl-title', html: b.title }), b.desc ? html('p', 'dl-desc', b.desc) : null),
+      h('div', { class: 'dl-copy' }, h('p', { class: 'dl-kicker' }, FP.t('ja.kicker')), h('p', { class: 'dl-title', html: b.title }), b.desc ? html('p', 'dl-desc', b.desc) : null),
       h('div', { class: 'dl-actions' },
-        h('a', { class: 'btn btn-secondary', href: b.file, target: '_blank', rel: 'noopener' }, 'Open', FP.icon('external', 15)),
-        b.pdf ? h('a', { class: 'btn btn-quiet', href: b.pdf, target: '_blank', rel: 'noopener' }, FP.icon('download', 15), 'PDF') : null));
+        h('a', { class: 'btn btn-secondary', href: b.file, target: '_blank', rel: 'noopener' }, FP.t('ja.open'), FP.icon('external', 15)),
+        b.pdf ? h('a', { class: 'btn btn-quiet', href: b.pdf, target: '_blank', rel: 'noopener' }, FP.icon('download', 15), FP.t('ja.pdf')) : null));
   });
 
   /* ---------- continue (handled by the engine's gating) ---------- */

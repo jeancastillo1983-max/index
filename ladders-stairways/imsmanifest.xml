@@ -229,6 +229,7 @@
       <file href="js/core.js"/>
       <file href="js/engine.js"/>
       <file href="js/exam.js"/>
+      <file href="js/i18n.js"/>
       <file href="js/scorm.js"/>
       <file href="voices.json"/>
     </resource>
