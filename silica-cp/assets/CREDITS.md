@@ -3,7 +3,7 @@
 ## Photos
 | file | used for | credit | license | source |
 |---|---|---|---|---|
-| assets/img/wet-cutting-crew.jpg | img_course_hero, img_m2_hero, img_walkbehind_saw, img_dust_extractor, img_jackhammer, img_dust_cloud, img_floor_grinder | Photo: Oregon Department of Transportation / Wikimedia Commons (CC BY 2.0) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Making_cuts_to_the_concrete_surface_(49886861208).jpg |
+| assets/img/wet-cutting-crew.jpg | img_course_hero, img_m2_hero, img_walkbehind_saw, img_dust_extractor, img_floor_grinder | Photo: Oregon Department of Transportation / Wikimedia Commons (CC BY 2.0) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Making_cuts_to_the_concrete_surface_(49886861208).jpg |
 | assets/img/core-drill.jpg | img_core_drill | Photo: MTA Capital Construction / Wikimedia Commons (CC BY 2.0) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Core_drilling_in_a_stairwell_in_Queens._(49400768537).jpg |
 | assets/img/wet-cutoff-saw.jpg | img_wet_saw | Photo: Leo Miregalitheo / Wikimedia Commons (CC BY-SA 4.0) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Betonschneides%C3%A4ge_Benzin_Wasser.jpg |
 | assets/img/tuckpointing.jpg | img_grinder_shroud, img_tuckpointing | Photo: Masonry Guy / Wikimedia Commons (CC BY 3.0) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Grinding_out_mortar_joints_on_comman_brick_wall._Right_side_of_picture_shows_tuckpointing_completed_wall._Wall_was_washed_after_completion._Left_side_of_picture_is_ibeing_ground_out_befoe_tuckpointing.jpg |
@@ -11,6 +11,8 @@
 | assets/img/exam-hero.jpg | img_exam_hero | Photo via Pexels | Pexels License (free to use) | https://www.pexels.com/photo/helmet-level-and-sketches-7937319/ |
 | assets/img/steel-frame.jpg | img_m1_hero, img_riverside | Photo: Chevsapher / Wikimedia Commons (CC0) | CC0 | https://commons.wikimedia.org/wiki/File:St._Vincent_Hospital_Construction,_Billings_MT,_2026.jpg |
 | assets/img/m3-hero.jpg | img_m3_hero | Photo via Pexels | Pexels License (free to use) | https://www.pexels.com/photo/yellow-and-black-heavy-equipment-on-snow-covered-ground-4170184/ |
+| assets/img/jackhammers.jpg | img_jackhammer | Photo: Metropolitan Transportation Authority / Wikimedia Commons (CC BY 2.0) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Concrete_Benches_on_the_No._7_line_(8511419618).jpg |
+| assets/img/dust-cloud.jpg | img_dust_cloud | Photo: Christian Pirkl / Wikimedia Commons (CC BY-SA 4.0), cropped | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Feinstaub_Luftverschmutzung_294A0112_Baustelle_Graz.jpg |
 
 ## Videos (YouTube embeds, verified via oEmbed)
 | id | title | channel | url | poster |

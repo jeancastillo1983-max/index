@@ -112,8 +112,8 @@ COURSE.addModule({
         cite: "1926.1153(c)(1) Table 1 (xi), (xii)",
         narration: "Do the airflow math. Grinder rows want twenty-five cubic feet per minute per inch of wheel. A five-inch wheel needs a hundred and twenty-five. A seven-inch wheel needs a hundred and seventy-five. Check the vac's rated airflow, not the sticker." },
 
-      { type: "image", media: "img_grinder_shroud", size: "wide", caption: "Shroud on the wheel, hose to a collector that's rated for it. Both halves count.",
-        sb: { visual: "Photo: angle grinder with dust shroud connected to an extractor.", search: "angle grinder dust shroud vacuum concrete" } },
+      { type: "image", media: "img_walkbehind_saw", size: "wide", caption: "Water feeding the blade and a vac picking up the slurry behind it. The whole row, every time, not half of it.",
+        sb: { visual: "Photo: walk-behind saw cutting wet, second worker vacuuming slurry; full PPE.", search: "walk behind concrete saw water slurry vacuum" } },
 
       { type: "text", heading: "Round 2: which respirator?",
         body: "Now the right-hand columns. Same tool, different answer, depending on indoors or outdoors and how long. Assume the controls in the row are on and working.",
