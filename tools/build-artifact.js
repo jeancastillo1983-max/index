@@ -52,42 +52,45 @@ window.FP_CONFIG = {
 };
 `);
 // Voice clips → 16 sprite files for the preview (an artifact holds at most 511 files). The LMS build keeps one file per clip.
+// Sample-exact: every clip is decoded to PCM, joined with 0.5 s of silence, encoded once; offsets come from sample counts.
+// A self-check then decodes each sprite and confirms silence just outside every clip and sound inside it.
 const audioDir = path.join(OUT, 'assets', 'audio');
 if (fs.existsSync(audioDir)) {
   const { execSync } = require('child_process');
-  const manifest = fs.readFileSync(path.join(OUT, 'content', 'audio.js'), 'utf8');
-  const entries = [...manifest.matchAll(/"([0-9a-f]{8})":\s*\["([^"]+)",\s*([\d.]+)\]/g)].map(m => ({ key: m[1], src: m[2], dur: +m[3] }));
+  const SR = 24000, GAP = Math.round(SR * 0.5);
+  const txt = fs.readFileSync(path.join(OUT, 'content', 'audio.js'), 'utf8');
+  const manifest = JSON.parse(txt.slice(txt.indexOf('COURSE.addAudio(') + 16, txt.lastIndexOf(');')));
+  const pcm = f => execSync(`ffmpeg -v error -i "${f}" -f s16le -ac 1 -ar ${SR} -`, { maxBuffer: 1 << 28 });
   const spriteDir = path.join(OUT, 'assets', 'voice');
   fs.mkdirSync(spriteDir, { recursive: true });
-  const gap = path.join(spriteDir, '_gap.mp3');
-  execSync(`ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=24000:cl=mono -t 0.4 -codec:a libmp3lame -b:a 48k "${gap}"`);
-  const probe = f => parseFloat(execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${f}"`).toString().trim());
-  const gapDur = probe(gap);
   const groups = {};
-  entries.forEach(e => { (groups[e.key[0]] = groups[e.key[0]] || []).push(e); });
-  const out = {};
+  Object.entries(manifest).forEach(([key, v]) => { (groups[key[0]] = groups[key[0]] || []).push({ key, src: v[0], dur: v[1], marks: v[2] }); });
+  const out = {}; let bad = 0;
   Object.keys(groups).sort().forEach(g => {
-    const list = [], spriteName = `voice-${g}.mp3`;
-    let t = 0;
+    const spriteName = `voice-${g}.mp3`, bufs = [Buffer.alloc(GAP * 2)], spans = [];
+    let at = GAP;
     groups[g].forEach(e => {
-      const f = path.join(OUT, e.src), d = probe(f);
-      list.push(`file '${gap}'`); t += gapDur;
-      list.push(`file '${f}'`);
-      out[e.key] = [`assets/voice/${spriteName}#t=${t.toFixed(3)},${(t + d - 0.03).toFixed(3)}`, e.dur];
-      t += d;
+      const b = pcm(path.join(OUT, e.src)); const n = b.length / 2;
+      spans.push({ e, s0: at, s1: at + n });
+      bufs.push(b, Buffer.alloc(GAP * 2)); at += n + GAP;
     });
-    list.push(`file '${gap}'`);
-    const listFile = path.join(spriteDir, `_${g}.txt`);
-    fs.writeFileSync(listFile, list.join('\n'));
-    execSync(`ffmpeg -y -loglevel error -f concat -safe 0 -i "${listFile}" -ac 1 -codec:a libmp3lame -b:a 48k "${path.join(spriteDir, spriteName)}"`);
-    fs.unlinkSync(listFile);
+    const raw = Buffer.concat(bufs);
+    const dest = path.join(spriteDir, spriteName);
+    execSync(`ffmpeg -y -v error -f s16le -ar ${SR} -ac 1 -i pipe:0 -codec:a libmp3lame -b:a 48k "${dest}"`, { input: raw, maxBuffer: 1 << 28 });
+    // self-check against the encoded file
+    const dec = pcm(dest), peak = (a, b) => { let m = 0; for (let i = Math.max(0, a); i < Math.min(dec.length / 2, b); i++) m = Math.max(m, Math.abs(dec.readInt16LE(i * 2))); return m; };
+    spans.forEach(({ e, s0, s1 }) => {
+      out[e.key] = [`assets/voice/${spriteName}#t=${(s0 / SR).toFixed(3)},${(s1 / SR).toFixed(3)}`, e.dur].concat(e.marks ? [e.marks] : []);
+      const before = peak(s0 - Math.round(SR * 0.4), s0 - Math.round(SR * 0.08)), after = peak(s1 + Math.round(SR * 0.08), s1 + Math.round(SR * 0.4)), inside = peak(s0, s1);
+      if (before > 600 || after > 600 || inside < 1500) { bad++; if (bad <= 5) console.warn(`  sprite check: ${e.key} before=${before} after=${after} inside=${inside}`); }
+    });
   });
-  fs.unlinkSync(gap);
   fs.writeFileSync(path.join(OUT, 'content', 'audio.js'), '/* Preview build: voice clips packed into sprites (file#t=start,end). */\nCOURSE.addAudio({\n' +
-    Object.entries(out).map(([k, v]) => `  "${k}": ["${v[0]}", ${v[1]}]`).join(',\n') + '\n});\n');
+    Object.entries(out).map(([k, v]) => `  "${k}": ${JSON.stringify(v)}`).join(',\n') + '\n});\n');
   fs.rmSync(audioDir, { recursive: true, force: true });
   for (let i = files.length - 1; i >= 0; i--) if (files[i].startsWith('assets/audio/')) files.splice(i, 1);
   fs.readdirSync(spriteDir).forEach(f => files.push(`assets/voice/${f}`));
+  console.log(`voice sprites: ${Object.keys(out).length} clips in ${Object.keys(groups).length} files · self-check ${bad ? bad + ' FAILED' : 'passed (silence outside every clip, sound inside)'}`);
 }
 fs.writeFileSync(path.join(OUT, 'files.json'), JSON.stringify(files, null, 0));
 let bytes = 0; files.concat(['index.html']).forEach(f => { bytes += fs.statSync(path.join(OUT, f)).size; });
