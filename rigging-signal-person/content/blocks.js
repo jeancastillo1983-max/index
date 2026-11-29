@@ -213,6 +213,7 @@
     '.rsp-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s-2)}',
     '.rsp-name{appearance:none;text-align:left;padding:10px 14px;min-height:44px;border:1.5px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);color:var(--fg);font:600 var(--step-0)/1.3 var(--font-body);cursor:pointer}',
     '.rsp-name:hover:not(:disabled){border-color:var(--accent)}', '.rsp-name.is-good{border-color:var(--good);background:var(--good-soft)}', '.rsp-name.is-bad{border-color:var(--bad);background:var(--bad-soft)}',
+    '.ix--slingcalc .ix-readout td{white-space:nowrap}',
     '.rsp-score{font:700 var(--step-3)/1 var(--font-display);color:var(--fg)}'
   ].join('\n');
   function ensureCss() {
@@ -398,7 +399,7 @@
       stage.appendChild(grid); stage.appendChild(out);
       function pick(k, el) {
         Array.prototype.forEach.call(grid.children, function (x) { x.disabled = true; });
-        var c = hitchCap(k, sl, t), right = good.indexOf(k) > -1, enough = c.cap >= t.load;
+        var c = hitchCap(k, sl, t), enough = c.cap >= t.load, right = good.indexOf(k) > -1 && enough;   // the right hitch must also hold the load
         el.classList.add('is-picked', right ? 'is-good' : 'is-bad');
         if (right) score++;
         else { var bi = (t.hitches || HITCH_ORDER).indexOf(t.best); if (bi > -1) grid.children[bi].classList.add('is-good'); }
@@ -448,13 +449,13 @@
           var el = h('button', { type: 'button', class: 'rsp-tile', 'aria-label': 'Signal figure ' + (opts.indexOf(id) + 1), on: { click: function () { tap(id, el); } } }, sigImg(id, ''));
           tiles.appendChild(el);
         });
-        var clear = btn('Clear', 'is-ghost is-small', function () { seq = []; Array.prototype.forEach.call(tiles.children, function (t) { var n = t.querySelector('.rsp-tile-n'); if (n) n.remove(); }); });
+        var clear = btn('Clear', 'is-ghost is-small', function () { seq = []; Array.prototype.forEach.call(tiles.children, function (t) { var n = t.querySelector('.rsp-tile-n'); if (n) n.parentNode.removeChild(n); t.disabled = false; }); });
         stage.appendChild(tiles);
         if (ids.length > 1) stage.appendChild(h('div', { class: 'ix-actions' }, clear));
         stage.appendChild(out);
         var tap = function (id, el) {
           if (el.disabled) return;
-          seq.push(id); el.appendChild(h('span', { class: 'rsp-tile-n', text: String(seq.length) }));
+          seq.push(id); el.disabled = true; el.appendChild(h('span', { class: 'rsp-tile-n', text: String(seq.length) }));
           if (seq.length < ids.length) return;
           var ok = seq.join() === ids.join();
           if (ok) score++;

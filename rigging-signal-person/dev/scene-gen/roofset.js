@@ -32,16 +32,17 @@ function boomAndHook() {
 }
 
 function shackle(x, y, boltPin) {
-  // bow + pin; boltPin = hex bolt and nut instead of the shackle pin
-  let s = `<path d="M${x - 12} ${y} Q${x - 14} ${y + 26} ${x} ${y + 28} Q${x + 14} ${y + 26} ${x + 12} ${y}" fill="none" stroke="${C.ink}" stroke-width="10" stroke-linecap="round"/>`
-    + `<path d="M${x - 12} ${y} Q${x - 14} ${y + 26} ${x} ${y + 28} Q${x + 14} ${y + 26} ${x + 12} ${y}" fill="none" stroke="#C8312B" stroke-width="5" stroke-linecap="round"/>`;
+  // pin across the top at y; bow hangs down around the spreader-bar lug. boltPin = hex bolt and nut instead of the shackle pin
+  const bow = `M${x - 17} ${y} Q${x - 20} ${y + 38} ${x} ${y + 40} Q${x + 20} ${y + 38} ${x + 17} ${y}`;
+  let s = `<path d="${bow}" fill="none" stroke="${C.ink}" stroke-width="13" stroke-linecap="round"/><path d="${bow}" fill="none" stroke="#C8312B" stroke-width="7" stroke-linecap="round"/>`;
   if (boltPin) {
-    s += rect(x - 24, y - 5, 48, 8, '#9AA3AB');                                  // bolt shank
-    s += `<polygon points="${x - 30},${y - 9} ${x - 22},${y - 9} ${x - 22},${y + 7} ${x - 30},${y + 7}" fill="#6F7F8F" stroke="${C.ink}" stroke-width="2"/>`; // hex head
-    s += `<polygon points="${x + 20},${y - 8} ${x + 30},${y - 8} ${x + 30},${y + 6} ${x + 20},${y + 6}" fill="#6F7F8F" stroke="${C.ink}" stroke-width="2"/>`; // nut
-    s += `<path d="M${x + 24} ${y - 4} h4 M${x + 24} ${y + 2} h4" stroke="${C.ink}" stroke-width="1.5"/>`;
+    s += rect(x - 30, y - 5, 60, 10, '#9AA3AB');
+    s += `<polygon points="${x - 42},${y - 11} ${x - 30},${y - 11} ${x - 30},${y + 11} ${x - 42},${y + 11}" fill="#6F7F8F" stroke="${C.ink}" stroke-width="2.5"/>`;
+    s += `<polygon points="${x + 26},${y - 10} ${x + 40},${y - 10} ${x + 40},${y + 10} ${x + 26},${y + 10}" fill="#6F7F8F" stroke="${C.ink}" stroke-width="2.5"/>`;
+    s += `<path d="M${x + 31} ${y - 5} h5 M${x + 31} ${y + 1} h5 M${x + 31} ${y + 6} h5" stroke="${C.ink}" stroke-width="1.5"/>`;
+    s += line(x + 40, y, x + 50, y, '#9AA3AB', 5); // threads sticking out
   } else {
-    s += rect(x - 18, y - 5, 36, 9, '#B9C0C6') + circ(x - 18, y, 6, '#B9C0C6') + circ(x + 18, y, 4, '#8C959D');
+    s += rect(x - 24, y - 6, 48, 12, '#B9C0C6') + circ(x - 24, y, 8, '#B9C0C6') + circ(x + 24, y, 5, '#8C959D');
   }
   return s;
 }
@@ -51,14 +52,19 @@ function rig() {
   const hook = [772, 132];
   const BL = [590, 236], BR = [950, 236];
   // upper slings hook → spreader ends
-  s += line(hook[0], hook[1], BL[0], BL[1] - 12, '#1C2228', 7) + line(hook[0], hook[1], BL[0], BL[1] - 12, '#8C959D', 3.5);
-  s += line(hook[0], hook[1], BR[0], BR[1] - 12, '#1C2228', 7) + line(hook[0], hook[1], BR[0], BR[1] - 12, '#8C959D', 3.5);
+  s += line(hook[0], hook[1], BL[0], 200, '#1C2228', 7) + line(hook[0], hook[1], BL[0], 200, '#8C959D', 3.5);
+  s += line(hook[0], hook[1], BR[0], 200, '#1C2228', 7) + line(hook[0], hook[1], BR[0], 200, '#8C959D', 3.5);
   // spreader bar
   s += rect(570, 228, 400, 22, '#F26B1D') + `<path d="M590 239 h360" stroke="#C4501A" stroke-width="3"/>`;
   s += rect(580, 216, 20, 16, '#C4501A') + rect(940, 216, 20, 16, '#C4501A');
-  s += shackle(BL[0], BL[1] - 18, true) + shackle(BR[0], BR[1] - 18, false);
+  s += shackle(BL[0], 200, true) + shackle(BR[0], 200, false);
   // lower slings: left plumb to the lug; right one draped over the unit's sharp top corner (no softener)
   s += line(592, 250, 596, 446, '#1C2228', 7) + line(592, 250, 596, 446, '#8C959D', 3.5);
+  return s;
+}
+
+function rightSling() {
+  let s = '';
   s += `<path d="M948 250 L931 304 L924 446" fill="none" stroke="#1C2228" stroke-width="7" stroke-linejoin="miter"/><path d="M948 250 L931 304 L924 446" fill="none" stroke="#8C959D" stroke-width="3.5" stroke-linejoin="miter"/>`;
   s += `<path d="M922 298 l6 -9 M938 300 l7 -6" stroke="#C8312B" stroke-width="2.5" stroke-linecap="round"/>`; // fraying where it bends
   return s;
@@ -111,7 +117,7 @@ function dunnage() {
 function people() {
   let s = '';
   // worker kneeling and reaching under the suspended unit
-  s += worker(700, 650, 1.12, { pose: 'kneel', arms: 'reachup', dir: 1, hat: C.white, shirt: '#5E7FA3', skin: C.skinC }).svg;
+  s += worker(710, 628, 1.12, { pose: 'kneel', arms: 'reachup', dir: 1, hat: C.white, shirt: '#5E7FA3', skin: C.skinC }).svg;
   // Dee on the tag line at the left end, standing well clear
   const dee = worker(330, 760, 1.12, { dir: 1, hat: '#3DAA4F', shirt: C.orange, arms: 'hold', skin: C.skinA });
   s += `<path d="M${r(dee.hand[0])} ${r(dee.hand[1])} Q470 600 596 452" fill="none" stroke="#E0A800" stroke-width="4"/>`;
@@ -123,7 +129,7 @@ function people() {
 
 function roofset() {
   const defs = `<linearGradient id="rsky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4D8EA"/><stop offset="1" stop-color="#E6EEF5"/></linearGradient>`;
-  const body = background() + bulkhead() + boomAndHook() + rig() + rtu() + dunnage() + people();
+  const body = background() + bulkhead() + boomAndHook() + rig() + rtu() + rightSling() + dunnage() + people();
   return svgDoc(W, H, defs, body, 'Riverside roof: a rooftop unit on a spreader bar being landed on its curb');
 }
 module.exports = { roofset };

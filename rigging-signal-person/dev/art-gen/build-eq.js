@@ -262,23 +262,21 @@ DG['dg-hitch-basket'] = hookTop(400, 40) + sling('M 404 96 L 340 220 L 340 360')
   label(620, 160, 'legs vertical: 2 × vertical', { size: 20 }) + label(620, 205, '(check D/d)', { size: 18 }) + ground(430);
 DG['dg-hitch-bridle'] = hookTop(400, 30) + sling('M 413 86 L 240 300') + sling('M 413 86 L 586 300') + beam(200, 300, 420) +
   `<circle cx="240" cy="296" r="9" fill="${GALV}" stroke="${INK}" stroke-width="3"/><circle cx="586" cy="296" r="9" fill="${GALV}" stroke="${INK}" stroke-width="3"/>` +
-  P('M 240 300 L 360 300', INK, 2.5, 'none', 'stroke-dasharray="7 5"') + P('M 310 300 A 70 70 0 0 0 284 246', ORANGE, 4) + label(338, 270, 'angle from horizontal', { size: 16 }) +
-  label(150, 200, 'leg tension = (W ÷ 2) × factor', { size: 18, anchor: 'start' }).replace(/x="(-?[\d.]+)" y/, 'x="$1" y') +
-  `<g>${label(640, 80, '60° → 1.155', { size: 20 })}${label(640, 120, '45° → 1.414', { size: 20 })}${label(640, 160, '30° → 2.000', { size: 20 })}</g>` + ground(420);
-// fix bridle label (start-anchored helper not supported; replace with centered)
-DG['dg-hitch-bridle'] = DG['dg-hitch-bridle'].replace(/<rect x="[^"]+" y="[^"]+" width="[^"]+" height="[^"]+" rx="7" fill="#FFFFFF" stroke="#22303C" stroke-width="2"\/><text x="150" y="198"[^<]*<\/text>/, label(400, 470, 'leg tension = (load ÷ 2) × factor', { size: 20 }));
+  P('M 240 300 L 360 300', ORANGE, 2.5, 'none', 'stroke-dasharray="7 5"') + P('M 310 300 A 70 70 0 0 0 284 246', ORANGE, 4) + label(150, 250, 'angle from horizontal', { size: 16 }) + P('M 220 254 L 290 278', INK, 2) +
+  `<g>${label(660, 80, '60° → 1.155', { size: 20 })}${label(660, 120, '45° → 1.414', { size: 20 })}${label(660, 160, '30° → 2.000', { size: 20 })}</g>` + ground(420) +
+  label(400, 470, 'leg tension = (load ÷ 2) × factor', { size: 20 });
 // CG
 DG['dg-cg'] = (() => {
   const cgMark = (x, y) => `<circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M ${x} ${y - 14} A 14 14 0 0 1 ${x + 14} ${y} L ${x} ${y} Z M ${x} ${y + 14} A 14 14 0 0 1 ${x - 14} ${y} L ${x} ${y} Z" fill="${INK}"/>`;
   let s = `<line x1="400" y1="30" x2="400" y2="470" stroke="${CON2}" stroke-width="3" stroke-dasharray="8 8"/>`;
   // left: level
-  s += P('M 200 0 L 200 40', INK, 4) + crane2(200, 40) + sling('M 213 96 L 120 260') + sling('M 213 96 L 306 260');
-  s += `<rect x="90" y="260" width="250" height="70" rx="6" fill="${WOOD}" stroke="${INK}" stroke-width="4"/><rect x="250" y="236" width="80" height="24" fill="${STEEL}" stroke="${INK}" stroke-width="3"/>` + cgMark(213, 290) + P('M 213 96 L 213 290', ORANGE, 3, 'none', 'stroke-dasharray="6 5"');
+  s += P('M 237 0 L 237 40', INK, 4) + crane2(237, 40) + sling('M 250 96 L 120 260') + sling('M 250 96 L 306 260');
+  s += `<rect x="90" y="260" width="250" height="70" rx="6" fill="${WOOD}" stroke="${INK}" stroke-width="4"/><rect x="250" y="236" width="80" height="24" fill="${STEEL}" stroke="${INK}" stroke-width="3"/>` + cgMark(250, 290) + P('M 250 96 L 250 290', ORANGE, 3, 'none', 'stroke-dasharray="6 5"');
   s += label(213, 400, 'hook over CG: level', { size: 22 }) + check(213, 450, 20);
   // right: tilted
   s += P('M 600 0 L 600 40', INK, 4) + crane2(600, 40);
   s += `<g transform="rotate(14 600 300)">${sling('M 613 96 L 500 262').replace('', '')}</g>`;
-  s += `<g transform="rotate(16 613 96)"><line x1="613" y1="96" x2="520" y2="258" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><line x1="613" y1="96" x2="520" y2="258" stroke="${GALV}" stroke-width="7" stroke-linecap="round"/><line x1="613" y1="96" x2="706" y2="258" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><line x1="613" y1="96" x2="706" y2="258" stroke="${GALV}" stroke-width="7" stroke-linecap="round"/><rect x="490" y="258" width="250" height="70" rx="6" fill="${WOOD}" stroke="${INK}" stroke-width="4"/><rect x="650" y="234" width="80" height="24" fill="${STEEL}" stroke="${INK}" stroke-width="3"/></g>`;
+  s += `<g transform="rotate(16 613 96)"><line x1="613" y1="96" x2="520" y2="258" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><line x1="613" y1="96" x2="520" y2="258" stroke="${GALV}" stroke-width="7" stroke-linecap="round"/><line x1="613" y1="96" x2="706" y2="258" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><line x1="613" y1="96" x2="706" y2="258" stroke="${GALV}" stroke-width="7" stroke-linecap="round"/><rect x="490" y="258" width="250" height="70" rx="6" fill="${WOOD}" stroke="${INK}" stroke-width="4"/><rect x="650" y="234" width="80" height="24" fill="${STEEL}" stroke="${INK}" stroke-width="3"/>${cgMark(650, 290)}</g>`;
   s = s.replace(/<g transform="rotate\(14 600 300\)">[\s\S]*?<\/g>/, '');
   s += label(600, 400, 'hook off CG: it tilts', { size: 22 }) + cross(600, 450, 20);
   return s;
@@ -359,11 +357,11 @@ DG['dg-roles'] = (() => {
   s += P(`M ${c.tip[0]} ${c.tip[1]} L ${c.tip[0]} 230`, INK, 3) + hookBlock(c.tip[0], 230, .8);
   const hx = c.tip[0];
   s += sling(`M ${hx} 270 L ${hx - 60} 320`) + sling(`M ${hx} 270 L ${hx + 60} 320`) + beam(hx - 90, 320, 180, 22);
-  s += P(`M ${hx - 90} 332 Q ${hx - 140} 380 ${hx - 160} 400`, '#E2D2A8', 3) + P(`M ${hx + 90} 332 Q ${hx + 140} 380 ${hx + 170} 400`, '#E2D2A8', 3);
-  s += person(hx - 165, 420, .85, { arms: 'pull' }) + person(hx + 175, 420, .85, { arms: 'pull' });
-  s += person(610, 420, .9, { arms: 'up', vest: ORANGE, hat: ORANGE }) + person(720, 420, .85, { clip: true, hat: '#F4F6F7' });
-  s += label(230, 470, 'operator', { size: 18 }) + label(hx - 160, 470, 'tag line', { size: 16 }) + label(hx + 172, 470, 'tag line', { size: 16 }) + label(hx, 210, 'qualified rigger rigs it', { size: 16 }) + label(610, 300, 'signal person', { size: 18 }) + label(730, 470, 'lift director', { size: 16 });
-  s += P(`M 600 290 L 250 340`, '#0074E4', 2.5, 'none', 'stroke-dasharray="6 6"');
+  s += P(`M ${hx - 90} 332 Q ${hx - 110} 370 ${hx - 112} 396`, '#E2D2A8', 3) + P(`M ${hx + 90} 332 Q ${hx + 130} 370 ${hx + 148} 396`, '#E2D2A8', 3);
+  s += person(hx - 110, 420, .85, { arms: 'pull' }) + person(hx + 150, 420, .85, { arms: 'pull' });
+  s += person(660, 420, .9, { arms: 'up', vest: ORANGE, hat: ORANGE }) + person(755, 420, .85, { clip: true, hat: '#F4F6F7' });
+  s += label(150, 300, 'operator', { size: 18 }) + P('M 170 304 L 222 340', INK, 2) + label(hx - 110, 470, 'tag line', { size: 16 }) + label(hx + 150, 470, 'tag line', { size: 16 }) + label(hx, 210, 'qualified rigger rigs it', { size: 16 }) + label(640, 286, 'signal person', { size: 18 }) + label(722, 470, 'lift director', { size: 16 });
+  s += P(`M 640 300 L 250 340`, '#0074E4', 2.5, 'none', 'stroke-dasharray="6 6"');
   return s;
 })();
 
