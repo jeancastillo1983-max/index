@@ -178,9 +178,9 @@ COURSE.addModule({
         sb: { build: 'Acordeón de Rise, 5 filas.' } },
 
       { type: 'scenario', id: 'm4-crewtalk', title: 'La charla con la cuadrilla: 6:40 a. m., vestíbulo del nivel 1', scored: true,
-        intro: 'Estás capacitando a Dee y a Jules, el nuevo de Nate. Ray está junto al café. Toma las decisiones.',
+        intro: 'Estás capacitando a Dee y a Jules, la persona que Nate acaba de contratar. Ray está junto al café. Toma las decisiones.',
         start: 'c1',
-        narration: 'Seis cuarenta de la mañana. Estás capacitando a Dee y a Jules, el nuevo de Nate, en escaleras de mano y escaleras fijas. Ray está junto al café, escuchando. Toma las decisiones.',
+        narration: 'Seis cuarenta de la mañana. Estás capacitando a Dee y a Jules, la persona que Nate acaba de contratar, en escaleras de mano y escaleras fijas. Ray está junto al café, escuchando. Toma las decisiones.',
         sb: { visual: 'Fondo: assets/art/m4-talk.svg (Tasha y la cuadrilla en el rack de escaleras). Avatares según quién habla en cada nodo.', search: 'toolbox talk construction crew ladder', build: 'Storyline: 4 diapositivas de decisión + 3 de final. Variable numérica TalkScore (+ puntos de cada opción). La diapositiva de repaso lista cada decisión con puntos, área y cita.' },
         nodes: {
           c1: { speaker: 'ray', art: 'assets/art/m4-talk.svg',
@@ -194,7 +194,7 @@ COURSE.addModule({
                 fb: 'La tarjeta ayuda. Pero no es capacitación de una persona competente.' }
             ] },
           c2x: { speaker: 'tasha',
-            text: '8:15. Jules está parado en la tapa superior de una escalera de tijera de 6 pies en el nivel 2, estirándose por un alambre de colgar. Nadie le dijo a Jules que el escalón de arriba no se pisa. ¿Y ahora?',
+            text: '8:15. Jules está en la tapa superior de una escalera de tijera de 6 pies en el nivel 2, estirándose por un alambre de colgar. Nadie le dijo a Jules que el escalón de arriba no se pisa. ¿Y ahora?',
             choices: [
               { text: 'Bajas a Jules, la cambias por una de 8 pies y das los diez minutos ahorita, ahí mismo.', next: 'c3', tone: 'ok', score: 5, area: 'Capacitación', cite: '1926.1053(b)(13)',
                 fb: 'Buena recuperación. La capacitación sí se dio, una hora tarde y después de un casi accidente.' },
@@ -226,7 +226,7 @@ COURSE.addModule({
             choices: [
               { text: 'Volver a capacitar: equipo nuevo, área nueva, y Jules te demostró que la lección no se le quedó. Actualizas el registro.', next: 'endgood', tone: 'good', score: 10, area: 'Volver a capacitar', cite: '1926.1060(b)',
                 fb: 'Correcto. Vuelve a capacitar cuando haga falta para que el conocimiento se mantenga. Tanto el equipo nuevo como un error en la práctica son motivos para hacerlo.' },
-              { text: 'Levantarle un reporte a Jules; ya estaba capacitado.', next: 'endok', tone: 'ok', score: 3, area: 'Volver a capacitar', cite: '1926.1060(b)',
+              { text: 'Levantarle un reporte a Jules; ya había recibido la capacitación.', next: 'endok', tone: 'ok', score: 3, area: 'Volver a capacitar', cite: '1926.1060(b)',
                 fb: 'La disciplina no enseña. Volver a capacitar es obligatorio cuando demuestran que lo necesitan.' },
               { text: 'Nada. La capacitación se da una sola vez.', next: 'endbad', tone: 'bad', score: 0, area: 'Volver a capacitar', cite: '1926.1060(b)',
                 fb: 'Volver a capacitar es parte de la regla, no un extra.' }
@@ -246,7 +246,7 @@ COURSE.addModule({
 
       { type: 'toolbox', id: 'm4-toolbox', title: 'Arma tu charla de escaleras: diez minutos el lunes',
         stories: [
-          { id: 'topcap', label: 'Jules en la tapa superior', text: 'La primera mañana de Jules, el nuevo de Nate estaba parado en la tapa superior de una escalera de tijera de 6 pies, estirándose por un alambre de colgar. Nadie le había dicho que los dos de arriba no se pisan. Había una de 8 pies en el rack todo el tiempo.' },
+          { id: 'topcap', label: 'Jules en la tapa superior', text: 'En su primera mañana, Jules, la persona que Nate acaba de contratar, estaba en la tapa superior de una escalera de tijera de 6 pies, estirándose por un alambre de colgar. Nadie le había dicho que los dos de arriba no se pisan. Había una de 8 pies en el rack todo el tiempo.' },
           { id: 'pans', label: 'Dee en las bandejas vacías', text: 'Dee subió postes por la escalera 2 antes de que rellenaran las bandejas. La punta del pie se le atoró en el borde de una bandeja, los postes se fueron para un lado, Dee para el otro, y la baranda de ese lado estaba quitada por una entrega. Se agarró de la zanca.' },
           { id: 'panel', label: 'Rosa y la escalera de aluminio', text: 'Alguien puso una escalera de extensión de aluminio junto a un tablero abierto en el nivel 4. Rosa la paró antes de que alguien subiera. Para eso mismo hay de fibra de vidrio en el tráiler.' }
         ],

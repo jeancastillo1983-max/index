@@ -224,7 +224,7 @@ COURSE.addModule({
         sb: { visual: 'Avatar de Nate, cubeta de pasta, acercamiento a la etiqueta de la escalera.', build: 'Opción múltiple en Storyline con una capa de calculadora que muestra 210 + 15 + 47 = 272 contra 250.' } },
 
       { type: 'video', media: 'vid_m1',
-        caption: `Del Departamento del Trabajo de EE. UU.`,
+        caption: `Del Departamento del Trabajo de EE. UU. (video en inglés)`,
         watchFor: `Fíjate cuántas veces la solución es escoger o armar la escalera, no subir con más cuidado.`,
         narration: `Uno corto de OSHA. Fíjate cuántas de las soluciones pasan antes de que alguien ponga un pie en un peldaño.`,
         sb: { visual: 'Video de YouTube incrustado con imagen de portada y pie de foto.', search: 'n/a (web video)', build: 'Rise: bloque Multimedia > Embed (YouTube). Alternativa en Storyline: Web Object.' } },
