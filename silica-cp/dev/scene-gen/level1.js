@@ -132,7 +132,7 @@ function exhaustFanIdle(x, y) { // fan on the floor under the window, duct slack
   s += rect(x - 54, y - 110, 108, 104, '#E0A526', 'rx="8"');
   s += circ(x, y - 58, 38, '#3B4652') + `<path d="M${x} ${y - 58} l0 -32 M${x} ${y - 58} l28 16 M${x} ${y - 58} l-28 16" stroke="#9AA5AF" stroke-width="6" stroke-linecap="round"/>` + circ(x, y - 58, 6, '#9AA5AF');
   // slack, unconnected lay-flat duct lying on the floor
-  s += path(`M${x + 54} ${y - 70} C${x + 110} ${y - 60} ${x + 120} ${y - 6} ${x + 70} ${y + 6} C${x + 40} ${y + 14} ${x + 150} ${y + 26} ${x + 190} ${y + 10}`, 'none', 'stroke-width="18" stroke="#22303C"');
+  s += `<path d="M${x + 54} ${y - 70} C${x + 110} ${y - 60} ${x + 120} ${y - 6} ${x + 70} ${y + 6} C${x + 40} ${y + 14} ${x + 150} ${y + 26} ${x + 190} ${y + 10}" fill="none" stroke="#22303C" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>`;
   s += `<path d="M${x + 54} ${y - 70} C${x + 110} ${y - 60} ${x + 120} ${y - 6} ${x + 70} ${y + 6} C${x + 40} ${y + 14} ${x + 150} ${y + 26} ${x + 190} ${y + 10}" fill="none" stroke="#D9DEE2" stroke-width="13" stroke-linecap="round"/>`;
   // unplugged cord
   s += `<path d="M${x - 54} ${y - 20} C${x - 90} ${y - 10} ${x - 70} ${y + 18} ${x - 110} ${y + 16}" fill="none" stroke="${C.ink}" stroke-width="4"/>` + rect(x - 124, y + 9, 16, 12, C.dark, 'rx="2"');
