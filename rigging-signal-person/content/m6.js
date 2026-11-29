@@ -10,12 +10,13 @@ COURSE.addModule({
   tagline: 'The load goes where people aren\'t. The boom stays where the line isn\'t.',
   hero: 'img_m6_hero',
   objectives: [
+    'As the designated competent person, walk and set the lift zone before the pick, decide on existing and predictable hazards, and stop the pick when it isn\'t safe.',
     'Apply the 20 ft power-line rule (lines up to 350 kV) and the Table A distances, and set up encroachment prevention.',
     'Barricade the swing radius of the rotating superstructure and protect anyone who must enter it.',
     'Keep everyone out of the fall zone except those hooking, unhooking, guiding or making the initial connection, and rig for them.',
     'Use tag lines to control load rotation, nonconductive near power lines.'
   ],
-  citations: ['29 CFR 1926.1408', '29 CFR 1926.1408 Table A', '29 CFR 1926.1409', '29 CFR 1926.1410', '29 CFR 1926.1424(a)', '29 CFR 1926.1425', '29 CFR 1926.1417(w)', '29 CFR 1926.1417(y)'],
+  citations: ['29 CFR 1926.32(f)', '29 CFR 1926.1408', '29 CFR 1926.1408 Table A', '29 CFR 1926.1409', '29 CFR 1926.1410', '29 CFR 1926.1424(a)', '29 CFR 1926.1425', '29 CFR 1926.1417(w)', '29 CFR 1926.1417(y)'],
   jobAids: [
     { title: 'Pre-lift checklist', file: 'jobaids/pre-lift-checklist.html', pdf: 'jobaids/pdf/pre-lift-checklist.pdf',
       desc: 'Power lines, swing radius, fall zone, tag lines, signals and the stop: one page for the pre-lift meeting.' }
@@ -25,9 +26,9 @@ COURSE.addModule({
     /* ------------------------------------------------------------------ */
     { id: 'm6-l1', title: 'Respect the line', minutes: 12, blocks: [
       { type: 'hero', kicker: 'Module 6 · The lift zone', title: 'Respect the line',
-        text: `River Road runs along our north side with a 13.8 kV line on the poles. The crane doesn't care which way the wind is blowing.`,
+        text: `River Road runs along our north side with a 13.8 kV line on the poles. The lift zone is mine to set and mine to stop.`,
         media: 'img_power_lines_crane',
-        narration: `Our crane sits on the east lot. River Road runs along the north side, and there's a thirteen point eight kV distribution line on those poles. Today we figure out how close is too close, and who's watching.`,
+        narration: `Our crane sits on the east lot. River Road runs along the north side, and there's a thirteen point eight kV distribution line on those poles. I'm the designated competent person, so the lift zone is mine. Today we figure out how close is too close, who's watching, and when I stop the pick.`,
         sb: { visual: 'Full-bleed photo: crane boom with overhead distribution lines in frame.', search: 'crane near power lines construction', build: 'Rise: Banner (image overlay) as lesson opener.' } },
 
       { type: 'mcq', id: 'm6-open-line',
@@ -60,7 +61,7 @@ COURSE.addModule({
 
       { type: 'process', title: 'Encroachment prevention: what we set up for Option 2 or 3',
         steps: [
-          { title: 'Planning meeting', body: `Bev, the signal person and everyone in the area go over where the line is and how we keep clear.` },
+          { title: 'Planning meeting', body: `I run it: Bev, the signal person and everyone in the area go over where the line is and how we keep clear.` },
           { title: 'Nonconductive tag lines', body: `If we use tag lines, they're nonconductive. No wet manila, no wire.` },
           { title: 'Warning line, barricade or signs', body: `Elevated warning line, barricade or line of signs at 20 ft (or the Table A distance), flagged so Bev can see it.` },
           { title: 'Plus at least one more', body: `Proximity alarm, dedicated spotter, range-control warning device, range limiter, or an insulating link.` }
@@ -76,7 +77,7 @@ COURSE.addModule({
       { type: 'scenario', id: 'm6-line', title: 'The steel pick by River Road',
         intro: `7:10 a.m. Bev's first pick swings a 30 ft roof beam toward the north side.`,
         start: 'n1',
-        narration: `Seven ten. First pick of the day swings toward River Road. You're Tasha. Make the calls.`,
+        narration: `Seven ten. First pick of the day swings toward River Road. You're Tasha, the competent person. The zone is yours. Make the calls.`,
         sb: { visual: 'Storyline: east lot, crane, River Road poles in background; flagged warning line on stanchions.', search: 'crane power line spotter', build: 'Storyline: 3 decision slides, 3 end layers. Variable LineScore.' },
         nodes: {
           n1: { speaker: 'ray',
@@ -101,7 +102,7 @@ COURSE.addModule({
             text: `Halfway through the swing the load line drifts toward the road. Bev can't judge the gap from the cab, and no one is watching it. Andre calls all stop with 12 ft to spare. Nobody hurt, and the pick is down for an hour while you set up what should have been there.`,
             cite: '1926.1408(b)' },
           ok1: { end: true, outcome: 'ok', title: 'Line held, rope wrong',
-            text: `The beam lands. Then Jordan walks over and points at the wet manila: near a line, tag lines are nonconductive, every time. Next pick, the right rope.`,
+            text: `The beam lands. Then I look at the wet manila and know I let it go: near a line, tag lines are nonconductive, every time. I stop the next pick until the right rope is on.`,
             cite: '1926.1408(b)(2)' },
           good: { end: true, outcome: 'good', title: 'Clean pick by the road',
             text: `Four-minute delay for a dry poly tag line. The utility calls at 9: 13.8 kV, so Table A allows 10 ft. You keep the line at 20 anyway for the rest of the steel. Nobody minds.`,
@@ -109,7 +110,7 @@ COURSE.addModule({
         } },
 
       { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `Where is the closest overhead line to your crane today? Do you know its voltage from the utility, or from a guess?`, input: true,
+        body: `You set the zone. Where is the closest overhead line to your crane today? Do you know its voltage from the utility, or from a guess?`, input: true,
         narration: `Field check. Where's the closest overhead line to your crane today, and do you know its voltage from the utility, or from a guess?` },
 
       { type: 'continue' }
@@ -127,6 +128,11 @@ COURSE.addModule({
         body: [`<b>Swing radius:</b> the area the rotating upperworks and counterweight sweep. It crushes people against anything nearby.`,
                `<b>Fall zone:</b> the area where the load or rigging could land if it drops. Height and swing make it bigger than the load's footprint.`],
         narration: `Every pick has two zones. The swing radius is what the counterweight and upperworks sweep when Bev rotates. It pins people against stacks and walls. The fall zone is where the load or rigging could land if it drops, and it's bigger than the load.` },
+
+      { type: 'callout', variant: 'receipt', title: 'I own the zone',
+        body: `As the competent person, I walk the zone before the pre-lift meeting and set it: barricades, route, who's allowed in. I look for what's there <b>and what's coming</b>, like the deck crew due back at 10:30 or the afternoon wind. If it isn't safe, I stop the pick and fix it.`,
+        cite: '1926.32(f)',
+        narration: `The zone is my job. I walk it before the pre-lift meeting and set it up. I look for the hazards that are there and the ones I can predict, like a crew coming back or the wind picking up. And I'm authorized to fix it, which includes stopping the pick.` },
 
       { type: 'art', src: 'assets/art/dg-swing-radius.svg', alt: 'Plan view of a mobile crane with the counterweight swing radius marked off by a barricade; workers outside the barricade.',
         caption: 'Barricade the swing radius of the counterweight. If someone has to go in, Bev knows before she rotates.' },
@@ -175,8 +181,8 @@ COURSE.addModule({
         narration: `Myth or field truth. Flip each card.` },
 
       { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `On your next pick, look at the ground under the load path. Is it barricaded or just "everybody knows"? Fix one route before lunch.`,
-        narration: `Field check. Next pick, look at the ground under the load path. Is it barricaded, or is it just everybody knows? Fix one route before lunch.` },
+        body: `On your next pick, walk the ground under the load path. Is it barricaded or just "everybody knows"? Set one route and barricade it before lunch.`,
+        narration: `Field check. Next pick, walk the ground under the load path. Is it barricaded, or is it just everybody knows? Set one route and barricade it before lunch.` },
 
       { type: 'continue' }
     ] },
@@ -197,18 +203,18 @@ COURSE.addModule({
       { type: 'scenario', id: 'm6-swing-over', title: 'Curtain wall over the deck crew',
         intro: `10:40 a.m. Curtain-wall panels, about 1,100 lb each, go to Level 3. The shortest path crosses the Level 2 deck where the rebar crew is tying.`,
         start: 'n1',
-        narration: `Ten forty. Curtain wall panels, about eleven hundred pounds each, are going to Level three. The shortest swing crosses the Level two deck, right over the rebar crew. Ray wants to swing it over them.`,
+        narration: `Ten forty. Curtain wall panels, about eleven hundred pounds each, are going to Level three. The shortest swing crosses the Level two deck, right over the rebar crew. Ray wants to swing it over them. You're the competent person, and the zone is yours.`,
         sb: { visual: 'Storyline: elevation of Riverside, crane, panel on clips, rebar crew on L2 deck.', search: 'curtain wall panel crane lift', build: 'Storyline branching: 4 decision nodes, 3 ends. Variable SwingScore.' },
         nodes: {
           n1: { speaker: 'ray',
             text: `Ray: "It's up for thirty seconds. Swing it over them. They'll be fine; Bev's the best operator we've got."`,
             choices: [
               { text: `"Not over people. Let's look at the route first. Andre, can Bev come around the west side?"`, next: 'n2', tone: 'good',
-                fb: `Start with the route. If a path exists that keeps the load off people, the rule says use it.`, cite: '1926.1425(a)' },
+                fb: `Your call as the competent person. Start with the route: if a path keeps the load off people, use it.`, cite: '1926.1425(a)' },
               { text: `"Okay, but yell 'heads up' as it goes over."`, next: 'nearmiss', tone: 'bad',
                 fb: `A shout doesn't move anyone out of the fall zone. They're tying rebar, heads down.` },
               { text: `Stop the whole pick and walk away from Ray.`, next: 'n2', tone: 'ok',
-                fb: `Stopping is fine; leaving without a fix just restarts the argument. Bring a plan.` }
+                fb: `Stopping is your authority, and it's right here. But a stop without a fix just restarts the argument. Bring a plan.`, cite: '1926.32(f)' }
             ] },
           n2: { speaker: 'andre',
             text: `Andre: "West route adds about forty feet of swing and keeps it off the deck except the last bay. The last bay is the rebar crew's area for another ten minutes."`,
@@ -237,8 +243,8 @@ COURSE.addModule({
         } },
 
       { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Walk your next pick's route before the pre-lift meeting. Mark where the load will travel, flag the swing radius, and name who clears the fall zone. Use the pre-lift checklist.`,
-        narration: `Monday. Walk the route before the pre-lift meeting. Mark where the load goes, flag the swing radius, and name who clears the fall zone. The checklist is next.` },
+        body: `You own the zone. Walk your next pick's route before the pre-lift meeting. Mark where the load will travel, flag the swing radius, name who clears the fall zone, and tell the crew you'll stop the pick if any of it slips. Use the pre-lift checklist.`,
+        narration: `Monday. You own the zone. Walk the route before the pre-lift meeting. Mark where the load goes, flag the swing radius, and name who clears the fall zone. Tell the crew you'll stop the pick if any of it slips. The checklist is next.` },
 
       { type: 'download', title: 'Pre-lift checklist',
         desc: `Power lines, swing radius, fall zone, tag lines, signals and the stop on one page.`,
@@ -252,7 +258,7 @@ COURSE.addModule({
   ],
 
   kc: { title: 'Knowledge check: the lift zone', questions: [
-    { question: `The utility hasn't told you the voltage of a line near the crane's working radius. What clearance do you plan for?`,
+    { question: `You're setting the lift zone. The utility hasn't told you the voltage of a line near the crane's working radius. What clearance do you plan for?`,
       options: [
         { text: `20 ft, and treat the line as energized`, correct: true, fb: `No confirmed voltage means no Table A. Twenty feet, assume it's live.` },
         { text: `10 ft, since most distribution lines are under 50 kV`, correct: false, fb: `Table A needs the voltage from the utility.` },
@@ -274,7 +280,7 @@ COURSE.addModule({
         { text: `A worker crossing to the trailer`, correct: false, fb: `Route him around or hold the pick.` }
       ],
       explain: `Only those hooking, unhooking or guiding the load, making the initial connection, or running a concrete bucket; the load rigged by a qualified rigger with self-closing latches.`, cite: '1926.1425(b)–(c)' },
-    { question: `Dee needs to go behind the crane to pick up a tag line, where Bev can't see her. What happens first?`,
+    { question: `Dee needs to go behind the crane to pick up a tag line, where Bev can't see her. As the competent person, what do you make sure happens first?`,
       options: [
         { text: `Bev is told, and doesn't rotate until a pre-arranged signal confirms Dee is clear`, correct: true, fb: `That's the swing radius protection.` },
         { text: `Dee moves quickly between swings`, correct: false, fb: `Timing the counterweight is how people get pinned.` },

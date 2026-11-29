@@ -1,19 +1,20 @@
 /* ==========================================================================
-   Module 3 — Slings, hitches and hardware (30 min)
+   Module 3 — Approve the rigging: slings, hitches and hardware (30 min)
+   Told from the competent person's chair: Tasha approves or sends back the crew's rigging plan.
    Build: Storyline (hitch selector, shackle diagram tagging) + Rise (tabs, text, KC).
    Facts: docs/rigging-signal-person/facts-rigging.md (1926.251 = primary; ASME/Crosby = secondary, taught as such).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm3', num: 3, title: 'Slings, hitches and hardware', minutes: 30,
+  id: 'm3', num: 3, title: 'Approve the rigging: slings, hitches and hardware', minutes: 30,
   build: 'Storyline + Rise',
-  tagline: 'The tag tells you what it holds. The hitch decides how much of that you get.',
+  tagline: 'The crew rigs it. You approve it, or you send it back.',
   hero: 'img_m3_hero',
   objectives: [
-    'Choose wire rope, alloy chain or synthetic slings for the load, the edges and the heat on the job.',
-    'Use the rated load on the tag for the hitch you are rigging, including choker, basket and angle reductions and D/d.',
-    'Rig shackles, eyebolts and swivel hoist rings the way they are rated, and never substitute parts.'
+    'Check that the crew\'s sling material fits the load, the edges and the heat, and send back a plan that doesn\'t.',
+    'Verify the rated load on the tag for the hitch being rigged, including choker, basket and angle reductions and D/d, before you approve the pick.',
+    'Stop substituted or misused shackles, eyebolts and hoist rings on the spot, and coach the crew on why.'
   ],
-  citations: ['1926.251(a)(2)', '1926.251(b)(1)–(3)', '1926.251(c)(4)(iii)', '1926.251(c)(8)–(12)', '1926.251(c)(16)', '1926.251(e)(1)', '1926.251(e)(6)–(7)', '1926.251(f)(1)', 'ASME B30.9', 'ASME B30.26', 'Manufacturer guidance (Crosby)'],
+  citations: ['1926.32(f) (competent person)', '1926.251(a)(2)', '1926.251(b)(1)–(3)', '1926.251(c)(4)(iii)', '1926.251(c)(8)–(12)', '1926.251(c)(16)', '1926.251(e)(1)', '1926.251(e)(6)–(7)', '1926.251(f)(1)', 'ASME B30.9', 'ASME B30.26', 'Manufacturer guidance (Crosby)'],
   jobAids: [{
     title: 'Sling angle & capacity card', file: 'jobaids/sling-angle-capacity-card.html', pdf: 'jobaids/pdf/sling-angle-capacity-card.pdf',
     desc: 'Pocket card: sling angle factors, hitch reductions, D/d and hardware angle rules.'
@@ -24,25 +25,25 @@ COURSE.addModule({
     {
       id: 'm3-l1', title: 'Three kinds of sling, one tag to read', minutes: 10,
       blocks: [
-        { type: 'hero', kicker: 'Module 3 · Slings, hitches and hardware', title: 'Pick the sling for the job, not the one on top of the pile',
-          text: 'Wire rope, chain and synthetics all lift steel. They don\'t all survive the same edges, heat and handling.',
+        { type: 'hero', kicker: 'Module 3 · Approve the rigging', title: 'Approve the rigging, or send it back',
+          text: 'The crew picks the sling and the hitch. I check them against the load, the edges and the heat, and I approve the plan or send it back.',
           media: 'img_m3_hero',
-          narration: 'Wire rope, chain and synthetics all lift steel. They do not all survive the same edges, the same heat, or the same handling.',
+          narration: 'The crew picks the sling and the hitch. As the competent person, I check them against the load, the edges and the heat. Then I approve the plan, or I send it back with a fix.',
           sb: { visual: 'Photo: slings hanging on a rigging rack or laid out on dunnage.', search: 'rigging slings rack construction', build: 'Rise banner block.' } },
 
         { type: 'mcq', id: 'm3-decide-sling',
-          question: 'Ray\'s crew is picking a rebar bundle from the laydown area where the ironworkers were torch-cutting all morning. The bars are still warm and the ends are sharp. Which sling do you grab?',
+          question: 'Ray\'s crew is picking a rebar bundle from the laydown where the ironworkers were torch-cutting all morning. The bars are still warm, the ends are sharp, and Dee has rigged it with a polyester web sling. Your call?',
           options: [
-            { text: 'A polyester web sling. It\'s light and won\'t scratch the bars.', correct: false,
+            { text: 'Approve it. Web is light and won\'t scratch the bars.', correct: false,
               fb: 'Heat and sharp bar ends are exactly what synthetics hate. Nylon and polyester web slings can\'t be used above 180°F, and a cut means removal. <cite>1926.251(e)(7)</cite> <cite>1926.251(e)(8)</cite>' },
-            { text: 'A tagged alloy chain sling, with the bar ends padded.', correct: true,
-              fb: 'Right. Chain handles heat and rough handling best. Check the tag first, and still pad sharp edges. <cite>1926.251(b)(1)</cite> <cite>1926.251(c)(9)</cite>' },
-            { text: 'Whatever is on top of the pile. A sling is a sling.', correct: false,
+            { text: 'Send it back: a tagged alloy chain sling, with the bar ends padded.', correct: true,
+              fb: 'Right. Chain handles heat and rough handling best. Check its tag, and still pad sharp edges. Tell Dee why, so she picks chain next time. <cite>1926.251(b)(1)</cite> <cite>1926.251(c)(9)</cite>' },
+            { text: 'Approve it. A sling is a sling.', correct: false,
               fb: 'A sling is rated for a material, a hitch and conditions. Grabbing the top one is how a web sling ends up across a torch-cut bar.' }
           ],
           explain: 'Match the sling material to the load: heat and sharp edges point to chain; synthetics need protection from heat and edges.',
           cite: '1926.251(e)(7)',
-          narration: 'Decide first. Warm rebar, sharp torch-cut ends. Which sling do you grab?' },
+          narration: 'Decide first. Warm rebar, sharp torch-cut ends, and Dee has a web sling on it. Approve it, or send it back?' },
 
         { type: 'tabs', items: [
           { title: 'Wire rope', media: 'img_wire_rope_sling',
@@ -66,9 +67,9 @@ COURSE.addModule({
           sb: { visual: 'Each tab pairs a close-up photo of the sling type with its tag.', search: 'wire rope sling; alloy chain sling; web sling; roundsling', build: 'Rise Tabs block, 4 tabs.' } },
 
         { type: 'callout', variant: 'warning', title: 'No tag, no lift',
-          body: 'Rigging must carry a permanently affixed, legible marking with its rated load, and it can\'t be used without one. A sling you can\'t read is a sling you can\'t rate. Tag it out.',
+          body: 'Rigging must carry a permanently affixed, legible marking with its rated load, and it can\'t be used without one. A sling you can\'t read is a sling you can\'t rate or approve. You tag it out on the spot.',
           cite: '1926.251(a)(2)(i)–(iii)',
-          narration: 'No tag, no lift. If you can\'t read the rated load, you can\'t rate the sling. It comes out of service.' },
+          narration: 'No tag, no lift. If you can\'t read the rated load, you can\'t rate the sling, and you can\'t approve it. You tag it out on the spot.' },
 
         { type: 'cards', title: 'Myth or field truth?', mode: 'myth', cards: [
           { front: '"Chain is the strongest, so it\'s always the safe choice."', verdict: 'myth',
@@ -81,9 +82,9 @@ COURSE.addModule({
           narration: 'Myth or field truth. Flip each card.' },
 
         { type: 'callout', variant: 'field-check', title: 'Field check',
-          body: 'Walk to your rigging rack. How many slings could you rate right now from the tag alone, without guessing?',
+          body: 'Walk to your rigging rack. How many slings could you approve right now from the tag alone, without guessing?',
           input: true,
-          narration: 'Field check. How many slings on your rack could you rate from the tag alone?' }
+          narration: 'Field check. How many slings on your rack could you approve from the tag alone?' }
       ]
     },
 
@@ -113,7 +114,7 @@ COURSE.addModule({
           caption: 'Basket ratings assume the sling bends around something big enough. Bend wire rope around a small pin and you lose capacity (D/d).' },
 
         { type: 'hitchselect', id: 'm3-hitch-riverside', title: 'Pick the hitch: four Riverside picks',
-          intro: 'Sling S-14 from the rack: 1/2 in. wire rope. Example tag: vertical 4,400 lb, choker 3,300 lb, basket 8,800 lb. Pick the hitch for each load and check the math.',
+          intro: 'Dee\'s rigging plan uses sling S-14 for four picks: 1/2 in. wire rope. Example tag: vertical 4,400 lb, choker 3,300 lb, basket 8,800 lb. Check the hitch for each load and the math before you sign.',
           sling: { kind: 'wire', vertical: 4400, choker: 3300, label: 'S-14 · 1/2 in. wire rope sling (example tag: vertical 4,400 · choker 3,300 · basket 8,800 lb)' },
           tasks: [
             { prompt: 'Rebar bundle: forty #5 bars, 40 ft long (40 × 40 × 1.043 ≈ 1,670 lb). The bars need to stay together in the air.',
@@ -131,22 +132,36 @@ COURSE.addModule({
           ],
           explain: 'Capacity depends on the hitch: vertical full rating; choker per the tag (lower again at sharp choke angles); basket about double with vertical legs; angled legs and tight bends reduce it. The tag and the manufacturer\'s chart are the final word.',
           cite: '1926.251(c)(16)',
-          narration: 'Your turn. Sling S-14 from the rack. Four Riverside picks. Choose the hitch for each and check the math against the load.',
+          narration: 'Your turn. Dee\'s plan uses sling S-14 for four Riverside picks. Check the hitch for each one and the math against the load before you sign it.',
           sb: { visual: 'Left: task card with load and photo/diagram. Right: five hitch buttons with mini diagrams; result panel shows formula and green/red verdict.', search: 'sling hitch capacity chart', build: 'Storyline: variables V=4400, Choker=3300, Load, Angle; hitch buttons set Cap per formula; Next task; score M3_HitchScore. Rise alt: 4 knowledge-check questions with the math in feedback.' } },
 
-        { type: 'process', title: 'Rigging habits that keep the rating honest', steps: [
+        { type: 'mcq', id: 'm3-decide-rtu-angle',
+          question: 'To clear the parapet, Dee\'s revised RTU plan shortens the two S-14 bridle legs to 45°. Bev is ready. Your call?',
+          options: [
+            { text: 'Approve it. The spreader bar takes some of it.', correct: false,
+              fb: 'Two S-14 legs at 45° give about 6,220 lb. The unit alone is 6,800 lb. The spreader doesn\'t fix the legs.' },
+            { text: 'Send it back: at 45° the legs give about 6,220 lb, under the unit. Longer slings to keep 60°, or higher-rated slings.', correct: true,
+              fb: 'Right. Approve the fix, not the shortcut. <cite>1926.251(a)(1)</cite>' },
+            { text: 'Approve it if Bev lifts slowly.', correct: false,
+              fb: 'Slow doesn\'t add capacity. The legs are under the load before the hook moves.' }
+          ],
+          explain: 'Bridle capacity = 2 × vertical × sin θ: 2 × 4,400 × 0.707 ≈ 6,220 lb at 45°, against a 6,800 lb unit. Rigging is never loaded past its rated capacity.',
+          cite: '1926.251(a)(1)',
+          narration: 'Dee shortened the RTU bridle to forty-five degrees to clear the parapet. Bev is ready. Approve it, or send it back?' },
+
+        { type: 'process', title: 'Rigging habits you check before you approve', steps: [
           { title: 'Pad sharp edges', body: 'Softeners or corner protectors on beam flanges, rebar ends, unit frames. <cite>1926.251(c)(9)</cite>' },
           { title: 'Hands out of the bite', body: 'No fingers between the sling and the load while it tightens. Use a tag line or a push stick. <cite>1926.251(c)(10)</cite>' },
           { title: 'No shock loads', body: 'Take the slack out slowly. A jerk can multiply the load on the rigging. <cite>1926.251(c)(11)</cite>' },
           { title: 'Never yank it out', body: 'Don\'t pull a sling from under a load that\'s resting on it. Land on dunnage. <cite>1926.251(c)(12)</cite>' },
           { title: 'No knots, no shortcuts', body: 'Don\'t shorten a sling with knots or bolts, and never kink the legs. <cite>1926.251(c)(6)–(7)</cite>' }
         ],
-          narration: 'Five habits that keep the rating honest. Pad sharp edges. Hands out of the bite. No shock loads. Never yank a sling from under a load. No knots, no shortcuts.',
+          narration: 'Five habits I check before I approve a rig, and coach when I don\'t see them. Pad sharp edges. Hands out of the bite. No shock loads. Never yank a sling from under a load. No knots, no shortcuts.',
           sb: { visual: 'Icon per habit: softener, gloved hand with push stick, slack line, dunnage, crossed-out knot.', search: 'sling edge protection softener', build: 'Rise Process block.' } },
 
         { type: 'callout', variant: 'tip', title: 'Use the tag, not the rule of thumb',
-          body: 'The 75–80 % choker figure and the "double for basket" rule are good for a gut check. The number you rig to is the one printed on the tag for that hitch.',
-          narration: 'Rules of thumb are for a gut check. The tag is what you rig to.' }
+          body: 'The 75–80 % choker figure and the "double for basket" rule are good for a gut check on the crew\'s plan. The number you approve is the one printed on the tag for that hitch.',
+          narration: 'Rules of thumb are for a gut check on the crew\'s plan. The tag is what you approve to.' }
       ]
     },
 
@@ -163,18 +178,22 @@ COURSE.addModule({
           sb: { visual: 'Dee holding a shackle body and a hex bolt; Ray in background with a clipboard.', search: 'shackle pin bolt', build: 'Storyline dialogue slide.' } },
 
         { type: 'mcq', id: 'm3-decide-pin',
-          question: 'The bolt slides right through the shackle ears. What do you tell Dee?',
+          question: 'The bolt slides right through the shackle ears. Ray says run it. Your call as the competent person?',
           options: [
-            { text: 'Run it, as long as the nut is tight.', correct: false,
+            { text: 'Approve it, as long as the nut is tight.', correct: false,
               fb: 'A bolt isn\'t made or rated to be a shackle pin. It can bend or shear well under the shackle\'s rating. <cite>ASME B30.26</cite>' },
-            { text: 'Tag the shackle out. Use a complete shackle with its own maker\'s pin.', correct: true,
-              fb: 'Right. Only the manufacturer\'s pin, fully engaged. A shackle missing its pin goes to the red bin until it\'s paired with the right one. <cite>ASME B30.26</cite> <cite>1926.251(f)(1)</cite>' },
-            { text: 'Use it, but cut the rated load in half.', correct: false,
+            { text: 'Stop it. Tag the shackle out, use a complete shackle with its own maker\'s pin, and show Dee why.', correct: true,
+              fb: 'Right. Only the manufacturer\'s pin, fully engaged. A shackle missing its pin goes to the red bin until it\'s paired with the right one. You don\'t need Ray\'s OK to pull it. <cite>ASME B30.26</cite> <cite>1926.251(f)(1)</cite> <cite>1926.32(f)</cite>' },
+            { text: 'Approve it, but cut the rated load in half.', correct: false,
               fb: 'There\'s no rating for a mystery bolt. Guessing a reduction is still guessing.' }
           ],
           explain: 'Shackles are used only with the manufacturer\'s pin, fully engaged, within the marked rated load. Makeshift fasteners formed from bolts aren\'t used with chain slings either.',
           cite: '1926.251(b)(3)',
-          narration: 'The bolt fits. What do you tell Dee?' },
+          narration: 'The bolt fits, and Ray says run it. What\'s your call?' },
+
+        { type: 'callout', variant: 'tip', title: 'Coach it, don\'t just call it',
+          body: 'When you send rigging back, give the reason in one sentence: "A bolt isn\'t rated as a pin." Dee learns the rule, Ray hears it without losing face, and next time she brings you the shackle before anyone asks.',
+          narration: 'When I send rigging back, I give the reason in one sentence. A bolt isn\'t rated as a pin. Dee learns the rule, Ray hears it without losing face, and next time she brings me the shackle before anyone asks.' },
 
         { type: 'match', id: 'm3-shackle-tag', title: 'Tag the shackle diagram',
           src: 'assets/art/dg-shackle-load.svg', alt: 'Two screw-pin shackles: left loaded in line with the body, right loaded at an angle to the side.',
@@ -206,8 +225,8 @@ COURSE.addModule({
           caption: 'Shoulder eyebolt: load in the plane of the eye. Plain eyebolt: straight up only.' },
 
         { type: 'callout', variant: 'monday', title: 'Monday',
-          body: 'Pull every shackle off your rack. Any without a matching maker\'s pin, any with a bolt in it, any with no legible rating: red bin, today. Then print the sling angle & capacity card for your hard hat.',
-          narration: 'Monday. Pull every shackle off your rack. Wrong pin, a bolt, no rating: red bin, today. Then print the capacity card.' },
+          body: 'Pull every shackle off your rack. Any without a matching maker\'s pin, any with a bolt in it, any with no legible rating: red bin, today. That\'s your call to make. Then print the sling angle & capacity card for your hard hat.',
+          narration: 'Monday. Pull every shackle off your rack. Wrong pin, a bolt, no rating: red bin, today. That\'s your call to make. Then print the capacity card.' },
 
         { type: 'download', title: 'Sling angle & capacity card', desc: 'Angle factors, hitch reductions, D/d and hardware angle rules on one card.',
           file: 'jobaids/sling-angle-capacity-card.html', pdf: 'jobaids/pdf/sling-angle-capacity-card.pdf' }
@@ -218,11 +237,11 @@ COURSE.addModule({
   kc: {
     title: 'Module 3 knowledge check',
     questions: [
-      { id: 'm3-kc1', question: 'A web sling\'s tag is torn off, but Dee knows it\'s a 2-inch, 2-ply sling. Can the crew use it?',
+      { id: 'm3-kc1', question: 'A web sling\'s tag is torn off, but Dee knows it\'s a 2-inch, 2-ply sling and asks you to approve it. Your call?',
         options: [
-          { text: 'Yes, if someone looks up the rating for that size', correct: false, fb: 'Rigging can\'t be used without its affixed, legible marking. Memory isn\'t a marking.' },
-          { text: 'No. Without a legible tag it comes out of service', correct: true, fb: 'Right. No tag, no lift.' },
-          { text: 'Yes, at half the usual rating', correct: false, fb: 'There is no derating for a missing tag. It\'s out.' }
+          { text: 'Approve it once someone looks up the rating for that size', correct: false, fb: 'Rigging can\'t be used without its affixed, legible marking. Memory isn\'t a marking.' },
+          { text: 'Reject it. Without a legible tag it comes out of service', correct: true, fb: 'Right. No tag, no lift. Tag it out now.' },
+          { text: 'Approve it at half the usual rating', correct: false, fb: 'There is no derating for a missing tag. It\'s out.' }
         ],
         explain: 'Rigging equipment must have permanently affixed, legible identification markings and must not be used without them.',
         cite: '1926.251(a)(2)(iii)' },
@@ -242,7 +261,7 @@ COURSE.addModule({
         ],
         explain: 'Shoulder eyebolts loaded at an angle in the plane of the eye: about 30 % at 45° and 25 % at 90° of the rated load (manufacturer guidance). Plain eyebolts: in-line only.',
         cite: 'Manufacturer guidance (Crosby)' },
-      { id: 'm3-kc4', question: 'Which of these is allowed when rigging a steel beam with a wire rope sling?',
+      { id: 'm3-kc4', question: 'You\'re checking the crew\'s wire rope rig on a steel beam. Which of these do you approve?',
         options: [
           { text: 'Tying a knot in the sling to shorten it', correct: false, fb: 'Slings are not shortened with knots or bolts.' },
           { text: 'Padding the flange edges where the sling bears', correct: true, fb: 'Right. Slings are padded or protected from sharp edges.' },

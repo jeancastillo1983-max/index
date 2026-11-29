@@ -1,20 +1,20 @@
 /* ==========================================================================
-   Module 2 — Know the load: weight, center of gravity, sling angles (35 min · Storyline)
-   Objectives: estimate load weight (including rigging); find the center of
-   gravity; calculate sling tension at the actual angle and explain why flat
-   angles are dangerous.
+   Module 2 — Check the load: weight, center of gravity, sling angles (35 min · Storyline)
+   Told from the competent person's chair: Tasha checks the crew's numbers before
+   she approves a pick: weight (including rigging), center of gravity, sling
+   tension at the actual angle; rejects legs below 30°; sees the flatter next pick coming.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm2', num: 2, title: 'Know the load: weight, center of gravity, sling angles', minutes: 35,
+  id: 'm2', num: 2, title: 'Check the load: weight, center of gravity, sling angles', minutes: 35,
   build: 'Storyline',
-  tagline: 'No weight, no lift. Then the angle changes everything.',
+  tagline: 'The crew brings you the numbers. You check them before the hook moves.',
   hero: 'img_m2_hero',
   objectives: [
-    'Estimate the weight of common Riverside loads, including the rigging, from drawings, tags and rules of thumb.',
-    'Find the center of gravity and explain why the hook must sit over it, and why the shorter leg carries more.',
-    'Calculate tension per sling leg with the load angle factor (60° 1.155, 45° 1.414, 30° 2.000) and say why legs flatter than 30° are not rigged.'
+    'Check the crew\'s load weight, including the rigging, against tags, drawings and rules of thumb, and send back a number nobody can source.',
+    'Verify the center of gravity and pick points, and stop a load that won\'t hang level before it goes to a connector.',
+    'Check tension per sling leg with the load angle factor (60° 1.155, 45° 1.414, 30° 2.000), reject legs flatter than 30°, and plan for the flatter pick coming next.'
   ],
-  citations: ['1926.251(a)(1)', '1926.1401 (definition of load)', 'OSHA Guidance on Safe Sling Use (rated load tables)', 'ASME B30.9'],
+  citations: ['1926.32(f) (competent person)', '1926.251(a)(1)', '1926.1401 (definition of load)', 'OSHA Guidance on Safe Sling Use (rated load tables)', 'ASME B30.9'],
   jobAids: [{
     title: 'Sling angle & capacity card', file: 'jobaids/sling-angle-capacity-card.html', pdf: 'jobaids/pdf/sling-angle-capacity-card.pdf',
     desc: 'Pocket card: load angle factors, tension per leg, worked Riverside examples, hitch and choke-angle reductions, D/d note, weights of common materials.'
@@ -23,14 +23,14 @@ COURSE.addModule({
 
     /* ------------------------------------------------------------------ */
     { id: 'm2-l1', title: 'What does it weigh?', minutes: 10, blocks: [
-      { type: 'hero', kicker: 'Module 2', title: 'Know the load',
-        text: `Every lift starts with a number. If nobody can tell you the weight, the hook doesn't move.`,
+      { type: 'hero', kicker: 'Module 2', title: 'Check the load',
+        text: `The crew brings me a number. My job as the competent person is to check it. If nobody can show where it came from, the hook doesn't move.`,
         media: 'img_m2_hero',
-        narration: `Every pick starts with a number. Not "it's light." Not "we flew one like it yesterday." A weight. If nobody on the ground can tell Bev what it weighs, the hook doesn't move.`,
+        narration: `Every pick starts with a number. Not "it's light." Not "we flew one like it yesterday." A weight. The crew brings it to me, and as the competent person I check it. If nobody can show me where it came from, the hook doesn't move.`,
         sb: { visual: 'Photo: steel beam rigged on a two-leg bridle, crew clear.', search: 'steel beam crane slings', build: 'Rise: Banner block.' } },
 
       { type: 'testout', id: 'm2-testout-load', title: 'You probably already know this',
-        text: `Rig every day? Get all three right and the center-of-gravity lesson is marked done. The sling-angle lesson is for everyone.`,
+        text: `Checked a lot of picks already? Get all three right and the center-of-gravity lesson is marked done. The sling-angle lesson is for everyone.`,
         questions: [
           { question: `A W12×26 beam is 30 ft long. About how much does it weigh?`,
             options: [
@@ -52,19 +52,19 @@ COURSE.addModule({
             ] }
         ],
         skips: ['m2-l2'],
-        narration: `If you rig every day, prove it. Three right and you skip the center-of-gravity lesson.`,
+        narration: `If you've been checking picks for years, prove it. Three right and you skip the center-of-gravity lesson.`,
         sb: { build: 'Storyline: 3-question quiz; all correct → set M2_L2_Skipped = true and mark lesson complete.' } },
 
       { type: 'mcq', id: 'm2-q-rtu',
-        question: `The RTU submittal says 6,800 lb. Bev asks for the weight on the hook. What do you tell her?`,
+        question: `Ray's lift sheet for the RTU says 6,800 lb, straight off the submittal. Bev asks you for the weight on the hook. Your call as the competent person?`,
         options: [
-          { text: `6,800 lb. That's what the submittal says.`, correct: false, fb: `That's the unit. The hook also carries the spreader bar, slings and shackles.` },
-          { text: `6,800 lb plus the spreader bar and all the rigging. On our setup, 7,200 lb.`, correct: true, fb: `Right. The load includes everything below the hook.` },
-          { text: `About 7,000. Close enough.`, correct: false, fb: `Close enough is how charts get exceeded. Add it up.` }
+          { text: `Approve it. 6,800 lb is what the submittal says.`, correct: false, fb: `That's the unit. The hook also carries the spreader bar, slings and shackles.` },
+          { text: `Send the sheet back: 6,800 lb plus the spreader bar and all the rigging. On our setup, 7,200 lb.`, correct: true, fb: `Right. The load includes everything below the hook. Fix the number before Bev checks her chart.` },
+          { text: `Approve "about 7,000." Close enough.`, correct: false, fb: `Close enough is how charts get exceeded. Add it up.` }
         ],
         explain: `In Subpart CC the "load" is the object being hoisted plus the load-attaching equipment: load block, ropes, slings, shackles. On Riverside's RTU pick, the spreader bar and rigging add about 400 lb.`,
         cite: '1926.1401 (load)',
-        narration: `Decide first. The submittal says sixty-eight hundred pounds. Is that the number Bev needs?`,
+        narration: `Decide first. Ray's lift sheet says sixty-eight hundred pounds, from the submittal. Do you approve that number for Bev, or send it back?`,
         sb: { build: 'Storyline: pick-one, feedback layers. Show submittal snippet graphic.' } },
 
       { type: 'table', title: 'Where the weight comes from',
@@ -75,8 +75,8 @@ COURSE.addModule({
           ['Volume × unit weight', 'Concrete, plate, bundles', 'Measure, don\'t eyeball'],
           ['Load cell or crane scale', 'Unknown or odd loads', 'Best number you can get']
         ],
-        note: `Add the rigging. Then check it against the lift plan.`,
-        narration: `Here's where weights come from. Tags and submittals for equipment. Shape tables for steel. Volume times unit weight for concrete and plate. And when nobody knows, a load cell. Whatever the source, add the rigging.` },
+        note: `Ask the crew which source they used. Add the rigging. Then check it against the lift plan.`,
+        narration: `Here's where weights come from. Tags and submittals for equipment. Shape tables for steel. Volume times unit weight for concrete and plate. And when nobody knows, a load cell. When the crew hands me a number, I ask which one they used. Whatever the source, add the rigging.` },
 
       { type: 'table', title: 'Rules of thumb (verify on the job)',
         headers: ['Material', 'Weight'],
@@ -94,32 +94,32 @@ COURSE.addModule({
         sb: { visual: 'Two-column table with material icons.', search: 'steel beam rebar concrete block', build: 'Rise: Table block. Same values printed on the sling-angle card job aid.' } },
 
       { type: 'mcq', id: 'm2-q-rebar',
-        question: `This morning's bundle: 60 bars of #5 rebar, each 30 ft long. About how much is that?`,
+        question: `Dee's sheet for this morning's bundle: 60 bars of #5 rebar, each 30 ft long, "about 1,200 lb." Check her number. What should it be?`,
         options: [
-          { text: `About 1,880 lb`, correct: true, fb: `60 × 30 ft = 1,800 ft × 1.043 lb/ft ≈ 1,877 lb. Add the slings.` },
-          { text: `About 1,200 lb`, correct: false, fb: `That's using #4 at 0.668 lb/ft. These are #5.` },
+          { text: `About 1,880 lb. Send it back and show her the math.`, correct: true, fb: `60 × 30 ft = 1,800 ft × 1.043 lb/ft ≈ 1,877 lb. Add the slings. Walk Dee through it so she catches it next time.` },
+          { text: `About 1,200 lb. Her number is fine.`, correct: false, fb: `That's using #4 at 0.668 lb/ft. These are #5.` },
           { text: `About 4,800 lb`, correct: false, fb: `That would be #8 bar at 2.670 lb/ft.` }
         ],
         explain: `Bars × length × weight per foot: 60 × 30 × 1.043 = 1,877 lb. Then add the rigging.`,
         cite: 'CRSI standard bar weights',
-        narration: `Your turn. Sixty bars of number five, thirty feet each.`,
+        narration: `Your turn to check the crew's math. Sixty bars of number five, thirty feet each. Dee wrote twelve hundred.`,
         sb: { build: 'Storyline: pick-one with a numeric worked solution on the feedback layer. Alternative: numeric entry, ±50 lb.' } },
 
       { type: 'mcq', id: 'm2-q-panel',
-        question: `A unitized curtain-wall panel is tagged 1,100 lb. The glazer says, "They're all about the same." The corner panel is bigger. What do you do?`,
+        question: `The panels are tagged 1,100 lb. The glazer says, "They're all about the same." Tomorrow's corner panel is bigger. What's your call today?`,
         options: [
-          { text: `Rig it like the others.`, correct: false, fb: `"About the same" is a guess. Corner units often weigh more.` },
-          { text: `Get the corner panel's own weight from its tag or the shop drawing before it flies.`, correct: true, fb: `Each piece gets its own number.` },
-          { text: `Add 10% and go.`, correct: false, fb: `Better than nothing, still a guess. Get the real number.` }
+          { text: `Approve the corner panel on today's rigging plan.`, correct: false, fb: `"About the same" is a guess. Corner units often weigh more.` },
+          { text: `Hold the corner panel until its own weight comes from its tag or the shop drawing.`, correct: true, fb: `Each piece gets its own number. Spotting the next pick's problem today is the "predictable hazards" half of your job. <cite>1926.32(f)</cite>` },
+          { text: `Add 10% and approve it.`, correct: false, fb: `Better than nothing, still a guess. Get the real number.` }
         ],
         explain: `Every load needs its own weight. Never exceed the rated capacity of the rigging, which you can't check without a real number.`,
         cite: '1926.251(a)(1)',
-        narration: `One more. The glazer says they're all about the same. Are they?` },
+        narration: `One more. The glazer says they're all about the same. Tomorrow's corner panel is bigger. What's your call today?` },
 
       { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `Pick the next three loads on your job. Can you name where each weight comes from: a tag, a drawing, or a calculation?`,
+        body: `Ask your crew where the weights for the next three picks come from: a tag, a drawing, or a calculation. Any answer that starts with "I think" doesn't get your approval yet.`,
         input: true,
-        narration: `Name the next three loads on your job and where each weight comes from. If one of them is "I think," that's your homework.` },
+        narration: `Ask your crew where the next three weights come from. If one of them starts with "I think," it doesn't get your approval yet. Help them find the real number.` },
 
       { type: 'continue', label: 'Next: center of gravity' }
     ] },
@@ -127,8 +127,8 @@ COURSE.addModule({
     /* ------------------------------------------------------------------ */
     { id: 'm2-l2', title: 'Center of gravity', minutes: 10, blocks: [
       { type: 'text', heading: 'Decide first',
-        body: `Nico needs a 30 ft beam to come up level. The welded clip at one end makes that end heavier. Do you set the bridle at the middle of the beam?`,
-        narration: `Nico wants the beam level so he can land it. One end has a heavy clip welded on. Do you rig at the middle? Think about it, then look at the diagram.` },
+        body: `Ray's crew has a 30 ft beam rigged with the bridle at the middle. A welded clip makes one end heavier, and Nico needs it to come up level. Do you approve the rigging as it is?`,
+        narration: `Ray's crew rigged the beam at the middle. One end has a heavy clip welded on, and Nico needs it level to land it. Do you approve it? Think about it, then look at the diagram.` },
 
       { type: 'labeled', src: 'assets/art/dg-cg.svg',
         alt: 'Two panels: left, the hook is directly over the center of gravity and the beam hangs level; right, the hook is off to one side and the beam tilts until its center of gravity is under the hook.',
@@ -138,7 +138,7 @@ COURSE.addModule({
           { x: 25, y: 75, title: 'Find the CG', body: `Symmetric loads: the middle. Loads with clips, motors or ductwork: closer to the heavy end. Equipment: check the tag or drawing for a CG mark.` },
           { x: 75, y: 75, title: 'Fix it before it flies', body: `Lift a few inches, watch it, set it down, adjust. That's the trial lift.` }
         ],
-        caption: `The load always ends up with its center of gravity under the hook. Your job is to make that happen on purpose.`,
+        caption: `The load always ends up with its center of gravity under the hook. Your job is to check that the crew made that happen on purpose.`,
         narration: `Here's the rule that never changes. A load always ends up with its center of gravity under the hook. If you rig it right, that means it hangs level. If you don't, it tilts until it gets there, and a tilting load can walk right out of a hitch.`,
         sb: { visual: 'dg-cg.svg with 4 markers.', search: 'load center of gravity diagram rigging', build: 'Rise: Labeled Graphic, 4 markers.' } },
 
@@ -147,7 +147,7 @@ COURSE.addModule({
         narration: `When the pick points aren't evenly spaced, the legs don't split it evenly. The leg closer to the center of gravity carries more. Twelve feet on one side, eighteen on the other: the near leg takes about sixty percent. Size every leg for the heavier share.` },
 
       { type: 'sequence', id: 'm2-seq-cg', title: 'Getting a load to hang level',
-        prompt: `Put Tasha's steps for the clip-heavy beam in order.`,
+        prompt: `Put the checks Tasha runs on the clip-heavy beam in order.`,
         items: [
           'Get the weight and look for anything that shifts the CG (clips, attachments)',
           'Estimate the CG and set the pick points so the hook sits over it',
@@ -156,7 +156,7 @@ COURSE.addModule({
           'Set it down and adjust if it tilts, then lift'
         ],
         fb: `Weight, CG, sized legs, then a short trial lift. Adjust on the ground, never with the load in the air and somebody's hands on it.`,
-        narration: `Put these in order. Notice where the trial lift lands.`,
+        narration: `Put my checks in order. Notice where the trial lift lands.`,
         sb: { build: 'Storyline: drag-to-order, 5 items, Submit; correct order layer.' } },
 
       { type: 'quote', speaker: 'nico', mood: 'serious',
@@ -164,15 +164,15 @@ COURSE.addModule({
         narration: `Nico's the one at the top. He'd like you to fix it on the ground.` },
 
       { type: 'mcq', id: 'm2-q-cg',
-        question: `Trial lift: the beam comes up a few inches and tips toward the clip end. What's next?`,
+        question: `Trial lift: the beam comes up a few inches and tips toward the clip end. Ray says, "Send it, Nico can muscle it." Your call?`,
         options: [
-          { text: `Send it up; Nico can muscle it level.`, correct: false, fb: `Never hand a tilted load to a connector at height.` },
-          { text: `Land it, move the pick points toward the heavy end, and try again.`, correct: true, fb: `Exactly. Adjust on the ground.` },
+          { text: `Approve it. Nico can muscle it level.`, correct: false, fb: `Never hand a tilted load to a connector at height.` },
+          { text: `Stop it: land it, move the pick points toward the heavy end, and trial-lift again.`, correct: true, fb: `Exactly. Adjust on the ground. Stopping it is the prompt corrective measure you're authorized to take. <cite>1926.32(f)</cite>` },
           { text: `Add a tag line to hold it level.`, correct: false, fb: `Tag lines control spin and swing. They don't fix a CG problem.` }
         ],
         explain: `A tilt means the hook isn't over the CG. Land it, move the rigging toward the heavy end, retry.`,
         cite: 'ASME B30.9 (rigging practice)',
-        narration: `Trial lift tips toward the clip end. Your call.` },
+        narration: `Trial lift tips toward the clip end, and Ray wants to send it. Your call.` },
 
       { type: 'continue', label: 'Next: the angle changes everything' }
     ] },
@@ -180,7 +180,7 @@ COURSE.addModule({
     /* ------------------------------------------------------------------ */
     { id: 'm2-l3', title: 'Sling angles', minutes: 15, blocks: [
       { type: 'mcq', id: 'm2-q-angle-first',
-        question: `Same 1,100 lb panel, same two slings. Rig A: legs at 60° from horizontal. Rig B: legs at 30°. Which slings see more tension?`,
+        question: `Two rigging plans land on your clipboard for the same 1,100 lb panel and the same two slings. Plan A: legs at 60° from horizontal. Plan B: legs at 30°. Which plan puts more tension in each leg?`,
         options: [
           { text: `Rig A, the steeper one.`, correct: false, fb: `Steeper legs carry less. Watch the calculator.` },
           { text: `Rig B, the flatter one. Each leg carries the full 1,100 lb.`, correct: true, fb: `Right. At 30°, each leg sees twice its share.` },
@@ -188,7 +188,7 @@ COURSE.addModule({
         ],
         explain: `Tension per leg = (load ÷ legs) × load angle factor. Factor = 1 ÷ sin(angle from horizontal): 60° → 1.155, 30° → 2.000.`,
         cite: 'OSHA Guidance on Safe Sling Use',
-        narration: `Decide first. Same panel, same slings, two angles. Which legs are working harder?`,
+        narration: `Decide first. Two plans for the same panel, same slings, two angles. Which legs are working harder?`,
         sb: { build: 'Storyline: pick-one, two side-by-side diagrams, feedback layers.' } },
 
       { type: 'table', title: 'Load angle factors',
@@ -219,9 +219,9 @@ COURSE.addModule({
           { speaker: 'ray', text: `Use the short slings on the spreader. Less to swing around.` },
           { speaker: 'tasha', text: `Short slings flatten the angle. At 45° each leg sees over 5,000 lb. These are rated 5,000.` },
           { speaker: 'ray', text: `It's forty-five degrees. That's fine.` },
-          { speaker: 'tasha', text: `It's fine at 60. Let's run the numbers before Bev picks it.` }
+          { speaker: 'tasha', text: `Not on these slings. Long slings at 60°, or I don't sign the plan. Let's run the numbers before Bev picks it.` }
         ],
-        narration: `Ray wants short slings for the rooftop unit. Listen to why I push back, then run it yourself.`,
+        narration: `Ray wants short slings for the rooftop unit. Listen to why I won't sign off on it, then run it yourself.`,
         sb: { build: 'Storyline dialogue sim, 4 lines.' } },
 
       { type: 'slingcalc', id: 'm2-calc-rtu', title: 'Run it: the rooftop unit',
@@ -236,10 +236,15 @@ COURSE.addModule({
       { type: 'callout', variant: 'warning', title: 'Below 30°: don\'t rig it',
         body: `Flat legs multiply tension, pull the pick points sideways, and squeeze the load. Rigging tables stop at 30°. If you can't get 30° or more, get longer slings or a spreader bar.`,
         cite: 'OSHA Guidance on Safe Sling Use',
-        narration: `Below thirty degrees, the legs are pulling more sideways than up. Tension climbs, the pick points get side-loaded, and the load gets squeezed. Longer slings or a spreader bar. Those are your fixes.` },
+        narration: `Below thirty degrees, the legs are pulling more sideways than up. Tension climbs, the pick points get side-loaded, and the load gets squeezed. A plan below thirty doesn't get approved. Longer slings or a spreader bar. Those are the fixes you send it back with.` },
+
+      { type: 'callout', variant: 'note', title: 'Predictable: the next pick will be flatter',
+        body: `The upper-floor panels land with less headroom, and the crew will want shorter slings to make it. That's a predictable hazard. Check the angle for the tightest landing now, and approve longer slings or a spreader bar before the first panel flies.`,
+        cite: '1926.32(f)',
+        narration: `Here's the part of the job that's easy to miss. The upper-floor panels land with less headroom, and the crew will shorten the slings to make it. I can see that coming today. So I check the tightest landing now and get longer slings or a spreader on the rack before the first panel flies.` },
 
       { type: 'mcq', id: 'm2-q-tension',
-        question: `A 4,000 lb load on a 2-leg bridle at 45°. Tension in each leg?`,
+        question: `The crew's plan: a 4,000 lb load on a 2-leg bridle at 45°. Check their tension number. Each leg?`,
         options: [
           { text: `2,000 lb`, correct: false, fb: `That's the vertical share. Multiply by the 45° factor.` },
           { text: `About 2,828 lb`, correct: true, fb: `2,000 × 1.414 = 2,828 lb.` },
@@ -250,8 +255,8 @@ COURSE.addModule({
         narration: `Quick math. Four thousand pounds, two legs, forty-five degrees.` },
 
       { type: 'callout', variant: 'monday', title: 'Monday: the sling angle card',
-        body: `Print the sling angle & capacity card. Before the next bridle pick, eyeball the angle and say the factor out loud: "Forty-five, one point four." Make it the crew habit.`,
-        narration: `Print the card. On your next bridle pick, say the factor out loud before the hook moves. Forty-five, one point four. Make it the crew's habit.` },
+        body: `Print the sling angle & capacity card. Before you approve the next bridle pick, have the rigger say the angle and the factor out loud: "Forty-five, one point four." Coach it until the crew does it without you asking.`,
+        narration: `Print the card. Before you approve the next bridle pick, have the rigger say the angle and the factor out loud. Forty-five, one point four. Coach it until the crew does it without you asking.` },
 
       { type: 'download', title: 'Sling angle & capacity card', desc: 'Angle factors, tension per leg, Riverside worked examples, hitch reductions, weights.',
         file: 'jobaids/sling-angle-capacity-card.html', pdf: 'jobaids/pdf/sling-angle-capacity-card.pdf' }
@@ -273,16 +278,16 @@ COURSE.addModule({
         { text: `2,400 lb`, correct: false, fb: `That's the 30° answer.` }
       ],
       explain: `(2,400 ÷ 2) × 1.155 ≈ 1,386 lb.`, cite: 'OSHA Guidance on Safe Sling Use' },
-    { question: `What weight does Bev need for the lift?`,
+    { question: `Ray's lift sheet lists only the RTU's weight. Before you approve it, what weight does Bev need?`,
       options: [
-        { text: `The object's weight only`, correct: false, fb: `Add what's below the hook.` },
+        { text: `The object's weight only`, correct: false, fb: `Add what's below the hook. Send the sheet back.` },
         { text: `The object plus all the load-attaching equipment (spreader, slings, shackles)`, correct: true, fb: `That's the load.` },
         { text: `Whatever the lift plan from last week said`, correct: false, fb: `Each load gets its own number.` }
       ],
       explain: `In Subpart CC the load includes load-attaching equipment such as slings and shackles.`, cite: '1926.1401' },
-    { question: `A load tilts on the trial lift. Why?`,
+    { question: `You're watching the trial lift and the load tilts. What's the cause, and your call?`,
       options: [
-        { text: `The hook isn't over the center of gravity.`, correct: true, fb: `Land it and adjust the pick points.` },
+        { text: `The hook isn't over the center of gravity. Stop, land it and adjust the pick points.`, correct: true, fb: `Right. Fix it on the ground.` },
         { text: `The slings are too long.`, correct: false, fb: `Length changes the angle, not the balance.` },
         { text: `The tag line is too short.`, correct: false, fb: `Tag lines don't balance a load.` }
       ],
