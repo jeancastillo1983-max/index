@@ -43,4 +43,4 @@ and familiarization on each make/model (ANSI/SAIA A92.24) before they run a MEWP
 ## Rebuild
 `COURSE=aerial-lifts-mewp` with every tool — see `.claude/skills/elearning-course-builder/SKILL.md` and
 `docs/aerial-lifts-mewp/BUILD-SPEC.md`. Course-local helpers live in `aerial-lifts-mewp/dev/` (scene generators, `merge-scenes.js`,
-`fix-svg.py`, `build-media.py`, `audition-voices.py`, `exam-test.js`).
+`fix-svg.py`, `build-media.py`, `audition-voices.py`).
