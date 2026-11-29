@@ -45,7 +45,7 @@ COURSE.addModule({
               { text: 'Put a qualified signal person where Bev can see them and they can see the landing, or set up a tested radio with Andre on the deck.', next: 'good', tone: 'good',
                 fb: 'Right. The landing point is out of Bev\'s full view, so a signal person is required.', cite: '1926.1419(a)(1)' },
               { text: 'Let Nico wave her in himself from Level 4.', next: 'ok', tone: 'ok',
-                fb: 'Only if Nico is a qualified signal person and Bev can actually see him. Behind the columns, she can\'t.', cite: ['1926.1419(a)', '1926.1428(a)'] },
+                fb: 'Only if Nico is a qualified signal person and Bev can actually see him. Behind the columns, she can\'t.', cite: '1926.1419(a) · 1926.1428(a)' },
               { text: 'Ray\'s right. Bev\'s been doing this 24 years. She\'ll feel it.', next: 'bad', tone: 'bad',
                 fb: 'Experience doesn\'t see through steel. When the load or its landing is out of the operator\'s full view, a signal person is required.', cite: '1926.1419(a)(1)' }
             ] },
@@ -79,7 +79,7 @@ COURSE.addModule({
 
       { type: 'callout', variant: 'receipt', title: 'The Standard Method',
         body: 'Hand signals on a crane are the <b>Standard Method</b>: the 19 signals in Appendix A. A different signal is allowed only when the Standard Method can\'t work or doesn\'t cover the operation, and then the operator, signal person and lift director agree on it before the lift. The chart is posted on the crane or near the work.',
-        cite: ['1926.1419(c)', '1926.1422', 'Appendix A'],
+        cite: '1926.1419(c) · 1926.1422 · Appendix A',
         narration: 'Hand signals have to be the Standard Method, the nineteen in Appendix A. You only make up a signal when the standard ones can\'t do the job, and then everybody agrees on it before the lift. And the chart gets posted on the crane or near the work.' },
 
       { type: 'callout', variant: 'field-check', title: 'Field check: is the chart posted?',
@@ -132,7 +132,7 @@ COURSE.addModule({
 
       { type: 'cards', mode: 'myth', title: 'Myth or field truth?',
         cards: [
-          { front: 'Only the signal person can stop the crane.', back: 'Anyone who sees a safety problem gives stop or emergency stop, and Bev obeys it.', verdict: 'myth', cite: ['1926.1419(j)', '1926.1417(y)'] },
+          { front: 'Only the signal person can stop the crane.', back: 'Anyone who sees a safety problem gives stop or emergency stop, and Bev obeys it.', verdict: 'myth', cite: '1926.1419(j) · 1926.1417(y)' },
           { front: 'A thumbs-up means "you\'re good, take it."', back: 'Thumb up with the arm out is <b>raise boom</b>. Waving a thumbs-up can move the boom. Use the standard signals only.', verdict: 'myth', cite: '1926.1419(c)' },
           { front: '"Move slowly" is a hand held in front of the hand giving the signal.', back: 'Yes. One hand flat in front of the signaling hand turns any motion into a slow one.', verdict: 'truth', cite: 'Appendix A' },
           { front: 'Dog everything means stop and hold it all.', back: 'Hands held together at waist level: stop all motion and hold. Use it for a pause, not a hazard. For a hazard, give stop or emergency stop.', verdict: 'truth', cite: 'Appendix A' }
@@ -158,7 +158,7 @@ COURSE.addModule({
 
       { type: 'callout', variant: 'warning', title: 'Stop versus emergency stop',
         body: 'Both are palm down, swinging back and forth. <b>One arm</b> is stop. <b>Both arms</b> is emergency stop. Anyone on site who sees a problem can give either one, and the operator obeys.',
-        cite: ['Appendix A', '1926.1419(j)', '1926.1417(y)'],
+        cite: 'Appendix A · 1926.1419(j) · 1926.1417(y)',
         narration: 'Stop is one arm. Emergency stop is both arms. Anyone who sees a problem can give either one, and Bev will obey it. That includes you, even if you\'re not the signal person.' },
 
       { type: 'callout', variant: 'tip', title: 'Practice before you\'re tested',
@@ -209,7 +209,7 @@ COURSE.addModule({
           a: { speaker: 'bev', text: 'On the radio Andre says “load down, slow.” At the same time Ray, below, gives a big “swing” toward the building. Bev stops everything. “Who\'s got this load?”',
             choices: [
               { text: 'Tasha gets on the radio: “Andre has the load. Ray, hands down. Bev, wait for Andre.” Then a 60-second re-brief.', next: 'b', tone: 'good',
-                fb: 'One signal person at a time. Bev did exactly right by stopping when she got two.', cite: ['1926.1419(h)', '1926.1419(g)'] },
+                fb: 'One signal person at a time. Bev did exactly right by stopping when she got two.', cite: '1926.1419(h) · 1926.1419(g)' },
               { text: 'Let Ray take it from here. He\'s got the better view of the trailer.', next: 'swap', tone: 'ok',
                 fb: 'Switching mid-lift without a re-brief is how mix-ups repeat. And can Ray see the landing at Level 3?', cite: '1926.1419(h)' },
               { text: 'Tell Bev to follow whichever signal is safer.', next: 'bad', tone: 'bad',
@@ -218,14 +218,14 @@ COURSE.addModule({
           b: { speaker: 'ray', text: '“I was just helping. The panel was drifting toward the column.”',
             choices: [
               { text: '“Then that\'s a stop, Ray. Anyone can stop it. But give it to Andre or Bev as a stop, not a swing.”', next: 'good', tone: 'good',
-                fb: 'Exactly. Anyone who sees a problem gives stop or emergency stop. Directing the load stays with one person.', cite: ['1926.1419(j)', '1926.1417(y)'] },
+                fb: 'Exactly. Anyone who sees a problem gives stop or emergency stop. Directing the load stays with one person.', cite: '1926.1419(j) · 1926.1417(y)' },
               { text: '“Fine, just don\'t do it again.”', next: 'ok2', tone: 'ok',
                 fb: 'Ray\'s concern was real. Teach him what to do with it.' }
             ] },
           swap: { end: true, outcome: 'ok', title: 'It worked, barely',
             text: 'Ray waves it in, but he can\'t see the slab edge. The panel bumps the edge form. Next time: one designated signal person who can see the landing, and a re-brief before any change.', cite: '1926.1419(h)' },
           good: { end: true, outcome: 'good', title: 'One voice, and everyone has the stop',
-            text: 'The re-brief takes a minute. Andre lands the panel. Ray now knows his move is the stop signal, not a direction. Bev says, “That\'s how I like it.”', cite: ['1926.1419(h)', '1926.1419(j)'] },
+            text: 'The re-brief takes a minute. Andre lands the panel. Ray now knows his move is the stop signal, not a direction. Bev says, “That\'s how I like it.”', cite: '1926.1419(h) · 1926.1419(j)' },
           ok2: { end: true, outcome: 'ok', title: 'Panel landed, lesson half-learned',
             text: 'The pick finishes, but Ray still thinks helping means signaling. Tell him: if you see a problem, give stop. Directions come from the signal person.', cite: '1926.1419(j)' },
           bad: { end: true, outcome: 'bad', title: 'Two voices, one load',
@@ -272,6 +272,6 @@ COURSE.addModule({
       { text: 'Give a swing signal to steer it away', correct: false, fb: 'Only one person gives directions.' },
       { text: 'Give stop (or emergency stop)', correct: true, fb: 'Right. Anyone can stop it, and Bev obeys.' },
       { text: 'Nothing, it\'s Andre\'s lift', correct: false, fb: 'Anyone aware of a safety problem must alert with a stop.' }
-    ], explain: 'Only one person signals at a time, but anyone aware of a safety problem gives a stop or emergency stop, and the operator obeys.', cite: ['1926.1419(h)', '1926.1419(j)', '1926.1417(y)'] }
+    ], explain: 'Only one person signals at a time, but anyone aware of a safety problem gives a stop or emergency stop, and the operator obeys.', cite: '1926.1419(h) · 1926.1419(j) · 1926.1417(y)' }
   ] }
 });
