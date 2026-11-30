@@ -25,6 +25,7 @@
       certPrefix: 'LADST',
       certStandards: '29 CFR 1926 Subpart X (1926.1050–1926.1060) · ANSI A14',
       passNote: 'Next: a competent person watches you set up, inspect and climb a ladder on site and signs your field verification.',
+      fieldKicker: 'Training record',
       fieldTitle: 'Field verification: ladders and stairways',
       fieldSub: 'Observed on a live site by a competent person',
       fieldHero: 'img_m4_hero',
