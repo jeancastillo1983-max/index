@@ -124,7 +124,7 @@
     if (!ex || !ex.slots || !ex.slots.length) { col.appendChild(card('wrench', FP.t('exam.notLoaded'), FP.t('exam.notLoadedText'))); return; }
     if (paper) return takeView(col);
     if (st.p) {
-      col.appendChild(card('award', FP.t('exam.passedTitle'), h('p', null, FP.t('exam.bestScore'), h('b', null, st.s + '%'), FP.t('exam.passedText')),
+      col.appendChild(card('award', FP.t('exam.passedTitle'), h('p', null, FP.t('exam.bestScore'), h('b', null, st.s + '%'), (C().meta || {}).passNote ? FP.t('exam.passedReady') + ' ' + C().meta.passNote : FP.t('exam.passedText')),
         [h('a', { class: 'btn btn-primary', href: '#certificate' }, FP.icon('award', 18), FP.t('exam.viewCert')), h('a', { class: 'btn btn-quiet', href: '#verification' }, FP.t('rail.verification'), FP.icon('arrow-right', 16))], 'good'));
       return;
     }
@@ -156,7 +156,10 @@
         rule(FP.t('exam.ruleCritBig', { n: nCrit }), FP.t('exam.ruleCrit')),
         rule(FP.t('exam.ruleTimeBig', { n: (C().meta || {}).examMinutes || 25 }), FP.t('exam.ruleTime'))),
       h('div', { class: 'exam-formats' }, h('p', { class: 'kicker' }, FP.t('exam.youllSee')),
-        h('p', null, FP.t('exam.formats'))),
+        h('p', null, (C().meta || {}).examFormats || ex.formats || (function () {   /* only the formats this exam's pools use */
+          var T = {}; ex.slots.forEach(function (sl) { (sl.pool || []).forEach(function (q) { T[q.type] = 1; }); });
+          return ['mc', 'multi', 'hotspot', 'numeric', 'sequence'].filter(function (k) { return T[k]; }).map(function (k) { return FP.t('exam.fmt.' + k); }).join(' · ');
+        })())),
       h('p', { class: 'muted' }, FP.t('exam.afterSubmit')),
       h('div', { class: 'exam-actions' }, h('button', { class: 'btn btn-primary btn-lg', on: { click: function () { paper = drawPaper(); renderExam(host); } } }, FP.t('exam.startAttempt', { n: st.a + 1 }), FP.icon('arrow-right', 18)))));
     if (st.h && st.h.length) {
@@ -218,7 +221,7 @@
       res.forEach(function (r) { if (!r.ok) { var a = r.it.q.module || r.it.slot.area; if (a && missedAreas.indexOf(a) < 0) missedAreas.push(a); } });
       if (passed) {
         s.p = 1; s.t = new Date().toISOString().slice(0, 10);
-        s.id = 'FPCP-' + s.t.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        s.id = ((C().meta || {}).certPrefix || 'FPCP') + '-' + s.t.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
         FP.scorm.setScore(score); FP.scorm.setStatus('passed');
       } else {
         FP.scorm.setScore(score);
@@ -384,8 +387,8 @@
       h('div', { class: 'cert-meta' },
         h('div', null, h('span', null, FP.t('cert.date')), h('b', null, dateStr)),
         h('div', null, h('span', null, FP.t('cert.score')), h('b', null, sample ? '—' : st.s + '%')),
-        h('div', null, h('span', null, FP.t('cert.id')), h('b', { class: 'mono' }, sample ? 'FPCP-SAMPLE' : st.id)),
-        h('div', null, h('span', null, FP.t('cert.standards')), h('b', null, FP.t('cert.standardsList'))))));
+        h('div', null, h('span', null, FP.t('cert.id')), h('b', { class: 'mono' }, sample ? ((C().meta || {}).certPrefix || 'FPCP') + '-SAMPLE' : st.id)),
+        h('div', null, h('span', null, FP.t('cert.standards')), h('b', null, (C().meta || {}).certStandards || FP.t('cert.standardsList'))))));
     var acts = [h('a', { class: 'btn btn-primary', href: '#verification' }, FP.icon('shield', 18), FP.t('cert.nextFv'))];
     if (CFG.allowPrint !== false && typeof root.print === 'function') acts.push(h('button', { class: 'btn btn-quiet', on: { click: function () { root.print(); } } }, FP.icon('file', 16), FP.t('cert.print')));
     col.appendChild(h('div', { class: 'exam-actions' }, acts));
@@ -394,11 +397,12 @@
   /* ---------------- field verification ---------------- */
   function renderVerification(host) {
     host.innerHTML = '';
-    host.appendChild(band(FP.t('fv.kicker'), FP.t('fv.title'), FP.t('fv.sub'), 'img_m9_hero'));
+    var fm = C().meta || {};
+    host.appendChild(band(FP.t('fv.kicker'), fm.fieldTitle || FP.t('fv.title'), fm.fieldSub || FP.t('fv.sub'), fm.fieldHero || 'img_m9_hero'));
     var col = h('div', { class: 'col' });
     host.appendChild(col);
     var st = FP.store.get('fieldprep', {}) || {};
-    col.appendChild(h('p', { class: 'lead' }, FP.t('fv.lead')));
+    col.appendChild(h('p', { class: 'lead' }, fm.fieldLead || FP.t('fv.lead', { n: FP.t('num.words').split(',')[FIELD().length] || FIELD().length })));
     var tbl = h('table', { class: 'fv-table' },
       h('thead', null, h('tr', null, h('th', { scope: 'col' }, '#'), h('th', { scope: 'col' }, FP.t('fv.task')), h('th', { scope: 'col' }, FP.t('fv.practiced')), h('th', { scope: 'col' }, FP.t('fv.ready')))),
       h('tbody', null, FIELD().map(function (it, i) {
@@ -413,7 +417,7 @@
     col.appendChild(h('div', { class: 'fv-sign' },
       h('div', null, h('span', null, FP.t('fv.sigManager'))), h('div', null, h('span', null, FP.t('fv.date'))),
       h('div', null, h('span', null, FP.t('fv.sigCandidate'))), h('div', null, h('span', null, FP.t('fv.site')))));
-    FP.renderBlock({ type: 'download', title: FP.t('fv.dlTitle'), desc: FP.t('fv.dlDesc'), file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' }, col, null, null, 'fv-dl');
+    FP.renderBlock(Object.assign({ type: 'download', title: FP.t('fv.dlTitle'), desc: FP.t('fv.dlDesc'), file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' }, fm.fieldForm || {}), col, null, null, 'fv-dl');
   }
 
   FP.exam = { renderExam: renderExam, renderCertificate: renderCertificate, renderVerification: renderVerification, isCorrect: isCorrect };
