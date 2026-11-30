@@ -1,286 +1,287 @@
 /* ==========================================================================
    Module 2 — Table 1: match the task to the controls (20 min)
    Voice: Tasha (designated silica competent person), first person, peer to peer.
+   Spanish edition (silica-cp-es).
    Facts: docs/silica-cp/BUILD-SPEC.md §7 (29 CFR 1926.1153(c) Table 1, (c)(2), (c)(3), (d)).
    ========================================================================== */
 COURSE.addModule({
-  id: "m2", num: 2, title: "Table 1: match the task to the controls", minutes: 20,
+  id: "m2", num: 2, title: "Tabla 1: cada tarea con sus controles", minutes: 20,
   build: "Storyline",
-  tagline: "Table 1 is a deal: do every part of the row, and the row does the math for you.",
+  tagline: "La Tabla 1 es un trato: cumple todo el renglón y el renglón hace las cuentas por ti.",
   hero: "img_m2_hero",
   objectives: [
-    "Read a Table 1 row: equipment or task, the engineering and work-practice controls, and the respirator for 4 hours or less and more than 4 hours per shift.",
-    "Match Riverside tasks and tools to their required controls: integrated water, or a shroud with a dust collector that meets the airflow, 99% filter and filter-cleaning specs.",
-    "Pick the required respirator (none, APF 10 or APF 25) for indoor and outdoor work, and apply the rule for several Table 1 tasks adding up to more than 4 hours.",
-    "Recognize when a task is off Table 1 (not listed, or not fully and properly implemented) and what the alternative exposure control route requires."
+    "Leer un renglón de la Tabla 1: el equipo o la tarea, los controles de ingeniería y prácticas de trabajo, y el respirador para 4 horas o menos y para más de 4 horas por turno.",
+    "Relacionar las tareas y herramientas de Riverside con sus controles obligatorios: agua integrada, o una cubierta (shroud) con un colector de polvo que cumpla con el flujo de aire, el filtro del 99 % y el mecanismo de limpieza del filtro.",
+    "Escoger el respirador obligatorio (ninguno, APF 10 o APF 25) para trabajo en interiores y exteriores, y aplicar la regla cuando varias tareas de la Tabla 1 suman más de 4 horas.",
+    "Reconocer cuándo una tarea queda fuera de la Tabla 1 (no aparece, o no se cumple completa y correctamente) y qué exige la ruta de métodos alternativos de control."
   ],
   citations: ["1926.1153(c)(1) Table 1", "1926.1153(c)(2)", "1926.1153(c)(3)", "1926.1153(d)", "1926.1153(e)"],
-  jobAids: [{ title: "Table 1 quick reference card", file: "jobaids/table1-quick-reference.html", pdf: "jobaids/pdf/table1-quick-reference.pdf",
-              desc: "The Table 1 rows Riverside crews use, with controls and respirators for 4 hours or less and more than 4 hours, the multi-task rule, and when you're off the table." }],
+  jobAids: [{ title: "Tarjeta de referencia rápida de la Tabla 1", file: "jobaids/table1-quick-reference.html", pdf: "jobaids/pdf/table1-quick-reference.pdf",
+              desc: "Los renglones de la Tabla 1 que usan las cuadrillas de Riverside, con controles y respiradores para 4 horas o menos y más de 4 horas, la regla de varias tareas y cuándo quedas fuera de la tabla." }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: "m2-l1", title: "Decide first: which row is this?", minutes: 6, blocks: [
-      { type: "hero", kicker: "Module 2 · Table 1", title: "Match the task to the controls",
-        text: "Sal's got a long day of cutting inside. Make the call on his respirator before I show you the table.",
+    { id: "m2-l1", title: "Decide primero: ¿qué renglón es?", minutes: 6, blocks: [
+      { type: "hero", kicker: "Módulo 2 · Tabla 1", title: "Cada tarea con sus controles",
+        text: "Sal tiene un día largo cortando adentro. Decide qué respirador necesita antes de que te enseñe la tabla.",
         media: "img_m2_hero",
-        narration: "Module two. Sal's got a long day of cutting inside. Make the call on his respirator before I show you the table.",
-        sb: { visual: "Full-bleed photo: concrete cutting with water, operator in full PPE.", search: "concrete saw cutting water construction worker", build: "Rise banner block." } },
+        narration: "Módulo dos. Sal tiene un día largo cortando adentro. Decide qué respirador necesita antes de que te enseñe la tabla.",
+        sb: { visual: "Foto a sangre completa: corte de concreto con agua, operador con todo su equipo de protección personal.", search: "concrete saw cutting water construction worker", build: "Bloque de banner en Rise." } },
 
       { type: "mcq", id: "m2-open-sal",
-        question: "Sal is cutting door openings in a Level 1 CMU wall with a handheld power saw. Integrated water is running to the blade. It's indoors and he'll be at it about 5 hours. What respirator does Table 1 require?",
+        question: "Sal está cortando vanos de puerta en un muro de block (CMU) del Nivel 1 con una sierra eléctrica portátil (handheld power saw). Tiene agua integrada corriendo a la hoja. Es en interiores y le va a tomar unas 5 horas. ¿Qué respirador exige la Tabla 1?",
         options: [
-          { text: "None. The water is the control.", correct: false, fb: "Outdoors, under 4 hours, that would be right. Indoors, the handheld saw row requires APF 10 even with water, at any duration." },
-          { text: "APF 10, a half-face respirator or better", correct: true, fb: "Right. Handheld saw, indoors or enclosed: APF 10 whether it's 1 hour or 8. The water stays on too." },
-          { text: "APF 25, because it's more than 4 hours", correct: false, fb: "APF 25 only shows up on the tuckpointing grinder row. Handheld saws top out at APF 10." }
+          { text: "Ninguno. El agua es el control.", correct: false, fb: "Afuera y por menos de 4 horas, eso sería correcto. Adentro, el renglón de la sierra portátil exige APF 10 aunque haya agua, sin importar cuánto dure." },
+          { text: "APF 10, un respirador de media cara o mejor", correct: true, fb: "Correcto. Sierra portátil, en interiores o lugar cerrado: APF 10, sea 1 hora u 8. Y el agua sigue prendida." },
+          { text: "APF 25, porque son más de 4 horas", correct: false, fb: "APF 25 solo aparece en el renglón de la esmeriladora para rejuntado. Las sierras portátiles llegan hasta APF 10." }
         ],
-        explain: "Handheld power saws (any blade diameter): integrated water continuously feeding the blade. Respirator: outdoors none for 4 hours or less and APF 10 over 4 hours; indoors or enclosed, APF 10 either way.",
+        explain: "Sierras eléctricas portátiles (cualquier diámetro de hoja): agua integrada que alimente la hoja de forma continua. Respirador: en exteriores, ninguno por 4 horas o menos y APF 10 por más de 4 horas; en interiores o lugar cerrado, APF 10 en los dos casos.",
         cite: "1926.1153(c)(1) Table 1 (ii)",
-        narration: "Sal is cutting door openings in a Level 1 block wall with a handheld saw. Water's running to the blade. Indoors, about five hours. What respirator does Table 1 require?",
-        sb: { visual: "Sal (avatar) with handheld wet saw at a CMU wall; clock icon showing 5 h.", build: "Storyline MCQ, 3 options, feedback layer per option; variable M2_OpenRight (T/F) for debrief." } },
+        narration: "Sal está cortando vanos de puerta en un muro de block del Nivel uno con una sierra portátil. El agua corre a la hoja. Es adentro, unas cinco horas. ¿Qué respirador exige la Tabla uno?",
+        sb: { visual: "Sal (avatar) con sierra portátil en húmedo frente a un muro de block; ícono de reloj que marca 5 h.", build: "Opción múltiple en Storyline, 3 opciones, capa de retroalimentación por opción; variable M2_OpenRight (T/F) para el cierre." } },
 
       { type: "quote", speaker: "sal", mood: "proud",
-        text: "Water on the blade, every cut. If you can see dust coming off my saw, my water's off. Fix the water, then cut.",
-        narration: "Water on the blade, every cut. If you can see dust coming off my saw, my water's off. Fix the water, then cut." },
+        text: "Agua en la hoja, en cada corte. Si ves que sale polvo de mi sierra, se me fue el agua. Primero arreglas el agua, luego cortas.",
+        narration: "Agua en la hoja, en cada corte. Si ves que sale polvo de mi sierra, se me fue el agua. Primero arreglas el agua, luego cortas." },
 
-      { type: "text", heading: "Table 1 is a deal",
-        body: ["For 18 common tasks, OSHA already did the air sampling for you. If you fully and properly do every control in the row, and wear the respirator it lists, you don't have to measure the air.",
-               "Miss one piece of the row and the deal is off."],
-        narration: "For eighteen common tasks, OSHA already did the air sampling for you. If you fully and properly do every control in the row, and wear the respirator it lists, you don't have to measure the air. Miss one piece of the row and the deal is off." },
+      { type: "text", heading: "La Tabla 1 es un trato",
+        body: ["Para 18 tareas comunes, OSHA ya hizo el muestreo del aire por ti. Si cumples completa y correctamente cada control del renglón, y usas el respirador que indica, no tienes que medir el aire.",
+               "Si te falta una sola parte del renglón, se cae el trato."],
+        narration: "Para dieciocho tareas comunes, OSHA ya hizo el muestreo del aire por ti. Si cumples completa y correctamente cada control del renglón, y usas el respirador que indica, no tienes que medir el aire. Si te falta una sola parte del renglón, se cae el trato." },
 
       { type: "labeled", src: "assets/art/m2-table1-row.svg",
-        alt: "Anatomy of a Table 1 row: the tool on the left, the required control in the middle, and two respirator columns on the right for 4 hours or less and more than 4 hours per shift.",
+        alt: "Partes de un renglón de la Tabla 1: la herramienta a la izquierda, el control obligatorio en el centro y dos columnas de respirador a la derecha, para 4 horas o menos y para más de 4 horas por turno.",
         markers: [
-          { x: 14, y: 50, title: "1. Equipment or task", body: "Find the tool, not the trade. A handheld saw, a walk-behind saw, a core drill, a grinder. Some rows say <b>outdoors only</b>." },
-          { x: 46, y: 50, title: "2. Controls and work practices", body: "Water to the blade, or a shroud with a dust collector that meets the specs. Plus: operate and maintain the tool the way the maker says." },
-          { x: 74, y: 50, title: "3. Respirator: 4 hours or less", body: "Counted per shift. Some rows split indoors and outdoors. Often it's none." },
-          { x: 90, y: 50, title: "4. Respirator: more than 4 hours", body: "Over 4 hours on that task, or on all your Table 1 tasks added together, use this column." }
+          { x: 14, y: 50, title: "1. Equipo o tarea", body: "Busca la herramienta, no el oficio. Una sierra portátil, una sierra de empuje, un taladro sacanúcleos, una esmeriladora. Algunos renglones dicen <b>solo en exteriores</b>." },
+          { x: 46, y: 50, title: "2. Controles y prácticas de trabajo", body: "Agua a la hoja, o una cubierta con un colector de polvo que cumpla las especificaciones. Además: opera y mantén la herramienta como dice el fabricante." },
+          { x: 74, y: 50, title: "3. Respirador: 4 horas o menos", body: "Se cuenta por turno. Algunos renglones separan interiores y exteriores. Muchas veces es ninguno." },
+          { x: 90, y: 50, title: "4. Respirador: más de 4 horas", body: "Si pasas de 4 horas en esa tarea, o en todas tus tareas de la Tabla 1 sumadas, usa esta columna." }
         ],
-        caption: "Tap each marker. Every row reads left to right the same way.",
-        narration: "Every row reads the same way, left to right. The tool. The controls and work practices. Then the respirator, in two columns: four hours or less per shift, and more than four hours.",
-        sb: { visual: "assets/art/m2-table1-row.svg (art builder) with 4 numbered markers.", search: "n/a (custom illustration)", build: "Rise Labeled Graphic, 4 markers; Storyline: 4 hotspots with layers." } },
+        caption: "Toca cada marcador. Todos los renglones se leen igual, de izquierda a derecha.",
+        narration: "Todos los renglones se leen igual, de izquierda a derecha. La herramienta. Los controles y las prácticas de trabajo. Luego el respirador, en dos columnas: cuatro horas o menos por turno, y más de cuatro horas.",
+        sb: { visual: "assets/art/m2-table1-row.svg (generador de arte) con 4 marcadores numerados.", search: "n/a (custom illustration)", build: "Gráfico etiquetado en Rise, 4 marcadores; Storyline: 4 zonas activas con capas." } },
 
-      { type: "table", title: "Riverside's Table 1 tasks this month",
-        headers: ["Task", "Who", "Row", "Control"],
+      { type: "table", title: "Las tareas de la Tabla 1 en Riverside este mes",
+        headers: ["Tarea", "Quién", "Renglón", "Control"],
         rows: [
-          ["Core drilling MEP penetrations", "Sal", "(vi) Rig-mounted core drill", "Water to the cutting surface"],
-          ["Saw-cutting slab joints", "Sal", "(iv) Walk-behind saw", "Water to the blade"],
-          ["Cutting CMU openings", "Sal", "(ii) Handheld power saw", "Water to the blade"],
-          ["Anchor holes", "Ray, Dee", "(vii) Rotary hammer", "Shroud + dust collector; HEPA vac for holes"],
-          ["Grinding slab high spots", "Wes's crew", "(xii) Handheld grinder / (xiii) floor grinder", "Handheld: shroud + collector (water is outdoors only). Floor grinder: water or the maker's collector"],
-          ["Tuckpointing at the clinic", "Mason crew", "(xi) Grinder for mortar removal", "Shroud + collector, 25 cfm per inch"]
+          ["Perforar con sacanúcleos las penetraciones de MEP", "Sal", "(vi) Taladro sacanúcleos montado en base (rig-mounted core drill)", "Agua a la superficie de corte"],
+          ["Cortar juntas en la losa", "Sal", "(iv) Sierra de empuje (walk-behind saw)", "Agua a la hoja"],
+          ["Cortar vanos en block", "Sal", "(ii) Sierra eléctrica portátil (handheld power saw)", "Agua a la hoja"],
+          ["Perforaciones para anclas", "Ray, Dee", "(vii) Rotomartillo (rotary hammer)", "Cubierta + colector de polvo; aspiradora HEPA para limpiar las perforaciones"],
+          ["Esmerilar las partes altas de la losa", "Cuadrilla de Wes", "(xii) Esmeriladora manual (handheld grinder) / (xiii) esmeriladora de piso (walk-behind floor grinder)", "Manual: cubierta + colector (el agua es solo para exteriores). De piso: agua o el colector del fabricante"],
+          ["Rejuntado en la clínica", "Cuadrilla de albañiles", "(xi) Esmeriladora para remoción de mortero (tuckpointing)", "Cubierta + colector, 25 cfm por pulgada"]
         ],
-        note: "Roman numerals are the Table 1 row numbers in 1926.1153(c)(1).",
-        narration: "Here's what Riverside is doing this month, and the row each task lives in. Core drilling, joint cutting, block openings, anchor holes, grinding high spots, and tuckpointing next door." },
+        note: "Los números romanos son los números de renglón de la Tabla 1 en 1926.1153(c)(1).",
+        narration: "Esto es lo que se está haciendo en Riverside este mes, y el renglón de cada tarea. Perforación con sacanúcleos, corte de juntas, vanos en block, perforaciones para anclas, esmerilado de partes altas y el rejuntado en el edificio de al lado." },
 
-      { type: "callout", variant: "receipt", title: "The receipt", cite: "1926.1153(c)(1)",
-        body: "For each worker doing a Table 1 task, the employer has to fully and properly implement the controls, work practices and respirator in that row. That's the whole requirement. Partial credit doesn't exist.",
-        narration: "For each worker doing a Table 1 task, the employer has to fully and properly implement the controls, work practices and respirator in that row. Partial credit doesn't exist." },
+      { type: "callout", variant: "receipt", title: "El comprobante", cite: "1926.1153(c)(1)",
+        body: "Por cada trabajador que hace una tarea de la Tabla 1, el empleador tiene que cumplir completa y correctamente los controles, las prácticas de trabajo y el respirador de ese renglón. Ese es todo el requisito. No hay medio crédito.",
+        narration: "Por cada trabajador que hace una tarea de la Tabla uno, el empleador tiene que cumplir completa y correctamente los controles, las prácticas de trabajo y el respirador de ese renglón. No hay medio crédito." },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m2-l2", title: "The Table 1 matcher", minutes: 8, blocks: [
-      { type: "text", heading: "Round 1: what control goes on the tool?",
-        body: "Two kinds of control cover most of Table 1: water to the cutting surface, or a shroud with a dust collector. The collector specs differ for drills and for grinders. Sort them.",
-        narration: "Round one. Two kinds of control cover most of Table 1. Water to the cutting surface, or a shroud with a dust collector. The collector specs are different for drills and for grinders. Sort them." },
+    { id: "m2-l2", title: "Relaciona cada tarea con la Tabla 1", minutes: 8, blocks: [
+      { type: "text", heading: "Ronda 1: ¿qué control lleva la herramienta?",
+        body: "Dos tipos de control cubren casi toda la Tabla 1: agua a la superficie de corte, o una cubierta con colector de polvo. Las especificaciones del colector cambian para taladros y para esmeriladoras. Clasifícalas.",
+        narration: "Ronda uno. Dos tipos de control cubren casi toda la Tabla uno. Agua a la superficie de corte, o una cubierta con colector de polvo. Las especificaciones del colector son distintas para taladros y para esmeriladoras. Clasifícalas." },
 
-      { type: "sort", id: "m2-sort-controls", title: "Table 1 matcher: task + tool → control",
-        prompt: "Tap a task, then tap the control Table 1 requires. Every one is at Riverside this week.",
+      { type: "sort", id: "m2-sort-controls", title: "Relaciona con la Tabla 1: tarea + herramienta → control",
+        prompt: "Toca una tarea y luego toca el control que exige la Tabla 1. Todas están en Riverside esta semana.",
         buckets: [
-          { id: "water", label: "Integrated water", hint: "Continuously fed to the blade or cutting surface" },
-          { id: "shroud", label: "Shroud + dust collector", hint: "Maker's airflow or more, filter 99%+, filter cleaning" },
-          { id: "grinder", label: "Grinder shroud + collector", hint: "25 cfm per inch of wheel, filter 99%+, cyclone or filter cleaning" }
+          { id: "water", label: "Agua integrada", hint: "Llega de forma continua a la hoja o a la superficie de corte" },
+          { id: "shroud", label: "Cubierta + colector de polvo", hint: "Flujo de aire del fabricante o más, filtro del 99 % o más, limpieza del filtro" },
+          { id: "grinder", label: "Cubierta de esmeriladora + colector", hint: "25 cfm por pulgada de disco, filtro del 99 % o más, ciclón o limpieza del filtro" }
         ],
         items: [
-          { text: "Sal's rig-mounted core drill, 6-inch sleeves through the Level 2 slab", bucket: "water", fb: "Rig-mounted core saws and drills: integrated water supplied to the cutting surface. <cite>Table 1 (vi)</cite>" },
-          { text: "Walk-behind saw cutting control joints in the Level 1 slab", bucket: "water", fb: "Walk-behind saws: integrated water continuously fed to the blade. No dry option on this row. <cite>Table 1 (iv)</cite>" },
-          { text: "Handheld power saw notching a concrete curb", bucket: "water", fb: "Handheld power saws, any blade size: integrated water to the blade. <cite>Table 1 (ii)</cite>" },
-          { text: "Stationary masonry saw cutting block at the laydown", bucket: "water", fb: "Stationary masonry saws: integrated water continuously fed to the blade. <cite>Table 1 (i)</cite>" },
-          { text: "Rotary hammer drilling anchor holes overhead", bucket: "shroud", fb: "Handheld and stand-mounted drills, including rotary hammers: shroud or cowling with a dust collector, filter 99% or better, filter-cleaning mechanism. Clean the holes with a HEPA vac, not a blow-out bulb. <cite>Table 1 (vii)</cite>" },
-          { text: "Wes's crew grinding slab high spots with a handheld grinder, indoors", bucket: "grinder", fb: "Handheld grinders (not mortar removal): the water option is outdoors only. Indoors it's a shroud with a collector at 25 cfm or more per inch of wheel, 99% filter, cyclone or filter cleaning. <cite>Table 1 (xii)</cite>" },
-          { text: "Tuckpointing grinder raking mortar joints on the clinic wall", bucket: "grinder", fb: "Grinders for mortar removal: shroud and dust collector, 25 cfm or more per inch of wheel diameter, 99% filter, cyclonic pre-separator or filter cleaning. A 5-inch wheel needs 125 cfm. <cite>Table 1 (xi)</cite>" },
-          { text: "Walk-behind floor grinder run dry, with the maker's dust collection system", bucket: "shroud", fb: "Walk-behind floor grinders: water, or the maker's recommended dust collection at its airflow or more, 99% filter, filter cleaning. Indoors, HEPA-vac loose dust between passes. <cite>Table 1 (xiii)</cite>" }
+          { text: "El taladro sacanúcleos montado en base de Sal, camisas de 6 pulgadas a través de la losa del Nivel 2", bucket: "water", fb: "Sierras y taladros sacanúcleos montados en base: agua integrada a la superficie de corte. <cite>Table 1 (vi)</cite>" },
+          { text: "Sierra de empuje cortando juntas de control en la losa del Nivel 1", bucket: "water", fb: "Sierras de empuje: agua integrada que alimenta la hoja de forma continua. Este renglón no tiene opción en seco. <cite>Table 1 (iv)</cite>" },
+          { text: "Sierra eléctrica portátil haciendo una muesca en un bordillo de concreto", bucket: "water", fb: "Sierras eléctricas portátiles, de cualquier tamaño de hoja: agua integrada a la hoja. <cite>Table 1 (ii)</cite>" },
+          { text: "Sierra de mampostería fija cortando block en el área de acopio", bucket: "water", fb: "Sierras de mampostería fijas: agua integrada que alimenta la hoja de forma continua. <cite>Table 1 (i)</cite>" },
+          { text: "Rotomartillo perforando para anclas en el techo, por encima de la cabeza", bucket: "shroud", fb: "Taladros manuales y montados en base, incluidos los rotomartillos: cubierta o capucha con colector de polvo, filtro del 99 % o más y mecanismo de limpieza del filtro. Limpia las perforaciones con aspiradora HEPA, no con pera para soplar. <cite>Table 1 (vii)</cite>" },
+          { text: "La cuadrilla de Wes esmerilando partes altas de la losa con esmeriladora manual, en interiores", bucket: "grinder", fb: "Esmeriladoras manuales (no para remoción de mortero): la opción con agua es solo para exteriores. Adentro es cubierta con colector de 25 cfm o más por pulgada de disco, filtro del 99 %, ciclón o limpieza del filtro. <cite>Table 1 (xii)</cite>" },
+          { text: "Esmeriladora de rejuntado sacando mortero de las juntas en el muro de la clínica", bucket: "grinder", fb: "Esmeriladoras para remoción de mortero: cubierta y colector de polvo, 25 cfm o más por pulgada de diámetro del disco, filtro del 99 %, preseparador ciclónico o limpieza del filtro. Un disco de 5 pulgadas necesita 125 cfm. <cite>Table 1 (xi)</cite>" },
+          { text: "Esmeriladora de piso de empuje en seco, con el sistema de recolección de polvo del fabricante", bucket: "shroud", fb: "Esmeriladoras de piso de empuje: agua, o la recolección de polvo que recomienda el fabricante, con su flujo de aire o más, filtro del 99 % y limpieza del filtro. En interiores, aspira el polvo suelto con HEPA entre pasadas. <cite>Table 1 (xiii)</cite>" }
         ],
-        narration: "Tap a task, then tap the control Table 1 requires. Every one of these is at Riverside this week.",
-        sb: { visual: "Eight task cards with tool icons; three buckets with water drop, drill shroud and grinder shroud icons.", search: "core drill water; dust extractor rotary hammer; grinder dust shroud",
-              build: "Storyline freeform drag-and-drop: 8 drag items, 3 drop targets, snap on, 2 tries per item. Variable M2_ControlsFirstTry (number). Per-item feedback layer with citation. Rise alternative: Sorting activity." } },
+        narration: "Toca una tarea y luego toca el control que exige la Tabla uno. Todas estas están en Riverside esta semana.",
+        sb: { visual: "Ocho tarjetas de tareas con íconos de herramientas; tres categorías con íconos de gota de agua, cubierta de taladro y cubierta de esmeriladora.", search: "core drill water; dust extractor rotary hammer; grinder dust shroud",
+              build: "Arrastrar y soltar libre en Storyline: 8 elementos, 3 destinos, ajuste activado, 2 intentos por elemento. Variable M2_ControlsFirstTry (número). Capa de retroalimentación por elemento con cita. Alternativa en Rise: actividad de clasificación." } },
 
-      { type: "callout", variant: "tip", title: "Do the cfm math on the box",
-        body: "Grinder rows want 25 cfm per inch of wheel. A 4½-inch wheel needs about 113 cfm, a 5-inch 125, a 7-inch 175. Check the vac's rated airflow, not the sticker that says 'dust extractor'.",
+      { type: "callout", variant: "tip", title: "Saca la cuenta de los cfm en la caja",
+        body: "Los renglones de esmeriladoras piden 25 cfm por pulgada de disco. Un disco de 4½ pulgadas necesita unos 113 cfm, uno de 5 pulgadas 125, uno de 7 pulgadas 175. Revisa el flujo de aire nominal de la aspiradora, no la etiqueta que dice 'extractor de polvo'.",
         cite: "1926.1153(c)(1) Table 1 (xi), (xii)",
-        narration: "Do the airflow math. Grinder rows want twenty-five cubic feet per minute per inch of wheel. A five-inch wheel needs a hundred and twenty-five. A seven-inch wheel needs a hundred and seventy-five. Check the vac's rated airflow, not the sticker." },
+        narration: "Saca la cuenta del flujo de aire. Los renglones de esmeriladoras piden veinticinco pies cúbicos por minuto por cada pulgada de disco. Un disco de cinco pulgadas necesita ciento veinticinco. Uno de siete pulgadas necesita ciento setenta y cinco. Revisa el flujo de aire nominal de la aspiradora, no la etiqueta." },
 
-      { type: "image", media: "img_walkbehind_saw", size: "wide", caption: "Water feeding the blade and a vac picking up the slurry behind it. The whole row, every time, not half of it.",
-        sb: { visual: "Photo: walk-behind saw cutting wet, second worker vacuuming slurry; full PPE.", search: "walk behind concrete saw water slurry vacuum" } },
+      { type: "image", media: "img_walkbehind_saw", size: "wide", caption: "Agua alimentando la hoja y una aspiradora recogiendo el lodo detrás. Todo el renglón, cada vez, no la mitad.",
+        sb: { visual: "Foto: sierra de empuje cortando en húmedo, un segundo trabajador aspirando el lodo; todo el equipo de protección personal.", search: "walk behind concrete saw water slurry vacuum" } },
 
-      { type: "text", heading: "Round 2: which respirator?",
-        body: "Now the right-hand columns. Same tool, different answer, depending on indoors or outdoors and how long. Assume the controls in the row are on and working.",
-        narration: "Round two. Now the right-hand columns. Same tool, different answer, depending on indoors or outdoors and how long. Assume the controls in the row are on and working." },
+      { type: "text", heading: "Ronda 2: ¿qué respirador?",
+        body: "Ahora las columnas de la derecha. La misma herramienta da otra respuesta según sea adentro o afuera y cuánto tiempo dure. Da por hecho que los controles del renglón están puestos y funcionando.",
+        narration: "Ronda dos. Ahora las columnas de la derecha. La misma herramienta da otra respuesta según sea adentro o afuera y cuánto tiempo dure. Da por hecho que los controles del renglón están puestos y funcionando." },
 
-      { type: "sort", id: "m2-sort-resp", title: "Table 1 matcher: conditions + hours → respirator",
-        prompt: "Controls are on and working. Tap a task, then tap the respirator Table 1 requires.",
+      { type: "sort", id: "m2-sort-resp", title: "Relaciona con la Tabla 1: condiciones + horas → respirador",
+        prompt: "Los controles están puestos y funcionando. Toca una tarea y luego toca el respirador que exige la Tabla 1.",
         buckets: [
-          { id: "none", label: "None required" },
-          { id: "apf10", label: "APF 10", hint: "e.g. half-face with N95 or better filters" },
-          { id: "apf25", label: "APF 25", hint: "e.g. loose-fitting PAPR" }
+          { id: "none", label: "No se requiere" },
+          { id: "apf10", label: "APF 10", hint: "p. ej., media cara con filtros N95 o mejores" },
+          { id: "apf25", label: "APF 25", hint: "p. ej., PAPR de ajuste holgado" }
         ],
         items: [
-          { text: "Sal core drilling with water, 6 hours", bucket: "none", fb: "Rig-mounted core drill with water: none, at any duration. <cite>Table 1 (vi)</cite>" },
-          { text: "Walk-behind saw with water, Level 1 slab (indoors), 2 hours", bucket: "apf10", fb: "Walk-behind saw indoors or enclosed: APF 10 in both columns. Outdoors it would be none. <cite>Table 1 (iv)</cite>" },
-          { text: "Walk-behind saw with water, sidewalk outside, 6 hours", bucket: "none", fb: "Walk-behind saw outdoors: none, even over 4 hours. <cite>Table 1 (iv)</cite>" },
-          { text: "Handheld saw with water, outdoors, 3 hours", bucket: "none", fb: "Handheld saw outdoors, 4 hours or less: none. Go past 4 hours and it's APF 10. <cite>Table 1 (ii)</cite>" },
-          { text: "Handheld saw with water, outdoors, 5 hours", bucket: "apf10", fb: "Handheld saw outdoors, more than 4 hours: APF 10. <cite>Table 1 (ii)</cite>" },
-          { text: "Tuckpointing grinder with shroud and collector, 3 hours", bucket: "apf10", fb: "Mortar removal is the dustiest row: APF 10 even for 4 hours or less. <cite>Table 1 (xi)</cite>" },
-          { text: "Tuckpointing grinder with shroud and collector, 6 hours", bucket: "apf25", fb: "Mortar removal over 4 hours: APF 25. The only APF 25 on the table. <cite>Table 1 (xi)</cite>" },
-          { text: "Handheld grinder with shroud and collector, indoors, 3 hours", bucket: "none", fb: "Grinder (not mortar removal) indoors with shroud and collector: none for 4 hours or less. <cite>Table 1 (xii)</cite>" },
-          { text: "Handheld grinder with shroud and collector, indoors, 6 hours", bucket: "apf10", fb: "Same grinder indoors past 4 hours: APF 10. <cite>Table 1 (xii)</cite>" },
-          { text: "Rotary hammer with shroud and collector, all day", bucket: "none", fb: "Drills with a shroud and a compliant collector: none, any duration. <cite>Table 1 (vii)</cite>" }
+          { text: "Sal perforando con sacanúcleos y agua, 6 horas", bucket: "none", fb: "Taladro sacanúcleos montado en base con agua: ninguno, dure lo que dure. <cite>Table 1 (vi)</cite>" },
+          { text: "Sierra de empuje con agua, losa del Nivel 1 (en interiores), 2 horas", bucket: "apf10", fb: "Sierra de empuje en interiores o lugar cerrado: APF 10 en las dos columnas. Afuera sería ninguno. <cite>Table 1 (iv)</cite>" },
+          { text: "Sierra de empuje con agua, en la acera de afuera, 6 horas", bucket: "none", fb: "Sierra de empuje en exteriores: ninguno, aunque pase de 4 horas. <cite>Table 1 (iv)</cite>" },
+          { text: "Sierra portátil con agua, en exteriores, 3 horas", bucket: "none", fb: "Sierra portátil en exteriores, 4 horas o menos: ninguno. Si pasas de 4 horas, es APF 10. <cite>Table 1 (ii)</cite>" },
+          { text: "Sierra portátil con agua, en exteriores, 5 horas", bucket: "apf10", fb: "Sierra portátil en exteriores, más de 4 horas: APF 10. <cite>Table 1 (ii)</cite>" },
+          { text: "Esmeriladora de rejuntado con cubierta y colector, 3 horas", bucket: "apf10", fb: "La remoción de mortero es el renglón que más polvo levanta: APF 10 incluso por 4 horas o menos. <cite>Table 1 (xi)</cite>" },
+          { text: "Esmeriladora de rejuntado con cubierta y colector, 6 horas", bucket: "apf25", fb: "Remoción de mortero por más de 4 horas: APF 25. El único APF 25 de toda la tabla. <cite>Table 1 (xi)</cite>" },
+          { text: "Esmeriladora manual con cubierta y colector, en interiores, 3 horas", bucket: "none", fb: "Esmeriladora (no para remoción de mortero) en interiores con cubierta y colector: ninguno por 4 horas o menos. <cite>Table 1 (xii)</cite>" },
+          { text: "Esmeriladora manual con cubierta y colector, en interiores, 6 horas", bucket: "apf10", fb: "La misma esmeriladora en interiores por más de 4 horas: APF 10. <cite>Table 1 (xii)</cite>" },
+          { text: "Rotomartillo con cubierta y colector, todo el día", bucket: "none", fb: "Taladros con cubierta y un colector que cumple: ninguno, dure lo que dure. <cite>Table 1 (vii)</cite>" }
         ],
-        narration: "The controls are on and working. Tap a task, then tap the respirator Table 1 requires.",
-        sb: { visual: "Ten task cards each with indoor/outdoor icon and an hours badge; three buckets with respirator pictograms.", search: "half face respirator construction; PAPR loose fitting",
-              build: "Storyline drag-and-drop: 10 items, 3 targets, 2 tries per item. Variable M2_RespFirstTry. Per-item feedback layer with row citation. Rise alternative: Sorting activity." } },
+        narration: "Los controles están puestos y funcionando. Toca una tarea y luego toca el respirador que exige la Tabla uno.",
+        sb: { visual: "Diez tarjetas de tareas, cada una con ícono de interior o exterior y una insignia de horas; tres categorías con pictogramas de respiradores.", search: "half face respirator construction; PAPR loose fitting",
+              build: "Arrastrar y soltar en Storyline: 10 elementos, 3 destinos, 2 intentos por elemento. Variable M2_RespFirstTry. Capa de retroalimentación por elemento con la cita del renglón. Alternativa en Rise: actividad de clasificación." } },
 
-      { type: "callout", variant: "warning", title: "The respirator is part of the row",
-        body: "If the row lists APF 10 and nobody's wearing one, you're off Table 1. And a respirator only counts inside a respiratory protection program: medical evaluation, fit test, training. A dust mask from the truck isn't one.",
+      { type: "callout", variant: "warning", title: "El respirador es parte del renglón",
+        body: "Si el renglón pide APF 10 y nadie lo trae puesto, estás fuera de la Tabla 1. Y un respirador solo cuenta dentro de un programa de protección respiratoria: evaluación médica, prueba de ajuste y capacitación. Una mascarilla de la troca no cuenta.",
         cite: "1926.1153(e); 1910.134",
-        narration: "The respirator is part of the row. If the row lists APF ten and nobody's wearing one, you're off Table 1. And a respirator only counts inside a respiratory protection program, with a medical evaluation, a fit test and training. A dust mask from the truck isn't one." },
+        narration: "El respirador es parte del renglón. Si el renglón pide APF diez y nadie lo trae puesto, estás fuera de la Tabla uno. Y un respirador solo cuenta dentro de un programa de protección respiratoria, con evaluación médica, prueba de ajuste y capacitación. Una mascarilla de la troca no cuenta." },
 
-      { type: "scenario", id: "m2-sc-dee-day", title: "Dee's long day",
-        intro: "Dee is on the GC crew's dust work today. Three calls to make. Every one is about the row.",
+      { type: "scenario", id: "m2-sc-dee-day", title: "El día largo de Dee",
+        intro: "Hoy a Dee le toca el trabajo con polvo de la cuadrilla del contratista general. Hay tres decisiones que tomar. Todas tienen que ver con el renglón.",
         start: "plan",
         nodes: {
-          plan: { speaker: "dee", text: "Plan for today: two and a half hours grinding patch high spots inside with the shroud and vac. Then two hours on the jackhammer outside, with water, breaking out the old sidewalk. Each one's under four hours, so no respirator, right?",
+          plan: { speaker: "dee", text: "El plan de hoy: dos horas y media esmerilando partes altas de los parches adentro, con la cubierta y la aspiradora. Luego dos horas con el martillo neumático afuera, con agua, rompiendo la acera vieja. Cada una es de menos de cuatro horas, así que no necesito respirador, ¿verdad?",
             choices: [
-              { text: "Not today. Together that's four and a half hours of Table 1 work, so both tasks use the over-4-hour column: APF 10 for both.", next: "vac", tone: "good", fb: "Right. When Table 1 tasks in a shift add up to more than 4 hours, every task uses the more-than-4-hours column." },
-              { text: "Right. Each task is under 4 hours, so none for either.", next: "vac", tone: "bad", fb: "Table 1 adds them up. 2.5 + 2 = 4.5 hours, so the over-4 column applies to each task.", cite: "1926.1153(c)(3)" },
-              { text: "APF 10 on the jackhammer only, since it's the dustier tool", next: "vac", tone: "ok", fb: "Close, but the grinding also moves to its over-4 column, and indoors that's APF 10 too." }
+              { text: "Hoy no. Juntas son cuatro horas y media de trabajo de la Tabla 1, así que las dos tareas usan la columna de más de 4 horas: APF 10 para las dos.", next: "vac", tone: "good", fb: "Correcto. Cuando las tareas de la Tabla 1 de un turno suman más de 4 horas, cada tarea usa la columna de más de 4 horas." },
+              { text: "Así es. Cada tarea es de menos de 4 horas, así que ninguno para ninguna.", next: "vac", tone: "bad", fb: "La Tabla 1 las suma. 2.5 + 2 = 4.5 horas, así que la columna de más de 4 horas aplica a cada tarea.", cite: "1926.1153(c)(3)" },
+              { text: "APF 10 solo con el martillo neumático, porque es la herramienta que levanta más polvo", next: "vac", tone: "ok", fb: "Casi, pero el esmerilado también pasa a su columna de más de 4 horas, y adentro eso también es APF 10." }
             ] },
-          vac: { speaker: "dee", text: "Ten o'clock. The vac on my grinder sounds different and there's dust drifting off the shroud. I've only got an hour left on this. Push through?",
+          vac: { speaker: "dee", text: "Son las diez. La aspiradora de mi esmeriladora suena distinto y se está escapando polvo de la cubierta. Solo me falta una hora con esto. ¿Le sigo?",
             choices: [
-              { text: "Stop. Pulse or clean the filter, check the hose and airflow, then restart. Dust stays at the tool.", next: "hose", tone: "good", fb: "A clogged filter means you're not getting the airflow the row requires. Fix the control, then work." },
-              { text: "Push through. You've got your respirator on now.", next: "hose", tone: "bad", fb: "The respirator is one part of the row. A starved collector means the controls aren't fully and properly implemented, and Ray's patching right next to you." },
-              { text: "Swap to a shop vac from the gang box", next: "hose", tone: "bad", fb: "A shop vac won't meet 99% filter efficiency with filter cleaning unless it's rated for it. Usually that's dust out the exhaust." }
+              { text: "Para. Sacude o limpia el filtro, revisa la manguera y el flujo de aire, y luego vuelve a arrancar. El polvo se queda en la herramienta.", next: "hose", tone: "good", fb: "Un filtro tapado quiere decir que no tienes el flujo de aire que exige el renglón. Arregla el control y luego trabaja." },
+              { text: "Síguele. Ya traes puesto el respirador.", next: "hose", tone: "bad", fb: "El respirador es solo una parte del renglón. Un colector ahogado quiere decir que los controles no están completos ni bien puestos, y Ray está resanando justo a tu lado." },
+              { text: "Cambia a una aspiradora común (shop vac) de la caja de herramientas", next: "hose", tone: "bad", fb: "Una aspiradora común no cumple con el filtro del 99 % y la limpieza del filtro a menos que esté clasificada para eso. Casi siempre, el polvo sale por el escape." }
             ] },
-          hose: { speaker: "dee", text: "After lunch, on the jackhammer outside. The hose won't reach the last ten feet of sidewalk. It's maybe twenty minutes of breaking. Go dry with my APF 10 on?",
+          hose: { speaker: "dee", text: "Después de comer, con el martillo neumático afuera. La manguera no alcanza los últimos diez pies de acera. Son como veinte minutos de romper. ¿Le doy en seco con mi APF 10 puesto?",
             choices: [
-              { text: "No. Get another length of hose, or switch to a jackhammer with a shroud and collector. Then finish.", next: "end_good", tone: "good", fb: "Both are Table 1 options for jackhammers. Twenty minutes of dry breaking isn't." },
-              { text: "Sure, you're wearing the respirator. It's twenty minutes.", next: "end_dry", tone: "bad", fb: "Dry breaking isn't a Table 1 option. That puts the task off the table." }
+              { text: "No. Consigue otro tramo de manguera, o cambia a un martillo neumático con cubierta y colector. Luego terminas.", next: "end_good", tone: "good", fb: "Las dos son opciones de la Tabla 1 para martillos neumáticos. Veinte minutos rompiendo en seco no lo son." },
+              { text: "Sí, traes puesto el respirador. Son veinte minutos.", next: "end_dry", tone: "bad", fb: "Romper en seco no es una opción de la Tabla 1. Eso deja la tarea fuera de la tabla." }
             ] },
-          end_good: { end: true, outcome: "good", title: "Every row, all day",
-            text: "Dee wore APF 10 for both tasks because the day added up past 4 hours. The vac got fixed before it became a dust cloud, and the hose got longer instead of the shortcut getting shorter. That's a CP running Table 1.",
+          end_good: { end: true, outcome: "good", title: "Todo el renglón, todo el día",
+            text: "Dee usó APF 10 en las dos tareas porque el día sumó más de 4 horas. La aspiradora se arregló antes de que se hiciera una nube de polvo, y en vez de tomar el atajo, se alargó la manguera. Así maneja la Tabla 1 una persona competente.",
             cite: "1926.1153(c)(1), (c)(3)" },
-          end_dry: { end: true, outcome: "bad", title: "Off the table",
-            text: "Dry jackhammering isn't in the row. Now that task has to meet the PEL another way, with an exposure assessment to prove it. Twenty minutes of hose would have been cheaper. And the dust drifts onto the clinic walkway.",
+          end_dry: { end: true, outcome: "bad", title: "Fuera de la tabla",
+            text: "Romper en seco con martillo neumático no está en el renglón. Ahora esa tarea tiene que cumplir con el PEL de otra forma, con una evaluación de la exposición que lo demuestre. Veinte minutos de manguera habrían salido más baratos. Y el polvo se va al pasillo de la clínica.",
             cite: "1926.1153(c)(1); 1926.1153(d)" }
         },
-        narration: "Dee is on the crew's dust work today. Three calls to make. Every one is about the row.",
-        sb: { visual: "Dee (avatar) on Level 1 with grinder and shroud; then outside at the sidewalk with a jackhammer and water hose.", search: "jackhammer water dust suppression; grinder vacuum shroud",
-              build: "Storyline branching: 3 decision slides (plan, vac, hose), 2 end slides. Variable M2_DeeScore (number, +1 per good). End slide outcome banner by tone. Replay resets." } },
+        narration: "Hoy a Dee le toca el trabajo con polvo de la cuadrilla. Hay tres decisiones que tomar. Todas tienen que ver con el renglón.",
+        sb: { visual: "Dee (avatar) en el Nivel 1 con esmeriladora y cubierta; luego afuera, en la acera, con martillo neumático y manguera de agua.", search: "jackhammer water dust suppression; grinder vacuum shroud",
+              build: "Ramificación en Storyline: 3 diapositivas de decisión (plan, vac, hose), 2 diapositivas finales. Variable M2_DeeScore (número, +1 por cada respuesta buena). Banner de resultado en la diapositiva final según el tono. Repetir reinicia todo." } },
 
-      { type: "video", media: "vid_m2", caption: "Water and vacuum controls in practice.",
-        watchFor: "Watch for water reaching the blade, a shroud that stays on the surface, and the collector's hose and filter. Ask: is anything here leaving visible dust?",
-        narration: "Watch for water reaching the blade, a shroud that stays on the surface, and the collector's hose and filter. Ask yourself: is anything here leaving visible dust?" },
+      { type: "video", media: "vid_m2", caption: "Controles con agua y aspiradora en la práctica.",
+        watchFor: "Fíjate en que el agua llegue a la hoja, en que la cubierta se mantenga pegada a la superficie, y en la manguera y el filtro del colector. Pregúntate: ¿algo de esto está dejando polvo visible?",
+        narration: "Fíjate en que el agua llegue a la hoja, en que la cubierta se mantenga pegada a la superficie, y en la manguera y el filtro del colector. Pregúntate: ¿algo de esto está dejando polvo visible?" },
 
-      { type: "callout", variant: "field-check", title: "Field check", input: true,
-        body: "Pick one dust tool on your job right now. Which Table 1 row is it? Is every part of that row in place today, including the collector's filter rating?",
-        narration: "Pick one dust tool on your job right now. Which Table 1 row is it? Is every part of that row in place today, including the collector's filter rating?" },
+      { type: "callout", variant: "field-check", title: "Revisión en campo", input: true,
+        body: "Escoge una herramienta que haga polvo en tu obra ahorita. ¿Qué renglón de la Tabla 1 es? ¿Está hoy completa cada parte de ese renglón, incluida la clasificación del filtro del colector?",
+        narration: "Escoge una herramienta que haga polvo en tu obra ahorita. ¿Qué renglón de la Tabla uno es? ¿Está hoy completa cada parte de ese renglón, incluida la clasificación del filtro del colector?" },
 
       { type: "continue" }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: "m2-l3", title: "Off the table", minutes: 6, blocks: [
+    { id: "m2-l3", title: "Fuera de la tabla", minutes: 6, blocks: [
       { type: "quote", speaker: "wes", mood: "pushback",
-        text: "My guys have been grinding with whatever vac's on the truck for years. The grinder's on Table 1. We're covered.",
-        narration: "My guys have been grinding with whatever vac's on the truck for years. The grinder's on Table 1. We're covered." },
+        text: "Mis muchachos llevan años esmerilando con la aspiradora que haya en la troca. La esmeriladora está en la Tabla 1. Estamos cubiertos.",
+        narration: "Mis muchachos llevan años esmerilando con la aspiradora que haya en la troca. La esmeriladora está en la Tabla uno. Estamos cubiertos." },
 
-      { type: "text", heading: "On the table means all of it",
-        body: ["The tool being listed isn't enough. The row only protects you when every part is in place: the right control, maintained, the specs met, the respirator worn.",
-               "If any piece is missing, or the task isn't listed at all, you're off the table. Then a different set of rules applies."],
-        narration: "The tool being on the list isn't enough. The row only protects you when every part is in place. The right control, maintained, the specs met, the respirator worn. If any piece is missing, or the task isn't listed at all, you're off the table, and a different set of rules applies." },
+      { type: "text", heading: "Estar en la tabla quiere decir cumplir todo",
+        body: ["No basta con que la herramienta aparezca en la lista. El renglón solo te protege cuando está completa cada parte: el control correcto, con mantenimiento, cumpliendo las especificaciones y con el respirador puesto.",
+               "Si falta cualquier parte, o la tarea ni siquiera aparece, estás fuera de la tabla. Entonces aplica otro juego de reglas."],
+        narration: "No basta con que la herramienta aparezca en la lista. El renglón solo te protege cuando está completa cada parte. El control correcto, con mantenimiento, cumpliendo las especificaciones y con el respirador puesto. Si falta cualquier parte, o la tarea ni siquiera aparece, estás fuera de la tabla, y aplica otro juego de reglas." },
 
-      { type: "cards", title: "Myth or field truth: \"We're on Table 1\"", mode: "myth",
+      { type: "cards", title: "Mito o verdad de campo: \"Estamos en la Tabla 1\"", mode: "myth",
         cards: [
-          { front: "Any vacuum hooked to the shroud makes it Table 1.", back: "The collector has to deliver the required airflow and have a 99% or better filter, plus filter cleaning or a cyclone. Most shop vacs don't.", verdict: "myth", cite: "Table 1 (vii), (xi), (xii)" },
-          { front: "A little visible dust off a wet saw is normal.", back: "Water has to flow enough to minimize visible dust. Dust off a wet blade means low flow, a clogged line or a dry nozzle. Fix it.", verdict: "myth", cite: "1926.1153(c)(2)(ii)" },
-          { front: "Indoors, Table 1 also wants the air moving.", back: "Indoors or enclosed, provide exhaust as needed to keep visible dust from building up.", verdict: "truth", cite: "1926.1153(c)(2)(i)" },
-          { front: "Water grinding works anywhere.", back: "The handheld-grinder water option is outdoors only. Inside, use a shroud and collector.", verdict: "myth", cite: "Table 1 (xii)" },
-          { front: "Running the tool the way the manufacturer says is part of the row.", back: "Every row says operate and maintain the tool per the maker's instructions to minimize dust. Missing guard, worn shroud seal, wrong blade: off the table.", verdict: "truth", cite: "1926.1153(c)(1) Table 1" }
+          { front: "Cualquier aspiradora conectada a la cubierta la hace cumplir con la Tabla 1.", back: "El colector tiene que dar el flujo de aire requerido y tener un filtro del 99 % o más, además de limpieza del filtro o un ciclón. Casi ninguna aspiradora común cumple.", verdict: "myth", cite: "Table 1 (vii), (xi), (xii)" },
+          { front: "Que salga un poco de polvo visible de una sierra en húmedo es normal.", back: "El agua tiene que correr lo suficiente para reducir al mínimo el polvo visible. Si sale polvo de una hoja mojada, hay poco flujo, una línea tapada o una boquilla seca. Arréglalo.", verdict: "myth", cite: "1926.1153(c)(2)(ii)" },
+          { front: "En interiores, la Tabla 1 también pide que el aire circule.", back: "En interiores o lugares cerrados, pon extracción de aire según haga falta para que no se acumule el polvo visible.", verdict: "truth", cite: "1926.1153(c)(2)(i)" },
+          { front: "Esmerilar con agua sirve en cualquier lugar.", back: "La opción con agua para esmeriladoras manuales es solo para exteriores. Adentro, usa cubierta y colector.", verdict: "myth", cite: "Table 1 (xii)" },
+          { front: "Operar la herramienta como dice el fabricante es parte del renglón.", back: "Todos los renglones dicen que operes y mantengas la herramienta según las instrucciones del fabricante para reducir el polvo al mínimo. Guarda faltante, sello de la cubierta gastado, hoja equivocada: fuera de la tabla.", verdict: "truth", cite: "1926.1153(c)(1) Table 1" }
         ],
-        narration: "Myth or field truth. Flip each card.",
-        sb: { visual: "Five flip cards, caution-stripe edge for myths, green edge for truths.", build: "Rise Flashcard grid; Storyline: 5 flip states with myth or truth stamp." } },
+        narration: "Mito o verdad de campo. Voltea cada tarjeta.",
+        sb: { visual: "Cinco tarjetas para voltear, borde con franjas de precaución para los mitos, borde verde para las verdades.", build: "Cuadrícula de tarjetas (Flashcard) en Rise; Storyline: 5 estados de volteo con sello de mito o verdad." } },
 
-      { type: "process", title: "Off the table: the alternative route",
+      { type: "process", title: "Fuera de la tabla: la ruta alternativa",
         steps: [
-          { title: "Keep exposure at or under the PEL", body: "50 µg/m³ as an 8-hour time-weighted average. That's the limit, without counting any respirator." },
-          { title: "Assess the exposure", body: "Performance option: air monitoring or objective data good enough to characterize it. Or scheduled monitoring: initial sampling, then repeat on a schedule set by the results." },
-          { title: "Controls first, respirators second", body: "Use engineering and work-practice controls to get under the PEL where feasible. Respirators supplement, they don't replace." },
-          { title: "Tell the crew in writing", body: "Within 5 working days of finishing an assessment, individually or posted. Over the PEL? Say what's being done about it." },
-          { title: "Reassess when things change", body: "New process, controls, crew or work practices that could raise exposure at or above the action level: assess again." }
+          { title: "Mantén la exposición en el PEL o por debajo", body: "50 µg/m³ como promedio ponderado en el tiempo de 8 horas. Ese es el límite, sin contar ningún respirador." },
+          { title: "Evalúa la exposición", body: "Opción por desempeño: monitoreo del aire o datos objetivos suficientes para caracterizarla. O monitoreo programado: un muestreo inicial y luego repetirlo con la frecuencia que marquen los resultados." },
+          { title: "Primero los controles, después los respiradores", body: "Usa controles de ingeniería y prácticas de trabajo para quedar por debajo del PEL donde sea factible. Los respiradores complementan, no reemplazan." },
+          { title: "Avísale a la cuadrilla por escrito", body: "Dentro de los 5 días hábiles después de terminar una evaluación, a cada quien o en un aviso publicado. ¿Por encima del PEL? Di qué se está haciendo al respecto." },
+          { title: "Vuelve a evaluar cuando algo cambie", body: "Un proceso, controles, personal o prácticas de trabajo nuevos que puedan subir la exposición al nivel de acción o más: evalúa otra vez." }
         ],
-        narration: "Here's the route when you're off the table. Keep exposure at or under the PEL, fifty micrograms. Assess the exposure, by the performance option or scheduled monitoring. Controls first, respirators second. Tell the crew in writing within five working days. And reassess when things change.",
-        sb: { visual: "Five-step process strip, gray to blue.", build: "Rise Process block, 5 steps." } },
+        narration: "Esta es la ruta cuando estás fuera de la tabla. Mantén la exposición en el PEL o por debajo, cincuenta microgramos. Evalúa la exposición, por la opción de desempeño o con monitoreo programado. Primero los controles, después los respiradores. Avísale a la cuadrilla por escrito dentro de cinco días hábiles. Y vuelve a evaluar cuando algo cambie.",
+        sb: { visual: "Franja de proceso de cinco pasos, de gris a azul.", build: "Bloque de proceso en Rise, 5 pasos." } },
 
-      { type: "accordion", title: "Scheduled monitoring, if that's the route",
+      { type: "accordion", title: "Monitoreo programado, si esa es la ruta",
         items: [
-          { title: "Below the action level (25 µg/m³)", body: "Monitoring may stop for the employees it represents." },
-          { title: "At or above 25, at or under 50", body: "Repeat within 6 months." },
-          { title: "Above the PEL (50 µg/m³)", body: "Repeat within 3 months, and fix the controls." },
-          { title: "Coming back down", body: "Two consecutive results, taken at least 7 days apart, below the action level: monitoring may stop." }
+          { title: "Por debajo del nivel de acción (25 µg/m³)", body: "Se puede suspender el monitoreo para los empleados que representa." },
+          { title: "De 25 a 50, incluidos", body: "Repítelo dentro de 6 meses." },
+          { title: "Por encima del PEL (50 µg/m³)", body: "Repítelo dentro de 3 meses, y arregla los controles." },
+          { title: "Cuando vuelve a bajar", body: "Dos resultados seguidos, tomados con al menos 7 días de diferencia, por debajo del nivel de acción: se puede suspender el monitoreo." }
         ],
         cite: "1926.1153(d)(2)(iii)",
-        narration: "If the route is scheduled monitoring: below the action level, monitoring may stop. Between twenty-five and fifty, repeat within six months. Above fifty, repeat within three months. Two results in a row, at least seven days apart, below the action level, and you may stop.",
-        sb: { build: "Rise accordion, 4 rows." } },
+        narration: "Si la ruta es el monitoreo programado: por debajo del nivel de acción, se puede suspender el monitoreo. Entre veinticinco y cincuenta, repítelo dentro de seis meses. Arriba de cincuenta, repítelo dentro de tres meses. Con dos resultados seguidos, con al menos siete días de diferencia, por debajo del nivel de acción, puedes suspenderlo.",
+        sb: { build: "Acordeón en Rise, 4 filas." } },
 
-      { type: "sort", id: "m2-sort-route", title: "Table 1 or assessment?",
-        prompt: "Which route is each task on today?",
+      { type: "sort", id: "m2-sort-route", title: "¿Tabla 1 o evaluación?",
+        prompt: "¿En qué ruta va cada tarea hoy?",
         buckets: [
-          { id: "table", label: "On Table 1", hint: "Every part of the row is in place" },
-          { id: "assess", label: "Off the table", hint: "Meet the PEL; assess exposure" }
+          { id: "table", label: "En la Tabla 1", hint: "Cada parte del renglón está completa" },
+          { id: "assess", label: "Fuera de la tabla", hint: "Cumplir con el PEL; evaluar la exposición" }
         ],
         items: [
-          { text: "Sal core drilling with water running to the bit", bucket: "table", fb: "Rig-mounted core drill with water. Nothing else required. <cite>Table 1 (vi)</cite>" },
-          { text: "Wes's grinder on a shop vac with a paper bag and no filter cleaning", bucket: "assess", fb: "The collector doesn't meet the row's filter specs. Off the table until it does. <cite>Table 1 (xii); 1926.1153(d)</cite>" },
-          { text: "Bush-hammering a column face for a finish detail", bucket: "assess", fb: "Not a Table 1 task. It needs an exposure assessment and controls to meet the PEL. <cite>1926.1153(d)</cite>" },
-          { text: "Tuckpointing 3 hours with a compliant shroud and collector, APF 10 worn", bucket: "table", fb: "Every part of row (xi) for 4 hours or less. <cite>Table 1 (xi)</cite>" },
-          { text: "Walk-behind saw indoors with water but no respirators", bucket: "assess", fb: "Indoors the row requires APF 10. Missing it puts the task off the table. <cite>Table 1 (iv)</cite>" }
+          { text: "Sal perforando con sacanúcleos con agua corriendo a la broca", bucket: "table", fb: "Taladro sacanúcleos montado en base con agua. No se requiere nada más. <cite>Table 1 (vi)</cite>" },
+          { text: "La esmeriladora de Wes con una aspiradora común de bolsa de papel y sin limpieza del filtro", bucket: "assess", fb: "El colector no cumple con las especificaciones de filtro del renglón. Fuera de la tabla hasta que cumpla. <cite>Table 1 (xii); 1926.1153(d)</cite>" },
+          { text: "Abujardado (bush-hammering) de la cara de una columna para un acabado", bucket: "assess", fb: "No es una tarea de la Tabla 1. Necesita una evaluación de la exposición y controles para cumplir con el PEL. <cite>1926.1153(d)</cite>" },
+          { text: "Rejuntado por 3 horas con cubierta y colector que cumplen, con APF 10 puesto", bucket: "table", fb: "Cada parte del renglón (xi) para 4 horas o menos. <cite>Table 1 (xi)</cite>" },
+          { text: "Sierra de empuje en interiores con agua pero sin respiradores", bucket: "assess", fb: "Adentro, el renglón exige APF 10. Si falta, la tarea queda fuera de la tabla. <cite>Table 1 (iv)</cite>" }
         ],
-        narration: "Which route is each task on today? On Table 1, or off the table?",
-        sb: { build: "Storyline drag-and-drop: 5 items, 2 targets. Per-item feedback layer. Rise alternative: Sorting activity." } },
+        narration: "¿En qué ruta va cada tarea hoy? ¿En la Tabla uno, o fuera de la tabla?",
+        sb: { build: "Arrastrar y soltar en Storyline: 5 elementos, 2 destinos. Capa de retroalimentación por elemento. Alternativa en Rise: actividad de clasificación." } },
 
-      { type: "callout", variant: "monday", title: "Monday",
-        body: "Print the Table 1 card. At the huddle, name each dust task and its row out loud, and add up the hours for anyone doing more than one. Then go look at the collectors' filter labels.",
-        narration: "Monday. Print the Table 1 card. At the huddle, name each dust task and its row out loud, and add up the hours for anyone doing more than one. Then go look at the collectors' filter labels." },
+      { type: "callout", variant: "monday", title: "Para el lunes",
+        body: "Imprime la tarjeta de la Tabla 1. En la reunión de arranque, di en voz alta cada tarea con polvo y su renglón, y suma las horas de quien haga más de una. Después ve a revisar las etiquetas de los filtros de los colectores.",
+        narration: "Para el lunes. Imprime la tarjeta de la Tabla uno. En la reunión de arranque, di en voz alta cada tarea con polvo y su renglón, y suma las horas de quien haga más de una. Después ve a revisar las etiquetas de los filtros de los colectores." },
 
-      { type: "download", title: "Table 1 quick reference card", file: "jobaids/table1-quick-reference.html", pdf: "jobaids/pdf/table1-quick-reference.pdf",
-        desc: "Front: the rows Riverside uses, controls and respirators for 4 hours or less and more than 4 hours. Back: the multi-task rule, indoor and water notes, and what to do when you're off the table." },
+      { type: "download", title: "Tarjeta de referencia rápida de la Tabla 1", file: "jobaids/table1-quick-reference.html", pdf: "jobaids/pdf/table1-quick-reference.pdf",
+        desc: "Al frente: los renglones que usa Riverside, con controles y respiradores para 4 horas o menos y más de 4 horas. Atrás: la regla de varias tareas, las notas sobre interiores y agua, y qué hacer cuando estás fuera de la tabla." },
 
       { type: "continue" }
     ]}
   ],
 
-  kc: { title: "Knowledge check: Table 1", questions: [
-    { id: "m2-kc1", question: "A crew member runs a walk-behind saw with integrated water to cut joints in an enclosed Level 1 slab for 2 hours. What respirator does Table 1 require?", options: [
-      { text: "None, because it's under 4 hours", correct: false, fb: "That's the outdoor answer. Indoors or enclosed, walk-behind saws need APF 10 at any duration." },
-      { text: "APF 10", correct: true, fb: "Right. Walk-behind saws indoors or in an enclosed area: APF 10 in both columns." },
-      { text: "APF 25", correct: false, fb: "APF 25 appears only on the mortar-removal grinder row over 4 hours." }],
-      explain: "Table 1 (iv) walk-behind saws: integrated water to the blade; outdoors none; indoors or enclosed APF 10 for 4 hours or less and more than 4 hours.", cite: "1926.1153(c)(1) Table 1 (iv)" },
-    { id: "m2-kc2", question: "Which dust collector meets Table 1 for a 5-inch tuckpointing grinder?", options: [
-      { text: "Any shop vac with a hose that fits the shroud", correct: false, fb: "Airflow and filter specs apply." },
-      { text: "At least 125 cfm, a filter 99% efficient or better, and a cyclonic pre-separator or filter-cleaning mechanism", correct: true, fb: "Right: 25 cfm per inch of wheel, 99% filter, cyclone or filter cleaning." },
-      { text: "A HEPA vac, airflow doesn't matter", correct: false, fb: "Airflow matters: 25 cfm per inch of wheel diameter." }],
-      explain: "Table 1 (xi): shroud and dust collection system providing 25 cfm or greater per inch of wheel diameter, filter with 99% or greater efficiency, and a cyclonic pre-separator or filter-cleaning mechanism.", cite: "1926.1153(c)(1) Table 1 (xi)" },
-    { id: "m2-kc3", question: "Dee does 3 hours of outdoor handheld wet sawing and 2 hours of indoor grinding with a shroud and collector in one shift. Which column applies?", options: [
-      { text: "4 hours or less for each, since each task is under 4", correct: false, fb: "Table 1 tasks in a shift are added together." },
-      { text: "More than 4 hours for each task, because the total is 5 hours", correct: true, fb: "Right. APF 10 for the saw outdoors over 4, and APF 10 for the grinder indoors over 4." },
-      { text: "More than 4 hours only for the longer task", correct: false, fb: "When the combined total is over 4 hours, every task uses the over-4 column." }],
-      explain: "1926.1153(c)(3): when an employee performs more than one Table 1 task in a shift and the total duration is more than four hours, the respiratory protection for each task is the more-than-four-hours column.", cite: "1926.1153(c)(3)" },
-    { id: "m2-kc4", question: "Wes's crew grinds with a shroud hooked to a bag-type shop vac with no filter rating. What's true?", options: [
-      { text: "They're on Table 1 because handheld grinders are listed", correct: false, fb: "Listed isn't enough: every part of the row must be fully and properly implemented." },
-      { text: "They're off Table 1 until the collector meets the specs; otherwise the employer must meet the PEL and assess exposure", correct: true, fb: "Right. Fix the collector to get back on the table." },
-      { text: "They're fine if they wear APF 10", correct: false, fb: "A respirator doesn't make up for a missing engineering control in the row." }],
-      explain: "Table 1 compliance requires full and proper implementation of the listed controls. Otherwise 1926.1153(d) applies: PEL of 50 µg/m³ and an exposure assessment.", cite: "1926.1153(c)(1); 1926.1153(d)" }
+  kc: { title: "Repaso de conocimientos: Tabla 1", questions: [
+    { id: "m2-kc1", question: "Un trabajador usa una sierra de empuje (walk-behind saw) con agua integrada para cortar juntas en una losa cerrada del Nivel 1 durante 2 horas. ¿Qué respirador exige la Tabla 1?", options: [
+      { text: "Ninguno, porque es menos de 4 horas", correct: false, fb: "Esa es la respuesta para exteriores. En interiores o lugares cerrados, las sierras de empuje necesitan APF 10 sin importar cuánto dure." },
+      { text: "APF 10", correct: true, fb: "Correcto. Sierras de empuje en interiores o en un área cerrada: APF 10 en las dos columnas." },
+      { text: "APF 25", correct: false, fb: "APF 25 solo aparece en el renglón de la esmeriladora para remoción de mortero, por más de 4 horas." }],
+      explain: "Tabla 1 (iv), sierras de empuje: agua integrada a la hoja; en exteriores, ninguno; en interiores o lugar cerrado, APF 10 para 4 horas o menos y para más de 4 horas.", cite: "1926.1153(c)(1) Table 1 (iv)" },
+    { id: "m2-kc2", question: "¿Qué colector de polvo cumple con la Tabla 1 para una esmeriladora de rejuntado (tuckpointing) con disco de 5 pulgadas?", options: [
+      { text: "Cualquier aspiradora común con una manguera que le quede a la cubierta", correct: false, fb: "Aplican las especificaciones de flujo de aire y de filtro." },
+      { text: "Al menos 125 cfm, un filtro con eficiencia del 99 % o más, y un preseparador ciclónico o mecanismo de limpieza del filtro", correct: true, fb: "Correcto: 25 cfm por pulgada de disco, filtro del 99 %, ciclón o limpieza del filtro." },
+      { text: "Una aspiradora HEPA; el flujo de aire no importa", correct: false, fb: "El flujo de aire sí importa: 25 cfm por pulgada de diámetro del disco." }],
+      explain: "Tabla 1 (xi): cubierta y sistema de recolección de polvo que dé 25 cfm o más por pulgada de diámetro del disco, filtro con eficiencia del 99 % o más, y un preseparador ciclónico o mecanismo de limpieza del filtro.", cite: "1926.1153(c)(1) Table 1 (xi)" },
+    { id: "m2-kc3", question: "En un mismo turno, Dee hace 3 horas de corte en húmedo con sierra portátil afuera y 2 horas de esmerilado adentro con cubierta y colector. ¿Qué columna aplica?", options: [
+      { text: "4 horas o menos para cada una, porque cada tarea es de menos de 4", correct: false, fb: "Las tareas de la Tabla 1 de un turno se suman." },
+      { text: "Más de 4 horas para cada tarea, porque el total es de 5 horas", correct: true, fb: "Correcto. APF 10 para la sierra afuera por más de 4, y APF 10 para la esmeriladora adentro por más de 4." },
+      { text: "Más de 4 horas solo para la tarea más larga", correct: false, fb: "Cuando el total sumado pasa de 4 horas, cada tarea usa la columna de más de 4 horas." }],
+      explain: "1926.1153(c)(3): cuando un empleado hace más de una tarea de la Tabla 1 en un turno y la duración total es de más de cuatro horas, la protección respiratoria de cada tarea es la de la columna de más de cuatro horas.", cite: "1926.1153(c)(3)" },
+    { id: "m2-kc4", question: "La cuadrilla de Wes esmerila con una cubierta conectada a una aspiradora común de bolsa sin clasificación de filtro. ¿Qué es cierto?", options: [
+      { text: "Están en la Tabla 1 porque las esmeriladoras manuales aparecen en la lista", correct: false, fb: "No basta con aparecer en la lista: cada parte del renglón se tiene que cumplir completa y correctamente." },
+      { text: "Están fuera de la Tabla 1 hasta que el colector cumpla las especificaciones; mientras tanto, el empleador tiene que cumplir con el PEL y evaluar la exposición", correct: true, fb: "Correcto. Arregla el colector para volver a la tabla." },
+      { text: "Están bien si usan APF 10", correct: false, fb: "Un respirador no compensa un control de ingeniería que falta en el renglón." }],
+      explain: "Cumplir con la Tabla 1 exige aplicar completa y correctamente los controles indicados. Si no, aplica 1926.1153(d): PEL de 50 µg/m³ y una evaluación de la exposición.", cite: "1926.1153(c)(1); 1926.1153(d)" }
   ] }
 });
