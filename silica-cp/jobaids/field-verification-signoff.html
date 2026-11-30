@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Verification Sign-off — Silica Competent Person</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .fv-ids { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px 14px; margin: 0 0 8px; }
+  .fv-ids label { font: 700 7.5pt/1 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; }
+  .fv-ids .write { margin-top: 10px; }
+  .fv-note { font-size: 8.5pt; color: var(--muted); margin: 0 0 6px; }
+  table.fv { font-size: 8.6pt; margin-top: 2px; }
+  table.fv td { padding: 4px 5px; }
+  table.fv th.c, table.fv td.c { width: 0.52in; text-align: center; }
+  table.fv td.num { width: 0.22in; font: 800 11pt/1 var(--display); color: var(--orange); }
+  table.fv .item { font-weight: 700; color: var(--ink); display: block; margin-bottom: 2px; }
+  table.fv .see { color: var(--muted); font-size: 8pt; line-height: 1.35; }
+  table.fv .see b { color: var(--ink); font-weight: 600; }
+  table.fv td.date { width: 0.7in; }
+  table.fv td.date .write { min-height: 14px; margin-top: 14px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 8pt; color: var(--muted); margin: 4px 0 2px; }
+  .legend b { color: var(--ink); }
+  .comments { min-height: 0.6in; border: 1.5px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 8pt; color: var(--muted); }
+  .result { display: flex; gap: 18px; align-items: center; font-size: 9pt; margin: 8px 0 4px; flex-wrap: wrap; }
+  .result span { display: inline-flex; gap: 6px; align-items: center; }
+  .designate { margin-top: 10px; }
+  .designate p { font-size: 9pt; }
+  .sig3 { display: grid; grid-template-columns: 1.6fr 1.2fr 0.8fr; gap: 14px; margin-top: 22px; }
+  .sig3 div { border-top: 1px solid var(--ink); padding-top: 3px; font-size: 8pt; color: var(--muted); }
+  table.fv tr, .designate, .sig3, .result, .comments { break-inside: avoid; page-break-inside: avoid; }
+  table.fv thead { display: table-header-group; }
+  .signblock { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Silica Competent Person · Field verification</div>
+      <h1 class="ja-title">Field Verification Sign-off</h1>
+      <p class="ja-sub">Completed by the safety manager on a live site, after the learner passes the online exam and before designation.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="fv-ids">
+    <div><label>Learner name</label><span class="write"></span></div>
+    <div><label>Trade / crew</label><span class="write"></span></div>
+    <div><label>Exam passed (date)</label><span class="write"></span></div>
+    <div><label>Employer</label><span class="write"></span></div>
+    <div><label>Job site</label><span class="write"></span></div>
+    <div><label>Verification date(s)</label><span class="write"></span></div>
+  </div>
+
+  <p class="fv-note">For each item, watch the learner do it on real work, not describe it. Tick <b>Observed</b> when you saw it, then <b>Pass</b> or <b>Redo</b>. Any Redo means the learner repeats that item on another day before you sign.</p>
+
+  <table class="fv check">
+    <thead>
+      <tr><th>#</th><th>Task and what you should see</th><th class="c">Observed</th><th class="c">Pass</th><th class="c">Redo</th><th>Date / init.</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td><span class="item">Walks an active silica task and matches it to its Table 1 row: controls in place, working, and the right respirator for the shift length</span>
+          <span class="see"><b>Look for:</b> names the Table 1 row for the tool and task; confirms the control is on and working; picks the respirator column for indoors/outdoors and ≤4 or &gt;4 hours, counting all Table 1 tasks in the shift together. <cite>1926.1153(c)(1)</cite> <cite>(c)(3)</cite> <span class="muted">(Module 2)</span></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td><span class="item">Checks a water-fed tool (flow reaching the blade or bit) and a dust-collector vacuum (airflow, 99% filter, filter-cleaning mechanism) against Table 1</span>
+          <span class="see"><b>Look for:</b> sees water actually reaching the cutting surface with enough flow to minimize visible dust; reads the vacuum's airflow rating against the tool (25 cfm per inch of wheel for grinders), confirms a 99% filter and a filter-cleaning mechanism or cyclone; checks hose and shroud condition. <cite>Table 1</cite> <cite>(c)(2)(ii)</cite> <span class="muted">(Module 2)</span></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td><span class="item">Reviews the site's written exposure control plan and points out one gap or change that needs an update</span>
+          <span class="see"><b>Look for:</b> checks tasks, controls and respirators per task, housekeeping, and access restriction (incl. other employers' dust); notes the annual review date and the named competent person; names a real change on site the plan doesn't cover. <cite>1926.1153(g)(1)</cite> <cite>(g)(2)</cite> <span class="muted">(Module 3)</span></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td><span class="item">Corrects a housekeeping practice (dry sweeping or compressed air) on the spot with a compliant alternative</span>
+          <span class="see"><b>Look for:</b> stops dry sweeping or compressed-air cleanup where it could add exposure; switches to HEPA vacuuming or wet sweeping; explains it to the worker without a lecture. <cite>1926.1153(f)</cite> <span class="muted">(Module 3)</span></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">5</td>
+        <td><span class="item">Sets up or verifies a restricted-access area and moves a bystander out of another trade's dust</span>
+          <span class="see"><b>Look for:</b> marks a boundary around a cutting or grinding task; moves people out of the drift, including another employer's crew; considers airflow and exhaust direction indoors. <cite>1926.1153(g)(1)(iv)</cite> <cite>(c)(2)(i)</cite> <span class="muted">(Module 3)</span></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">6</td>
+        <td><span class="item">Demonstrates a conversation with a sub or crew member who refuses controls (role-play with the safety manager is acceptable)</span>
+          <span class="see"><b>Look for:</b> stops the dust first; stays calm and respectful under schedule pushback; offers the Table 1 route that solves the other person's real problem, with a time on it; informs the superintendent; does not back down. <cite>1926.1153(b)</cite> <span class="muted">(Module 4)</span></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+      <tr>
+        <td class="num">7</td>
+        <td><span class="item">Explains to a worker who must wear a respirator 30 or more days a year how medical surveillance works and where the training and records live</span>
+          <span class="see"><b>Look for:</b> states the 30-day trigger, the timing (within 30 days of assignment, then every three years) and what the exam includes; explains the employer gets a limited opinion; says where the plan, training records and the standard can be found. <cite>1926.1153(h)</cite> <cite>(i)</cite> <cite>(j)</cite> <span class="muted">(Module 4)</span></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="signblock">
+  <h3>Comments and redo items</h3>
+  <div class="comments">Item #, what needs to be repeated, and the agreed date.</div>
+
+  <div class="result">
+    <b>Result:</b>
+    <span><span class="tick"></span> All 7 items passed</span>
+    <span><span class="tick"></span> Redo required (see comments)</span>
+  </div>
+  <div class="sig3">
+    <div>Safety manager signature</div>
+    <div>Printed name</div>
+    <div>Date</div>
+  </div>
+  </div>
+
+  <div class="signblock">
+  <div class="box navy designate">
+    <h3 style="color:#fff;margin-top:0">Employer designation</h3>
+    <p>The employer designates the person named above as the <b>silica competent person</b> for the site(s) listed, to make frequent and regular inspections of job sites, materials and equipment to implement the written exposure control plan, and grants authority to take prompt corrective measures to eliminate or minimize respirable crystalline silica hazards under 29 CFR 1926.1153(b) and (g)(4).</p>
+    <p style="margin:0 0 4px"><b>Online certificate wording:</b> “Silica Competent Person: Knowledge Component Complete. This certificate confirms completion of online training only. The holder is not designated as the competent person under 29 CFR 1926.1153(g)(4) until the employer's field verification is signed and the employer grants authority to take prompt corrective measures to eliminate or minimize respirable crystalline silica hazards.”</p>
+    <p style="margin:0"><b>Note:</b> The online certificate confirms the knowledge component only. Designation takes effect only when this verification is passed and signed below.</p>
+  </div>
+  <div class="sig3">
+    <div>Employer representative signature</div>
+    <div>Printed name and title</div>
+    <div>Date</div>
+  </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Keep with the learner's training record. Re-verify when the site, tasks or the written plan change.</span>
+    <span>SILCP-2026 · Field Verification v1.0</span>
+  </div>
+</div>
+
+</body>
+</html>
