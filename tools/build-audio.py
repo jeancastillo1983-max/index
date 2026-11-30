@@ -63,6 +63,9 @@ def main():
     clips = json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools', 'list-clips.js')], cwd=ROOT, env=dict(os.environ, COURSE=paths.COURSE)))
     cast_file = os.path.join(COURSE, 'voices.json') if os.path.exists(os.path.join(COURSE, 'voices.json')) else os.path.join(ROOT, 'tools', 'voices.json')
     cast = {k: v for k, v in json.load(open(cast_file)).items() if not k.startswith('_')}
+    # espeak 'es' is Castilian Spanish ("cinco" → θinko); our Spanish courses are Latin-American (US crews) → es-419
+    for v in cast.values():
+        if v.get('lang') == 'es': v['lang'] = 'es-419'
     lang = cast.get('tasha', {}).get('lang', 'en-us')
     os.makedirs(AUDIO_DIR, exist_ok=True)
 

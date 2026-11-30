@@ -63,7 +63,7 @@ node tools/build-artifact.js     # then publish dist/artifact/index.html with ro
 ## Languages (translated editions)
 - Player UI strings: `fall-protection-cp/js/i18n.js` (`FP.t('key', vars)`; English + Spanish tables). Language = `FP_CONFIG.lang` || `COURSE.meta.lang` || `en`, resolved at render time. Never put UI text in the player as a literal; add a key to both tables.
 - Deliverable labels (storyboard, decks, audio/audition READMEs): `tools/labels.json` keyed by `COURSE.meta.lang` (`require('./labels')(COURSE.meta)` in node, `paths.labels()` in Python).
-- A translated edition is its own course folder (e.g. `fall-protection-cp-es/`, `meta.lang: 'es'`), same ids/structure; voices in `<course>/voices.json` with `"lang": "es"`. Checks: `fall-protection-cp-es/dev/compare-structure.js`, `dev/untranslated.js`.
+- A translated edition is its own course folder (e.g. `fall-protection-cp-es/`, `meta.lang: 'es'`), same ids/structure; voices in `<course>/voices.json` with `"lang": "es-419"` (Latin-American; espeak's plain `es` is Castilian — "cinco" → θinko — and build-audio.py reads it as es-419). Kokoro has three native Spanish voices (ef_dora, em_alex, em_santa); other characters use English voices speaking Spanish — have a native speaker check the casting. Checks: `fall-protection-cp-es/dev/compare-structure.js`, `dev/untranslated.js`.
 
 ## Media rules
 - Images: public domain (US gov), CC0, CC BY, CC BY-SA, Unsplash/Pexels only; record author, license and source in `content/media.js` and `assets/CREDITS.md`. Optimize to ≤1600 px, ≤350 KB.

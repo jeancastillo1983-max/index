@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>blocks.js test</title>
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/core.css"><link rel="stylesheet" href="../css/interactions.css">
+<style>body{background:var(--bg);color:var(--fg);font-family:var(--font-body);margin:0;padding:16px}main{max-width:760px;margin:0 auto;display:grid;gap:24px}</style>
+</head><body><main id="host"></main>
+<script src="../js/config.js"></script><script src="../js/core.js"></script><script src="../js/art.js"></script>
+<script src="../js/blocks-core.js"></script><script src="../js/blocks-interactions.js"></script>
+<script src="../content/course.js"></script><script src="../content/blocks.js"></script>
+<script>
+var host = document.getElementById('host'), log = [];
+var ctx = function (id) { return { complete: function (r) { log.push(id); document.body.dataset.done = log.join(','); }, isComplete: function () { return false; } }; };
+[
+ { type: 'slingcalc', id: 't-sc', title: 'Two legs, one beam', intro: 'Predict, then drag.', load: 2400, legs: 2, angle: 30, wll: 2000, slingLabel: '1/2 in wire rope', predict: { angle: 30 }, explain: 'Halve the angle, double the trouble.', cite: 'ASME B30.9' },
+ { type: 'slingcalc', id: 't-sc2', title: 'Explore', load: 6800, legs: 4, angle: 60, wll: 6000, presets: [{ label: '60°', angle: 60 }, { label: '45°', angle: 45 }, { label: '30°', angle: 30 }] },
+ { type: 'hitchselect', id: 't-hs', title: 'Pick the hitch', sling: { kind: 'wire', vertical: 4000, label: '5/8 in wire rope sling' },
+   tasks: [{ prompt: 'Rebar bundle, needs to choke tight.', load: 2800, best: 'choker', chokeAngle: 100, fb: 'Choker bites the bundle.' },
+           { prompt: 'Pipe spool, round, 6,500 lb.', load: 6500, best: 'basket', D: 8, d: 1, fb: 'Basket doubles it, D/d costs you.' }] },
+ { type: 'signals', id: 't-si', mode: 'identify', title: 'Name it', rounds: [{ signal: 'stop' }, { signal: 'hoist' }] },
+ { type: 'signals', id: 't-sp', mode: 'perform', title: 'Give it', rounds: [{ signals: ['move-slowly', 'hoist'], prompt: 'Bring it up, slowly.' }, { signal: 'emergency-stop', prompt: 'Someone walks under the load.' }] }
+].forEach(function (b) { host.appendChild(FP.renderer(b.type)(b, ctx(b.id))); });
+</script></body></html>

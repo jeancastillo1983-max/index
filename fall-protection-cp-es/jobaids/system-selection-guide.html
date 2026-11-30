@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía para escoger el sistema de protección contra caídas</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .flow { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 6px 0 10px; }
+  .step { display: grid; grid-template-columns: 34px 1.1fr 2fr; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+  .step .n { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 13pt/1 var(--display); }
+  .step b { font: 800 12pt/1.05 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+  .step .q { font-size: 9pt; color: var(--muted); }
+  .step.top { border-color: var(--good); background: #E9F6EF; }
+  .step.top .n { background: var(--good); }
+  .step.low { border-color: var(--orange); background: #E1EEFF; }
+  .step.low .n { background: var(--orange); }
+  .arrow { text-align: center; font: 700 8pt/1 var(--display); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  table.spec td:first-child { font-weight: 700; width: 18%; }
+  table.spec td:last-child { width: 20%; }
+  .small { font-size: 8.8pt; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Persona Competente en Protección contra Caídas · Ayuda de trabajo · Módulo 4</div>
+      <h1 class="ja-title">Cómo escoger el sistema correcto</h1>
+      <p class="ja-sub">Empieza arriba. Baja solo cuando puedas decir por qué el paso de arriba no funciona.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="flow">
+    <div class="step top"><span class="n">1</span><b>Eliminar</b><span class="q">¿Se puede hacer el trabajo desde el suelo, desde una plataforma elevadora, o armarlo a nivel de piso y subirlo con grúa? Sin borde, no hay caída.</span></div>
+    <div class="arrow">¿No? ↓</div>
+    <div class="step"><span class="n">2</span><b>Proteger · pasivo</b><span class="q">Barandal, cubierta de hueco, red de seguridad. Protege a todos, todo el tiempo, sin que nadie tenga que hacer nada.</span></div>
+    <div class="arrow">¿No se puede proteger? ↓</div>
+    <div class="step"><span class="n">3</span><b>Restringir</b><span class="q">Restricción de desplazamiento: anclaje y eslinga ajustados para que el trabajador no pueda llegar al borde.</span></div>
+    <div class="arrow">¿Hay que trabajar en el borde abierto? ↓</div>
+    <div class="step"><span class="n">4</span><b>Detener · PFAS</b><span class="q">Anclaje certificado, arnés, el conector correcto, distancia libre revisada, todo inspeccionado y un plan de rescate antes de empezar.</span></div>
+    <div class="arrow">Solo donde la norma lo permite ↓</div>
+    <div class="step low"><span class="n">5</span><b>Administrativo</b><span class="q">Líneas de advertencia, monitores de seguridad, zonas de acceso controlado, capacitación. Dependen de que la gente ponga atención.</span></div>
+  </div>
+
+  <h2>Qué sistema, en dónde</h2>
+  <table>
+    <thead><tr><th>Exposición (6 pies o más)</th><th>Primera opción</th><th>También cumple</th><th>Comprobante</th></tr></thead>
+    <tbody>
+      <tr><td>Borde de losa, deck o piso</td><td>Barandal</td><td>Red, PFAS</td><td><cite>501(b)(1)</cite></td></tr>
+      <tr><td>Hueco o tragaluz</td><td>Cubierta</td><td>Barandal, PFAS</td><td><cite>501(b)(4)</cite></td></tr>
+      <tr><td>Abertura en la pared, antepecho de menos de 39 pulg.</td><td>Barandal a lo ancho</td><td>Red, PFAS</td><td><cite>501(b)(14)</cite></td></tr>
+      <tr><td>Techado en techo de poca pendiente</td><td>Línea de advertencia + PFAS/red/barandal/monitor en el borde</td><td>Solo monitor si el techo mide ≤ 50 pies de ancho</td><td><cite>501(b)(10)</cite></td></tr>
+      <tr><td>Techo empinado (más de 4:12)</td><td>Barandal con rodapiés</td><td>Red, PFAS</td><td><cite>501(b)(11)</cite></td></tr>
+      <tr><td>Cara de cimbra o de varilla</td><td>Dispositivo de posicionamiento</td><td>PFAS, red</td><td><cite>501(b)(5)</cite></td></tr>
+      <tr><td>Área de izaje / descarga</td><td>Puerta o cadena a lo ancho de la abertura</td><td>PFAS cuando se quita el barandal</td><td><cite>501(b)(3)</cite></td></tr>
+      <tr><td>Borde de avance</td><td>Barandal, red o PFAS</td><td>Plan escrito solo si no es factible</td><td><cite>501(b)(2)</cite></td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Andamios → Subparte L. Escaleras de mano y escaleras fijas → Subparte X. Montaje de acero y lámina de piso → Subparte R. Aplica esas reglas y trae a su persona competente.</p>
+</div>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Guía para escoger el sistema · reverso</div>
+      <h1 class="ja-title">Los números</h1>
+      <p class="ja-sub">Revísalos con cinta métrica, no a ojo.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <table class="spec">
+    <thead><tr><th>Sistema</th><th>Qué revisas</th><th>Comprobante</th></tr></thead>
+    <tbody>
+      <tr><td>Barandal</td><td>Riel superior a 42 ± 3 pulg. (39–45). Aguanta 200 lb hacia afuera o abajo a 2 pulg. del borde superior sin bajar de 39 pulg. Riel intermedio a media altura, aguanta 150 lb. Rieles de ¼ pulg. o más. Nada de fleje de acero o plástico. Riel superior de cable con banderines cada 6 pies o menos.</td><td><cite>1926.502(b)</cite></td></tr>
+      <tr><td>Rodapié</td><td>Mínimo 3½ pulg. de alto, espacio máximo de ¼ pulg. abajo, aguanta 50 lb. Obligatorio donde algo pueda caer sobre gente o material abajo.</td><td><cite>1926.502(j)</cite></td></tr>
+      <tr><td>Cubierta</td><td>Aguanta 2× el peso de trabajadores, equipo y material (vialidades: 2× la carga máxima por eje). Asegurada para que no se mueva. Marcada HOLE o COVER, o con código de color.</td><td><cite>1926.502(i)</cite></td></tr>
+      <tr><td>Red de seguridad</td><td>Lo más cerca posible bajo el trabajo, nunca a más de 30 pies. Probada con caída o certificada. Inspeccionada cada semana como mínimo y después de cualquier posible daño.</td><td><cite>1926.502(c)</cite></td></tr>
+      <tr><td>Línea de advertencia</td><td>Mínimo a 6 pies de cada borde del techo alrededor del área (10 pies en la dirección de avance del equipo mecánico). Cuerda de 34–39 pulg. de alto, banderines cada 6 pies o menos, postes que no se volteen con 16 lb.</td><td><cite>1926.502(f)</cite></td></tr>
+      <tr><td>Monitor de seguridad</td><td>Una persona competente, en la misma superficie, a la vista, cerca para hablar, sin otras tareas. Sin equipo mecánico donde el monitor es la única protección en un techo de poca pendiente.</td><td><cite>1926.502(h)</cite></td></tr>
+      <tr><td>Posicionamiento</td><td>Caída libre máxima de 2 pies. El anclaje aguanta 2× la carga de impacto o 3,000 lb, lo que sea mayor.</td><td><cite>1926.502(e)</cite></td></tr>
+      <tr><td>PFAS</td><td>Anclaje de 5,000 lb por persona, o diseñado por persona calificada con factor de seguridad de 2. Caída libre máx. 6 pies, sin tocar el nivel de abajo, detención en 3½ pies o menos, fuerza máx. de 1,800 lb. Nunca anclado a un barandal.</td><td><cite>1926.502(d)</cite></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="box warn">
+      <h3>¿Solo un monitor de seguridad? Casi nunca.</h3>
+      <p class="small">Solo para techado en un techo de poca pendiente de 50 pies de ancho o menos, o dentro de un plan escrito de protección contra caídas. Nunca solo en un borde de losa, una zona de descarga o un techo de más de 50 pies de ancho. <cite>1926.501(b)(10)</cite></p>
+    </div>
+    <div class="box">
+      <h3>Plan escrito de protección contra caídas</h3>
+      <p class="small">Solo para borde de avance, prefabricados y residencial, y solo si documentas que la protección convencional no es factible o es un peligro mayor. Lo escribe una persona <b>calificada</b> para esta obra, se guarda en la obra y se aplica bajo una persona <b>competente</b>, con cada lugar como zona de acceso controlado. <cite>1926.502(k)</cite></p>
+    </div>
+  </div>
+
+  <div class="box navy" style="margin-top:10px">
+    <p style="margin:0"><b>Cuando digas que no, trae un sí.</b> ¿Hay que quitar un barandal? Ofrece el tramo con puerta, la SRL a la viga de arriba, la plataforma desde abajo. Así eres quien resolvió el problema, no quien paró el trabajo.</p>
+  </div>
+
+  <div class="ja-foot">
+    <span>Especificaciones resumidas de 29 CFR 1926.501–502 para uso en campo. Donde este resumen no dice nada, rige la norma.</span>
+    <span>Módulo 4 · Cómo escoger el sistema correcto</span>
+  </div>
+</div>
+</body>
+</html>
