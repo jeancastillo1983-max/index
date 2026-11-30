@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Módulo 3 — Aprueba el armado, o regrésalo (20 min · Storyline)
+   Módulo 3 — Aprueba el armado o regrésalo (20 min · Storyline)
    Spanish edition of ladders-stairways/content/m3.js (v2, competent person level): the learner is the CP
    who walks the floor and approves, sends back or stops each ladder setup.
    Voice: Tasha (newly designated competent person), first person, peer to peer.
@@ -25,7 +25,7 @@ COURSE.addModule({
   lessons: [
     /* ------------------------------------------------------------------ */
     { id: 'm3-l1', title: 'Decide primero: tu recorrido por el nivel 2', minutes: 6, blocks: [
-      { type: 'hero', kicker: 'Módulo 3 · Aprueba el armado, o regrésalo', title: 'Tu piso, tu decisión',
+      { type: 'hero', kicker: 'Módulo 3 · Aprueba el armado o regrésalo', title: 'Tu piso, tu decisión',
         text: 'Cada escalera del nivel 2 se puso sin preguntarme. Ahora me toca recorrerlo. Noventa segundos: toca cada armado que no aprobarías.',
         media: 'img_m3_hero',
         narration: 'Módulo tres. Cada escalera del nivel 2 se puso sin preguntarme. Ahora me toca recorrerlo. Tienes noventa segundos. Toca cada armado que no aprobarías.',
