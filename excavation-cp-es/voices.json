@@ -8,43 +8,43 @@
   },
   "ray": {
     "voice": "em_santa",
-    "speed": 0.82,
+    "speed": 0.8,
     "lang": "es",
-    "note": "Capataz, 28 años en el oficio. Voz nativa, más grave y pausada."
+    "note": "Capataz, 28 años en el oficio. Voz nativa, curtida y la más pausada del elenco."
   },
   "marco": {
     "voice": "am_michael",
-    "speed": 1.0,
+    "speed": 1.08,
     "lang": "es",
     "note": "Superintendente. Medido, de negocios; voz más grave que la de Ray para distinguirlos."
   },
   "dee": {
     "voice": "af_jessica",
-    "speed": 0.8,
+    "speed": 0.85,
     "lang": "es",
     "note": "Aprendiz de segundo año. Más joven y aguda, claramente distinta de Tasha."
   },
   "safety": {
     "voice": "em_alex",
-    "speed": 0.88,
+    "speed": 0.82,
     "lang": "es",
     "note": "Jordan, gerente de seguridad (sin líneas habladas por ahora)."
   },
   "narrator": {
     "voice": "am_liam",
-    "speed": 0.92,
+    "speed": 0.84,
     "lang": "es",
     "note": "Voz genérica de la cuadrilla, p. ej. el capataz del subcontratista."
   },
   "wes": {
     "voice": "am_onyx",
-    "speed": 0.76,
+    "speed": 0.83,
     "lang": "es",
     "note": "Operador de excavadora, 22 años. Grave, sin prisa, seguro de sí mismo."
   },
   "nina": {
     "voice": "af_kore",
-    "speed": 0.92,
+    "speed": 1.04,
     "lang": "es",
     "note": "Tubera, líder de la cuadrilla de servicios. Directa, práctica; registro más grave que Tasha y Dee."
   }
