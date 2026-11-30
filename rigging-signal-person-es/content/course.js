@@ -84,7 +84,7 @@
                hat: 'white',
                look: { base: 'marco', skin: '#E3B38E', hair: '#B9B3AA', hat: '#F4F6F7', shirt: '#3D4E5E', vest: '#F7893B', bg: '#F3E1C7' } },
       andre: { id: 'andre', name: 'Andre', role: 'Señalero calificado',
-               carries: 'Una sola voz para la operadora. Se sabe las señales de memoria y no se cohíbe para ordenar parar todo.',
+               carries: 'Una sola voz hacia el operador de la grúa. Se sabe las señales de memoria y no se cohíbe para ordenar parar todo.',
                hat: 'orange',
                look: { base: 'narrator', skin: '#6B4430', hair: '#1E1510', hat: '#F26B1D', shirt: '#24313D', vest: '#C6E23A', bg: '#FFE3B8' } },
       nico:  { id: 'nico',  name: 'Nico',  role: 'Herrero conector',
