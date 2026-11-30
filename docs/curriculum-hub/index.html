@@ -1,0 +1,239 @@
+<title>Upchurch Safety Curriculum</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a black site-office header band, then one plan sheet per course with the English and Spanish editions side by side. */
+:root {
+  --bg: #EEF1F3; --surface: #FFFFFF; --sunk: #E4E9ED; --fg: #14202B; --muted: #4F5D6A; --line: #D3DAE0;
+  --band: #10161C; --band-fg: #F2F5F7; --band-muted: #A9B6C1;
+  --accent: #0074E4; --accent-ink: #005BB5; --accent-soft: #E3F0FD;
+  --ok: #0B7A0B; --ok-soft: #E2F3E2; --wait: #8A5A00; --wait-soft: #FCF0D6;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --on-accent: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1419; --surface: #151D24; --sunk: #1B252E; --fg: #E6ECF1; --muted: #9DABB7; --line: #2A3641;
+  --band: #070A0D; --band-fg: #F2F5F7; --band-muted: #93A1AD;
+  --accent: #4BA3FF; --accent-ink: #7DBBFF; --accent-soft: #12263A;
+  --ok: #5CCB5C; --ok-soft: #13291A; --wait: #F0B84A; --wait-soft: #2E2410; --on-accent: #06121F; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0E1419; --surface: #151D24; --sunk: #1B252E; --fg: #E6ECF1; --muted: #9DABB7; --line: #2A3641;
+  --band: #070A0D; --band-fg: #F2F5F7; --band-muted: #93A1AD;
+  --accent: #4BA3FF; --accent-ink: #7DBBFF; --accent-soft: #12263A;
+  --ok: #5CCB5C; --ok-soft: #13291A; --wait: #F0B84A; --wait-soft: #2E2410; --on-accent: #06121F; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+a { color: var(--accent-ink); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { background: var(--band); color: var(--band-fg); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.band .wrap { padding-block: 28px 32px; display: grid; gap: 22px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { height: 30px; width: auto; display: block; }
+.brand span { font-family: var(--display); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--band-muted); font-size: .86rem; padding-left: 14px; border-left: 1px solid #33414D; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: .01em; text-transform: uppercase; margin: 0; text-wrap: balance; }
+.lede { max-width: 64ch; color: var(--band-muted); margin: 0; font-size: 1.02rem; }
+.lede b { color: var(--band-fg); font-weight: 600; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: #2A3641; border: 1px solid #2A3641; }
+.fig { background: var(--band); padding: 12px 14px; }
+.fig b { display: block; font-family: var(--mono); font-weight: 600; font-size: 1.45rem; font-variant-numeric: tabular-nums; color: var(--band-fg); }
+.fig span { font-size: .8rem; color: var(--band-muted); }
+main .wrap { padding-block: 28px 56px; display: grid; gap: 26px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.bar h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1.05rem; margin: 0; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { font: 600 .84rem var(--body); padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.filters button:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.course { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.course-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 18px; padding: 20px 22px 16px; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 4px; font-family: var(--display); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: var(--accent-ink); }
+.course h2 { font-family: var(--display); font-weight: 800; font-size: 1.9rem; line-height: 1.05; margin: 0 0 6px; text-transform: uppercase; text-wrap: balance; }
+.std { margin: 0; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.signoff { margin: 0; font-size: .88rem; color: var(--fg); align-self: end; border-left: 3px solid var(--line); padding-left: 12px; }
+.signoff span { display: block; font-family: var(--display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .74rem; color: var(--muted); }
+.eds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ed { padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ed + .ed { border-left: 1px solid var(--line); }
+.ed-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lang { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .84rem; }
+.chip { font-size: .74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.chip-ok { background: var(--ok-soft); color: var(--ok); }
+.chip-wait { background: var(--wait-soft); color: var(--wait); }
+.ed-title { margin: 0; font-weight: 700; font-size: 1.02rem; line-height: 1.3; }
+.ed-sub { margin: -4px 0 0; color: var(--muted); font-size: .88rem; }
+.muted { color: var(--muted); margin: 0; font-size: .9rem; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--line); }
+.stats div { min-width: 0; }
+.stats dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.stats dd { margin: 0; font-family: var(--mono); font-size: .9rem; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.ed-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .88rem; text-decoration: none; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 4px; }
+.btn:hover { filter: brightness(1.08); }
+.path { font-family: var(--mono); font-size: .76rem; color: var(--muted); background: var(--sunk); padding: 3px 7px; border-radius: 3px; overflow-wrap: anywhere; }
+.is-pending { background: repeating-linear-gradient(135deg, transparent 0 14px, var(--sunk) 14px 15px); }
+.review { border-top: 1px solid var(--line); background: var(--sunk); }
+.review summary { cursor: pointer; padding: 12px 22px; font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .86rem; }
+.count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--wait-soft); color: var(--wait); font-family: var(--mono); font-size: .74rem; margin-left: 6px; }
+.review ul { margin: 0; padding: 0 22px 16px 40px; display: grid; gap: 6px; max-width: 88ch; }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; display: grid; gap: 12px; }
+.sheet h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.4rem; margin: 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 22px; }
+.item b { display: block; font-size: .92rem; }
+.item p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+.item code { font-family: var(--mono); font-size: .8rem; }
+ol.checks { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 90ch; }
+.foot { color: var(--muted); font-size: .84rem; }
+.foot code { font-family: var(--mono); font-size: .8rem; }
+@media (max-width: 760px) {
+  .course-head { grid-template-columns: 1fr; }
+  .eds { grid-template-columns: 1fr; }
+  .ed + .ed { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="brand"><img src="data:image/png;base64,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" alt="Upchurch" width="135" height="30"><span>Safety Training</span></div>
+    <h1>Safety Curriculum</h1>
+    <p class="lede">Six courses for Upchurch crews, each in <b>English and Spanish</b>. Every edition runs in any SCORM 1.2 LMS and ships with a storyboard, facilitator decks, job aids and a narration package. All of it is built from one source in the repository.</p>
+    <div class="figs" role="list">
+      <div class="fig" role="listitem"><b>12</b><span>editions built (all 12 built)</span></div>
+      <div class="fig" role="listitem"><b>24 h</b><span>of training per language</span></div>
+      <div class="fig" role="listitem"><b>540</b><span>exam items in the English pools</span></div>
+      <div class="fig" role="listitem"><b>9.7 h</b><span>narration · 3,525 clips</span></div>
+      <div class="fig" role="listitem"><b>94</b><span>facilitator decks</span></div>
+      <div class="fig" role="listitem"><b>80</b><span>job-aid PDFs</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="bar">
+      <h2>Courses</h2>
+      <div class="filters" role="group" aria-label="Filter courses by length">
+        <button type="button" id="f-all" data-f="all" aria-pressed="true">All six</button>
+        <button type="button" id="f-long" data-f="long" aria-pressed="false">Competent person (4.5–6 h)</button>
+        <button type="button" id="f-short" data-f="short" aria-pressed="false">75-minute courses</button>
+      </div>
+    </div>
+
+<article class="course" id="fall-protection-cp" data-len="long">
+<header class="course-head"><div><p class="eyebrow">Foremen and lead hands · 6 h</p><h2>Fall Protection Competent Person</h2>
+<p class="std">29 CFR 1926 Subpart M · ANSI/ASSP Z359</p></div><p class="signoff"><span>Sign-off</span>Field verification by the safety manager (8 tasks)</p></header>
+<div class="eds"><div class="ed"><div class="ed-head"><span class="lang">English</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Fall Protection Competent Person</p><p class="ed-sub">What you notice. What you tolerate. What you say when the schedule is pushing.</p>
+<dl class="stats"><div><dt>Length</dt><dd>6 h</dd></div><div><dt>Modules</dt><dd>10</dd></div><div><dt>Lessons</dt><dd>42</dd></div><div><dt>Screens</dt><dd>261</dd></div><div><dt>Exam</dt><dd>40 of 120 · 8 critical</dd></div><div><dt>Narration</dt><dd>61 min · 418 clips</dd></div><div><dt>Decks</dt><dd>10</dd></div><div><dt>Job aids</dt><dd>10</dd></div><div><dt>SCORM</dt><dd>29.6 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/E1fdyANqv5aPv931si1rRz" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/FallProtection-CP_*</code></div></div><div class="ed"><div class="ed-head"><span class="lang">Español</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Persona Competente en Protección contra Caídas</p><p class="ed-sub">Lo que notas. Lo que toleras. Lo que dices cuando el programa aprieta.</p>
+<dl class="stats"><div><dt>Length</dt><dd>6 h</dd></div><div><dt>Modules</dt><dd>10</dd></div><div><dt>Lessons</dt><dd>42</dd></div><div><dt>Screens</dt><dd>261</dd></div><div><dt>Exam</dt><dd>40 of 120 · 8 critical</dd></div><div><dt>Narration</dt><dd>72 min · 418 clips</dd></div><div><dt>Decks</dt><dd>10</dd></div><div><dt>Job aids</dt><dd>10</dd></div><div><dt>SCORM</dt><dd>33.9 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/1hTmDyiG9dvRpGUoi4LVfa" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/fall-protection-cp-es/FallProtection-CP-ES_*</code></div></div></div>
+<details class="review"><summary>Before rollout <span class="count">3</span></summary><ul><li>Qualified-person review of the 40-slot exam pool (120 items) and every clearance number.</li><li>Videos: confirm all 22 are still online before rollout.</li><li>Spanish edition: legal review of the certificate wording; a native speaker should listen to the voice cast (Kokoro has three native Spanish voices, so other characters are English voices speaking Spanish); a bilingual reviewer checks the regional terms listed in docs/fall-protection-cp-es/.</li></ul></details>
+</article>
+<article class="course" id="excavation-cp" data-len="long">
+<header class="course-head"><div><p class="eyebrow">Foremen and competent persons · 6 h</p><h2>Excavation &amp; Trenching Competent Person</h2>
+<p class="std">29 CFR 1926 Subpart P (1926.650–652), Appendices A–F</p></div><p class="signoff"><span>Sign-off</span>Field verification by the safety manager</p></header>
+<div class="eds"><div class="ed"><div class="ed-head"><span class="lang">English</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Excavation &amp; Trenching Competent Person</p><p class="ed-sub">Read the dirt. Protect the hole. Get everyone out before the wall moves.</p>
+<dl class="stats"><div><dt>Length</dt><dd>6 h</dd></div><div><dt>Modules</dt><dd>10</dd></div><div><dt>Lessons</dt><dd>32</dd></div><div><dt>Screens</dt><dd>239</dd></div><div><dt>Exam</dt><dd>40 of 120 · 8 critical</dd></div><div><dt>Narration</dt><dd>63 min · 401 clips</dd></div><div><dt>Decks</dt><dd>10</dd></div><div><dt>Job aids</dt><dd>9</dd></div><div><dt>SCORM</dt><dd>23.9 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/H6GyHAGvv4dRNQuDYXn3ve" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/excavation-cp/Excavation-CP_*</code></div></div><div class="ed"><div class="ed-head"><span class="lang">Español</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Persona Competente en Excavaciones y Zanjas</p><p class="ed-sub">Lee la tierra. Protege la zanja. Saca a todos antes de que se mueva la pared.</p>
+<dl class="stats"><div><dt>Length</dt><dd>6 h</dd></div><div><dt>Modules</dt><dd>10</dd></div><div><dt>Lessons</dt><dd>32</dd></div><div><dt>Screens</dt><dd>239</dd></div><div><dt>Exam</dt><dd>40 of 120 · 8 critical</dd></div><div><dt>Narration</dt><dd>78 min · 401 clips</dd></div><div><dt>Decks</dt><dd>10</dd></div><div><dt>Job aids</dt><dd>9</dd></div><div><dt>SCORM</dt><dd>29.4 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/WqLhnLRnBnw3xpvwMYRBZu" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/excavation-cp-es/Excavation-CP-ES_*</code></div></div></div>
+<details class="review"><summary>Before rollout <span class="count">3</span></summary><ul><li>Qualified-person review of soil classification, protective-system and exam items flagged in docs/excavation-cp/.</li><li>Utility marks, soil tests and rescue use illustrations; no PPE-compliant photo was found.</li><li>Spanish edition: legal review of the certificate wording; a native speaker should listen to the voice cast (Kokoro has three native Spanish voices, so other characters are English voices speaking Spanish); a bilingual reviewer checks the regional terms listed in docs/excavation-cp-es/.</li></ul></details>
+</article>
+<article class="course" id="ladders-stairways" data-len="short">
+<header class="course-head"><div><p class="eyebrow">All crew members · 75 min</p><h2>Ladders &amp; Stairways</h2>
+<p class="std">29 CFR 1926 Subpart X (1926.1050–1060) · ANSI A14</p></div><p class="signoff"><span>Sign-off</span>Training record signed by a competent person (6 tasks)</p></header>
+<div class="eds"><div class="ed"><div class="ed-head"><span class="lang">English</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Ladders &amp; Stairways</p><p class="ed-sub">Every trip up starts at the bottom: the setup, the stairs, and the call you make before anyone climbs.</p>
+<dl class="stats"><div><dt>Length</dt><dd>75 min</dd></div><div><dt>Modules</dt><dd>4</dd></div><div><dt>Lessons</dt><dd>13</dd></div><div><dt>Screens</dt><dd>108</dd></div><div><dt>Exam</dt><dd>15 of 45 · 3 critical</dd></div><div><dt>Narration</dt><dd>20 min · 138 clips</dd></div><div><dt>Decks</dt><dd>4</dd></div><div><dt>Job aids</dt><dd>4</dd></div><div><dt>SCORM</dt><dd>9.1 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/DZ2EZhwUhvuqYWHFcVsvKt" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/ladders-stairways/Ladders-Stairways_*</code></div></div><div class="ed"><div class="ed-head"><span class="lang">Español</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Escaleras de mano y escaleras fijas</p><p class="ed-sub">Cada subida empieza abajo: el armado, las escaleras y la decisión que tomas antes de que alguien suba.</p>
+<dl class="stats"><div><dt>Length</dt><dd>75 min</dd></div><div><dt>Modules</dt><dd>4</dd></div><div><dt>Lessons</dt><dd>13</dd></div><div><dt>Screens</dt><dd>108</dd></div><div><dt>Exam</dt><dd>15 of 45 · 3 critical</dd></div><div><dt>Narration</dt><dd>25 min · 138 clips</dd></div><div><dt>Decks</dt><dd>4</dd></div><div><dt>Job aids</dt><dd>4</dd></div><div><dt>SCORM</dt><dd>10.7 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/YMsZEvqa5smqBcFT8RsVjw" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/ladders-stairways-es/Ladders-Stairways-ES_*</code></div></div></div>
+<details class="review"><summary>Before rollout <span class="count">3</span></summary><ul><li>Confirm the Upchurch policy line &quot;Type I or better on our jobs&quot; before rollout.</li><li>No new ladder photo passed the PPE rule; the course keeps licensed DOL/Pexels photos and illustrations.</li><li>Spanish edition: legal review of the certificate wording; a native speaker should listen to the voice cast (Kokoro has three native Spanish voices, so other characters are English voices speaking Spanish); a bilingual reviewer checks the regional terms listed in docs/ladders-stairways-es/.</li></ul></details>
+</article>
+<article class="course" id="silica-cp" data-len="short">
+<header class="course-head"><div><p class="eyebrow">Foremen and competent persons · 75 min</p><h2>Silica Competent Person</h2>
+<p class="std">29 CFR 1926.1153 · Table 1</p></div><p class="signoff"><span>Sign-off</span>Field verification by the safety manager</p></header>
+<div class="eds"><div class="ed"><div class="ed-head"><span class="lang">English</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Silica Competent Person</p><p class="ed-sub">The dust you can&#x27;t see is the dust that does the damage. You run the plan that stops it.</p>
+<dl class="stats"><div><dt>Length</dt><dd>75 min</dd></div><div><dt>Modules</dt><dd>4</dd></div><div><dt>Lessons</dt><dd>12</dd></div><div><dt>Screens</dt><dd>96</dd></div><div><dt>Exam</dt><dd>15 of 45 · 3 critical</dd></div><div><dt>Narration</dt><dd>22 min · 117 clips</dd></div><div><dt>Decks</dt><dd>4</dd></div><div><dt>Job aids</dt><dd>5</dd></div><div><dt>SCORM</dt><dd>10.8 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/KRW5oz8oG7GY9qn7aPuy9A" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/silica-cp/Silica-CP_*</code></div></div><div class="ed"><div class="ed-head"><span class="lang">Español</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Persona Competente en Sílice</p><p class="ed-sub">El polvo que no ves es el que hace el daño. Tú diriges el plan que lo detiene.</p>
+<dl class="stats"><div><dt>Length</dt><dd>75 min</dd></div><div><dt>Modules</dt><dd>4</dd></div><div><dt>Lessons</dt><dd>12</dd></div><div><dt>Screens</dt><dd>96</dd></div><div><dt>Exam</dt><dd>15 of 45 · 3 critical</dd></div><div><dt>Narration</dt><dd>25 min · 117 clips</dd></div><div><dt>Decks</dt><dd>4</dd></div><div><dt>Job aids</dt><dd>5</dd></div><div><dt>SCORM</dt><dd>12.3 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/7jLQaGAmMbrnKw6qH7iorj" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/silica-cp-es/Silica-CP-ES_*</code></div></div></div>
+<details class="review"><summary>Before rollout <span class="count">4</span></summary><ul><li>Qualified-person review of the technical content and all 45 exam keys (Table 1 rows were checked word for word).</li><li>Patient and public protection pages are labelled good practice and an owner requirement, not the standard.</li><li>Run the SCORM package through your LMS once.</li><li>Spanish edition: legal review of the certificate wording; a native speaker should listen to the voice cast (Kokoro has three native Spanish voices, so other characters are English voices speaking Spanish); a bilingual reviewer checks the regional terms listed in docs/silica-cp-es/.</li></ul></details>
+</article>
+<article class="course" id="rigging-signal-person" data-len="long">
+<header class="course-head"><div><p class="eyebrow">Foremen and lift leaders · 4.5 h</p><h2>Rigging Competent Person</h2>
+<p class="std">29 CFR 1926.251 · Subpart CC (1926.1400–1442) · ASME B30</p></div><p class="signoff"><span>Sign-off</span>Field verification by the safety manager (8 items)</p></header>
+<div class="eds"><div class="ed"><div class="ed-head"><span class="lang">English</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Rigging Competent Person</p><p class="ed-sub">Rigging, signals and the lift zone: what you inspect, what you allow, and when you stop the pick.</p>
+<dl class="stats"><div><dt>Length</dt><dd>4.5 h</dd></div><div><dt>Modules</dt><dd>9</dd></div><div><dt>Lessons</dt><dd>24</dd></div><div><dt>Screens</dt><dd>199</dd></div><div><dt>Exam</dt><dd>35 of 105 · 7 critical</dd></div><div><dt>Narration</dt><dd>42 min · 305 clips</dd></div><div><dt>Decks</dt><dd>9</dd></div><div><dt>Job aids</dt><dd>7</dd></div><div><dt>SCORM</dt><dd>19.3 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/4osMhRahuroD88mYCzZo7t" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/rigging-signal-person/Rigging-SignalPerson_*</code></div></div><div class="ed"><div class="ed-head"><span class="lang">Español</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Persona Competente en Aparejos e Izaje</p><p class="ed-sub">Aparejos, señales y la zona de izaje: lo que inspeccionas, lo que permites y cuándo paras la maniobra.</p>
+<dl class="stats"><div><dt>Length</dt><dd>4.5 h</dd></div><div><dt>Modules</dt><dd>9</dd></div><div><dt>Lessons</dt><dd>24</dd></div><div><dt>Screens</dt><dd>199</dd></div><div><dt>Exam</dt><dd>35 of 105 · 7 critical</dd></div><div><dt>Narration</dt><dd>50 min · 306 clips</dd></div><div><dt>Decks</dt><dd>9</dd></div><div><dt>Job aids</dt><dd>7</dd></div><div><dt>SCORM</dt><dd>22.2 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/FTBfScdexyQJuZnCsjzU2e" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/rigging-signal-person-es/Rigging-SignalPerson-ES_*</code></div></div></div>
+<details class="review"><summary>Before rollout <span class="count">4</span></summary><ul><li>Scope changed in that session to a competent-person course; signal-person qualification and its practical form were dropped.</li><li>Qualified-person review of ASME and manufacturer figures (shackle and eyebolt reductions, hook limits, D/d chart) and five hand-signal poses.</li><li>Module 5 cites 1926.1419(g), which is not in that module&#x27;s citation list; confirm or remove.</li><li>Spanish edition: legal review of the certificate wording; a native speaker should listen to the voice cast (Kokoro has three native Spanish voices, so other characters are English voices speaking Spanish); a bilingual reviewer checks the regional terms listed in docs/rigging-signal-person-es/.</li></ul></details>
+</article>
+<article class="course" id="aerial-lifts-mewp" data-len="long">
+<header class="course-head"><div><p class="eyebrow">Operators, occupants and foremen · 5 h</p><h2>Aerial Lifts &amp; MEWPs: Operator and Occupant Safety</h2>
+<p class="std">29 CFR 1926.453 · 1926.21(b)(2) · ANSI/SAIA A92.20/22/24</p></div><p class="signoff"><span>Sign-off</span>Practical evaluation by a qualified evaluator, plus familiarization on each make and model</p></header>
+<div class="eds"><div class="ed"><div class="ed-head"><span class="lang">English</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Aerial Lifts &amp; MEWPs: Operator and Occupant Safety</p><p class="ed-sub">Check it. Plan it. Tie to the platform. Know how you get down.</p>
+<dl class="stats"><div><dt>Length</dt><dd>5 h</dd></div><div><dt>Modules</dt><dd>10</dd></div><div><dt>Lessons</dt><dd>33</dd></div><div><dt>Screens</dt><dd>220</dd></div><div><dt>Exam</dt><dd>35 of 105 · 7 critical</dd></div><div><dt>Narration</dt><dd>58 min · 383 clips</dd></div><div><dt>Decks</dt><dd>10</dd></div><div><dt>Job aids</dt><dd>5</dd></div><div><dt>SCORM</dt><dd>24.1 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/Wyghqb16Q5Rox8epH7JUTk" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/aerial-lifts-mewp/MEWP_*</code></div></div><div class="ed"><div class="ed-head"><span class="lang">Español</span><span class="chip chip-ok">Built and tested</span></div>
+<p class="ed-title">Plataformas Elevadoras Móviles de Personal (MEWP)</p><p class="ed-sub">Revísala. Planéala. Amárrate a la plataforma. Ten claro cómo vas a bajar.</p>
+<dl class="stats"><div><dt>Length</dt><dd>5 h</dd></div><div><dt>Modules</dt><dd>10</dd></div><div><dt>Lessons</dt><dd>33</dd></div><div><dt>Screens</dt><dd>220</dd></div><div><dt>Exam</dt><dd>35 of 105 · 7 critical</dd></div><div><dt>Narration</dt><dd>65 min · 383 clips</dd></div><div><dt>Decks</dt><dd>10</dd></div><div><dt>Job aids</dt><dd>5</dd></div><div><dt>SCORM</dt><dd>27.1 MB</dd></div></dl>
+<div class="ed-foot"><a class="btn" href="https://claude.ai/artifact/76yHsiTdx2L5Srv61mroqb" target="_blank" rel="noopener">Open preview<span aria-hidden="true">↗</span></a><code class="path">deliverables/aerial-lifts-mewp-es/MEWP-ES_*</code></div></div></div>
+<details class="review"><summary>Before rollout <span class="count">5</span></summary><ul><li>ANSI details (inspection intervals, wind rating, load sensing, record retention) came from secondary summaries; check against the standards.</li><li>Only 9 real photos (reused from Fall Protection); other picture slots use credited illustration crops. Wikimedia downloads were blocked.</li><li>Several videos are from IPAF, WorkSafeBC and WorkSafe Victoria; the course tells learners to use OSHA distances.</li><li>In about 38 of 81 single-answer items the right answer is still the longest option.</li><li>Spanish edition: legal review of the certificate wording; a native speaker should listen to the voice cast (Kokoro has three native Spanish voices, so other characters are English voices speaking Spanish); a bilingual reviewer checks the regional terms listed in docs/aerial-lifts-mewp-es/.</li></ul></details>
+</article>
+
+    <section class="sheet" aria-labelledby="ships">
+      <h2 id="ships">Every edition ships with</h2>
+      <div class="cols">
+        <div class="item"><b>SCORM 1.2 package</b><p>Upload to the LMS. Bookmarking, score, pass/fail, 3 exam attempts. <code>*_SCORM12.zip</code></p></div>
+        <div class="item"><b>Storyboard</b><p>Word document, one table per screen with on-screen text, narration and logic, plus every exam item with its key. <code>*_Storyboard.docx</code></p></div>
+        <div class="item"><b>Facilitator decks</b><p>One PowerPoint per module for classroom delivery, with speaker notes. <code>powerpoint/</code></p></div>
+        <div class="item"><b>Job aids</b><p>Printable checklists, cards and the sign-off form. <code>job-aids/</code></p></div>
+        <div class="item"><b>Narration package</b><p>Every narration clip as MP3, one voice per character. <code>*_Narration-MP3.zip</code></p></div>
+        <div class="item"><b>Voice auditions</b><p>Four voice options per character, so a voice can be swapped and the audio rebuilt. <code>*_Voice-Auditions.zip</code></p></div>
+      </div>
+    </section>
+
+    <section class="sheet" aria-labelledby="rollout">
+      <h2 id="rollout">Rollout checklist</h2>
+      <ol class="checks">
+        <li><b>Qualified-person review.</b> Every exam answer key and technical number, in every course. The course-specific items are under each course's "Before rollout".</li>
+        <li><b>Legal review.</b> Certificate wording in English and Spanish. The Spanish wording is marked for review in each course's <code>content/course.js</code>.</li>
+        <li><b>Native-speaker listen.</b> The Spanish narration uses Latin-American pronunciation; a person still needs to hear it and approve the voice cast.</li>
+        <li><b>LMS test.</b> Upload one English and one Spanish SCORM package, complete a module, pass and fail the exam, and check the bookmark and score in the LMS.</li>
+        <li><b>Videos.</b> Every video links to YouTube; confirm they are still online the week you launch.</li>
+        <li><b>Designation.</b> The courses are the knowledge half. Nobody is designated until the field sign-off is complete and the employer grants the authority.</li>
+      </ol>
+    </section>
+
+    <p class="foot">Source: repository branch <code>claude/training-course-development-qjsvh2</code>, one folder per edition (for example <code>silica-cp/</code> and <code>silica-cp-es/</code>), deliverables under <code>deliverables/&lt;folder&gt;/</code>. Previews open in review mode with every module unlocked; they are private until shared.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.filters button');
+  function apply(f) {
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+    document.querySelectorAll('.course').forEach(function (c) { c.hidden = !(f === 'all' || c.dataset.len === f); });
+    try { localStorage.setItem('curriculum-filter', f); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
+  var saved = null; try { saved = localStorage.getItem('curriculum-filter'); } catch (e) {}
+  if (saved && saved !== 'all') apply(saved);
+})();
+</script>
