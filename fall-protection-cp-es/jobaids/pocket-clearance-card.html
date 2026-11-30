@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta de bolsillo de distancia libre de caída</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .card { display: flex; flex-direction: column; gap: 3px; }
+  .card .k { font: 700 6.5pt/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+  .card .f { font: 700 9pt/1.2 var(--mono); background: #F1F4F6; border-left: 3px solid var(--orange); padding: 3px 5px; }
+  .card table { font-size: 7pt; margin: 0; }
+  .card th { font-size: 7pt; padding: 2px 4px; }
+  .card td { padding: 2px 4px; }
+  .card ul { margin: 0; padding-left: 12px; }
+  .card li { margin: 0 0 1px; }
+  .hit { color: var(--bad); font-weight: 800; }
+  .ok { color: var(--good); font-weight: 800; }
+  .row { display: flex; justify-content: space-between; gap: 6px; }
+  .cards { gap: 0.1in 0.2in; }
+  .ja-head { margin-bottom: 8px; }
+  .cut-note { text-align: center; font-size: 8pt; color: var(--muted); margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Módulo 5 · Ayuda de trabajo · Protección contra caídas</div>
+      <h1 class="ja-title" style="font-size:17pt">Tarjeta de bolsillo de distancia libre de caída</h1>
+      <p class="ja-sub">Corta por las líneas punteadas. Una en tu cartera y otra en la caja de herramientas.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="cards">
+    <!-- 1 Formula -->
+    <div class="card">
+      <div class="k">Tarjeta 1 · La suma</div>
+      <h4>Espacio libre que necesitas bajo la losa</h4>
+      <div class="f">RC = L + DD + HS + H − A + SM</div>
+      <div class="row"><span><b>L</b> eslinga 6 pies</span><span><b>DD</b> desacel. 3.5 pies</span><span><b>HS</b> estiram. 1 pie</span></div>
+      <div class="row"><span><b>H</b> anillo D a botas 5 pies</span><span><b>SM</b> margen 2 pies</span></div>
+      <div><b>A</b> = altura del anclaje sobre tus botas (pies 0 · anillo D 5 · arriba 7)</div>
+      <div><b>Caída libre</b> = L + H − A. Debe ser ≤ 6 pies. <cite>1926.502(d)(16)</cite></div>
+    </div>
+
+    <!-- 2 Dee worked example -->
+    <div class="card">
+      <div class="k">Tarjeta 2 · Ejemplo resuelto</div>
+      <h4>Dee, borde de la losa del Nivel 3</h4>
+      <div>Eslinga de 6 pies · anclaje a sus botas (A = 0) · <b>14 pies</b> a la losa</div>
+      <div class="f">6 + 3.5 + 1 + 5 − 0 + 2 = 17.5 pies</div>
+      <div>Caída libre 11 pies (más de 6) · necesita 17.5, hay 14 → <span class="hit">SE GOLPEA</span></div>
+      <div>Solución 1: abrazadera de viga a 7 pies → 10.5 pies <span class="ok">LIBRE</span></div>
+      <div>Solución 2: SRL arriba → 8.5 pies <span class="ok">LIBRE</span></div>
+    </div>
+
+    <!-- 3 Quick table -->
+    <div class="card">
+      <div class="k">Tarjeta 3 · Números rápidos</div>
+      <h4>Eslinga con amortiguador de 6 pies</h4>
+      <table>
+        <tr><th>Anclaje</th><th>Caída libre</th><th>Necesitas bajo la losa</th></tr>
+        <tr><td>A tus pies (0)</td><td class="hit">11 pies ✗</td><td>17.5 pies</td></tr>
+        <tr><td>Al anillo D (5 pies)</td><td>6 pies</td><td>12.5 pies</td></tr>
+        <tr><td>Arriba (7 pies)</td><td>4 pies</td><td>10.5 pies</td></tr>
+        <tr><td>SRL arriba</td><td>≈ 2 pies</td><td>8.5 pies</td></tr>
+      </table>
+    </div>
+
+    <!-- 4 SRL rules -->
+    <div class="card">
+      <div class="k">Tarjeta 4 · SRL</div>
+      <h4>Líneas de vida autorretráctiles</h4>
+      <div class="f">SRL arriba: 2 + 3.5 + 1 + 2 = 8.5 pies</div>
+      <ul>
+        <li>Instálala arriba, casi a plomo sobre el trabajo.</li>
+        <li>¿Anclaje a tus pies cerca de un borde? <b>Solo SRL-LE</b>, con la tabla de retiro y espacio libre del fabricante.</li>
+        <li>Antes de usar: la línea se recoge toda; un jalón fuerte la traba; indicador de impacto intacto.</li>
+      </ul>
+      <div><cite>ANSI/ASSP Z359.14</cite></div>
+    </div>
+
+    <!-- 5 Swing -->
+    <div class="card">
+      <div class="k">Tarjeta 5 · Caída en péndulo</div>
+      <h4>De lado = caída extra + un péndulo</h4>
+      <div class="f">Caída extra = R − √(R² − d²)</div>
+      <div>R = largo de la línea · d = qué tan de lado estás</div>
+      <table>
+        <tr><th>R = línea de 12 pies</th><th>d = 6 pies</th><th>d = 8 pies</th><th>d = 10 pies</th></tr>
+        <tr><td>Caída extra</td><td>1.6 pies</td><td>3.1 pies</td><td>5.4 pies</td></tr>
+      </table>
+      <div>Solución: mueve el anclaje sobre el trabajo. Quita columnas y material del camino del péndulo.</div>
+    </div>
+
+    <!-- 6 Anchor check -->
+    <div class="card">
+      <div class="k">Tarjeta 6 · ¿Sirve de anclaje?</div>
+      <h4>5,000 libras por trabajador, o diseñado</h4>
+      <div>O aguanta <b>5,000 libras</b> por trabajador conectado, o lo diseñó una <b>persona calificada</b> con un factor de seguridad de 2. <cite>1926.502(d)(15)</cite></div>
+      <div><span class="hit">NUNCA:</span> barandal <cite>(d)(23)</cite>, tubo conduit, tubería de rociadores, ductos, varillas de anclaje, escaleras, malacates.</div>
+      <div><b>Pregunta a una persona calificada:</b> vigas de alma abierta, líneas de vida horizontales <cite>(d)(8)</cite>, todo lo que no tenga etiqueta o diseño.</div>
+    </div>
+
+    <!-- 7 Connectors -->
+    <div class="card">
+      <div class="k">Tarjeta 7 · Conectores</div>
+      <h4>Ganchos y mosquetones</h4>
+      <ul>
+        <li>Solo <b>con seguro</b> (cierre y bloqueo automáticos). <cite>1926.502(d)(5)</cite></li>
+        <li>Compatibles con el anillo D o el anclaje: que no se zafen.</li>
+        <li>Nunca a la cinta, entre sí, a un anillo D ya cargado ni a una línea horizontal, salvo que esté diseñado para eso. <cite>(d)(6)</cite></li>
+        <li>Nada de nudos para acortar una eslinga. Consigue la correcta.</li>
+        <li>El cinturón de cuerpo no es detención de caídas.</li>
+      </ul>
+    </div>
+
+    <!-- 8 Before anyone clips in -->
+    <div class="card" style="background:#10161C;color:#fff;border-color:#10161C">
+      <div class="k" style="color:#FFC629">Tarjeta 8 · Antes de que alguien se conecte</div>
+      <h4 style="color:#fff">Tres preguntas</h4>
+      <div><b>1. ¿Para cuánto es?</b> 5,000 libras o diseñado.</div>
+      <div><b>2. ¿Dónde está?</b> Arriba es mejor que al anillo D. A los pies = equipo especial.</div>
+      <div><b>3. ¿Qué tan abajo está lo siguiente?</b> Haz la suma.</div>
+      <div style="margin-top:3px;color:#C9D6E3">Límites del sistema: caída libre ≤ 6 pies · desacel. ≤ 3.5 pies · ≤ 1,800 libras sobre el cuerpo · sin tocar el nivel de abajo.</div>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Valores estándar del curso: DD 3.5 pies, HS 1 pie, H 5 pies, SM 2 pies. Usa la tabla de espacio libre del fabricante cuando pida más.</span>
+    <span>FPCP-2026 · M5</span>
+  </div>
+</div>
+</body>
+</html>
