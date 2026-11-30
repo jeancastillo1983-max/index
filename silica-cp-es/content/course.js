@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COURSE — Silica Competent Person: metadata, characters, story world and registration helpers.
+   COURSE — Persona Competente en Sílice (Spanish edition of Silica Competent Person): metadata, characters, story world and registration helpers.
    Every other content file calls COURSE.addModule / addMedia / addScene / setExam.
    Spec: docs/silica-cp/BUILD-SPEC.md
    ========================================================================== */
@@ -7,78 +7,80 @@
   'use strict';
   var COURSE = {
     meta: {
-      id: 'SILCP-2026',
-      title: 'Silica Competent Person',
-      subtitle: 'The dust you can\'t see is the dust that does the damage. You run the plan that stops it.',
+      id: 'SILCP-ES-2026',
+      lang: 'es',
+      title: 'Persona Competente en Sílice',
+      subtitle: 'El polvo que no ves es el que hace el daño. Tú diriges el plan que lo detiene.',
       org: 'Upchurch',
       version: '1.0 (Nov 2026)',
       minutes: 75,
-      audience: 'Foremen and lead hands designated as the competent person who implements the written silica exposure control plan',
-      standards: ['29 CFR 1926.1153 (Respirable crystalline silica, construction)', '29 CFR 1926.1153 Table 1 (specified exposure control methods)',
-                  '29 CFR 1910.134 (Respiratory protection)', '29 CFR 1910.1200 (Hazard communication)', '29 CFR 1910.1020 (Access to exposure and medical records)',
-                  'Course design: ANSI/ASSP Z490.1'],
-      passRule: '80% overall, 100% on critical items, 3 attempts',
-      certificate: 'Silica Competent Person: Knowledge Component Complete. This certificate confirms completion of online training only. The holder is not designated as the competent person under 29 CFR 1926.1153(g)(4) until the employer\'s field verification is signed and the employer grants authority to take prompt corrective measures to eliminate or minimize respirable crystalline silica hazards.',
-      disclaimer: 'Riverside Medical Office and every character in this course are fictional composites. No real incident or company is named. This course covers federal OSHA requirements only; state plans may differ.',
-      filePrefix: 'Silica-CP',
+      audience: 'Capataces y líderes de cuadrilla designados como la persona competente que aplica el plan escrito de control de exposición a la sílice',
+      standards: ['29 CFR 1926.1153 (Sílice cristalina respirable, construcción)', '29 CFR 1926.1153 Table 1 (métodos de control de exposición especificados)',
+                  '29 CFR 1910.134 (Protección respiratoria)', '29 CFR 1910.1200 (Comunicación de peligros)', '29 CFR 1910.1020 (Acceso a los registros de exposición y médicos)',
+                  'Diseño del curso: ANSI/ASSP Z490.1'],
+      passRule: '80% en total, 100% en las preguntas críticas, 3 intentos',
+      // TRADUCCIÓN PENDIENTE DE REVISIÓN LEGAL DEL CLIENTE (certificate wording — client legal review required)
+      certificate: 'Persona Competente en Sílice: componente de conocimientos completado. Este certificado confirma únicamente que se completó la capacitación en línea. El titular no queda designado como persona competente conforme a 29 CFR 1926.1153(g)(4) hasta que se firme la verificación en campo del empleador y el empleador le otorgue la autoridad para tomar medidas correctivas inmediatas para eliminar o reducir al mínimo los peligros de la sílice cristalina respirable.',
+      disclaimer: 'Riverside Medical Office y todos los personajes de este curso son composiciones ficticias. No se nombra ningún incidente ni empresa reales. Este curso cubre solo los requisitos federales de OSHA; los planes estatales pueden ser diferentes.',
+      filePrefix: 'Silica-CP-ES',      // deliverable file names (tools/paths.js)
       examMinutes: 10,
       fieldVerification: [
-        ['Walks an active silica task and matches it to its Table 1 row: controls in place, working, and the right respirator for the shift length', 'Module 2'],
-        ['Checks a water-fed tool (flow reaching the blade or bit) and a dust-collector vacuum (airflow, 99% filter, filter-cleaning mechanism) against Table 1', 'Module 2'],
-        ['Reviews the site\'s written exposure control plan and points out one gap or change that needs an update', 'Module 3'],
-        ['Corrects a housekeeping practice (dry sweeping or compressed air) on the spot with a compliant alternative', 'Module 3'],
-        ['Sets up or verifies a restricted-access area and moves a bystander out of another trade\'s dust', 'Module 3'],
-        ['Demonstrates a conversation with a sub or crew member who refuses controls (role-play with the safety manager is acceptable)', 'Module 4'],
-        ['Explains to a worker who must wear a respirator 30 or more days a year how medical surveillance works and where the training and records live', 'Module 4']
+        ['Recorre una tarea activa con sílice y la relaciona con su renglón de la Tabla 1: controles puestos y funcionando, y el respirador correcto para la duración del turno', 'Módulo 2'],
+        ['Revisa una herramienta con agua (que el flujo llegue al disco o a la broca) y una aspiradora colectora de polvo (flujo de aire, filtro del 99 %, mecanismo de limpieza del filtro) contra la Tabla 1', 'Módulo 2'],
+        ['Repasa el plan escrito de control de exposición de la obra y señala una falla o un cambio que requiere actualizarlo', 'Módulo 3'],
+        ['Corrige en el momento una práctica de limpieza (barrer en seco o aire comprimido) con una alternativa que cumple la norma', 'Módulo 3'],
+        ['Establece o verifica un área de acceso restringido y saca a una persona ajena del polvo de otro oficio', 'Módulo 3'],
+        ['Demuestra una conversación con un subcontratista o un miembro de la cuadrilla que se niega a usar los controles (se acepta un juego de roles con el gerente de seguridad)', 'Módulo 4'],
+        ['Le explica a un trabajador que debe usar respirador 30 días o más al año cómo funciona la vigilancia médica y dónde están la capacitación y los registros', 'Módulo 4']
       ]
     },
 
     project: {
       name: 'Riverside Medical Office',
-      summary: '4-story steel frame with concrete slabs on metal deck. Interior MEP and finish work is underway; the adjacent clinic\'s brick is being tuckpointed.',
+      summary: 'Estructura de acero de 4 pisos con losas de concreto sobre deck metálico. Ya avanzan las instalaciones (MEP) y los acabados interiores; en la clínica de al lado están rejuntando el ladrillo.',
       facts: [
-        ['Frame', 'Structural steel, composite metal deck, cast-in-place concrete slabs'],
-        ['Height', '4 stories, 14 ft floor to floor; building is closed in'],
-        ['This phase', 'Core drilling for MEP penetrations, saw-cutting slab control joints, grinding slab high spots for the flooring sub'],
-        ['Next door', 'The health system\'s existing brick clinic, open to patients, getting its mortar joints tuckpointed'],
-        ['Schedule', '2 weeks behind; the flooring sub needs the slab ground and dry before adhesive goes down'],
-        ['Owner', 'Regional health system; wants turnover before flu season, and no dust in the open clinic'],
-        ['Rhythm', '6:30 a.m. huddle; cutting and coring start at 7:00']
+        ['Estructura', 'Acero estructural, deck metálico compuesto, losas de concreto coladas en sitio'],
+        ['Altura', '4 pisos, 14 pies de piso a piso; el edificio ya está cerrado'],
+        ['Esta fase', 'Perforación con sacanúcleos para penetraciones de instalaciones (MEP), corte con sierra de juntas de control en la losa, esmerilado de partes altas de la losa para el subcontratista de pisos'],
+        ['Al lado', 'La clínica de ladrillo que ya tiene el sistema de salud, abierta a pacientes, donde están rejuntando las juntas de mortero'],
+        ['Programa', '2 semanas de atraso; el subcontratista de pisos necesita la losa esmerilada y seca antes de poner el adhesivo'],
+        ['Dueño', 'Sistema de salud regional; quiere la entrega antes de la temporada de gripe, y nada de polvo en la clínica abierta'],
+        ['Ritmo', 'Reunión de arranque a las 6:30 a. m.; el corte y la perforación empiezan a las 7:00']
       ]
     },
 
     characters: {
-      tasha: { id: 'tasha', name: 'Tasha', role: 'Lead hand, designated silica competent person',
-               carries: 'Your stand-in. Runs the written plan day to day. Makes calls, gets pushback, sometimes gets it wrong.',
-               hat: 'white', look: 'orange CP sticker on hat, braids' },
-      ray:   { id: 'ray',   name: 'Ray',   role: 'Foreman, 28 years in',
-               carries: 'Has cut concrete dry for decades and "never had a problem". Starts coughing more than he lets on. Comes around.',
-               hat: 'white', look: 'gray beard, sunglasses on hat brim' },
-      dee:   { id: 'dee',   name: 'Dee',   role: 'Second-year apprentice',
-               carries: 'Sweeps up after everybody. Copies what the crew does. The person most likely to breathe the dust nobody claims.',
-               hat: 'green', look: 'young, ear protection around neck' },
-      marco: { id: 'marco', name: 'Marco', role: 'Superintendent',
-               carries: 'Not a villain. Schedule, owner and money pressure. Responds to the right argument: the owner\'s open clinic, a stop-work order, rework.',
-               hat: 'white', look: 'collared shirt, radio, glasses' },
-      safety:{ id: 'safety', name: 'Jordan', role: 'Safety manager',
-               carries: 'Owns the written exposure control plan and the respirator program. Signs your field verification.', hat: 'blue', look: 'tablet' },
-      sal:   { id: 'sal', name: 'Sal', role: 'Concrete cutter, cutting and coring sub (20 years in)',
-               carries: 'Runs the core rig and the walk-behind saw. Proud of his water setup. Fast, careful, and blunt about what works.',
+      tasha: { id: 'tasha', name: 'Tasha', role: 'Líder de cuadrilla, persona competente designada para sílice',
+               carries: 'Te representa a ti. Lleva el plan escrito día a día. Toma decisiones, recibe resistencia y a veces se equivoca.',
+               hat: 'white', look: 'calcomanía naranja de PC en el casco, trenzas' },
+      ray:   { id: 'ray',   name: 'Ray',   role: 'Capataz, 28 años en el oficio',
+               carries: 'Lleva décadas cortando concreto en seco y "nunca ha tenido problemas". Tose más de lo que admite. Al final cambia de opinión.',
+               hat: 'white', look: 'barba canosa, lentes de sol en el ala del casco' },
+      dee:   { id: 'dee',   name: 'Dee',   role: 'Aprendiz de segundo año',
+               carries: 'Barre lo que dejan todos. Copia lo que hace la cuadrilla. Es quien más probablemente respira el polvo del que nadie se hace cargo.',
+               hat: 'green', look: 'joven, protección auditiva al cuello' },
+      marco: { id: 'marco', name: 'Marco', role: 'Superintendente',
+               carries: 'No es el malo. Lo presionan el programa, el dueño y el dinero. Responde al argumento correcto: la clínica abierta del dueño, una orden de parar el trabajo, el retrabajo.',
+               hat: 'white', look: 'camisa de cuello, radio, lentes' },
+      safety:{ id: 'safety', name: 'Jordan', role: 'Gerente de seguridad',
+               carries: 'Es responsable del plan escrito de control de exposición y del programa de respiradores. Firma tu verificación en campo.', hat: 'blue', look: 'tableta' },
+      sal:   { id: 'sal', name: 'Sal', role: 'Cortador de concreto, subcontratista de corte y perforación (20 años en el oficio)',
+               carries: 'Opera el taladro sacanúcleos y la sierra de empuje. Orgulloso de su sistema de agua. Rápido, cuidadoso y directo sobre lo que sí funciona.',
                hat: 'orange', look: { base: 'dee', skin: '#B9835A', hair: '#2B211B', hat: '#F26B1D', shirt: '#3E4C59', vest: '#C6E23A', bg: '#F5DCC4' } },
-      wes:   { id: 'wes', name: 'Wes', role: 'Foreman, flooring subcontractor',
-               carries: 'Wants the slab ground today and wants it dry. Thinks water controls will wreck his moisture readings and his schedule.',
+      wes:   { id: 'wes', name: 'Wes', role: 'Capataz, subcontratista de pisos',
+               carries: 'Quiere la losa esmerilada hoy y la quiere seca. Cree que los controles con agua le van a arruinar las lecturas de humedad y el programa.',
                hat: 'yellow', look: { base: 'marco', skin: '#E2B48F', hair: '#6B4A2E', hat: '#FFC629', shirt: '#7A4E2D', vest: '#F7893B', bg: '#E6E0CF' } },
-      narrator: { id: 'narrator', name: 'Crew', role: 'Narrator', carries: '', hat: 'none', look: '' }
+      narrator: { id: 'narrator', name: 'Cuadrilla', role: 'Narrador', carries: '', hat: 'none', look: '' }
     },
 
     /* Module order is fixed; files register into these slots. */
     order: ['m1', 'm2', 'm3', 'm4'],
     outline: [
-      { id: 'm1', num: 1, title: 'The dust you can\'t see', minutes: 15, build: 'Rise + Storyline' },
-      { id: 'm2', num: 2, title: 'Table 1: match the task to the controls', minutes: 20, build: 'Storyline' },
-      { id: 'm3', num: 3, title: 'The written plan and the daily walk', minutes: 15, build: 'Storyline + Rise' },
-      { id: 'm4', num: 4, title: 'Leading the crew: subs, respirators, medical, training', minutes: 15, build: 'Storyline' },
-      { id: 'exam', num: 'Exam', title: 'Final assessment', minutes: 10, build: 'LMS / Storyline quiz' }
+      { id: 'm1', num: 1, title: 'El polvo que no ves', minutes: 15, build: 'Rise + Storyline' },
+      { id: 'm2', num: 2, title: 'Tabla 1: cada tarea con sus controles', minutes: 20, build: 'Storyline' },
+      { id: 'm3', num: 3, title: 'El plan escrito y el recorrido diario', minutes: 15, build: 'Storyline + Rise' },
+      { id: 'm4', num: 4, title: 'Dirigir a la cuadrilla: subcontratistas, respiradores, vigilancia médica y capacitación', minutes: 15, build: 'Storyline' },
+      { id: 'exam', num: 'Exam', title: 'Evaluación final', minutes: 10, build: 'LMS / cuestionario de Storyline' }
     ],
 
     modules: [],
