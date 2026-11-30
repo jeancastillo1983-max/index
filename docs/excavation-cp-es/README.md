@@ -25,7 +25,7 @@ vid_m0 NAHBTV "Seguridad en Zanjas", vid_m5 and vid_m6 U.S. DOL/OSHA "Excavacion
 3 stay English (no Spanish version on the same channel: Oregon OSHA, NAHB, NAXSA) and say "(video en inglés)"
 (`dev/videos-english.txt`). Failing posters are Spanish branded title cards (`dev/title-cards.js`).
 
-## Voices (Kokoro-82M, lang `es`)
+## Voices (Kokoro-82M, lang `es-419` — Latin-American pronunciation, seseo)
 | Character | Voice | Speed | ≈wpm | Pitch |
 |---|---|---|---|---|
 | Tasha (narrator) | `ef_dora` (native) | 0.81 | 163 | 170 Hz |

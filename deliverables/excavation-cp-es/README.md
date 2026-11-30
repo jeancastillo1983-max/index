@@ -9,7 +9,7 @@ plus a 25-minute final exam; same structure, interactions, exam slots and answer
 | `Excavation-CP-ES_SCORM12.zip` | Complete HTML5 course in Spanish, SCORM 1.2 (pass = 80% and every critical item). |
 | `Excavation-CP-ES_Storyboard.docx` | Spanish storyboard: 239 screens (text, narration, logic, visuals, build notes), all 120 exam items with keys. |
 | `powerpoint/Excavation-CP-ES_M0…M9_*.pptx` | Spanish facilitator / review decks (522 slides); answers and narration in the notes. |
-| `Excavation-CP-ES_Narration-MP3.zip` | 401 Spanish narration clips (≈78 min, Kokoro voices with lang `es`), named by storyboard screen code, with index CSV. |
+| `Excavation-CP-ES_Narration-MP3.zip` | 401 Spanish narration clips (≈78 min, Kokoro voices, Latin-American Spanish `es-419`), named by storyboard screen code, with index CSV. |
 | `Excavation-CP-ES_Voice-Auditions.zip` | 24 audition clips: 4 candidate voices for each of 6 speakers, for a native speaker to confirm. |
 | `job-aids/*.pdf` | The 9 job aids in Spanish (same page counts as the English). |
 
