@@ -120,7 +120,7 @@ COURSE.addModule({
 
       { type: "tabs",
         items: [
-          { title: "Silicosis", body: ["El polvo deja cicatrices en los pulmones. Cada vez cuesta más respirar, y no se cura. No tiene cura; puede dejarte incapacitado y matarte.", "Normalmente aparece después de 10 años o más. Una exposición fuerte la puede causar en 5 a 10 años, o hasta en meses.", "<b>Lo que haces tú:</b> parar el polvo en la herramienta, en cada corte."] },
+          { title: "Silicosis", body: ["El polvo deja cicatrices en los pulmones. Cada vez cuesta más respirar, y no sana. No tiene cura; puede dejarte incapacitado y matarte.", "Normalmente aparece después de 10 años o más. Una exposición fuerte la puede causar en 5 a 10 años, o hasta en meses.", "<b>Lo que haces tú:</b> parar el polvo en la herramienta, en cada corte."] },
           { title: "Cáncer de pulmón", body: ["La sílice causa cáncer de pulmón. Si además fumas, el riesgo se suma.", "<b>Lo que haces tú:</b> controles en cada tarea, y respiradores donde lo diga la Tabla 1."] },
           { title: "EPOC", body: ["Enfermedad pulmonar obstructiva crónica: una tos que no se quita, quedarte sin aire en las escaleras, un problema para respirar que va empeorando.", "<b>Lo que haces tú:</b> toma en serio la tos. Para eso es la vigilancia médica."] },
           { title: "Riñones", body: ["La exposición a la sílice está relacionada con la enfermedad renal. Es la que nadie en la cuadrilla se espera.", "<b>Lo que haces tú:</b> asegúrate de que la capacitación lo cubra. Está en la lista obligatoria."] },
