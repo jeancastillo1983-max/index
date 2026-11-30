@@ -42,6 +42,7 @@ change `aerial-lifts-mewp-es/voices.json` and rerun `tools/build-audio.py`.
 ## Checks
 - `node aerial-lifts-mewp-es/dev/compare-structure.js` — structure, ids, links, answer keys and citations identical to English.
 - `node aerial-lifts-mewp-es/dev/untranslated.js` — only internal avatar notes, the project name and a build label remain.
+- Preview: https://claude.ai/artifact/76yHsiTdx2L5Srv61mroqb
 - `COURSE=aerial-lifts-mewp-es node tools/validate.js`, `smoke-test.js`, `exam-test.js pass|fail`.
 
 ## For a qualified bilingual reviewer
