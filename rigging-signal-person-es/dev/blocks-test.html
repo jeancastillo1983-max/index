@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>blocks.js test</title>
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/core.css"><link rel="stylesheet" href="../css/interactions.css">
+<style>body{background:var(--bg);color:var(--fg);font-family:var(--font-body);margin:0;padding:16px}main{max-width:760px;margin:0 auto;display:grid;gap:24px}</style>
+</head><body><main id="host"></main>
+<script src="../js/config.js"></script><script src="../js/core.js"></script><script src="../js/i18n.js"></script><script src="../js/art.js"></script>
+<script src="../js/blocks-core.js"></script><script src="../js/blocks-interactions.js"></script>
+<script src="../content/course.js"></script><script src="../content/blocks.js"></script>
+<script>
+var host = document.getElementById('host'), log = [];
+var ctx = function (id) { return { complete: function (r) { log.push(id); document.body.dataset.done = log.join(','); }, isComplete: function () { return false; } }; };
+[
+ { type: 'slingcalc', id: 't-sc', title: 'Dos ramales, una viga', intro: 'Predice y luego arrastra.', load: 2400, legs: 2, angle: 30, wll: 2000, slingLabel: 'cable de acero de 1/2 pulg.', predict: { angle: 30 }, explain: 'Menos ángulo, más tensión.', cite: 'ASME B30.9' },
+ { type: 'slingcalc', id: 't-sc2', title: 'Explora', load: 6800, legs: 4, angle: 60, wll: 6000, presets: [{ label: '60°', angle: 60 }, { label: '45°', angle: 45 }, { label: '30°', angle: 30 }] },
+ { type: 'hitchselect', id: 't-hs', title: 'Elige el enganche', sling: { kind: 'wire', vertical: 4000, label: 'eslinga de cable de acero de 5/8 pulg.' },
+   tasks: [{ prompt: 'Atado de varilla; hay que ahorcarlo bien.', load: 2800, best: 'choker', chokeAngle: 100, fb: 'El ahorque aprieta el atado.' },
+           { prompt: 'Carrete de tubería, redondo, 6,500 libras.', load: 6500, best: 'basket', D: 8, d: 1, fb: 'La canasta duplica; la D/d te resta.' }] },
+ { type: 'signals', id: 't-si', mode: 'identify', title: 'Nómbrala', rounds: [{ signal: 'stop' }, { signal: 'hoist' }] },
+ { type: 'signals', id: 't-sp', mode: 'perform', title: 'Dala', rounds: [{ signals: ['move-slowly', 'hoist'], prompt: 'Súbela, despacio.' }, { signal: 'emergency-stop', prompt: 'Alguien camina bajo la carga.' }] }
+].forEach(function (b) { host.appendChild(FP.renderer(b.type)(b, ctx(b.id))); });
+</script></body></html>
