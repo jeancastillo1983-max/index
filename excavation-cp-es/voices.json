@@ -1,0 +1,51 @@
+{
+  "_about": "Casting for the Spanish narration (Kokoro-82M, Apache-2.0, run offline by tools/build-audio.py with lang es). Native Spanish Kokoro voices: ef_dora, em_alex, em_santa. English voices (af_*/am_*) speak Spanish with lang es (espeak-ng Spanish phonemes) and are used where more distinct voices are needed. Chosen from the audition pack (deliverables/excavation-cp-es/Excavation-CP-ES_Voice-Auditions.zip). Speeds target about 150-170 words per minute.",
+  "tasha": {
+    "voice": "ef_dora",
+    "speed": 0.81,
+    "lang": "es-419",
+    "note": "Narradora y líder de cuadrilla. Voz nativa en español: cálida, segura, la más clara del elenco."
+  },
+  "ray": {
+    "voice": "em_santa",
+    "speed": 0.8,
+    "lang": "es-419",
+    "note": "Capataz, 28 años en el oficio. Voz nativa, curtida y la más pausada del elenco."
+  },
+  "marco": {
+    "voice": "am_michael",
+    "speed": 1.08,
+    "lang": "es-419",
+    "note": "Superintendente. Medido, de negocios; voz más grave que la de Ray para distinguirlos."
+  },
+  "dee": {
+    "voice": "af_jessica",
+    "speed": 0.85,
+    "lang": "es-419",
+    "note": "Aprendiz de segundo año. Más joven y aguda, claramente distinta de Tasha."
+  },
+  "safety": {
+    "voice": "em_alex",
+    "speed": 0.82,
+    "lang": "es-419",
+    "note": "Jordan, gerente de seguridad (sin líneas habladas por ahora)."
+  },
+  "narrator": {
+    "voice": "am_liam",
+    "speed": 0.84,
+    "lang": "es-419",
+    "note": "Voz genérica de la cuadrilla, p. ej. el capataz del subcontratista."
+  },
+  "wes": {
+    "voice": "am_onyx",
+    "speed": 0.83,
+    "lang": "es-419",
+    "note": "Operador de excavadora, 22 años. Grave, sin prisa, seguro de sí mismo."
+  },
+  "nina": {
+    "voice": "af_kore",
+    "speed": 1.04,
+    "lang": "es-419",
+    "note": "Tubera, líder de la cuadrilla de servicios. Directa, práctica; registro más grave que Tasha y Dee."
+  }
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta de campo de clasificación de suelos — Persona Competente en Excavaciones y Zanjas</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 8px; }
+  .types div { border: 1.5px solid var(--navy); border-radius: 6px; padding: 6px 7px; font-size: 8.4pt; line-height: 1.35; }
+  .types b { display: block; font: 800 13pt/1 var(--display); text-transform: uppercase; color: var(--navy); margin-bottom: 2px; }
+  .types .slope { font: 800 16pt/1 var(--display); color: var(--orange); display: block; margin: 2px 0 3px; }
+  .types .deg { font: 600 8pt/1 var(--mono); color: var(--muted); }
+  table.tests td:first-child { width: 1.35in; font-weight: 700; }
+  table.tests { font-size: 8.8pt; }
+  ul { margin: 2px 0 4px; padding-left: 16px; font-size: 9pt; }
+  li { margin-bottom: 2px; }
+  .small { font-size: 8.5pt; }
+  .record { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 4px 12px; font-size: 9pt; }
+  .record label { display: block; color: var(--muted); font: 700 8pt/1 var(--display); text-transform: uppercase; letter-spacing: .06em; margin: 4px 0 3px; }
+  .card { display: flex; flex-direction: column; gap: 3px; }
+  .card .k { font: 700 6.5pt/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+  .card table { font-size: 7pt; margin: 0; }
+  .card th { font-size: 7pt; padding: 2px 4px; }
+  .card td { padding: 1.5px 4px; }
+  .card ul { margin: 0; padding-left: 11px; font-size: 7.2pt; }
+  .card li { margin: 0; }
+  .cards { gap: 0.12in 0.2in; margin-top: 8px; }
+  .box, table, .types { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Persona Competente en Excavaciones y Zanjas · Ayuda de trabajo · Módulo 5</div>
+      <h1 class="ja-title">Tarjeta de campo de clasificación de suelos</h1>
+      <p class="ja-sub">Al menos <b>una prueba visual</b> y <b>una manual</b>, en cada depósito, hechas por la persona competente. Si hay duda, es tipo C. <cite>App. A (c)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <h2>Las cuatro clases y sus taludes máximos (≤ 20 pies de hondo)</h2>
+  <div class="types">
+    <div><b>Roca estable</b><span class="slope">Vertical</span><span class="deg">90°</span><br>Roca natural sólida que se corta vertical y se queda intacta. Rara en obras de edificación. La roca agrietada o mojada no es estable.</div>
+    <div><b>Tipo A</b><span class="slope">¾ : 1</span><span class="deg">53°</span><br>Cohesivo, resistencia a la compresión no confinada ≥ 1.5 tsf: arcilla, arcilla limosa, arcilla arenosa, franco arcilloso; caliche, tepetate.</div>
+    <div><b>Tipo B</b><span class="slope">1 : 1</span><span class="deg">45°</span><br>Cohesivo de 0.5–1.5 tsf; grava angular, limo, franco limoso, franco arenoso; suelo previamente removido; tipo A fisurado o con vibración; roca seca inestable.</div>
+    <div><b>Tipo C</b><span class="slope">1½ : 1</span><span class="deg">34°</span><br>Cohesivo ≤ 0.5 tsf; grava, arena, arena franca; suelo sumergido o del que el agua se <b>filtra libremente</b>; capas inclinadas hacia el corte a 4H:1V o más.</div>
+  </div>
+  <p class="small muted">Taludes en horizontal : vertical, de la Tabla B-1 del Apéndice B. Tipo A a corto plazo (abierta 24 h o menos, 12 pies o menos): ½:1. Más de 20 pies: lo diseña un ingeniero profesional registrado. <cite>App. B</cite></p>
+
+  <div class="grid-2">
+    <div class="box bad">
+      <h3 style="margin-top:0">Ningún suelo es tipo A si…</h3>
+      <ul style="margin:0">
+        <li>Está <b>fisurado</b> (grietas, aunque sean finas)</li>
+        <li>Tiene <b>vibración</b>: tráfico pesado, hincado de pilotes, compactadoras</li>
+        <li>Fue <b>previamente removido</b>: zanjas viejas, relleno</li>
+        <li>Es parte de capas inclinadas hacia el corte a <b>4H:1V o más</b></li>
+        <li>Tiene <b>otros factores</b> que lo hacen menos estable</li>
+      </ul>
+      <p class="small" style="margin:4px 0 0">Riverside Avenue: relleno viejo + tráfico + agua freática = <b>tipo C</b>. <cite>App. A (b)</cite></p>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Capas</h3>
+      <p class="small">Clasifica toda la pared por su capa <b>más débil</b>. Una capa más fuerte que está <em>debajo</em> de una más débil se puede clasificar aparte. <cite>App. A (c)(4)</cite></p>
+      <h3>Vuelve a clasificar cuando</h3>
+      <p class="small" style="margin:0">Llueve, empieza a filtrar agua, encuentras otra capa o relleno, aparecen grietas o empieza la vibración. Anota la nueva clase y la hora en la inspección diaria.</p>
+    </div>
+  </div>
+
+  <h2>Pruebas visuales (al menos una; mejor todas)</h2>
+  <ul>
+    <li><b>Tamaño de partícula</b>: ¿casi todo grano fino (cohesivo) o arena gruesa y grava (granular)?</li>
+    <li><b>Terrones</b>: ¿el material excavado se queda en terrones (cohesivo) o se desmorona y corre (granular)?</li>
+    <li><b>Grietas y descascarado</b> en las paredes o el material (fisurado); pedazos que caen de la cara</li>
+    <li>Suelo <b>previamente removido</b>: zanjas viejas de servicios, relleno, escombro, pedazos de concreto</li>
+    <li><b>Capas</b>, y hacia dónde se inclinan · <b>Agua</b> que se filtra de la cara o estancada en el fondo</li>
+    <li>Fuentes de <b>vibración</b>: tráfico, rodillos, compactadoras, hincado de pilotes, la misma excavadora</li>
+  </ul>
+</div>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Tarjeta de campo de clasificación de suelos · reverso</div>
+      <h1 class="ja-title">Pruebas manuales</h1>
+      <p class="ja-sub">Prueba un terrón fresco de la parte más honda, lo antes posible después de excavarlo, antes de que se seque o se intemperice. <cite>App. A (d)(2)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <table class="tests">
+    <thead><tr><th>Prueba</th><th>Cómo</th><th>Qué te dice</th></tr></thead>
+    <tbody>
+      <tr><td>Plasticidad<br><span class="muted" style="font-weight:400">(hilo / listón)</span></td><td>Enrolla una muestra húmeda en un hilo de unos ⅛ pulg. de grueso. Tómalo de una punta.</td><td>Un tramo de 2 pulg. aguanta sin romperse → <b>cohesivo</b>. Se desmorona → granular.</td></tr>
+      <tr><td>Resistencia en seco</td><td>Aplasta un terrón seco con la mano.</td><td>Se deshace en granos o polvo → <b>granular</b>. Se rompe en terrones más chicos y duros → arcilla mezclada con granular. Se rompe con dificultad, sin grietas → <b>cohesivo</b>.</td></tr>
+      <tr><td>Prueba del pulgar</td><td>Empuja el pulgar en un terrón fresco.</td><td>Se marca pero entra solo con <b>muchísimo esfuerzo</b> → puede ser tipo A (si nada del frente lo descarta). Entra <b>varias pulgadas fácilmente</b> y se moldea con poca presión → <b>tipo C</b>.</td></tr>
+      <tr><td>Penetrómetro de bolsillo / veleta de corte</td><td>Empújalo o gíralo en una cara o terrón fresco; toma varias lecturas.</td><td>Lee la resistencia a la compresión no confinada en tsf: ≥ 1.5 A · &gt; 0.5 a &lt; 1.5 B · ≤ 0.5 C. Usa la lectura más baja.</td></tr>
+      <tr><td>Prueba de secado</td><td>Seca una muestra de unos 1 pulg. de grueso y 6 pulg. de ancho.</td><td>Se agrieta al secarse → <b>fisurado</b>. Sin grietas: se rompe solo con fuerza → cohesivo; se rompe fácil → fisurado o granular; se hace polvo → granular.</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Las pruebas de placa de carga y de laboratorio son herramientas de tu ingeniero, no pruebas de campo. Si las pruebas no coinciden, quédate con el resultado <b>más débil</b>.</p>
+
+  <h2>Anótalo</h2>
+  <div class="record">
+    <div><label>Ubicación / estación / profundidad</label><span class="write"></span></div>
+    <div><label>Prueba(s) visual(es)</label><span class="write"></span></div>
+    <div><label>Prueba(s) manual(es) + lectura</label><span class="write"></span></div>
+    <div><label>Clase · iniciales de la PC · hora</label><span class="write"></span></div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="k">Tarjeta de bolsillo · recorta</div>
+      <h4>Taludes máx. (H:V) ≤ 20 pies</h4>
+      <table><thead><tr><th>Clase</th><th>Talud</th><th>Ángulo</th></tr></thead>
+        <tbody><tr><td>Roca estable</td><td>Vertical</td><td>90°</td></tr><tr><td>Tipo A</td><td>¾ : 1</td><td>53°</td></tr><tr><td>Tipo B</td><td>1 : 1</td><td>45°</td></tr><tr><td>Tipo C</td><td>1½ : 1</td><td>34°</td></tr></tbody></table>
+      <div>Ancho arriba = fondo + 2 × profundidad × razón · C, 8 pies, fondo de 4 pies → <b>28 pies</b></div>
+    </div>
+    <div class="card">
+      <div class="k">Tarjeta de bolsillo · recorta</div>
+      <h4>No es tipo A si…</h4>
+      <ul><li>Fisurado · con vibración · previamente removido</li><li>Capas inclinadas hacia el corte a 4H:1V o más</li><li>Agua que se filtra libremente → tipo C</li></ul>
+      <div><b>Cada depósito:</b> 1 prueba visual + 1 manual. Manda la capa más débil. Más de 20 pies → PE.</div>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Riverside Medical Office es un proyecto de capacitación ficticio. La clasificación sigue el Apéndice A de la Subparte P de 29 CFR 1926.</span>
+    <span>1926 Subpart P · App. A &amp; B</span>
+  </div>
+</div>
+</body>
+</html>

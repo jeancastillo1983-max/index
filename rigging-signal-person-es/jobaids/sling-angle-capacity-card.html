@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta de ángulo de eslinga y capacidad</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .card { display: flex; flex-direction: column; gap: 3px; }
+  .card .k { font: 700 6.5pt/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+  .card .f { font: 700 9pt/1.2 var(--mono); background: #F1F4F6; border-left: 3px solid var(--orange); padding: 3px 5px; }
+  .card table { font-size: 7pt; margin: 0; }
+  .card th { font-size: 7pt; padding: 2px 4px; }
+  .card td { padding: 2px 4px; }
+  .card ul { margin: 0; padding-left: 12px; }
+  .card li { margin: 0 0 1px; }
+  .hit { color: var(--bad); font-weight: 800; }
+  .ok { color: var(--good); font-weight: 800; }
+  .row { display: flex; justify-content: space-between; gap: 6px; }
+  .cards { gap: 0.1in 0.2in; }
+  .ja-head { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Módulos 2 y 3 · Ayuda de trabajo · Aparejos y señalero</div>
+      <h1 class="ja-title">Tarjeta de ángulo de eslinga y capacidad</h1>
+      <p class="ja-sub">Corta por las líneas punteadas. Una en tu cartera, otra en la caja de aparejos.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="cards">
+    <!-- 1 Formula -->
+    <div class="card">
+      <div class="k">Tarjeta 1 · La fórmula</div>
+      <h4>Tensión en cada ramal</h4>
+      <div class="f">T = (W ÷ n) × factor</div>
+      <div><b>W</b> = carga en el gancho (objeto + separador, eslingas, grilletes) · <b>n</b> = ramales que la cargan</div>
+      <div><b>Factor</b> = 1 ÷ sen(ángulo), ángulo medido <b>desde la horizontal</b></div>
+      <div>Brida de 3 o 4 ramales: calcúlala como si <b>solo 2 ramales</b> cargaran, a menos que una persona calificada diga otra cosa.</div>
+    </div>
+
+    <!-- 2 Factors -->
+    <div class="card">
+      <div class="k">Tarjeta 2 · Factores de ángulo de carga</div>
+      <h4>Dilo en voz alta antes de que se mueva el gancho</h4>
+      <table>
+        <tr><th>Ángulo</th><th>Factor</th><th>2 ramales, 1,000 lb: cada ramal</th></tr>
+        <tr><td>90°</td><td>1.000</td><td>500 lb</td></tr>
+        <tr><td>60°</td><td>1.155</td><td>578 lb</td></tr>
+        <tr><td>50°</td><td>1.305</td><td>653 lb</td></tr>
+        <tr><td>45°</td><td>1.414</td><td>707 lb</td></tr>
+        <tr><td>30°</td><td>2.000</td><td class="hit">1,000 lb</td></tr>
+      </table>
+      <div><span class="hit">Nunca menos de 30°.</span> Usa eslingas más largas o un separador.</div>
+    </div>
+
+    <!-- 3 Riverside RTU -->
+    <div class="card">
+      <div class="k">Tarjeta 3 · Ejemplo resuelto</div>
+      <h4>Unidad de techo (RTU) de Riverside</h4>
+      <div>RTU 6,800 lb + separador y aparejos 400 lb = <b>7,200 lb</b> · brida de 2 ramales de cable de acero · cada ramal con capacidad de 5,000 lb</div>
+      <div class="f">60°: 3,600 × 1.155 = 4,158 lb</div>
+      <div>60° <span class="ok">OK</span> · 45°: 5,091 lb <span class="hit">EXCEDE</span> · 30°: 7,200 lb <span class="hit">EXCEDE</span></div>
+      <div>Misma carga, mismas eslingas. Solo cambió el ángulo.</div>
+    </div>
+
+    <!-- 4 Riverside panel -->
+    <div class="card">
+      <div class="k">Tarjeta 4 · Ejemplo resuelto</div>
+      <h4>Panel de muro cortina</h4>
+      <div>Panel de 1,100 lb · brida de 2 ramales de banda · cada ramal con capacidad de 1,000 lb en vertical</div>
+      <div class="f">30°: 550 × 2.000 = 1,100 lb</div>
+      <div>30° <span class="hit">EXCEDE</span> · 60°: 635 lb <span class="ok">OK</span></div>
+      <div>Ramales desiguales: el ramal más cercano al centro de gravedad (casi siempre el más corto) carga más. Elige cada ramal según su parte.</div>
+    </div>
+
+    <!-- 5 Hitches -->
+    <div class="card">
+      <div class="k">Tarjeta 5 · Enganches</div>
+      <h4>Lee la etiqueta para el enganche que uses</h4>
+      <ul>
+        <li><b>Vertical:</b> la capacidad vertical de la etiqueta.</li>
+        <li><b>De ahorque:</b> la capacidad de ahorque de la etiqueta, por lo general del 75% (cable de acero) al 80% (cadena, sintética) de la vertical.</li>
+        <li><b>Canasta, ramales verticales:</b> unas 2× la vertical, si la D/d lo permite.</li>
+        <li><b>Canasta o brida en ángulo:</b> × sen(ángulo). A 60°, 2 × V × 0.866.</li>
+      </ul>
+      <div>Nunca cargues un aparejo más allá de su capacidad nominal. <cite>1926.251(a)(1)</cite></div>
+    </div>
+
+    <!-- 6 Choke angle + D/d -->
+    <div class="card">
+      <div class="k">Tarjeta 6 · Ángulo de ahorque y D/d</div>
+      <h4>Los ahorques cerrados y los dobleces apretados restan capacidad</h4>
+      <table>
+        <tr><th>Ángulo de ahorque</th><th>&gt;120°</th><th>90–120°</th><th>60–89°</th><th>30–59°</th><th>0–29°</th></tr>
+        <tr><td>% de la capacidad de ahorque</td><td>100</td><td>87</td><td>74</td><td>62</td><td>49</td></tr>
+      </table>
+      <div><b>D/d</b> = diámetro de lo que rodea la eslinga ÷ diámetro del cuerpo de la eslinga. Las capacidades de canasta de cable de acero suponen <b>D/d ≥ 25</b>. Eficiencia aprox.: 25:1 100% · 10:1 86% · 8:1 84% · 4:1 75% · 1:1 50%. Usa la tabla del fabricante de tu eslinga.</div>
+    </div>
+
+    <!-- 7 Weights -->
+    <div class="card">
+      <div class="k">Tarjeta 7 · Pesos</div>
+      <h4>Reglas prácticas (manda la etiqueta o el plano)</h4>
+      <table>
+        <tr><td>Acero</td><td>490 lb/pie³ · placa de 1 pulg. ≈ 40.8 lb/pie²</td></tr>
+        <tr><td>Viga W</td><td>W12×26 = 26 lb/pie (30 pies = 780 lb)</td></tr>
+        <tr><td>Concreto</td><td>150 lb/pie³</td></tr>
+        <tr><td>Varilla #4 · #5 · #8</td><td>0.668 · 1.043 · 2.670 lb/pie</td></tr>
+        <tr><td>Agua · aluminio · vidrio</td><td>62.4 · ≈165 · ≈162 lb/pie³</td></tr>
+      </table>
+    </div>
+
+    <!-- 8 Before the hook moves -->
+    <div class="card" style="background:#10161C;color:#fff;border-color:#10161C">
+      <div class="k" style="color:#FFC629">Tarjeta 8 · Antes de que se mueva el gancho</div>
+      <h4 style="color:#fff">Cuatro preguntas</h4>
+      <div><b>1. ¿Cuánto pesa?</b> Objeto + aparejos. Un número real.</div>
+      <div><b>2. ¿Dónde está el CG?</b> Gancho sobre él. Izaje de prueba de unas pulgadas.</div>
+      <div><b>3. ¿Cuál es el ángulo?</b> 30° o más. Di el factor.</div>
+      <div><b>4. ¿Cada pieza aguanta su parte?</b> Con etiqueta legible, inspeccionada hoy.</div>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Factores según la guía de OSHA sobre uso seguro de eslingas (Guidance on Safe Sling Use); valores de enganche, ángulo de ahorque y D/d según ASME B30.9 y las guías del fabricante. Sigue siempre la etiqueta de la eslinga.</span>
+    <span>RSP-2026 · M2/M3</span>
+  </div>
+</div>
+</body>
+</html>

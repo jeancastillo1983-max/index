@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Risk Assessment — Aerial Lifts &amp; MEWPs</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .sheet { font-size: 8.6pt; zoom: .88; }
+  .ids { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 2px 14px; margin: 0 0 4px; }
+  .ids label, .lbl { font: 700 7.5pt/1 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; }
+  .ids .write { margin-top: 7px; }
+  .fill { color: var(--blue); font-weight: 600; font-size: 8.6pt; display: block; min-height: 14px; border-bottom: 1px solid var(--ink); padding-top: 2px; }
+  .ex td { color: var(--blue); font-weight: 600; }
+  h2 .n { display: inline-block; background: var(--orange); color: #fff; width: 18px; text-align: center; border-radius: 3px; margin-right: 6px; }
+  h2 { margin: 7px 0 4px; font-size: 11.5pt; }
+  table { font-size: 8.2pt; margin: 2px 0 4px; }
+  td { padding: 3px 6px; height: 13px; } th { padding: 4px 6px; }
+  table.equip td:first-child { width: 2.9in; }
+  td.c, th.c { width: 0.45in; text-align: center; }
+  .ja-head { margin-bottom: 8px; } .stripe { margin-bottom: 8px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 8.4pt; }
+  .opts span { display: inline-flex; gap: 5px; align-items: center; }
+  .tick.on { background: var(--blue); box-shadow: inset 0 0 0 2px #fff; }
+  ol.steps { margin: 2px 0 2px; padding-left: 16px; font-size: 8.2pt; line-height: 1.32; } ol.steps li { margin-bottom: 1px; }
+  .box { padding: 5px 8px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .example { color: var(--blue); }
+  table, .box, .two { break-inside: avoid; page-break-inside: avoid; }
+  .ja-foot { margin-top: 8px; }
+  .sheet:not(.ex) table.equip td { height: 34px; }
+  .sheet:not(.ex) .write { min-height: 18px; }
+</style></head><body>
+<div class="sheet">
+  <div class="ja-head"><div><div class="kicker">Aerial Lifts &amp; MEWPs · Module 4 job aid</div><h1 class="ja-title">Workplace Risk Assessment</h1><p class="ja-sub">Fill it in at the spot, before the MEWP goes up. Redo it when the task, the machine, the weather or the ground changes. <cite>ANSI/SAIA A92.22</cite> <cite>1926.453(b)(2)</cite></p></div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div></div>
+  <div class="stripe"></div>
+  <div class="ids"><div><label>Project</label><span class="write"></span></div><div><label>Task / location</label><span class="write"></span></div><div><label>Date / time</label><span class="write"></span></div><div><label>MEWP make / model / unit #</label><span class="write"></span></div><div><label>ANSI group / type</label><span class="write"></span></div><div><label>Operator / occupants</label><span class="write"></span></div></div>
+  <h2><span class="n">1</span>Check each hazard at the spot</h2>
+  <table class="equip"><thead><tr><th>Hazard</th><th>What we found / what we'll do</th><th class="c">OK</th><th>Control in place</th></tr></thead><tbody><tr><td>Ground: firm, compacted, no voids, trenches, fresh fill, covers or soft spots</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Slope: measured, within the decal rating (brakes set, chocks if on an incline)</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Overhead: structure, canopy, ducts, joists — crush and entrapment points</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Power lines: voltage (from the utility), distance, everything that can reach</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Wind and weather: forecast, gusts, rain, lightning, ice; manufacturer rated wind</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Load: people + tools + materials vs. the capacity decal (restricted / unrestricted)</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Traffic and people below: exclusion zone, barricades, delivery routes</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Other trades and operations nearby (cranes, hoists, overhead work)</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Fall protection: guardrails; harness + lanyard to the platform anchor (booms)</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Rescue: plan in place, ground-control person on the ground, lowering known</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr></tbody></table>
+  <div class="two">
+    <div><h2><span class="n">2</span>Stop and re-plan if…</h2><ol class="steps"><li>Ground won't hold the wheel load or slope exceeds the decal</li><li>Wind or gusts above the rated wind speed; lightning</li><li>Anything energized within reach of 10 ft (more above 50 kV)</li><li>Load over the capacity decal, or load sensing tripped</li><li>Pre-start defect, or the rescue plan isn't in place</li></ol></div>
+    <div><h2><span class="n">3</span>Sign-off</h2>
+      <span class="lbl">Assessed by (MEWP supervisor)</span><span class="write"></span>
+      <span class="lbl" style="margin-top:5px">Operator briefed (signature)</span><span class="write"></span>
+      <span class="lbl" style="margin-top:5px">Occupants briefed: platform controls, e-stop, tie-off</span><span class="write"></span>
+      <span class="lbl" style="margin-top:5px">Re-check due (time / trigger)</span><span class="write"></span></div>
+  </div>
+  <div class="ja-foot"><span>Use the decals and manual of the machine on site: slope, wind and capacity ratings differ by model. 10 ft is the minimum from lines up to 50 kV (OSHA aerial lift guidance; 1926.416(a)); get the voltage from the utility.</span><span>MEWP-2026 · Risk Assessment v1.0</span></div>
+</div>
+
+<div class="sheet ex">
+  <div class="ja-head"><div><div class="kicker">Aerial Lifts &amp; MEWPs · Module 4 job aid · <span class="example">Filled-in example</span></div><h1 class="ja-title">Workplace Risk Assessment: Riverside North Lot</h1><p class="ja-sub">Example only. Riverside Medical Office is a fictional project used throughout the course.</p></div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div></div>
+  <div class="stripe"></div>
+  <div class="ids"><div><label>Project</label><span class="fill">Riverside Medical Office</span></div><div><label>Task / location</label><span class="fill">Set IGUs, north face, grid 2–3, Level 3</span></div><div><label>Date / time</label><span class="fill">Tue 6:45 a.m.</span></div><div><label>MEWP make / model / unit #</label><span class="fill">60-ft telescopic boom, unit B-2</span></div><div><label>ANSI group / type</label><span class="fill">Group B, Type 3</span></div><div><label>Operator / occupants</label><span class="fill">Nina (operator, alone: load) · Ray on the ground</span></div></div>
+  <h2><span class="n">1</span>Check each hazard at the spot</h2>
+  <table class="equip"><thead><tr><th>Hazard</th><th>What we found / what we'll do</th><th class="c">OK</th><th>Control in place</th></tr></thead><tbody><tr><td>Ground: firm, compacted, no voids, trenches, fresh fill, covers or soft spots</td><td><span class="fill">Paved lot. Fill behind new curb is soft after rain: stay off it. Mats in the truck if needed</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Moved 12 ft east onto paving</span></td></tr><tr><td>Slope: measured, within the decal rating (brakes set, chocks if on an incline)</td><td><span class="fill">Lot slopes about 4°; decal max 5°. Set across the low side, level indicator checked</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Brakes set, chocks in</span></td></tr><tr><td>Overhead: structure, canopy, ducts, joists — crush and entrapment points</td><td><span class="fill">Entry canopy steel over grid 4. No raising under the canopy; approach slowly, spotter</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Spotter: Dee</span></td></tr><tr><td>Power lines: voltage (from the utility), distance, everything that can reach</td><td><span class="fill">13.2 kV on River Road, about 30 ft from the face. Keep the whole machine ≥ 10 ft; observer</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Line flagged, observer named</span></td></tr><tr><td>Wind and weather: forecast, gusts, rain, lightning, ice; manufacturer rated wind</td><td><span class="fill">Decal 28 mph. Forecast 15 mph, gusts near 30 after 1 p.m. Stop glazing above the rating</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Wind check at 12:30</span></td></tr><tr><td>Load: people + tools + materials vs. the capacity decal (restricted / unrestricted)</td><td><span class="fill">Glass unit 280 lb + Nina 165 lb + cups 30 lb = 475 lb < 500 lb unrestricted. Andre stays on the ground</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Load read aloud</span></td></tr><tr><td>Traffic and people below: exclusion zone, barricades, delivery routes</td><td><span class="fill">Delivery route under the boom. Cones + chain around the swing area; deliveries via south gate</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Barricade up 6:50</span></td></tr><tr><td>Other trades and operations nearby (cranes, hoists, overhead work)</td><td><span class="fill">Roofers above grid 1 until 10 a.m.: no work below them</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Agreed with roofing foreman</span></td></tr><tr><td>Fall protection: guardrails; harness + lanyard to the platform anchor (booms)</td><td><span class="fill">Nina in harness, short lanyard to the platform anchor. Never the steel</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Checked at the basket</span></td></tr><tr><td>Rescue: plan in place, ground-control person on the ground, lowering known</td><td><span class="fill">Rescue plan on file (north face). Ray on ground controls; backup boom B-1 staged</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Plan reviewed 6:40</span></td></tr></tbody></table>
+  <div class="two">
+    <div><h2><span class="n">2</span>Stop and re-plan if…</h2><ol class="steps"><li>Ground won't hold the wheel load or slope exceeds the decal</li><li>Wind or gusts above the rated wind speed; lightning</li><li>Anything energized within reach of 10 ft (more above 50 kV)</li><li>Load over the capacity decal, or load sensing tripped</li><li>Pre-start defect, or the rescue plan isn't in place</li></ol></div>
+    <div><h2><span class="n">3</span>Sign-off</h2>
+      <span class="lbl">Assessed by (MEWP supervisor)</span><span class="fill">Tasha</span>
+      <span class="lbl" style="margin-top:5px">Operator briefed (signature)</span><span class="fill">Nina</span>
+      <span class="lbl" style="margin-top:5px">Occupants briefed: platform controls, e-stop, tie-off</span><span class="fill">n/a: operator alone (Ray briefed as ground-control backup)</span>
+      <span class="lbl" style="margin-top:5px">Re-check due (time / trigger)</span><span class="fill">12:30 wind check; after any move</span></div>
+  </div>
+  <div class="ja-foot"><span>Use the decals and manual of the machine on site: slope, wind and capacity ratings differ by model. 10 ft is the minimum from lines up to 50 kV (OSHA aerial lift guidance; 1926.416(a)); get the voltage from the utility.</span><span>MEWP-2026 · Risk Assessment v1.0</span></div>
+</div>
+</body></html>

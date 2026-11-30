@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+  <title id="t">Corte transversal de Riverside Avenue</title>
+  <desc id="d">Corte transversal bajo Riverside Avenue: asfalto y capa de base, relleno viejo sobre arena, ductos poco profundos de comunicaciones (naranja) y de electricidad (rojo), una línea de gas amarilla con su zona de tolerancia, una tubería principal de agua azul y el colector sanitario verde a 11 pies de profundidad, donde se conecta el nuevo lateral. Las marcas de pintura en el pavimento quedan encima de cada línea.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0EE"/><stop offset="1" stop-color="#E8F0F6"/></linearGradient>
+    <pattern id="fill" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#8E7F6A"/><circle cx="8" cy="10" r="3" fill="#7A6C59"/><circle cx="28" cy="26" r="4" fill="#9C8D77"/><rect x="20" y="6" width="6" height="4" fill="#6E6150"/></pattern>
+    <pattern id="sand" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#D8C08A"/><circle cx="5" cy="6" r="1.4" fill="#BFA66F"/><circle cx="16" cy="15" r="1.4" fill="#BFA66F"/><circle cx="10" cy="20" r="1" fill="#C9B07A"/></pattern>
+    <pattern id="tz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFC629" fill-opacity=".18"/><line x1="0" y1="0" x2="0" y2="14" stroke="#FFC629" stroke-width="5" stroke-opacity=".55"/></pattern>
+  </defs>
+  <!-- sky + skyline -->
+  <rect width="1600" height="200" fill="url(#sky)"/>
+  <rect x="40" y="70" width="140" height="130" fill="#B6C8D8"/><rect x="200" y="100" width="90" height="100" fill="#C3D2DF"/>
+  <rect x="1260" y="40" width="200" height="160" fill="#B6C8D8"/><rect x="1470" y="90" width="110" height="110" fill="#C3D2DF"/>
+  <g fill="#DCE8F2"><rect x="1280" y="60" width="30" height="24"/><rect x="1330" y="60" width="30" height="24"/><rect x="1380" y="60" width="30" height="24"/><rect x="1280" y="110" width="30" height="24"/><rect x="1330" y="110" width="30" height="24"/><rect x="1380" y="110" width="30" height="24"/></g>
+  <!-- sidewalks + curb -->
+  <rect x="0" y="188" width="170" height="14" fill="#B9C0C6" stroke="#22303C" stroke-width="2"/>
+  <rect x="1430" y="188" width="170" height="14" fill="#B9C0C6" stroke="#22303C" stroke-width="2"/>
+  <!-- soil -->
+  <rect x="0" y="230" width="1600" height="270" fill="url(#fill)"/>
+  <rect x="0" y="500" width="1600" height="400" fill="url(#sand)"/>
+  <path d="M0 500 Q400 486 800 504 T1600 496" fill="none" stroke="#22303C" stroke-width="2" stroke-dasharray="10 8" opacity=".6"/>
+  <!-- groundwater ~9 ft (y=650) -->
+  <rect x="0" y="650" width="1600" height="250" fill="#6E8FB0" fill-opacity=".22"/>
+  <path d="M0 650 H1600" stroke="#2F6DB5" stroke-width="2.5" stroke-dasharray="14 8"/>
+  <path d="M1500 640 l12 -14 l12 14 z" fill="#2F6DB5"/>
+  <!-- pavement + base -->
+  <rect x="170" y="200" width="1260" height="16" fill="#4E5964" stroke="#22303C" stroke-width="2"/>
+  <rect x="170" y="216" width="1260" height="16" fill="#A9B1B8"/>
+  <path d="M800 194 v8" stroke="#F3F1E6" stroke-width="4"/>
+  <rect x="620" y="198" width="44" height="5" fill="#F3F1E6"/><rect x="940" y="198" width="44" height="5" fill="#F3F1E6"/>
+  <!-- proposed trench (white dashed) to the main -->
+  <path d="M690 232 V770 H910 V232" fill="#FFFFFF" fill-opacity=".14" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="16 10"/>
+  <path d="M690 196 H910" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="16 10"/>
+  <!-- utilities: comms (orange) 2 ft, electric (red) 2.5 ft, gas (yellow) 3.5 ft, water (blue) 5 ft, sanitary (green) 11 ft -->
+  <g stroke="#22303C" stroke-width="2.5">
+    <circle cx="330" cy="300" r="12" fill="#F26B1D"/><circle cx="360" cy="300" r="12" fill="#F26B1D"/>
+    <rect x="1130" y="312" width="70" height="40" rx="4" fill="#9AA3AB"/>
+    <circle cx="1150" cy="332" r="10" fill="#D7263D"/><circle cx="1180" cy="332" r="10" fill="#D7263D"/>
+  </g>
+  <!-- tolerance zone around gas -->
+  <rect x="470" y="310" width="200" height="120" rx="8" fill="url(#tz)" stroke="#C99700" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="570" cy="370" r="20" fill="#FFC629" stroke="#22303C" stroke-width="2.5"/>
+  <circle cx="1040" cy="450" r="26" fill="#2F6DB5" stroke="#22303C" stroke-width="2.5"/>
+  <!-- sanitary main 11 ft (center y=750) with tie-in stub -->
+  <circle cx="800" cy="740" r="46" fill="#3DAA4F" stroke="#22303C" stroke-width="3"/>
+  <circle cx="800" cy="740" r="34" fill="#2E8540" stroke="#22303C" stroke-width="1.5"/>
+  <path d="M846 724 L1430 640" stroke="#22303C" stroke-width="22" stroke-linecap="round"/>
+  <path d="M846 724 L1430 640" stroke="#3DAA4F" stroke-width="16" stroke-linecap="round"/>
+  <!-- paint marks on pavement above each line -->
+  <g stroke-width="6" stroke-linecap="round">
+    <path d="M345 192 v-14 M335 186 l10 -10 l10 10" stroke="#F26B1D" fill="none"/>
+    <path d="M570 192 v-14 M560 186 l10 -10 l10 10" stroke="#FFC629" fill="none"/>
+    <path d="M1040 192 v-14 M1030 186 l10 -10 l10 10" stroke="#2F6DB5" fill="none"/>
+    <path d="M1165 192 v-14 M1155 186 l10 -10 l10 10" stroke="#D7263D" fill="none"/>
+    <path d="M800 186 v-10" stroke="#3DAA4F" fill="none"/>
+  </g>
+  <g stroke="#22303C" stroke-width="2"><line x1="560" y1="150" x2="560" y2="190"/><path d="M560 150 l26 8 l-26 8 z" fill="#FFC629"/>
+    <line x1="1030" y1="150" x2="1030" y2="190"/><path d="M1030 150 l26 8 l-26 8 z" fill="#2F6DB5"/></g>
+  <!-- cones -->
+  <g stroke="#22303C" stroke-width="2"><path d="M640 196 l12 -40 l12 40 z" fill="#F26B1D"/><rect x="646" y="172" width="12" height="6" fill="#F3F1E6"/>
+    <path d="M936 196 l12 -40 l12 40 z" fill="#F26B1D"/><rect x="942" y="172" width="12" height="6" fill="#F3F1E6"/></g>
+  <!-- depth ruler -->
+  <g font-family="JetBrains Mono, monospace" font-size="22" fill="#22303C">
+    <rect x="40" y="202" width="70" height="580" rx="6" fill="#F4F6F7" fill-opacity=".9" stroke="#22303C" stroke-width="2"/>
+    <g stroke="#22303C" stroke-width="2"><line x1="95" y1="200" x2="110" y2="200"/><line x1="95" y1="300" x2="110" y2="300"/><line x1="95" y1="400" x2="110" y2="400"/><line x1="95" y1="500" x2="110" y2="500"/><line x1="95" y1="600" x2="110" y2="600"/><line x1="95" y1="700" x2="110" y2="700"/><line x1="95" y1="750" x2="110" y2="750"/></g>
+    <text x="52" y="230">0</text><text x="52" y="308">2</text><text x="52" y="408">4</text><text x="52" y="508">6</text><text x="52" y="608">8</text><text x="46" y="708">10</text><text x="46" y="772">11</text>
+  </g>
+</svg>

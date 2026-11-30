@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de verificación de la inspección diaria de excavaciones — Persona Competente en Excavaciones y Zanjas</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .meta { display: grid; grid-template-columns: 1.3fr 0.8fr 0.7fr 1.3fr; gap: 6px 12px; margin-bottom: 6px; font-size: 9pt; }
+  .meta label { display: block; color: var(--muted); font: 700 8pt/1 var(--display); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+  .meta2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 12px; font-size: 8.8pt; margin-bottom: 4px; }
+  .meta2 span { display: flex; gap: 6px; align-items: center; }
+  table.walk td:nth-child(2), table.walk th:nth-child(2),
+  table.walk td:nth-child(3), table.walk th:nth-child(3),
+  table.walk td:nth-child(4), table.walk th:nth-child(4) { width: 34px; text-align: center; }
+  table.walk { font-size: 8.8pt; margin-bottom: 0; }
+  table.walk td { padding: 2.4px 6px; line-height: 1.28; }
+  table.walk th { padding: 4px 6px; }
+  table.walk td.sec { background: #E7EDF3 !important; font: 800 9.3pt/1.1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }
+  h2 { margin: 8px 0 4px; }
+  table.log td { height: 25px; }
+  .small { font-size: 8.5pt; }
+  .remove { margin-top: 8px; }
+  .remove p { font-size: 9pt; margin: 0 0 4px; }
+  .box, table.log, .sig { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Persona Competente en Excavaciones y Zanjas · Ayuda de trabajo · Módulo 7</div>
+      <h1 class="ja-title">Inspección diaria de la excavación</h1>
+      <p class="ja-sub">Antes de que alguien entre. Otra vez según se necesite en el turno. Otra vez después de cada lluvia o de lo que la empeore. <cite>1926.651(k)(1)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="meta">
+    <div><label>Proyecto / ubicación de la excavación</label><span class="write"></span></div>
+    <div><label>Fecha</label><span class="write"></span></div>
+    <div><label>Hora</label><span class="write"></span></div>
+    <div><label>Persona competente</label><span class="write"></span></div>
+  </div>
+  <div class="meta">
+    <div><label>Profundidad (punto más hondo)</label><span class="write"></span></div>
+    <div><label>Ancho del fondo</label><span class="write"></span></div>
+    <div><label>Largo abierto</label><span class="write"></span></div>
+    <div><label>Tipo de suelo (A / B / C / roca) + pruebas</label><span class="write"></span></div>
+  </div>
+  <div class="meta2">
+    <span><i class="tick"></i> Inicio del turno</span>
+    <span><i class="tick"></i> Durante el turno</span>
+    <span><i class="tick"></i> Tras lluvia / tormenta</span>
+    <span><i class="tick"></i> Tras otro cambio: ________</span>
+  </div>
+
+  <table class="walk">
+    <thead><tr><th>Revisión</th><th>OK</th><th>Corregir</th><th>N/A</th></tr></thead>
+    <tbody>
+      <tr><td class="sec" colspan="4">Protección contra derrumbes <cite>1926.652(a)–(g)</cite></td></tr>
+      <tr><td>Sistema de protección a 5 pies o más (o con menos de 5 pies si ves cualquier señal de derrumbe); no es roca estable a menos que de verdad lo sea</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Taludes no más empinados que la Tabla B-1 para el tipo de suelo de hoy (C 1½:1 · B 1:1 · A ¾:1); más de 20 pies = diseño de PE</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Escudo / apuntalamiento según datos tabulados; hoja de datos <b>en la obra</b>; profundidad nominal ≥ la de la zanja para este suelo</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>No más de 2 pies excavados bajo la caja o el apuntalamiento (y solo si está clasificado para toda la profundidad, sin pérdida de suelo)</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Nadie trabaja fuera de los extremos de la caja ni dentro del escudo mientras se mueve</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>¿Piezas dañadas del apuntalamiento o la caja? Fuera de servicio hasta que se aprueben <cite>652(d)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">Señales de derrumbe <cite>1926.651(k)(2)</cite></td></tr>
+      <tr><td>Grietas de tensión paralelas al borde · paredes abombadas · cara que se desprende o descascara · fondo que se levanta o hierve</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Agua que se filtra de la cara · material o pavimento que se asienta · caja corrida o espacio que se abre detrás</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">Bordes, material excavado y equipo <cite>1926.651(j)</cite> <cite>(e)</cite> <cite>(f)</cite></td></tr>
+      <tr><td>Material excavado, tubo, materiales y equipo a <b>2 pies</b> del borde como mínimo, o contenidos</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Nadie bajo un cucharón cargado o una carga levantada; lejos de los camiones mientras se cargan</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Topes, barricadas o un señalero donde el operador no ve el borde</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">Acceso, agua, aire, servicios, vecinos</td></tr>
+      <tr><td>Escalera, escalera fija o rampa a no más de <b>25 pies</b> de cada trabajador en zanjas de 4 pies o más; escalera 3 pies arriba del borde <cite>651(c)(2)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Sin agua estancada ni que suba, o bomba funcionando y vigilada por la persona competente <cite>651(h)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Aire probado antes de entrar a más de 4 pies si se espera una atmósfera peligrosa: O<sub>2</sub> ≥ 19.5 %, inflamables ≤ 20 % LFL <cite>651(g)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Servicios marcados; líneas expuestas soportadas o protegidas <cite>651(b)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Zapatas, muros, banquetas y pavimento vecinos sin socavar, o soportados <cite>651(i)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Alta visibilidad para quien esté cerca del tráfico; pasarelas con barandal para cruzar 6 pies o más <cite>651(d)</cite> <cite>(l)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Inspección diaria de la excavación · reverso</div>
+      <h1 class="ja-title">Lo vi · Lo arreglé · Avisé</h1>
+      <p class="ja-sub">OSHA no te exige anotarlo. Upchurch sí: un nombre, una hora y lo que hiciste son tu prueba de que revisaste.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <table class="log">
+    <thead><tr><th style="width:24px">#</th><th style="width:16%">Ubicación / estación</th><th>Lo que encontraste</th><th>Acción tomada</th><th style="width:17%">A quién avisaste · hora</th><th style="width:44px">Cerrado</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>6</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box bad remove">
+    <h3 style="margin-top:0">Primero sácalos. Después arréglalo.</h3>
+    <p>Si ves señales de un posible derrumbe, un sistema de protección que falla, una atmósfera peligrosa o cualquier otra condición peligrosa, <b>todos los expuestos salen ya</b> y se quedan afuera hasta que se arregle y vuelvas a inspeccionar. <cite>1926.651(k)(2)</cite></p>
+    <p class="small" style="margin:0">Dilo claro: "Todos arriba por la escalera. Ya. La pared se está agrietando en la estación 2."</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:10px">
+    <div class="box warn">
+      <h3 style="margin-top:0">Vuelve a inspeccionar después de</h3>
+      <p class="small" style="margin:0">Lluvia o deshielo · agua en la zanja · equipo pesado o camiones más cerca · vibración (compactadora, tráfico, hincado de pilotes) · zanja más honda o más ancha · caja movida · cualquier señal del frente de esta hoja.</p>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Vuelve a clasificar el suelo cuando</h3>
+      <p class="small" style="margin:0">Se moja o empieza a filtrar agua · encuentras relleno u otra capa · aparecen grietas · empieza la vibración. El tipo de suelo puede bajar durante el día. Nunca sube porque vas atrasado.</p>
+    </div>
+  </div>
+
+  <h2>Ejemplo de registro</h2>
+  <table>
+    <tbody><tr><td style="width:24px">1</td><td style="width:16%">Lateral pluvial, est. 2+40</td><td>Grieta de tensión a 3 pies del borde este tras la lluvia de la noche</td><td>Cuadrilla afuera. Se retiró el material, se puso la caja, reinspección 7:35. Cuadrilla adentro 7:40.</td><td style="width:17%">Ray (capataz) 6:55</td><td style="width:44px">✓</td></tr></tbody>
+  </table>
+
+  <div class="sig">
+    <div>Firma de la persona competente</div>
+    <div>Fecha / hora</div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Riverside Medical Office es un proyecto de capacitación ficticio. Usa este formato en tu propia obra.</span>
+    <span>29 CFR 1926 Subpart P · 1926.651(k)</span>
+  </div>
+</div>
+</body>
+</html>

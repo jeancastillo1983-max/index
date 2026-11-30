@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla de plan de rescate — Persona Competente en Protección contra Caídas</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .sheet { font-size: 9pt; zoom: .9; }
+  .ids { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 2px 14px; margin: 0 0 4px; }
+  .ids label, .lbl { font: 700 7.5pt/1 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; }
+  .ids .write { margin-top: 7px; }
+  .fill { color: var(--blue); font-weight: 600; font-size: 9pt; display: block; min-height: 15px; border-bottom: 1px solid var(--ink); padding-top: 2px; }
+  h2 .n { display: inline-block; background: var(--orange); color: #fff; width: 18px; text-align: center; border-radius: 3px; margin-right: 6px; }
+  table { font-size: 8.4pt; margin: 2px 0 4px; }
+  td { padding: 3px 6px; }
+  th { padding: 4px 6px; }
+  table.equip td:first-child { width: 3.1in; }
+  h2 { margin: 7px 0 4px; font-size: 12pt; }
+  .ja-head { margin-bottom: 8px; }
+  .stripe { margin-bottom: 8px; }
+  td.c, th.c { width: 0.55in; text-align: center; }
+  .opts { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 8.4pt; margin: 2px 0 2px; }
+  .opts span { display: inline-flex; gap: 5px; align-items: center; }
+  .tick.on { background: var(--blue); box-shadow: inset 0 0 0 2px #fff; }
+  ol.steps { margin: 2px 0 0; padding-left: 18px; font-size: 8.4pt; line-height: 1.35; }
+  ol.steps li { margin-bottom: 2px; }
+  .lines .write { margin-top: 10px; }
+  .box { padding: 5px 8px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .example { color: var(--blue); }
+  table, .box, .two, .sig { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1: BLANK TEMPLATE ======================= -->
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Protección contra caídas · Módulo 7 · Ayuda de trabajo</div>
+      <h1 class="ja-title">Plantilla de plan de rescate</h1>
+      <p class="ja-sub">Una página por área de trabajo. Se revisa en el sitio, con la cuadrilla de hoy, antes de que alguien se amarre. <cite>1926.502(d)(20)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="ids">
+    <div><label>Proyecto</label><span class="write"></span></div>
+    <div><label>Área de trabajo / nivel</label><span class="write"></span></div>
+    <div><label>Altura sobre el nivel inferior</label><span class="write"></span></div>
+    <div><label>Preparado por (persona competente)</label><span class="write"></span></div>
+    <div><label>Fecha</label><span class="write"></span></div>
+    <div><label>Volver a verificar cuando</label><span class="write"></span></div>
+  </div>
+
+  <h2><span class="n">1</span>¿Dónde podría alguien quedar colgando?</h2>
+  <div class="two lines">
+    <div><span class="lbl">Lugares (borde, abertura, borde de avance, perímetro del techo)</span><span class="write"></span></div>
+    <div><span class="lbl">Sistema de detención en uso (SRL, eslinga, línea horizontal) y anclaje</span><span class="write"></span></div>
+  </div>
+
+  <h2><span class="n">2</span>Método de rescate</h2>
+  <div class="two">
+    <div class="box"><span class="lbl">Principal</span>
+      <div class="opts"><span><i class="tick"></i>Autorrescate</span><span><i class="tick"></i>Plataforma elevadora</span><span><i class="tick"></i>Equipo de rescate / izado</span><span><i class="tick"></i>Escalera (baja, trabajador consciente)</span></div>
+      <span class="write"></span></div>
+    <div class="box"><span class="lbl">Respaldo (si el principal no alcanza o no arranca)</span>
+      <div class="opts"><span><i class="tick"></i>Autorrescate</span><span><i class="tick"></i>Plataforma elevadora</span><span><i class="tick"></i>Equipo de rescate / izado</span><span><i class="tick"></i>Escalera</span></div>
+      <span class="write"></span></div>
+  </div>
+
+  <h2><span class="n">3</span>Equipo listo y revisado hoy</h2>
+  <table class="equip">
+    <thead><tr><th>Equipo</th><th>Dónde está</th><th class="c">Revisado</th><th>Quién / hora</th></tr></thead>
+    <tbody>
+      <tr><td>Plataforma: alcanza el lugar, con carga o combustible, dónde están las llaves</td><td></td><td class="c"><span class="tick"></span></td><td></td></tr>
+      <tr><td>Equipo de rescate (izado o descenso), inspeccionado</td><td></td><td class="c"><span class="tick"></span></td><td></td></tr>
+      <tr><td>Correas de alivio contra trauma en cada arnés</td><td></td><td class="c"><span class="tick"></span></td><td></td></tr>
+      <tr><td>Radio o teléfono con señal en el área de trabajo</td><td></td><td class="c"><span class="tick"></span></td><td></td></tr>
+      <tr><td>Botiquín de primeros auxilios / DEA</td><td></td><td class="c"><span class="tick"></span></td><td></td></tr>
+      <tr><td>Etiquetas de fuera de servicio para equipo que detuvo una caída <cite>1926.502(d)(19)</cite></td><td></td><td class="c"><span class="tick"></span></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">4</span>Personas (asignadas, en el turno, capacitadas)</h2>
+  <table>
+    <thead><tr><th>Función</th><th>Nombre</th><th>Suplente</th><th>Capacitado / simulacro (fecha)</th></tr></thead>
+    <tbody>
+      <tr><td>Líder del rescate (persona competente)</td><td></td><td></td><td></td></tr>
+      <tr><td>Operador de la plataforma</td><td></td><td></td><td></td></tr>
+      <tr><td>Rescatista (canasta o equipo)</td><td></td><td></td><td></td></tr>
+      <tr><td>Quien llama al 911</td><td></td><td></td><td></td></tr>
+      <tr><td>Corredor al portón (recibe y guía a los paramédicos)</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="two">
+    <div>
+      <h2><span class="n">5</span>Para la llamada al 911</h2>
+      <div class="lines"><span class="lbl">Dirección de la obra</span><span class="write"></span><span class="lbl" style="margin-top:6px">Portón que deben usar los paramédicos</span><span class="write"></span><span class="lbl" style="margin-top:6px">Hospital más cercano / ruta</span><span class="write"></span></div>
+    </div>
+    <div>
+      <h2><span class="n">6</span>Cuando pase</h2>
+      <ol class="steps">
+        <li><b>Contacto de voz.</b> Ya va la ayuda. Correas de alivio, mover las piernas.</li>
+        <li><b>Arranca el rescate y llama al 911 al mismo tiempo.</b> Corredor al portón.</li>
+        <li><b>Conecta antes de desconectar.</b> Primero al sistema de rescate, luego suelta el de detención.</li>
+        <li><b>Evaluación médica</b> para todo el que colgó, aunque “se sienta bien”.</li>
+        <li><b>Etiqueta fuera de servicio</b> el equipo que detuvo la caída.</li>
+        <li><b>Reporta</b> y corrige el plan el mismo día.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2><span class="n">7</span>Registro de simulacros</h2>
+  <table>
+    <thead><tr><th>Fecha</th><th>Hasta contacto de voz</th><th>Hasta lugar seguro</th><th>Qué corregimos</th><th>Iniciales PC</th></tr></thead>
+    <tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+
+  <div class="ja-foot">
+    <span>Planea en minutos: muchos programas buscan llegar al trabajador caído en unos 6 minutos (ANSI/ASSP Z359.2). El 911 es parte del plan, nunca todo el plan.</span>
+    <span>FPCP-2026 · Plan de rescate v1.0</span>
+  </div>
+</div>
+
+<!-- ======================= PAGE 2: RIVERSIDE EXAMPLE ======================= -->
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Protección contra caídas · Módulo 7 · Ayuda de trabajo · <span class="example">Ejemplo lleno</span></div>
+      <h1 class="ja-title">Plan de rescate: techo de Riverside</h1>
+      <p class="ja-sub">Solo ejemplo. Riverside Medical Office es un proyecto ficticio del curso.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="ids">
+    <div><label>Proyecto</label><span class="fill">Riverside Medical Office</span></div>
+    <div><label>Área de trabajo / nivel</label><span class="fill">Perímetro del techo, los cuatro lados</span></div>
+    <div><label>Altura sobre el nivel inferior</label><span class="fill">56 pies al suelo (4 pisos)</span></div>
+    <div><label>Preparado por (persona competente)</label><span class="fill">Tasha G.</span></div>
+    <div><label>Fecha</label><span class="fill">Lun., empiezan los techadores</span></div>
+    <div><label>Volver a verificar cuando</label><span class="fill">Diario en la reunión; si cambia cuadrilla, plataforma o acceso</span></div>
+  </div>
+
+  <h2><span class="n">1</span>¿Dónde podría alguien quedar colgando?</h2>
+  <div class="two lines">
+    <div><span class="lbl">Lugares</span><span class="fill">Borde del techo fuera de la línea de advertencia (N, S, O); lado este sobre el pretil de 24 pulg.; tragaluces del atrio</span></div>
+    <div><span class="lbl">Sistema de detención en uso y anclaje</span><span class="fill">SRL de los techadores en anclajes de techo diseñados (por persona calificada), retirados del borde</span></div>
+  </div>
+
+  <h2><span class="n">2</span>Método de rescate</h2>
+  <div class="two">
+    <div class="box"><span class="lbl">Principal</span>
+      <div class="opts"><span><i class="tick"></i>Autorrescate</span><span><i class="tick on"></i>Plataforma elevadora</span><span><i class="tick"></i>Equipo de rescate</span><span><i class="tick"></i>Escalera</span></div>
+      <span class="fill">Plataforma de pluma de 60 pies en el estac. norte; alcanza bordes N y E. Quien va en la canasta se amarra a su anclaje.</span></div>
+    <div class="box"><span class="lbl">Respaldo</span>
+      <div class="opts"><span><i class="tick"></i>Autorrescate</span><span><i class="tick"></i>Plataforma elevadora</span><span><i class="tick on"></i>Equipo de rescate / izado</span><span><i class="tick"></i>Escalera</span></div>
+      <span class="fill">Equipo de rescate armado en la escotilla; subir al techo o bajar a la losa N4 (lados S y O, donde no alcanza la plataforma).</span></div>
+  </div>
+
+  <h2><span class="n">3</span>Equipo listo y revisado hoy</h2>
+  <table class="equip">
+    <thead><tr><th>Equipo</th><th>Dónde está</th><th class="c">Revisado</th><th>Quién / hora</th></tr></thead>
+    <tbody>
+      <tr><td>Plataforma: alcanza, carga, llaves</td><td><span style="color:var(--blue)">Estac. norte; llaves en caja con candado</span></td><td class="c"><span class="tick on"></span></td><td><span style="color:var(--blue)">Ray K. 6:45</span></td></tr>
+      <tr><td>Equipo de rescate, inspeccionado</td><td><span style="color:var(--blue)">Caja de herramientas en la escotilla</span></td><td class="c"><span class="tick on"></span></td><td><span style="color:var(--blue)">Tasha G. 6:50</span></td></tr>
+      <tr><td>Correas de alivio contra trauma en cada arnés</td><td><span style="color:var(--blue)">Revisadas en la reunión</span></td><td class="c"><span class="tick on"></span></td><td><span style="color:var(--blue)">Capataz de techo 6:35</span></td></tr>
+      <tr><td>Radio / teléfono con señal</td><td><span style="color:var(--blue)">Canal 3; hay señal en el techo</span></td><td class="c"><span class="tick on"></span></td><td><span style="color:var(--blue)">Tasha G.</span></td></tr>
+      <tr><td>Botiquín de primeros auxilios / DEA</td><td><span style="color:var(--blue)">Oficina + descanso de escalera N4</span></td><td class="c"><span class="tick on"></span></td><td><span style="color:var(--blue)">Jordan (seguridad)</span></td></tr>
+      <tr><td>Etiquetas de fuera de servicio</td><td><span style="color:var(--blue)">Caja de herramientas en la escotilla</span></td><td class="c"><span class="tick on"></span></td><td><span style="color:var(--blue)">Tasha G.</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">4</span>Personas</h2>
+  <table>
+    <thead><tr><th>Función</th><th>Nombre</th><th>Suplente</th><th>Capacitado / simulacro</th></tr></thead>
+    <tbody>
+      <tr><td>Líder del rescate (PC)</td><td><span style="color:var(--blue)">Tasha G.</span></td><td><span style="color:var(--blue)">Capataz de techadores</span></td><td><span style="color:var(--blue)">Simulacro vie., a 2 pies de la losa N1</span></td></tr>
+      <tr><td>Operador de la plataforma</td><td><span style="color:var(--blue)">Ray K.</span></td><td><span style="color:var(--blue)">Sam O.</span></td><td><span style="color:var(--blue)">Certificado de operador + simulacro vie.</span></td></tr>
+      <tr><td>Rescatista (canasta o equipo)</td><td><span style="color:var(--blue)">Tasha G.</span></td><td><span style="color:var(--blue)">Marisol P.</span></td><td><span style="color:var(--blue)">Capacitación en equipo de rescate + simulacro vie.</span></td></tr>
+      <tr><td>Quien llama al 911</td><td><span style="color:var(--blue)">Marco (superintendente)</span></td><td><span style="color:var(--blue)">Administrativo de la oficina de obra</span></td><td><span style="color:var(--blue)">Tarjeta con la dirección en el teléfono</span></td></tr>
+      <tr><td>Corredor al portón</td><td><span style="color:var(--blue)">Dee R.</span></td><td><span style="color:var(--blue)">Cualquier ayudante en N1</span></td><td><span style="color:var(--blue)">Instruido en la reunión de arranque</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="two">
+    <div>
+      <h2><span class="n">5</span>Para la llamada al 911</h2>
+      <div class="lines"><span class="lbl">Dirección de la obra</span><span class="fill">(pegada en la puerta de la oficina y en cada teléfono)</span><span class="lbl" style="margin-top:6px">Portón que deben usar los paramédicos</span><span class="fill">Portón 2, estacionamiento norte (junto a la plataforma)</span><span class="lbl" style="margin-top:6px">Hospital más cercano / ruta</span><span class="fill">Sala de emergencias del dueño, 2.1 millas; el corredor da indicaciones</span></div>
+    </div>
+    <div>
+      <h2><span class="n">6</span>Cuando pase</h2>
+      <ol class="steps">
+        <li><b>Contacto de voz</b> desde el borde del techo, amarrado. Correas de alivio.</li>
+        <li><b>Ray a la plataforma, Marco al 911, Dee al Portón 2.</b></li>
+        <li><b>Conecta antes de desconectar</b> en la canasta.</li>
+        <li><b>Evaluación de paramédicos</b> para el trabajador rescatado.</li>
+        <li><b>Etiqueta fuera de servicio</b> la SRL y el arnés.</li>
+        <li><b>Reporta</b> a Jordan; actualiza este plan hoy.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2><span class="n">7</span>Registro de simulacros</h2>
+  <table>
+    <thead><tr><th>Fecha</th><th>Hasta contacto de voz</th><th>Hasta lugar seguro</th><th>Qué corregimos</th><th>Iniciales PC</th></tr></thead>
+    <tbody><tr><td><span style="color:var(--blue)">Vie.</span></td><td><span style="color:var(--blue)">0:40</span></td><td><span style="color:var(--blue)">6:10</span></td><td><span style="color:var(--blue)">Llaves a caja con candado en la plataforma; carga diaria</span></td><td><span style="color:var(--blue)">TG</span></td></tr></tbody>
+  </table>
+
+  <div class="ja-foot">
+    <span>Ejemplo ficticio para capacitación. Tu plan debe corresponder a tu obra, tu equipo y tu gente.</span>
+    <span>FPCP-2026 · Plan de rescate v1.0 · Ejemplo</span>
+  </div>
+</div>
+</body>
+</html>

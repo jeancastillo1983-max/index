@@ -1,0 +1,26 @@
+Videos — edición en español (aerial-lifts-mewp-es), revisado 2026-11-29
+
+Swapped to a Spanish version: none.
+Searched YouTube for Spanish versions from the same channels (WorkSafe Victoria, IPAForg, JLG University/JLG Industries,
+Drilling Contractor/IPAF, Manlift Group, Haulotte, WorkSafeBC, Genie, Quick Reach Group). Spanish MEWP videos exist from
+other channels (Sullair Argentina, MATILSA, Weeklysafety in Spanish, LOXAM España) and IPAF has other Spanish titles
+("¡Encuentra el error!", IPAF LATAM rescue plans), but none is the same video/topic from the same channel, so all stay English.
+Their titles carry "(video en inglés)"; title-card posters were regenerated in Spanish (dev/make-title-cards.js).
+
+Stay English (media id · youtube id · channel · poster):
+- vid_m1 · toK80lrH7vE · WorkSafe Victoria · Spanish title card
+- vid_m1_alt · -yX6ZYFrCMY · IPAForg · Spanish title card
+- vid_m2 · m-z7G8NWCMM · JLG University · Spanish title card
+- vid_m2_alt · TU9pu1PAR-w · JLG University · Spanish title card
+- vid_m3 · p7ug_KQJ7nw · JLG Industries · Spanish title card
+- vid_m3_alt · GJ9A263MgVA · JLG Industries · Spanish title card
+- vid_m3_ipaf · siXQzUV84kA · IPAForg · YouTube thumbnail
+- vid_m4 · VDYXgnsG3RA · IPAForg · YouTube thumbnail
+- vid_m5 · 5aVWkk4K_HQ · Drilling Contractor Magazine · Spanish title card
+- vid_m5_alt · YpgTpjtmIWg · Manlift Group · Spanish title card
+- vid_m6 · ulPZFeQ8ko8 · IPAForg · Spanish title card
+- vid_m6_alt · 3K38irN05jg · Haulotte · Spanish title card
+- vid_m7 · OATbbDySdug · WorkSafeBC · Spanish title card
+- vid_m7_alt · oDZafjGxSuw · IPAForg · Spanish title card
+- vid_m8 · atI0k-4O15c · Genie · YouTube thumbnail
+- vid_m8_alt · zmPHeChvJL8 · Quick Reach Group · YouTube thumbnail

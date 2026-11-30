@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de inspección de aparejos</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin: 6px 0 8px; font-size: 9pt; color: var(--muted); }
+  .fields div { border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+  table.check td { padding: 1px 5px; font-size: 8pt; line-height: 1.2; }
+  table.check td:first-child { text-align: center; width: 22px; }
+  table.check th { font-size: 8.5pt; }
+  td.remove { color: var(--bad); font-size: 8pt; }
+  .sec td { background: #E6EEF8 !important; font: 800 9.5pt/1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); padding: 3px 6px; }
+  .src { font-size: 7.5pt; color: var(--muted); font-weight: 600; }
+  .stripe { margin-bottom: 6px; }
+  .log td { height: 24px; }
+  .log th { font-size: 8pt; }
+  .steps { margin: 0; padding-left: 16px; font-size: 8.5pt; }
+  .steps li { margin-bottom: 1px; }
+  .ja-sub { font-size: 9pt; }
+  .sheet .box p { font-size: 8.5pt; }
+  /* Spanish runs longer: tighten slightly to keep two pages */
+  .ja-sub { font-size: 8.5pt; }
+  .steps { font-size: 8pt; }
+  .sheet .box p { font-size: 8pt; }
+  table.check td, td.remove { font-size: 7.8pt; line-height: 1.15; }
+</style>
+</head>
+<body>
+<!-- PAGE 1: PRE-SHIFT CHECK -->
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Módulo 4 · Ayuda de trabajo · Cada día antes de usar</div>
+      <h1 class="ja-title">Lista de inspección de aparejos</h1>
+      <p class="ja-sub">Eslingas, sujeciones y accesorios, cada día antes de usarlos, por la persona competente designada por el empleador, y durante el uso si las condiciones lo requieren. Dañado o defectuoso: fuera de servicio de inmediato. <cite>1926.251(a)(1)</cite> <cite>1926.251(a)(6)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="fields"><div>Persona competente designada</div><div>Fecha / turno</div><div>Proyecto</div></div>
+
+  <table class="check">
+    <tr><th>✓</th><th>Revisión</th><th>Retira de servicio si…</th></tr>
+    <tr class="sec"><td colspan="3">Cada pieza de aparejo</td></tr>
+    <tr><td><span class="tick"></span></td><td>ID permanente y legible con la capacidad nominal (para el enganche que usarás)</td><td class="remove">Etiqueta faltante, arrancada o ilegible. Sin etiqueta, no hay izaje. <cite>1926.251(a)(2)(i)–(iii)</cite></td></tr>
+    <tr><td><span class="tick"></span></td><td>La capacidad nominal cubre la carga con este enganche y ángulo de eslinga</td><td class="remove">La carga excedería la capacidad marcada <cite>1926.251(a)(2)(ii)</cite></td></tr>
+    <tr class="sec"><td colspan="3">Eslingas de cable de acero</td></tr>
+    <tr><td><span class="tick"></span></td><td>El cuerpo, de punta a punta, pasándolo por las manos con guantes</td><td class="remove">Alambres rotos: más del 10 % de los alambres en cualquier tramo de 8 diámetros <cite>1926.251(c)(4)(iv)</cite>; ASME, más estricto: 10 alambres rotos en un paso, o 5 en un torón en un paso <span class="src">ASME B30.9</span></td></tr>
+    <tr><td><span class="tick"></span></td><td>Forma del cable</td><td class="remove">Coca (doblez) <cite>1926.251(c)(7)</cite>, aplastamiento, jaula de pájaro u otra deformación; abrasión severa <span class="src">ASME B30.9</span></td></tr>
+    <tr><td><span class="tick"></span></td><td>Calor y corrosión</td><td class="remove">Decoloración o daño por calor (alma de fibra a más de 200°F <cite>1926.251(c)(14)</cite>); corrosión severa <span class="src">ASME B30.9</span></td></tr>
+    <tr><td><span class="tick"></span></td><td>Ojos, casquillos, terminales</td><td class="remove">Terminales agrietados, deformados o desgastados <span class="src">ASME B30.9</span>; ojos hechos con grapas o nudos <cite>1926.251(c)(4)(iii)</cite></td></tr>
+    <tr class="sec"><td colspan="3">Eslingas de cadena de aleación</td></tr>
+    <tr><td><span class="tick"></span></td><td>Etiqueta: tamaño, grado, capacidad nominal, fabricante. Fecha periódica ≤ 12 meses</td><td class="remove">Etiqueta faltante <cite>1926.251(b)(1)</cite>; inspección periódica vencida <cite>1926.251(b)(6)</cite></td></tr>
+    <tr><td><span class="tick"></span></td><td>Eslabón por eslabón</td><td class="remove">Desgaste mayor que la Tabla H-1 <cite>1926.251(b)(5)</cite>; eslabones estirados, doblados, mellados, con muescas o agrietados; decoloración por calor <span class="src">guía de OSHA sobre eslingas / ASME B30.9</span></td></tr>
+    <tr><td><span class="tick"></span></td><td>Ganchos, anillos y eslabones con capacidad ≥ la cadena</td><td class="remove">Ganchos o eslabones hechizos, tornillos como sujetadores <cite>1926.251(b)(2)–(3)</cite></td></tr>
+    <tr class="sec"><td colspan="3">Eslingas sintéticas de banda (reata) y eslingas redondas</td></tr>
+    <tr><td><span class="tick"></span></td><td>Etiqueta: fabricante, capacidades por enganche, material</td><td class="remove">Etiqueta faltante o ilegible <cite>1926.251(e)(1)</cite></td></tr>
+    <tr><td><span class="tick"></span></td><td>Cada pulgada, ambas caras y bordes</td><td class="remove">Quemaduras por ácido o cáusticos; partes derretidas o carbonizadas; enganchones, perforaciones, rasgaduras o cortaduras; costuras rotas o gastadas; herrajes deformados <cite>1926.251(e)(8)</cite>; nudos; hilos rojos visibles <span class="src">fabricante</span>; hilos del núcleo de la eslinga redonda expuestos <span class="src">ASME B30.9</span></td></tr>
+    <tr class="sec"><td colspan="3">Grilletes, ganchos, cáncamos, anillos giratorios</td></tr>
+    <tr><td><span class="tick"></span></td><td>Grillete: perno del fabricante bien enroscado, capacidad legible <cite>1926.251(f)(1)</cite></td><td class="remove">Tornillo o perno equivocado; cuerpo doblado, estirado o agrietado; daño por calor, salpicadura de soldadura <span class="src">ASME B30.26</span></td></tr>
+    <tr><td><span class="tick"></span></td><td>Gancho de grúa: el pestillo cierra la garganta <cite>1926.1433(d)(4)</cite></td><td class="remove">Pestillo faltante o que no cierra; garganta abierta más del 5 % (máx. 1/4 pulg.); torcedura visible; desgaste mayor al 10 %; grietas <span class="src">ASME B30.10</span></td></tr>
+    <tr><td><span class="tick"></span></td><td>Cáncamos y anillos giratorios de izaje</td><td class="remove">Vástago doblado, rosca dañada, hombro que no asienta; anillo giratorio sin el torque del fabricante <span class="src">fabricante</span></td></tr>
+  </table>
+
+  <div class="grid-2">
+    <div class="box bad">
+      <h3 style="margin-top:0">¿Algo falló? Fuera de servicio, este turno</h3>
+      <ol class="steps">
+        <li>Para. No lo cuelgues, ni siquiera "para una carga ligera".</li>
+        <li>Etiqueta: <b>NO USAR</b> · fecha · defecto · tu nombre.</li>
+        <li>Al contenedor rojo o caja con candado, fuera del área de trabajo <cite>1926.251(a)(3)</cite>.</li>
+        <li>Anótalo (página 2) y avísale a la persona competente designada.</li>
+        <li>Consigue un reemplazo bueno antes del izaje; destruye o devuelve el malo según la política.</li>
+              </ol>
+    </div>
+    <div class="box warn">
+      <h3 style="margin-top:0">¿OSHA o ASME?</h3>
+      <p>Las líneas con <cite>1926.251</cite> son reglas de OSHA para construcción. Las marcadas <span class="src">ASME / fabricante</span> son criterios de la industria (ASME B30.9, B30.10, B30.26 e instrucciones del fabricante). Upchurch aplica el más estricto. Los límites de temperatura varían: sigue la etiqueta y al fabricante.</p>
+    </div>
+  </div>
+
+  <div class="ja-foot"><span>Diaria = persona competente designada, antes del uso. Periódica de cadenas = al menos cada 12 meses, registrada (página 2).</span><span>RSP-2026 · M4 · p1</span></div>
+</div>
+
+<!-- PAGE 2: LOG -->
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Módulo 4 · Ayuda de trabajo · Persona competente designada</div>
+      <h1 class="ja-title">Registro de inspección de aparejos</h1>
+      <p class="ja-sub">Revisiones diarias e inspecciones periódicas. Eslingas de cadena de aleación: inspección periódica completa al menos cada 12 meses, con registro del mes más reciente en que se inspeccionó cada eslinga. <cite>1926.251(b)(6)</cite> Otras eslingas: periódica anual en servicio normal, de mensual a trimestral en servicio severo. <span class="src">ASME B30.9</span></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="fields"><div>Proyecto / obra</div><div>Persona competente designada</div><div>Página</div></div>
+
+  <table class="log">
+    <tr><th>Fecha</th><th>Tipo<br>Diaria / Periódica</th><th>Elemento</th><th>ID / n.º de etiqueta</th><th>Capacidad nominal (enganche)</th><th>Última periódica</th><th>Resultado<br>Pasa / Retirado</th><th>Hallazgos / acción</th><th>Firma</th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="grid-3">
+    <div class="box"><h3 style="margin-top:0">Un registro completo</h3><p>Fecha · diaria o periódica · elemento e ID · capacidad nominal · resultado · lo que encontraste · firma. Sin espacios en blanco, ningún "OK" sin nombre.</p></div>
+    <div class="box"><h3 style="margin-top:0">No firmes "Pasa" si</h3><p>Etiqueta ilegible · periódica de cadena de más de 12 meses · un tornillo en un grillete · daño tapado con cinta · "lo usamos ayer" en vez de revisarlo.</p></div>
+    <div class="box"><h3 style="margin-top:0">Dónde guardarlo</h3><p>En el estante de aparejos o en la oficina de obra, donde la cuadrilla y el gerente de seguridad puedan verlo. Elementos retirados: anota cómo se desecharon y la fecha.</p></div>
+  </div>
+
+  <div class="ja-foot"><span>Nombres de proyecto ficticios para capacitación. Revisa contra las instrucciones de los fabricantes de tus eslingas y ASME B30.9 / B30.10 / B30.26.</span><span>RSP-2026 · M4 · p2</span></div>
+</div>
+</body>
+</html>

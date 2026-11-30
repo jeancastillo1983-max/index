@@ -1,0 +1,11 @@
+{
+  "_about": "Casting for the Spanish narration (Kokoro-82M, Apache-2.0, run offline by tools/build-audio.py). lang es-419 = espeak-ng Latin-American Spanish phonemes (seseo), matching the US Latin-American register of the text; 'es' would give Castilian (ceceo). Native Spanish Kokoro voices: ef_dora, em_alex, em_santa. English voices (af_*/am_*) speak Spanish with these phonemes and give the extra distinct voices. Chosen from the audition pack (deliverables/ladders-stairways-es/Ladders-Stairways-ES_Voice-Auditions.zip). Speeds target about 150-170 words per minute. Build with: COURSE=ladders-stairways-es ~/.cache/fpcp-tts/venv/bin/python ladders-stairways-es/dev/build-audio-es.py",
+  "tasha":   { "voice": "ef_dora",    "speed": 0.86, "lang": "es-419", "note": "Narradora, líder de cuadrilla y persona competente. Voz nativa en español: cálida, segura, la más clara del elenco." },
+  "ray":     { "voice": "em_santa",   "speed": 0.78, "lang": "es-419", "note": "Capataz, 28 años en el oficio. Voz nativa, más grave y pausada." },
+  "marco":   { "voice": "em_alex",    "speed": 0.88, "lang": "es-419", "note": "Superintendente. Voz nativa, medida, de negocios." },
+  "dee":     { "voice": "af_jessica", "speed": 0.89, "lang": "es-419", "note": "Aprendiz de segundo año. Más joven y aguda, claramente distinta de Tasha." },
+  "nate":    { "voice": "am_michael", "speed": 0.95, "lang": "es-419", "note": "Capataz de tablaroca (subcontratista). Buena onda, rápido, un poco impaciente." },
+  "rosa":    { "voice": "af_sarah",   "speed": 0.88, "lang": "es-419", "note": "Electricista oficial. Directa, firme." },
+  "safety":  { "voice": "em_alex",    "speed": 0.88, "lang": "es-419", "note": "Gerente de seguridad (sin líneas habladas por ahora)." },
+  "narrator":{ "voice": "am_liam",    "speed": 0.92, "lang": "es-419", "note": "Voz genérica de la cuadrilla." }
+}

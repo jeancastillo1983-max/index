@@ -1,0 +1,11 @@
+{
+  "_about": "Casting for the Spanish narration (Kokoro-82M, Apache-2.0, run offline by tools/build-audio.py with lang es). Native Spanish Kokoro voices: ef_dora, em_alex, em_santa. English voices (af_*/am_*) speak Spanish with lang es-419 (espeak-ng Spanish phonemes) and are used where more distinct voices are needed. Chosen from the audition pack (deliverables/silica-cp-es/Silica-CP-ES_Voice-Auditions.zip). Speeds target about 150-170 words per minute.",
+  "tasha": { "voice": "ef_dora", "speed": 0.86, "lang": "es-419", "note": "Narradora, líder de cuadrilla y persona competente en sílice. Voz nativa: cálida, segura, la más clara del elenco." },
+  "ray": { "voice": "em_santa", "speed": 0.78, "lang": "es-419", "note": "Capataz, 28 años en el oficio. Voz nativa, más grave y pausada." },
+  "marco": { "voice": "em_alex", "speed": 0.88, "lang": "es-419", "note": "Superintendente. Voz nativa, medida, de negocios." },
+  "dee": { "voice": "af_jessica", "speed": 0.89, "lang": "es-419", "note": "Aprendiz de segundo año. Más joven y aguda, claramente distinta de Tasha." },
+  "safety": { "voice": "am_eric", "speed": 0.9, "lang": "es-419", "note": "Jordan, gerente de seguridad. Dueño del plan escrito de control de exposición." },
+  "narrator": { "voice": "am_liam", "speed": 0.92, "lang": "es-419", "note": "Voz genérica de la cuadrilla." },
+  "sal": { "voice": "am_onyx", "speed": 0.9, "lang": "es-419", "note": "Sal, cortador de concreto. Grave, directo, sin prisa." },
+  "wes": { "voice": "am_adam", "speed": 0.92, "lang": "es-419", "note": "Wes, capataz del subcontratista de pisos. Rápido, presionado por el tiempo." }
+}
