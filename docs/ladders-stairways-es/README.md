@@ -23,11 +23,30 @@ character names, the project name *Riverside Medical Office*, US number format a
 (pies, pulgadas, libras).
 
 ## Videos
-VIDEOS: TODO (lead fills in: which videos were swapped to Spanish versions from the same channel, which stay
-English with "(video en inglés)", posters/title cards).
+All 5 YouTube references stay English: no Spanish version of these videos exists on the same channels
+(U.S. Department of Labor/OSHA, American Ladder Institute, CPWR publish their Spanish ladder material in print only).
+Titles and captions say "(video en inglés)". The three branded title cards (posters that failed the PPE rule)
+were regenerated in Spanish (`ladders-stairways-es/dev/title-cards.js`).
 
 ## Voices (Kokoro-82M, lang `es`)
-VOICES: TODO (lead fills in the cast table from `ladders-stairways-es/voices.json` and the audition pack).
+Kokoro-82M with `"lang": "es-419"` (espeak-ng Latin-American Spanish phonemes: seseo, matching the US Latin-American
+text; plain `es` gives Castilian ceceo). 138 clips, 24.7 min, ≈158 wpm.
+
+| Character | Voice | Why |
+|---|---|---|
+| Tasha (narrator) | `ef_dora` (native Spanish) | Clearest voice; carries almost all narration |
+| Ray | `em_santa` (native) | Deeper, slower, weathered |
+| Marco | `em_alex` (native) | Measured, businesslike |
+| Dee | `af_jessica` speaking Spanish | Higher, younger; clearly distinct from Tasha |
+| Nate | `am_michael` speaking Spanish | Friendly, a little quicker |
+| Rosa | `af_sarah` speaking Spanish | Direct, steady |
+
+Kokoro has only three native Spanish voices, so three characters use English voices with Spanish phonemes.
+The audition pack (`deliverables/ladders-stairways-es/Ladders-Stairways-ES_Voice-Auditions.zip`) has 4 options per
+character; a native speaker should listen and confirm (edit `voices.json`, rerun the build).
+Build: `COURSE=ladders-stairways-es ~/.cache/fpcp-tts/venv/bin/python ladders-stairways-es/dev/build-audio-es.py`
+(wraps `tools/build-audio.py` and rewrites written forms for speech only: 1:4 → "1 a 4", 6:30 a. m. → "seis y media
+de la mañana", Tipo IA → "Tipo uno A", MEP, CPWR, pulg., lb). Auditions: `dev/audition-voices.py`.
 
 ## Checks
 - `node ladders-stairways-es/dev/compare-structure.js` — structure, ids, links, answer keys and citations
