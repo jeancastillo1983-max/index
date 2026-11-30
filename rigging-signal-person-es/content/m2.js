@@ -5,292 +5,292 @@
    tension at the actual angle; rejects legs below 30°; sees the flatter next pick coming.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm2', num: 2, title: 'Check the load: weight, center of gravity, sling angles', minutes: 35,
+  id: 'm2', num: 2, title: 'Revisa la carga: peso, centro de gravedad y ángulos de eslinga', minutes: 35,
   build: 'Storyline',
-  tagline: 'The crew brings you the numbers. You check them before the hook moves.',
+  tagline: 'La cuadrilla te trae los números. Tú los revisas antes de que se mueva el gancho.',
   hero: 'img_m2_hero',
   objectives: [
-    'Check the crew\'s load weight, including the rigging, against tags, drawings and rules of thumb, and send back a number nobody can source.',
-    'Verify the center of gravity and pick points, and stop a load that won\'t hang level before it goes to a connector.',
-    'Check tension per sling leg with the load angle factor (60° 1.155, 45° 1.414, 30° 2.000), reject legs flatter than 30°, and plan for the flatter pick coming next.'
+    'Revisar el peso de la carga que da la cuadrilla, incluido el aparejo, contra etiquetas, planos y reglas prácticas, y regresar cualquier número que nadie pueda respaldar.',
+    'Verificar el centro de gravedad y los puntos de enganche, y detener una carga que no va a colgar nivelada antes de que llegue a un conector.',
+    'Revisar la tensión por ramal con el factor de ángulo de carga (60° 1.155, 45° 1.414, 30° 2.000), rechazar ramales a menos de 30° y planear para el siguiente izaje, que vendrá más plano.'
   ],
   citations: ['1926.32(f) (competent person)', '1926.251(a)(1)', '1926.1401 (definition of load)', 'OSHA Guidance on Safe Sling Use (rated load tables)', 'ASME B30.9'],
   jobAids: [{
-    title: 'Sling angle & capacity card', file: 'jobaids/sling-angle-capacity-card.html', pdf: 'jobaids/pdf/sling-angle-capacity-card.pdf',
-    desc: 'Pocket card: load angle factors, tension per leg, worked Riverside examples, hitch and choke-angle reductions, D/d note, weights of common materials.'
+    title: 'Tarjeta de ángulos y capacidad de eslingas', file: 'jobaids/sling-angle-capacity-card.html', pdf: 'jobaids/pdf/sling-angle-capacity-card.pdf',
+    desc: 'Tarjeta de bolsillo: factores de ángulo de carga, tensión por ramal, ejemplos resueltos de Riverside, reducciones por tipo de enganche y por ángulo de ahorque, nota sobre D/d y pesos de materiales comunes.'
   }],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l1', title: 'What does it weigh?', minutes: 10, blocks: [
-      { type: 'hero', kicker: 'Module 2', title: 'Check the load',
-        text: `The crew brings me a number. My job as the competent person is to check it. If nobody can show where it came from, the hook doesn't move.`,
+    { id: 'm2-l1', title: '¿Cuánto pesa?', minutes: 10, blocks: [
+      { type: 'hero', kicker: 'Módulo 2', title: 'Revisa la carga',
+        text: `La cuadrilla me trae un número. Mi trabajo como persona competente es revisarlo. Si nadie puede mostrar de dónde salió, el gancho no se mueve.`,
         media: 'img_m2_hero',
-        narration: `Every pick starts with a number. Not "it's light." Not "we flew one like it yesterday." A weight. The crew brings it to me, and as the competent person I check it. If nobody can show me where it came from, the hook doesn't move.`,
-        sb: { visual: 'Photo: steel beam rigged on a two-leg bridle, crew clear.', search: 'steel beam crane slings', build: 'Rise: Banner block.' } },
+        narration: `Todo izaje empieza con un número. No "está ligero". No "ayer levantamos una igual". Un peso. La cuadrilla me lo trae y, como persona competente, yo lo reviso. Si nadie me puede mostrar de dónde salió, el gancho no se mueve.`,
+        sb: { visual: 'Foto: viga de acero aparejada con una brida de 2 ramales, cuadrilla retirada.', search: 'steel beam crane slings', build: 'Rise: bloque Banner.' } },
 
-      { type: 'testout', id: 'm2-testout-load', title: 'You probably already know this',
-        text: `Checked a lot of picks already? Get all three right and the center-of-gravity lesson is marked done. The sling-angle lesson is for everyone.`,
+      { type: 'testout', id: 'm2-testout-load', title: 'Probablemente ya sabes esto',
+        text: `¿Ya has revisado muchos izajes? Contesta bien las tres y la lección de centro de gravedad queda marcada como terminada. La lección de ángulos de eslinga es para todos.`,
         questions: [
-          { question: `A W12×26 beam is 30 ft long. About how much does it weigh?`,
+          { question: `Una viga W12×26 mide 30 pies de largo. ¿Más o menos cuánto pesa?`,
             options: [
-              { text: `About 360 lb`, correct: false },
-              { text: `About 780 lb`, correct: true },
-              { text: `About 2,600 lb`, correct: false }
+              { text: `Unas 360 libras`, correct: false },
+              { text: `Unas 780 libras`, correct: true },
+              { text: `Unas 2,600 libras`, correct: false }
             ] },
-          { question: `The hook is not over the load's center of gravity. When it lifts, the load will…`,
+          { question: `El gancho no está sobre el centro de gravedad de la carga. Al levantarla, la carga va a…`,
             options: [
-              { text: `Hang level anyway`, correct: false },
-              { text: `Tilt until the center of gravity is under the hook`, correct: true },
-              { text: `Spin but stay level`, correct: false }
+              { text: `Colgar nivelada de todos modos`, correct: false },
+              { text: `Inclinarse hasta que el centro de gravedad quede bajo el gancho`, correct: true },
+              { text: `Girar pero quedarse nivelada`, correct: false }
             ] },
-          { question: `On a two-leg bridle with unequal legs, which leg carries more?`,
+          { question: `En una brida de 2 ramales con ramales desiguales, ¿cuál ramal carga más?`,
             options: [
-              { text: `The longer leg`, correct: false },
-              { text: `The shorter leg, closer to the center of gravity`, correct: true },
-              { text: `They always split it 50/50`, correct: false }
+              { text: `El ramal más largo`, correct: false },
+              { text: `El ramal más corto, el más cercano al centro de gravedad`, correct: true },
+              { text: `Siempre se reparten 50/50`, correct: false }
             ] }
         ],
         skips: ['m2-l2'],
-        narration: `If you've been checking picks for years, prove it. Three right and you skip the center-of-gravity lesson.`,
-        sb: { build: 'Storyline: 3-question quiz; all correct → set M2_L2_Skipped = true and mark lesson complete.' } },
+        narration: `Si llevas años revisando izajes, demuéstralo. Tres bien y te saltas la lección de centro de gravedad.`,
+        sb: { build: 'Storyline: prueba de 3 preguntas; todas correctas → M2_L2_Skipped = true y marcar la lección como terminada.' } },
 
       { type: 'mcq', id: 'm2-q-rtu',
-        question: `Ray's lift sheet for the RTU says 6,800 lb, straight off the submittal. Bev asks you for the weight on the hook. Your call as the competent person?`,
+        question: `La hoja de izaje de Ray para la RTU dice 6,800 libras, tal cual del submittal. Bev te pide el peso en el gancho. ¿Qué decides como persona competente?`,
         options: [
-          { text: `Approve it. 6,800 lb is what the submittal says.`, correct: false, fb: `That's the unit. The hook also carries the spreader bar, slings and shackles.` },
-          { text: `Send the sheet back: 6,800 lb plus the spreader bar and all the rigging. On our setup, 7,200 lb.`, correct: true, fb: `Right. The load includes everything below the hook. Fix the number before Bev checks her chart.` },
-          { text: `Approve "about 7,000." Close enough.`, correct: false, fb: `Close enough is how charts get exceeded. Add it up.` }
+          { text: `La apruebo. El submittal dice 6,800 libras.`, correct: false, fb: `Ese es el peso de la unidad. El gancho también carga el separador, las eslingas y los grilletes.` },
+          { text: `Regreso la hoja: 6,800 libras más el separador y todo el aparejo. Con nuestro arreglo, 7,200 libras.`, correct: true, fb: `Correcto. La carga incluye todo lo que va debajo del gancho. Corrige el número antes de que Bev revise su tabla.` },
+          { text: `Apruebo "unas 7,000". Está cerca.`, correct: false, fb: `"Está cerca" es como se pasan las tablas de cargas. Súmalo.` }
         ],
-        explain: `In Subpart CC the "load" is the object being hoisted plus the load-attaching equipment: load block, ropes, slings, shackles. On Riverside's RTU pick, the spreader bar and rigging add about 400 lb.`,
+        explain: `En la Subparte CC, la "carga" es el objeto que se iza más el equipo para sujetar la carga: bloque del gancho, cables, eslingas, grilletes. En el izaje de la RTU de Riverside, el separador y el aparejo suman unas 400 libras.`,
         cite: '1926.1401 (load)',
-        narration: `Decide first. Ray's lift sheet says sixty-eight hundred pounds, from the submittal. Do you approve that number for Bev, or send it back?`,
-        sb: { build: 'Storyline: pick-one, feedback layers. Show submittal snippet graphic.' } },
+        narration: `Decide primero. La hoja de izaje de Ray dice seis mil ochocientas libras, del submittal. ¿Le apruebas ese número a Bev o lo regresas?`,
+        sb: { build: 'Storyline: escoger una, capas de retroalimentación. Mostrar gráfico con un recorte del submittal.' } },
 
-      { type: 'table', title: 'Where the weight comes from',
-        headers: ['Source', 'Use it when', 'Watch for'],
+      { type: 'table', title: 'De dónde sale el peso',
+        headers: ['Fuente', 'Úsala cuando', 'Fíjate en'],
         rows: [
-          ['Manufacturer tag, submittal, shipping ticket', 'Equipment, RTUs, panels', 'Shipping weight vs. operating weight; crating'],
-          ['Drawings and shape tables', 'Steel members', 'W12×26 means 26 lb per foot'],
-          ['Volume × unit weight', 'Concrete, plate, bundles', 'Measure, don\'t eyeball'],
-          ['Load cell or crane scale', 'Unknown or odd loads', 'Best number you can get']
+          ['Etiqueta del fabricante, submittal, boleta de envío', 'Equipos, RTU, paneles', 'Peso de envío vs. peso en operación; embalaje'],
+          ['Planos y tablas de perfiles', 'Piezas de acero', 'W12×26 quiere decir 26 libras por pie'],
+          ['Volumen × peso unitario', 'Concreto, placa, atados', 'Mide, no calcules a ojo'],
+          ['Celda de carga o báscula de grúa', 'Cargas desconocidas o raras', 'El mejor número que puedes conseguir']
         ],
-        note: `Ask the crew which source they used. Add the rigging. Then check it against the lift plan.`,
-        narration: `Here's where weights come from. Tags and submittals for equipment. Shape tables for steel. Volume times unit weight for concrete and plate. And when nobody knows, a load cell. When the crew hands me a number, I ask which one they used. Whatever the source, add the rigging.` },
+        note: `Pregúntale a la cuadrilla qué fuente usó. Suma el aparejo. Luego compáralo con el plan de izaje.`,
+        narration: `De aquí salen los pesos. Etiquetas y submittals para equipos. Tablas de perfiles para el acero. Volumen por peso unitario para concreto y placa. Y cuando nadie sabe, una celda de carga. Cuando la cuadrilla me da un número, pregunto cuál fuente usó. Sea cual sea, suma el aparejo.` },
 
-      { type: 'table', title: 'Rules of thumb (verify on the job)',
-        headers: ['Material', 'Weight'],
+      { type: 'table', title: 'Reglas prácticas (verifícalas en la obra)',
+        headers: ['Material', 'Peso'],
         rows: [
-          ['Steel', '490 lb per cubic foot · 1 in plate ≈ 40.8 lb per sq ft'],
-          ['Wide-flange beam', 'Designation in lb per foot (W12×26 = 26 lb/ft)'],
-          ['Concrete (reinforced)', '150 lb per cubic foot'],
-          ['Rebar #4 / #5 / #8', '0.668 / 1.043 / 2.670 lb per foot'],
-          ['Water', '62.4 lb per cubic foot'],
-          ['Aluminum', '≈ 165 lb per cubic foot'],
-          ['Glass', '≈ 162 lb per cubic foot']
+          ['Acero', '490 libras por pie cúbico · placa de 1 pulg. ≈ 40.8 libras por pie cuadrado'],
+          ['Viga de patín ancho', 'La designación en libras por pie (W12×26 = 26 lb/pie)'],
+          ['Concreto (reforzado)', '150 libras por pie cúbico'],
+          ['Varilla #4 / #5 / #8', '0.668 / 1.043 / 2.670 libras por pie'],
+          ['Agua', '62.4 libras por pie cúbico'],
+          ['Aluminio', '≈ 165 libras por pie cúbico'],
+          ['Vidrio', '≈ 162 libras por pie cúbico']
         ],
-        note: `Rules of thumb from rigging tables and CRSI bar weights. Use the tag or drawing when you have one.`,
-        narration: `Keep these in your pocket. Steel, four ninety a cubic foot. A wide-flange beam weighs its second number per foot. Concrete, one-fifty. Number five rebar, about a pound per foot. They're also on your sling angle card.`,
-        sb: { visual: 'Two-column table with material icons.', search: 'steel beam rebar concrete block', build: 'Rise: Table block. Same values printed on the sling-angle card job aid.' } },
+        note: `Reglas prácticas de tablas de aparejos y pesos de varilla del CRSI. Usa la etiqueta o el plano cuando lo tengas.`,
+        narration: `Tráelas en la bolsa. Acero, cuatrocientas noventa libras el pie cúbico. Una viga de patín ancho pesa su segundo número por pie. Concreto, ciento cincuenta. Varilla del número cinco, más o menos una libra por pie. También vienen en tu tarjeta de ángulos de eslinga.`,
+        sb: { visual: 'Tabla de dos columnas con íconos de materiales.', search: 'steel beam rebar concrete block', build: 'Rise: bloque Table. Los mismos valores van impresos en la ayuda de trabajo (tarjeta de ángulos de eslinga).' } },
 
       { type: 'mcq', id: 'm2-q-rebar',
-        question: `Dee's sheet for this morning's bundle: 60 bars of #5 rebar, each 30 ft long, "about 1,200 lb." Check her number. What should it be?`,
+        question: `La hoja de Dee para el atado de esta mañana: 60 varillas del #5, de 30 pies cada una, "unas 1,200 libras". Revisa su número. ¿Cuánto debería ser?`,
         options: [
-          { text: `About 1,880 lb. Send it back and show her the math.`, correct: true, fb: `60 × 30 ft = 1,800 ft × 1.043 lb/ft ≈ 1,877 lb. Add the slings. Walk Dee through it so she catches it next time.` },
-          { text: `About 1,200 lb. Her number is fine.`, correct: false, fb: `That's using #4 at 0.668 lb/ft. These are #5.` },
-          { text: `About 4,800 lb`, correct: false, fb: `That would be #8 bar at 2.670 lb/ft.` }
+          { text: `Unas 1,880 libras. Regrésale la hoja y enséñale las cuentas.`, correct: true, fb: `60 × 30 pies = 1,800 pies × 1.043 lb/pie ≈ 1,877 libras. Suma las eslingas. Repásalo con Dee para que la próxima vez lo detecte ella.` },
+          { text: `Unas 1,200 libras. Su número está bien.`, correct: false, fb: `Eso es usando varilla del #4 a 0.668 lb/pie. Estas son del #5.` },
+          { text: `Unas 4,800 libras`, correct: false, fb: `Eso sería varilla del #8 a 2.670 lb/pie.` }
         ],
-        explain: `Bars × length × weight per foot: 60 × 30 × 1.043 = 1,877 lb. Then add the rigging.`,
+        explain: `Varillas × largo × peso por pie: 60 × 30 × 1.043 = 1,877 libras. Luego suma el aparejo.`,
         cite: 'CRSI standard bar weights',
-        narration: `Your turn to check the crew's math. Sixty bars of number five, thirty feet each. Dee wrote twelve hundred.`,
-        sb: { build: 'Storyline: pick-one with a numeric worked solution on the feedback layer. Alternative: numeric entry, ±50 lb.' } },
+        narration: `Te toca revisar las cuentas de la cuadrilla. Sesenta varillas del número cinco, de treinta pies cada una. Dee escribió mil doscientas.`,
+        sb: { build: 'Storyline: escoger una con la solución numérica resuelta en la capa de retroalimentación. Alternativa: respuesta numérica, ±50 libras.' } },
 
       { type: 'mcq', id: 'm2-q-panel',
-        question: `The panels are tagged 1,100 lb. The glazer says, "They're all about the same." Tomorrow's corner panel is bigger. What's your call today?`,
+        question: `Los paneles traen etiqueta de 1,100 libras. El vidriero dice: "Todos pesan más o menos igual". El panel de esquina de mañana es más grande. ¿Qué decides hoy?`,
         options: [
-          { text: `Approve the corner panel on today's rigging plan.`, correct: false, fb: `"About the same" is a guess. Corner units often weigh more.` },
-          { text: `Hold the corner panel until its own weight comes from its tag or the shop drawing.`, correct: true, fb: `Each piece gets its own number. Spotting the next pick's problem today is the "predictable hazards" half of your job. <cite>1926.32(f)</cite>` },
-          { text: `Add 10% and approve it.`, correct: false, fb: `Better than nothing, still a guess. Get the real number.` }
+          { text: `Apruebo el panel de esquina con el plan de aparejo de hoy.`, correct: false, fb: `"Más o menos igual" es adivinar. Los paneles de esquina muchas veces pesan más.` },
+          { text: `Detengo el panel de esquina hasta tener su propio peso, de su etiqueta o del plano de taller.`, correct: true, fb: `Cada pieza lleva su propio número. Ver hoy el problema del siguiente izaje es la parte de "peligros previsibles" de tu trabajo. <cite>1926.32(f)</cite>` },
+          { text: `Le sumo 10% y lo apruebo.`, correct: false, fb: `Mejor que nada, pero sigue siendo adivinar. Consigue el número real.` }
         ],
-        explain: `Every load needs its own weight. Never exceed the rated capacity of the rigging, which you can't check without a real number.`,
+        explain: `Cada carga necesita su propio peso. Nunca pases la capacidad nominal del aparejo, y eso no lo puedes revisar sin un número real.`,
         cite: '1926.251(a)(1)',
-        narration: `One more. The glazer says they're all about the same. Tomorrow's corner panel is bigger. What's your call today?` },
+        narration: `Una más. El vidriero dice que todos pesan más o menos igual. El panel de esquina de mañana es más grande. ¿Qué decides hoy?` },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `Ask your crew where the weights for the next three picks come from: a tag, a drawing, or a calculation. Any answer that starts with "I think" doesn't get your approval yet.`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `Pregúntale a tu cuadrilla de dónde salen los pesos de los próximos tres izajes: una etiqueta, un plano o un cálculo. Si la respuesta empieza con "yo creo", todavía no tiene tu aprobación.`,
         input: true,
-        narration: `Ask your crew where the next three weights come from. If one of them starts with "I think," it doesn't get your approval yet. Help them find the real number.` },
+        narration: `Pregúntale a tu cuadrilla de dónde salen los próximos tres pesos. Si alguna respuesta empieza con "yo creo", todavía no tiene tu aprobación. Ayúdales a encontrar el número real.` },
 
-      { type: 'continue', label: 'Next: center of gravity' }
+      { type: 'continue', label: 'Siguiente: centro de gravedad' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l2', title: 'Center of gravity', minutes: 10, blocks: [
-      { type: 'text', heading: 'Decide first',
-        body: `Ray's crew has a 30 ft beam rigged with the bridle at the middle. A welded clip makes one end heavier, and Nico needs it to come up level. Do you approve the rigging as it is?`,
-        narration: `Ray's crew rigged the beam at the middle. One end has a heavy clip welded on, and Nico needs it level to land it. Do you approve it? Think about it, then look at the diagram.` },
+    { id: 'm2-l2', title: 'Centro de gravedad', minutes: 10, blocks: [
+      { type: 'text', heading: 'Decide primero',
+        body: `La cuadrilla de Ray tiene una viga de 30 pies aparejada con la brida al centro. Una placa soldada hace que un extremo pese más, y Nico necesita que suba nivelada. ¿Apruebas el aparejo como está?`,
+        narration: `La cuadrilla de Ray aparejó la viga al centro. Un extremo tiene soldada una placa pesada, y Nico la necesita nivelada para colocarla. ¿La apruebas? Piénsalo y luego mira el diagrama.` },
 
       { type: 'labeled', src: 'assets/art/dg-cg.svg',
-        alt: 'Two panels: left, the hook is directly over the center of gravity and the beam hangs level; right, the hook is off to one side and the beam tilts until its center of gravity is under the hook.',
+        alt: 'Dos paneles: a la izquierda, el gancho está justo sobre el centro de gravedad y la viga cuelga nivelada; a la derecha, el gancho está hacia un lado y la viga se inclina hasta que su centro de gravedad queda bajo el gancho.',
         markers: [
-          { x: 25, y: 30, title: 'Hook over the CG', body: `The load hangs level. The legs share it by how close each one is to the CG.` },
-          { x: 75, y: 30, title: 'Hook off the CG', body: `The load tilts until the CG is right under the hook. A tilting load can slide out of a hitch.` },
-          { x: 25, y: 75, title: 'Find the CG', body: `Symmetric loads: the middle. Loads with clips, motors or ductwork: closer to the heavy end. Equipment: check the tag or drawing for a CG mark.` },
-          { x: 75, y: 75, title: 'Fix it before it flies', body: `Lift a few inches, watch it, set it down, adjust. That's the trial lift.` }
+          { x: 25, y: 30, title: 'Gancho sobre el CG', body: `La carga cuelga nivelada. Los ramales se la reparten según qué tan cerca está cada uno del CG.` },
+          { x: 75, y: 30, title: 'Gancho fuera del CG', body: `La carga se inclina hasta que el CG queda justo bajo el gancho. Una carga inclinada se puede salir del enganche.` },
+          { x: 25, y: 75, title: 'Encuentra el CG', body: `Cargas simétricas: al centro. Cargas con placas, motores o ductos: más cerca del extremo pesado. Equipos: busca la marca del CG en la etiqueta o en el plano.` },
+          { x: 75, y: 75, title: 'Corrígelo antes de volarlo', body: `Levanta unas pulgadas, obsérvala, bájala y ajusta. Eso es el izaje de prueba.` }
         ],
-        caption: `The load always ends up with its center of gravity under the hook. Your job is to check that the crew made that happen on purpose.`,
-        narration: `Here's the rule that never changes. A load always ends up with its center of gravity under the hook. If you rig it right, that means it hangs level. If you don't, it tilts until it gets there, and a tilting load can walk right out of a hitch.`,
-        sb: { visual: 'dg-cg.svg with 4 markers.', search: 'load center of gravity diagram rigging', build: 'Rise: Labeled Graphic, 4 markers.' } },
+        caption: `La carga siempre termina con su centro de gravedad bajo el gancho. Tu trabajo es revisar que la cuadrilla lo haya logrado a propósito.`,
+        narration: `Esta regla nunca cambia. Una carga siempre termina con su centro de gravedad bajo el gancho. Si la aparejas bien, eso quiere decir que cuelga nivelada. Si no, se inclina hasta llegar ahí, y una carga inclinada se puede salir del enganche.`,
+        sb: { visual: 'dg-cg.svg con 4 marcadores.', search: 'load center of gravity diagram rigging', build: 'Rise: Labeled Graphic, 4 marcadores.' } },
 
-      { type: 'callout', variant: 'note', title: 'The shorter leg carries more',
-        body: `When the pick points aren't the same distance from the CG, the leg closer to the CG, usually the shorter, steeper one, carries more. A 780 lb beam picked 12 ft and 18 ft from its CG: the near leg carries about 468 lb, the far leg about 312 lb.`,
-        narration: `When the pick points aren't evenly spaced, the legs don't split it evenly. The leg closer to the center of gravity carries more. Twelve feet on one side, eighteen on the other: the near leg takes about sixty percent. Size every leg for the heavier share.` },
+      { type: 'callout', variant: 'note', title: 'El ramal más corto carga más',
+        body: `Cuando los puntos de enganche no están a la misma distancia del CG, el ramal más cercano al CG, casi siempre el más corto y empinado, carga más. Una viga de 780 libras enganchada a 12 y 18 pies de su CG: el ramal cercano carga unas 468 libras y el lejano unas 312.`,
+        narration: `Cuando los puntos de enganche no están parejos, los ramales no se reparten la carga parejo. El ramal más cercano al centro de gravedad carga más. Doce pies de un lado, dieciocho del otro: el ramal cercano toma más o menos el sesenta por ciento. Escoge cada ramal para la parte más pesada.` },
 
-      { type: 'sequence', id: 'm2-seq-cg', title: 'Getting a load to hang level',
-        prompt: `Put the checks Tasha runs on the clip-heavy beam in order.`,
+      { type: 'sequence', id: 'm2-seq-cg', title: 'Cómo lograr que una carga cuelgue nivelada',
+        prompt: `Pon en orden las revisiones que hace Tasha en la viga con la placa pesada.`,
         items: [
-          'Get the weight and look for anything that shifts the CG (clips, attachments)',
-          'Estimate the CG and set the pick points so the hook sits over it',
-          'Size each leg for the share it actually carries',
-          'Lift a few inches and watch it hang',
-          'Set it down and adjust if it tilts, then lift'
+          'Conseguir el peso y buscar lo que mueve el CG (placas, accesorios)',
+          'Estimar el CG y colocar los puntos de enganche para que el gancho quede sobre él',
+          'Escoger cada ramal para la parte que de verdad carga',
+          'Levantar unas pulgadas y observar cómo cuelga',
+          'Bajarla y ajustar si se inclina, luego levantar'
         ],
-        fb: `Weight, CG, sized legs, then a short trial lift. Adjust on the ground, never with the load in the air and somebody's hands on it.`,
-        narration: `Put my checks in order. Notice where the trial lift lands.`,
-        sb: { build: 'Storyline: drag-to-order, 5 items, Submit; correct order layer.' } },
+        fb: `Peso, CG, ramales del tamaño correcto y luego un izaje de prueba corto. Se ajusta en el piso, nunca con la carga en el aire y las manos de alguien encima.`,
+        narration: `Pon mis revisiones en orden. Fíjate en dónde queda el izaje de prueba.`,
+        sb: { build: 'Storyline: arrastrar para ordenar, 5 elementos, botón Enviar; capa con el orden correcto.' } },
 
       { type: 'quote', speaker: 'nico', mood: 'serious',
-        text: `If it comes up crooked, don't send it to me and hope. I'm standing on a beam. Fix it on the ground.`,
-        narration: `Nico's the one at the top. He'd like you to fix it on the ground.` },
+        text: `Si sube chueca, no me la mandes a ver qué pasa. Estoy parado en una viga. Arréglala en el piso.`,
+        narration: `Nico es el que está arriba. Él prefiere que lo arregles en el piso.` },
 
       { type: 'mcq', id: 'm2-q-cg',
-        question: `Trial lift: the beam comes up a few inches and tips toward the clip end. Ray says, "Send it, Nico can muscle it." Your call?`,
+        question: `Izaje de prueba: la viga sube unas pulgadas y se inclina hacia el extremo de la placa. Ray dice: "Mándala, Nico la acomoda a fuerza". ¿Qué decides?`,
         options: [
-          { text: `Approve it. Nico can muscle it level.`, correct: false, fb: `Never hand a tilted load to a connector at height.` },
-          { text: `Stop it: land it, move the pick points toward the heavy end, and trial-lift again.`, correct: true, fb: `Exactly. Adjust on the ground. Stopping it is the prompt corrective measure you're authorized to take. <cite>1926.32(f)</cite>` },
-          { text: `Add a tag line to hold it level.`, correct: false, fb: `Tag lines control spin and swing. They don't fix a CG problem.` }
+          { text: `La apruebo. Nico la puede nivelar a fuerza.`, correct: false, fb: `Nunca le pases una carga inclinada a un conector en las alturas.` },
+          { text: `La detengo: se baja, se mueven los puntos de enganche hacia el extremo pesado y se hace otro izaje de prueba.`, correct: true, fb: `Exacto. Se ajusta en el piso. Detenerla es la medida correctiva inmediata que tienes autoridad para tomar. <cite>1926.32(f)</cite>` },
+          { text: `Le pongo un cabo guía para mantenerla nivelada.`, correct: false, fb: `Los cabos guía controlan el giro y el balanceo. No corrigen un problema de CG.` }
         ],
-        explain: `A tilt means the hook isn't over the CG. Land it, move the rigging toward the heavy end, retry.`,
+        explain: `Si se inclina, el gancho no está sobre el CG. Bájala, mueve el aparejo hacia el extremo pesado y vuelve a probar.`,
         cite: 'ASME B30.9 (rigging practice)',
-        narration: `Trial lift tips toward the clip end, and Ray wants to send it. Your call.` },
+        narration: `El izaje de prueba se inclina hacia el extremo de la placa, y Ray quiere mandarla. Tú decides.` },
 
-      { type: 'continue', label: 'Next: the angle changes everything' }
+      { type: 'continue', label: 'Siguiente: el ángulo lo cambia todo' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm2-l3', title: 'Sling angles', minutes: 15, blocks: [
+    { id: 'm2-l3', title: 'Ángulos de eslinga', minutes: 15, blocks: [
       { type: 'mcq', id: 'm2-q-angle-first',
-        question: `Two rigging plans land on your clipboard for the same 1,100 lb panel and the same two slings. Plan A: legs at 60° from horizontal. Plan B: legs at 30°. Which plan puts more tension in each leg?`,
+        question: `Te llegan dos planes de aparejo para el mismo panel de 1,100 libras y las mismas dos eslingas. Plan A: ramales a 60° desde la horizontal. Plan B: ramales a 30°. ¿Cuál plan pone más tensión en cada ramal?`,
         options: [
-          { text: `Rig A, the steeper one.`, correct: false, fb: `Steeper legs carry less. Watch the calculator.` },
-          { text: `Rig B, the flatter one. Each leg carries the full 1,100 lb.`, correct: true, fb: `Right. At 30°, each leg sees twice its share.` },
-          { text: `Same. The load didn't change.`, correct: false, fb: `The load didn't change. The tension in each leg did.` }
+          { text: `El aparejo A, el más empinado.`, correct: false, fb: `Los ramales más empinados cargan menos. Fíjate en la calculadora.` },
+          { text: `El aparejo B, el más plano. Cada ramal carga las 1,100 libras completas.`, correct: true, fb: `Correcto. A 30°, cada ramal carga el doble de su parte.` },
+          { text: `Igual. La carga no cambió.`, correct: false, fb: `La carga no cambió. La tensión en cada ramal sí.` }
         ],
-        explain: `Tension per leg = (load ÷ legs) × load angle factor. Factor = 1 ÷ sin(angle from horizontal): 60° → 1.155, 30° → 2.000.`,
+        explain: `Tensión por ramal = (carga ÷ ramales) × factor de ángulo de carga. Factor = 1 ÷ sen(ángulo desde la horizontal): 60° → 1.155, 30° → 2.000.`,
         cite: 'OSHA Guidance on Safe Sling Use',
-        narration: `Decide first. Two plans for the same panel, same slings, two angles. Which legs are working harder?`,
-        sb: { build: 'Storyline: pick-one, two side-by-side diagrams, feedback layers.' } },
+        narration: `Decide primero. Dos planes para el mismo panel, las mismas eslingas, dos ángulos. ¿Qué ramales trabajan más?`,
+        sb: { build: 'Storyline: escoger una, dos diagramas lado a lado, capas de retroalimentación.' } },
 
-      { type: 'table', title: 'Load angle factors',
-        headers: ['Leg angle from horizontal', 'Factor (1 ÷ sin θ)', 'Each leg of a 2-leg, 1,000 lb lift'],
+      { type: 'table', title: 'Factores de ángulo de carga',
+        headers: ['Ángulo del ramal desde la horizontal', 'Factor (1 ÷ sen θ)', 'Cada ramal de un izaje de 2 ramales y 1,000 lb'],
         rows: [
           ['90° (vertical)', '1.000', '500 lb'],
           ['60°', '1.155', '578 lb'],
           ['50°', '1.305', '653 lb'],
           ['45°', '1.414', '707 lb'],
           ['30°', '2.000', '1,000 lb'],
-          ['Below 30°', 'climbs fast', 'Don\'t rig it']
+          ['Menos de 30°', 'sube muy rápido', 'No lo aparejes']
         ],
-        note: `Tension per leg = (load ÷ number of legs) × factor. Measure the angle from horizontal.`,
-        narration: `Here's the table. At sixty degrees, multiply each leg's share by one point one five five. At forty-five, one point four one four. At thirty, two. Below thirty, the numbers run away from you, and you don't rig it.`,
-        sb: { visual: 'Table with small leg-angle icons.', search: 'sling angle chart', build: 'Rise: Table block. Same values on the sling-angle card.' } },
+        note: `Tensión por ramal = (carga ÷ número de ramales) × factor. Mide el ángulo desde la horizontal.`,
+        narration: `Aquí está la tabla. A sesenta grados, multiplica la parte de cada ramal por uno punto uno cinco cinco. A cuarenta y cinco, uno punto cuatro uno cuatro. A treinta, por dos. Abajo de treinta, los números se te van de las manos, y no lo aparejas.`,
+        sb: { visual: 'Tabla con íconos pequeños del ángulo del ramal.', search: 'sling angle chart', build: 'Rise: bloque Table. Los mismos valores van en la tarjeta de ángulos de eslinga.' } },
 
-      { type: 'slingcalc', id: 'm2-calc-panel', title: 'Predict it: the curtain-wall panel',
-        intro: `A 1,100 lb panel on a 2-leg web sling bridle. Each leg is rated 1,000 lb vertical. The headroom is tight, so the legs end up at 30°. Predict the tension in each leg, then slide the angle.`,
-        load: 1100, legs: 2, angle: 30, wll: 1000, slingLabel: 'Synthetic web, 2 legs',
+      { type: 'slingcalc', id: 'm2-calc-panel', title: 'Predícelo: el panel de muro cortina',
+        intro: `Un panel de 1,100 libras en una brida de 2 ramales de eslinga sintética de banda. Cada ramal tiene capacidad nominal de 1,000 libras en vertical. Hay poco espacio arriba, así que los ramales quedan a 30°. Predice la tensión en cada ramal y luego mueve el ángulo.`,
+        load: 1100, legs: 2, angle: 30, wll: 1000, slingLabel: 'Sintética de banda, 2 ramales',
         predict: { angle: 30 },
-        explain: `At 30°, each leg carries 1,100 ÷ 2 × 2.000 = 1,100 lb, over the 1,000 lb rating. Longer slings that raise the angle to 60° drop it to about 635 lb per leg.`,
+        explain: `A 30°, cada ramal carga 1,100 ÷ 2 × 2.000 = 1,100 libras, más que su capacidad de 1,000 libras. Con eslingas más largas que suban el ángulo a 60°, baja a unas 635 libras por ramal.`,
         cite: 'OSHA Guidance on Safe Sling Use · ASME B30.9',
-        narration: `Predict before you play. Eleven-hundred-pound panel, two legs, thirty degrees. What's each leg holding? Type your number, then move the slider and watch what longer slings do.`,
-        sb: { visual: 'Live diagram: hook, two legs, panel; legs flatten as the slider drops; tension labels on each leg turn red over the WLL.', search: 'n/a (custom diagram)', build: 'Storyline: numeric entry (±3%) → slider 15–90° (variable Angle). Tension = 550 / sin(Angle). Leg color state Red when Tension > 1000 or Angle < 30.' } },
+        narration: `Predice antes de jugar. Panel de mil cien libras, dos ramales, treinta grados. ¿Cuánto carga cada ramal? Escribe tu número, luego mueve el control y mira lo que hacen las eslingas más largas.`,
+        sb: { visual: 'Diagrama en vivo: gancho, dos ramales, panel; los ramales se aplanan al bajar el control; las etiquetas de tensión de cada ramal se ponen rojas cuando pasan la WLL.', search: 'n/a (custom diagram)', build: 'Storyline: respuesta numérica (±3%) → control deslizante de 15 a 90° (variable Angle). Tension = 550 / sin(Angle). Estado Red del color del ramal cuando Tension > 1000 o Angle < 30.' } },
 
-      { type: 'dialogue', title: 'Rooftop unit, pre-lift',
+      { type: 'dialogue', title: 'Unidad de techo, antes del izaje',
         lines: [
-          { speaker: 'ray', text: `Use the short slings on the spreader. Less to swing around.` },
-          { speaker: 'tasha', text: `Short slings flatten the angle. At 45° each leg sees over 5,000 lb. These are rated 5,000.` },
-          { speaker: 'ray', text: `It's forty-five degrees. That's fine.` },
-          { speaker: 'tasha', text: `Not on these slings. Long slings at 60°, or I don't sign the plan. Let's run the numbers before Bev picks it.` }
+          { speaker: 'ray', text: `Usa las eslingas cortas en el separador. Menos cosas colgando.` },
+          { speaker: 'tasha', text: `Las eslingas cortas aplanan el ángulo. A 45°, cada ramal carga más de 5,000 libras. Estas tienen capacidad de 5,000.` },
+          { speaker: 'ray', text: `Son cuarenta y cinco grados. Está bien.` },
+          { speaker: 'tasha', text: `Con estas eslingas no. Eslingas largas a 60°, o no firmo el plan. Hagamos las cuentas antes de que Bev la levante.` }
         ],
-        narration: `Ray wants short slings for the rooftop unit. Listen to why I won't sign off on it, then run it yourself.`,
-        sb: { build: 'Storyline dialogue sim, 4 lines.' } },
+        narration: `Ray quiere eslingas cortas para la unidad de techo. Escucha por qué no lo apruebo y luego haz las cuentas tú.`,
+        sb: { build: 'Simulación de diálogo en Storyline, 4 líneas.' } },
 
-      { type: 'slingcalc', id: 'm2-calc-rtu', title: 'Run it: the rooftop unit',
-        intro: `7,200 lb on the hook (RTU plus spreader and rigging) hanging from a 2-leg wire rope bridle. Each leg is rated 5,000 lb vertical. Try each preset.`,
-        load: 7200, legs: 2, angle: 60, wll: 5000, slingLabel: 'Wire rope, 2-leg bridle',
-        presets: [{ label: '60° (long slings)', angle: 60 }, { label: '45° (Ray\'s short slings)', angle: 45 }, { label: '30° (way too short)', angle: 30 }],
-        explain: `60°: 3,600 × 1.155 ≈ 4,158 lb per leg, under 5,000. 45°: 3,600 × 1.414 ≈ 5,091 lb, over. 30°: 7,200 lb per leg. Same load, same slings: only the angle changed.`,
+      { type: 'slingcalc', id: 'm2-calc-rtu', title: 'Haz las cuentas: la unidad de techo',
+        intro: `7,200 libras en el gancho (RTU más separador y aparejo) colgando de una brida de 2 ramales de cable de acero. Cada ramal tiene capacidad nominal de 5,000 libras en vertical. Prueba cada opción.`,
+        load: 7200, legs: 2, angle: 60, wll: 5000, slingLabel: 'Cable de acero, brida de 2 ramales',
+        presets: [{ label: '60° (eslingas largas)', angle: 60 }, { label: '45° (las eslingas cortas de Ray)', angle: 45 }, { label: '30° (demasiado cortas)', angle: 30 }],
+        explain: `60°: 3,600 × 1.155 ≈ 4,158 libras por ramal, menos de 5,000. 45°: 3,600 × 1.414 ≈ 5,091 libras, se pasa. 30°: 7,200 libras por ramal. Misma carga, mismas eslingas: solo cambió el ángulo.`,
         cite: 'OSHA Guidance on Safe Sling Use · ASME B30.9',
-        narration: `Try all three. Sixty degrees, you're under the rating. Forty-five, Ray's short slings, you're over. Thirty, each leg holds the whole unit. Same load. Same slings. Only the angle changed.`,
-        sb: { visual: 'Live diagram: spreader-bar top rig, two legs; preset buttons.', search: 'n/a (custom diagram)', build: 'Storyline: 3 preset buttons set Angle; Tension = 3600 / sin(Angle); completes when all 3 tried.' } },
+        narration: `Prueba las tres. A sesenta grados, estás por debajo de la capacidad. A cuarenta y cinco, las eslingas cortas de Ray, te pasas. A treinta, cada ramal carga la unidad completa. Misma carga. Mismas eslingas. Solo cambió el ángulo.`,
+        sb: { visual: 'Diagrama en vivo: aparejo con separador arriba, dos ramales; botones de opciones.', search: 'n/a (custom diagram)', build: 'Storyline: 3 botones que fijan Angle; Tension = 3600 / sin(Angle); se completa cuando se prueban las 3.' } },
 
-      { type: 'callout', variant: 'warning', title: 'Below 30°: don\'t rig it',
-        body: `Flat legs multiply tension, pull the pick points sideways, and squeeze the load. Rigging tables stop at 30°. If you can't get 30° or more, get longer slings or a spreader bar.`,
+      { type: 'callout', variant: 'warning', title: 'Menos de 30°: no lo aparejes',
+        body: `Los ramales planos multiplican la tensión, jalan de lado los puntos de enganche y aprietan la carga. Las tablas de aparejos llegan solo hasta 30°. Si no puedes lograr 30° o más, consigue eslingas más largas o un separador.`,
         cite: 'OSHA Guidance on Safe Sling Use',
-        narration: `Below thirty degrees, the legs are pulling more sideways than up. Tension climbs, the pick points get side-loaded, and the load gets squeezed. A plan below thirty doesn't get approved. Longer slings or a spreader bar. Those are the fixes you send it back with.` },
+        narration: `Abajo de treinta grados, los ramales jalan más de lado que hacia arriba. La tensión sube, los puntos de enganche reciben carga lateral y la carga se aprieta. Un plan abajo de treinta no se aprueba. Eslingas más largas o un separador. Con esas soluciones lo regresas.` },
 
-      { type: 'callout', variant: 'note', title: 'Predictable: the next pick will be flatter',
-        body: `The upper-floor panels land with less headroom, and the crew will want shorter slings to make it. That's a predictable hazard. Check the angle for the tightest landing now, and approve longer slings or a spreader bar before the first panel flies.`,
+      { type: 'callout', variant: 'note', title: 'Previsible: el siguiente izaje será más plano',
+        body: `Los paneles de los pisos de arriba se colocan con menos espacio libre, y la cuadrilla va a querer eslingas más cortas para lograrlo. Ese es un peligro previsible. Revisa ahora el ángulo para la colocación más apretada y aprueba eslingas más largas o un separador antes de que vuele el primer panel.`,
         cite: '1926.32(f)',
-        narration: `Here's the part of the job that's easy to miss. The upper-floor panels land with less headroom, and the crew will shorten the slings to make it. I can see that coming today. So I check the tightest landing now and get longer slings or a spreader on the rack before the first panel flies.` },
+        narration: `Esta es la parte del trabajo que es fácil pasar por alto. Los paneles de los pisos de arriba se colocan con menos espacio libre, y la cuadrilla va a acortar las eslingas para lograrlo. Eso lo puedo ver venir desde hoy. Así que reviso ahora la colocación más apretada y consigo eslingas más largas o un separador en el rack antes de que vuele el primer panel.` },
 
       { type: 'mcq', id: 'm2-q-tension',
-        question: `The crew's plan: a 4,000 lb load on a 2-leg bridle at 45°. Check their tension number. Each leg?`,
+        question: `El plan de la cuadrilla: una carga de 4,000 libras en una brida de 2 ramales a 45°. Revisa su número de tensión. ¿Cuánto carga cada ramal?`,
         options: [
-          { text: `2,000 lb`, correct: false, fb: `That's the vertical share. Multiply by the 45° factor.` },
-          { text: `About 2,828 lb`, correct: true, fb: `2,000 × 1.414 = 2,828 lb.` },
-          { text: `4,000 lb`, correct: false, fb: `That's what each leg sees at 30°.` }
+          { text: `2,000 libras`, correct: false, fb: `Esa es la parte vertical. Multiplícala por el factor de 45°.` },
+          { text: `Unas 2,828 libras`, correct: true, fb: `2,000 × 1.414 = 2,828 libras.` },
+          { text: `4,000 libras`, correct: false, fb: `Eso es lo que carga cada ramal a 30°.` }
         ],
-        explain: `(4,000 ÷ 2) × 1.414 = 2,828 lb per leg.`,
+        explain: `(4,000 ÷ 2) × 1.414 = 2,828 libras por ramal.`,
         cite: 'OSHA Guidance on Safe Sling Use',
-        narration: `Quick math. Four thousand pounds, two legs, forty-five degrees.` },
+        narration: `Cuentas rápidas. Cuatro mil libras, dos ramales, cuarenta y cinco grados.` },
 
-      { type: 'callout', variant: 'monday', title: 'Monday: the sling angle card',
-        body: `Print the sling angle & capacity card. Before you approve the next bridle pick, have the rigger say the angle and the factor out loud: "Forty-five, one point four." Coach it until the crew does it without you asking.`,
-        narration: `Print the card. Before you approve the next bridle pick, have the rigger say the angle and the factor out loud. Forty-five, one point four. Coach it until the crew does it without you asking.` },
+      { type: 'callout', variant: 'monday', title: 'Para el lunes: la tarjeta de ángulos de eslinga',
+        body: `Imprime la tarjeta de ángulos y capacidad de eslingas. Antes de aprobar el siguiente izaje con brida, pide que el aparejador diga en voz alta el ángulo y el factor: "Cuarenta y cinco, uno punto cuatro". Practícalo hasta que la cuadrilla lo haga sin que tú se lo pidas.`,
+        narration: `Imprime la tarjeta. Antes de aprobar el siguiente izaje con brida, pide que el aparejador diga en voz alta el ángulo y el factor. Cuarenta y cinco, uno punto cuatro. Practícalo hasta que la cuadrilla lo haga sin que tú se lo pidas.` },
 
-      { type: 'download', title: 'Sling angle & capacity card', desc: 'Angle factors, tension per leg, Riverside worked examples, hitch reductions, weights.',
+      { type: 'download', title: 'Tarjeta de ángulos y capacidad de eslingas', desc: 'Factores de ángulo, tensión por ramal, ejemplos resueltos de Riverside, reducciones por enganche, pesos.',
         file: 'jobaids/sling-angle-capacity-card.html', pdf: 'jobaids/pdf/sling-angle-capacity-card.pdf' }
     ] }
   ],
 
-  kc: { title: 'Knowledge check: Module 2', questions: [
-    { question: `As the angle between a sling leg and the horizontal gets smaller, the tension in that leg…`,
+  kc: { title: 'Repaso de conocimientos: Módulo 2', questions: [
+    { question: `Conforme se hace más pequeño el ángulo entre un ramal de eslinga y la horizontal, la tensión en ese ramal…`,
       options: [
-        { text: `Decreases`, correct: false, fb: `It's the other way.` },
-        { text: `Increases`, correct: true, fb: `At 30° it's double the vertical share.` },
-        { text: `Stays the same`, correct: false, fb: `The load is the same; the leg tension is not.` }
+        { text: `Disminuye`, correct: false, fb: `Es al revés.` },
+        { text: `Aumenta`, correct: true, fb: `A 30° es el doble de la parte vertical.` },
+        { text: `Se queda igual`, correct: false, fb: `La carga es la misma; la tensión en el ramal no.` }
       ],
-      explain: `Tension per leg = (load ÷ legs) ÷ sin(angle). Smaller angle, smaller sine, bigger tension.`, cite: 'OSHA Guidance on Safe Sling Use' },
-    { question: `A 2,400 lb load on a 2-leg bridle at 60°. Each leg carries about:`,
+      explain: `Tensión por ramal = (carga ÷ ramales) ÷ sen(ángulo). Ángulo más chico, seno más chico, tensión más grande.`, cite: 'OSHA Guidance on Safe Sling Use' },
+    { question: `Una carga de 2,400 libras en una brida de 2 ramales a 60°. Cada ramal carga más o menos:`,
       options: [
-        { text: `1,200 lb`, correct: false, fb: `Vertical share only.` },
-        { text: `1,386 lb`, correct: true, fb: `1,200 × 1.155.` },
-        { text: `2,400 lb`, correct: false, fb: `That's the 30° answer.` }
+        { text: `1,200 libras`, correct: false, fb: `Solo es la parte vertical.` },
+        { text: `1,386 libras`, correct: true, fb: `1,200 × 1.155.` },
+        { text: `2,400 libras`, correct: false, fb: `Esa es la respuesta para 30°.` }
       ],
-      explain: `(2,400 ÷ 2) × 1.155 ≈ 1,386 lb.`, cite: 'OSHA Guidance on Safe Sling Use' },
-    { question: `Ray's lift sheet lists only the RTU's weight. Before you approve it, what weight does Bev need?`,
+      explain: `(2,400 ÷ 2) × 1.155 ≈ 1,386 libras.`, cite: 'OSHA Guidance on Safe Sling Use' },
+    { question: `La hoja de izaje de Ray solo trae el peso de la RTU. Antes de aprobarla, ¿qué peso necesita Bev?`,
       options: [
-        { text: `The object's weight only`, correct: false, fb: `Add what's below the hook. Send the sheet back.` },
-        { text: `The object plus all the load-attaching equipment (spreader, slings, shackles)`, correct: true, fb: `That's the load.` },
-        { text: `Whatever the lift plan from last week said`, correct: false, fb: `Each load gets its own number.` }
+        { text: `Solo el peso del objeto`, correct: false, fb: `Suma lo que va debajo del gancho. Regresa la hoja.` },
+        { text: `El objeto más todo el equipo para sujetar la carga (separador, eslingas, grilletes)`, correct: true, fb: `Esa es la carga.` },
+        { text: `Lo que decía el plan de izaje de la semana pasada`, correct: false, fb: `Cada carga lleva su propio número.` }
       ],
-      explain: `In Subpart CC the load includes load-attaching equipment such as slings and shackles.`, cite: '1926.1401' },
-    { question: `You're watching the trial lift and the load tilts. What's the cause, and your call?`,
+      explain: `En la Subparte CC, la carga incluye el equipo para sujetar la carga, como eslingas y grilletes.`, cite: '1926.1401' },
+    { question: `Estás observando el izaje de prueba y la carga se inclina. ¿Cuál es la causa y qué decides?`,
       options: [
-        { text: `The hook isn't over the center of gravity. Stop, land it and adjust the pick points.`, correct: true, fb: `Right. Fix it on the ground.` },
-        { text: `The slings are too long.`, correct: false, fb: `Length changes the angle, not the balance.` },
-        { text: `The tag line is too short.`, correct: false, fb: `Tag lines don't balance a load.` }
+        { text: `El gancho no está sobre el centro de gravedad. Detenerla, bajarla y ajustar los puntos de enganche.`, correct: true, fb: `Correcto. Corrígelo en el piso.` },
+        { text: `Las eslingas son demasiado largas.`, correct: false, fb: `El largo cambia el ángulo, no el balance.` },
+        { text: `El cabo guía es demasiado corto.`, correct: false, fb: `Los cabos guía no balancean una carga.` }
       ],
-      explain: `A load hangs with its CG under the hook. If it tilts, move the rigging toward the heavy end.`, cite: 'ASME B30.9 (rigging practice)' }
+      explain: `Una carga cuelga con su CG bajo el gancho. Si se inclina, mueve el aparejo hacia el extremo pesado.`, cite: 'ASME B30.9 (rigging practice)' }
   ] }
 });

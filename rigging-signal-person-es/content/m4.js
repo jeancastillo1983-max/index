@@ -7,285 +7,285 @@
    or manufacturer summaries = taught as "ASME" / "manufacturer", never as OSHA rules.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm4', num: 4, title: 'Your daily inspection: in service or tagged out', minutes: 35,
+  id: 'm4', num: 4, title: 'Tu inspección diaria: en servicio o etiquetado fuera de servicio', minutes: 35,
   build: 'Storyline',
-  tagline: '"We used it yesterday" is not an inspection. Yours is.',
+  tagline: '"Ayer la usamos" no es una inspección. La tuya sí.',
   hero: 'img_m4_hero',
   objectives: [
-    'Perform the daily before-use inspection of slings, fastenings and attachments as the competent person designated by the employer.',
-    'Apply removal criteria for wire rope, alloy chain, synthetic slings, shackles, hooks and eyebolts, and make the in-service or tagged-out call yourself.',
-    'Remove and tag out damaged or unmarked rigging on the spot, keep the records (chain periodic at least every 12 months), and coach the crew to bring you suspect gear.'
+    'Hacer la inspección diaria antes del uso de eslingas, sujetadores y accesorios como la persona competente designada por el empleador.',
+    'Aplicar los criterios de retiro para cable de acero, cadena de aleación, eslingas sintéticas, grilletes, ganchos y cáncamos, y decidir tú mismo si queda en servicio o se etiqueta fuera de servicio.',
+    'Retirar y etiquetar fuera de servicio en el momento los aparejos dañados o sin marca, llevar los registros (inspección periódica de cadena por lo menos cada 12 meses) y enseñar a la cuadrilla a traerte el equipo dudoso.'
   ],
   citations: ['1926.32(f) (competent person)', '1926.251(a)(1)', '1926.251(a)(2)', '1926.251(a)(3)', '1926.251(a)(6)', '1926.251(b)(5)–(6)', '1926.251(c)(4)(iv)', '1926.251(e)(8)', '1926.1433(d)(4)', '1926.1425(c)(2)', 'ASME B30.9', 'ASME B30.10', 'ASME B30.26'],
   jobAids: [{
-    title: 'Rigging inspection checklist', file: 'jobaids/rigging-inspection-checklist.html', pdf: 'jobaids/pdf/rigging-inspection-checklist.pdf',
-    desc: 'Page 1: pre-shift check with remove-if criteria for every sling type and hardware. Page 2: tag-out steps and the daily / periodic log.'
+    title: 'Lista de verificación para inspección de aparejos', file: 'jobaids/rigging-inspection-checklist.html', pdf: 'jobaids/pdf/rigging-inspection-checklist.pdf',
+    desc: 'Página 1: revisión antes de cada turno, con criterios para retirar cada tipo de eslinga y herraje. Página 2: pasos para etiquetar fuera de servicio y el registro diario / periódico.'
   }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
     {
-      id: 'm4-l1', title: '"We used it yesterday"', minutes: 10,
+      id: 'm4-l1', title: '"Ayer la usamos"', minutes: 10,
       blocks: [
-        { type: 'hero', kicker: 'Module 4 · Your daily inspection', title: 'In service or tagged out: your call',
-          text: 'I\'m the designated competent person, so the daily inspection is mine. Every sling looks fine from the gang box. The damage lives in one lay, one link, one inch of webbing.',
+        { type: 'hero', kicker: 'Módulo 4 · Tu inspección diaria', title: 'En servicio o fuera de servicio: tú decides',
+          text: 'Soy la persona competente designada, así que la inspección diaria me toca a mí. Desde la caja de herramientas, todas las eslingas se ven bien. El daño está en un paso del cable, en un eslabón, en una pulgada de reata.',
           media: 'img_m4_hero',
-          narration: 'I\'m the competent person the company designated, so the daily rigging inspection is mine. Every sling on the rack looks fine from the gang box. The damage lives in one lay, one link, one inch of webbing.',
-          sb: { visual: 'Close-up photo of slings and shackles on a rigging rack.', search: 'rigging inspection slings shackles', build: 'Rise banner block.' } },
+          narration: 'Soy la persona competente que designó la compañía, así que la inspección diaria de aparejos me toca a mí. Desde la caja de herramientas, todas las eslingas del rack se ven bien. El daño está en un paso del cable, en un eslabón, en una pulgada de reata.',
+          sb: { visual: 'Foto en primer plano de eslingas y grilletes en un rack de aparejos.', search: 'rigging inspection slings shackles', build: 'Bloque de banner de Rise.' } },
 
-        { type: 'dialogue', title: '6:40 a.m. — the rigging rack', lines: [
-          { speaker: 'dee', text: 'Which slings for the first steel pick?' },
-          { speaker: 'ray', text: 'The two long wire ropes on the left. That sling\'s fine, we used it yesterday.' },
-          { speaker: 'dee', text: 'Okay. I\'ll hang them on the hook.' },
-          { speaker: 'tasha', text: 'Not until I\'ve inspected them. Both of them, end to end. Dee, come watch.' }
+        { type: 'dialogue', title: '6:40 a. m. — el rack de aparejos', lines: [
+          { speaker: 'dee', text: '¿Qué eslingas uso para el primer izaje de acero?' },
+          { speaker: 'ray', text: 'Las dos largas de cable de la izquierda. Esa eslinga está bien, ayer la usamos.' },
+          { speaker: 'dee', text: 'Va. Las cuelgo en el gancho.' },
+          { speaker: 'tasha', text: 'No hasta que yo las inspeccione. Las dos, de punta a punta. Dee, ven a ver.' }
         ],
-          narration: 'Six forty at the rigging rack. Ray says the long wire ropes are fine. They used them yesterday. I haven\'t inspected them today.',
-          sb: { visual: 'Rigging rack with wire rope slings, chain, web slings; Dee reaching; Ray with coffee; Tasha walking up.', search: 'rigging rack construction site', build: 'Storyline dialogue slide, 4 lines.' } },
+          narration: 'Seis cuarenta, en el rack de aparejos. Ray dice que las eslingas largas de cable están bien. Ayer las usaron. Hoy yo no las he inspeccionado.',
+          sb: { visual: 'Rack de aparejos con eslingas de cable de acero, cadena y reata; Dee estirando la mano; Ray con un café; Tasha acercándose.', search: 'rigging rack construction site', build: 'Diapositiva de diálogo en Storyline, 4 líneas.' } },
 
         { type: 'mcq', id: 'm4-decide-yesterday',
-          question: 'Yesterday afternoon those slings choked a bundle of torch-cut rebar. You\'re the designated competent person. What happens before they go on the hook today?',
+          question: 'Ayer en la tarde esas eslingas ahorcaron un atado de varilla cortada con soplete. Tú eres la persona competente designada. ¿Qué pasa antes de que vayan al gancho hoy?',
           options: [
-            { text: 'Nothing new. They were fine on yesterday\'s pick.', correct: false,
-              fb: 'Yesterday\'s pick is exactly how they could have been damaged: sharp ends, heat, a hard landing. Rigging is checked before use on each shift.' },
-            { text: 'I inspect them today, before use, and anything damaged comes out right now.', correct: true,
-              fb: 'Right. Each day before use, slings and all fastenings and attachments are inspected, and damaged ones are removed immediately. <cite>1926.251(a)(6)</cite>' },
-            { text: 'The annual inspection covers them, so a quick look is enough.', correct: false,
-              fb: 'Periodic inspection is on top of the daily check, not instead of it.' }
+            { text: 'Nada nuevo. Ayer en el izaje estaban bien.', correct: false,
+              fb: 'El izaje de ayer es justo lo que las pudo dañar: puntas filosas, calor, un aterrizaje duro. Los aparejos se revisan antes de usarlos en cada turno.' },
+            { text: 'Las inspecciono hoy, antes de usarlas, y lo que esté dañado sale ahorita mismo.', correct: true,
+              fb: 'Correcto. Cada día antes del uso se inspeccionan las eslingas y todos sus sujetadores y accesorios, y las dañadas se retiran de inmediato. <cite>1926.251(a)(6)</cite>' },
+            { text: 'La inspección anual las cubre, así que basta con echarles un ojo.', correct: false,
+              fb: 'La inspección periódica va además de la revisión diaria, no en lugar de ella.' }
           ],
-          explain: 'Rigging is inspected prior to use on each shift and as needed during use; each day before use, slings and attachments are inspected by a competent person designated by the employer.',
+          explain: 'Los aparejos se inspeccionan antes de usarlos en cada turno y durante el uso cuando haga falta; cada día antes del uso, una persona competente designada por el empleador inspecciona las eslingas y sus accesorios.',
           cite: '1926.251(a)(1), (a)(6)',
-          narration: 'Decide first. Those slings choked torch-cut rebar yesterday, and the daily inspection is yours. What happens before they go on the hook?' },
+          narration: 'Primero decide tú. Ayer esas eslingas ahorcaron varilla cortada con soplete, y la inspección diaria te toca a ti. ¿Qué pasa antes de que vayan al gancho?' },
 
-        { type: 'table', title: 'Who inspects what, and when',
-          headers: ['Inspection', 'Who', 'When', 'Record?'],
+        { type: 'table', title: 'Quién inspecciona qué, y cuándo',
+          headers: ['Inspección', 'Quién', 'Cuándo', '¿Registro?'],
           rows: [
-            ['Pre-shift / daily (ASME: frequent)', 'A competent person designated by the employer', 'Each day before use; again during use when conditions warrant', 'Not required by OSHA; a log or tag is good practice'],
-            ['Periodic, alloy chain slings', 'A competent person, thorough', 'At least every 12 months, more often for hard service', 'Yes: the most recent month each chain was inspected'],
-            ['Periodic, other slings (ASME)', 'A qualified person, per ASME B30.9', 'Yearly in normal service; monthly to quarterly in severe service', 'ASME provisions; Upchurch keeps a log'],
-            ['During the pick', 'Everyone on the lift', 'Any time something looks wrong', 'Stop, land it, bring it to the CP']
+            ['Antes de cada turno / diaria (ASME: frecuente)', 'Una persona competente designada por el empleador', 'Cada día antes del uso; otra vez durante el uso cuando las condiciones lo pidan', 'OSHA no lo exige; un registro o marbete es buena práctica'],
+            ['Periódica, eslingas de cadena de aleación', 'Una persona competente, a fondo', 'Por lo menos cada 12 meses, más seguido en servicio pesado', 'Sí: el mes más reciente en que se inspeccionó cada cadena'],
+            ['Periódica, otras eslingas (ASME)', 'Una persona calificada, según ASME B30.9', 'Una vez al año en servicio normal; de cada mes a cada tres meses en servicio severo', 'Disposiciones de ASME; Upchurch lleva un registro'],
+            ['Durante el izaje', 'Todos los que están en el izaje', 'Cada vez que algo se vea mal', 'Parar, bajar la carga, llevarlo a la persona competente']
           ],
-          note: 'Receipts: daily <cite>1926.251(a)(6)</cite> · chain periodic and record <cite>1926.251(b)(6)</cite> · intervals for other slings <cite>OSHA sling guidance (ASME B30.9)</cite>.',
-          narration: 'Who inspects, and when. Every day before use, a competent person designated by the employer. Alloy chain gets a thorough periodic inspection at least every twelve months, with a record. ASME adds yearly periodic checks for other slings, more often in hard service.' },
+          note: 'Comprobantes: diaria <cite>1926.251(a)(6)</cite> · periódica de cadena y registro <cite>1926.251(b)(6)</cite> · intervalos para otras eslingas <cite>OSHA sling guidance (ASME B30.9)</cite>.',
+          narration: 'Quién inspecciona, y cuándo. Cada día antes del uso, una persona competente designada por el empleador. La cadena de aleación lleva una inspección periódica a fondo por lo menos cada doce meses, con registro. ASME agrega revisiones periódicas anuales para las otras eslingas, más seguido en servicio pesado.' },
 
         { type: 'callout', variant: 'receipt', cite: '1926.251(a)(6)',
-          body: 'Each day before use, the sling and all fastenings and attachments are inspected for damage or defects by a competent person designated by the employer. Damaged or defective slings are removed from service immediately.',
-          narration: 'The receipt. Each day before use, slings and attachments are inspected by a designated competent person. Damaged slings come out immediately.' },
+          body: 'Cada día antes del uso, una persona competente designada por el empleador inspecciona la eslinga y todos sus sujetadores y accesorios para ver si tienen daños o defectos. Las eslingas dañadas o defectuosas se retiran de servicio de inmediato.',
+          narration: 'El comprobante. Cada día antes del uso, una persona competente designada inspecciona las eslingas y sus accesorios. Las eslingas dañadas salen de inmediato.' },
 
-        { type: 'callout', variant: 'note', title: 'Your authority: on the spot',
-          body: 'A competent person is authorized to take prompt corrective measures. At the rack that means you pull a sling the moment you find the defect. You don\'t need the foreman\'s OK or the super\'s. Tag it, red bin, log it, then help find a replacement.',
+        { type: 'callout', variant: 'note', title: 'Tu autoridad: en el momento',
+          body: 'Una persona competente tiene autoridad para tomar medidas correctivas rápidas. En el rack, eso quiere decir que retiras una eslinga en cuanto encuentras el defecto. No necesitas el visto bueno del capataz ni del superintendente. Etiquétala, al contenedor rojo, anótala, y luego ayuda a conseguir un reemplazo.',
           cite: '1926.32(f)',
-          narration: 'Here\'s the authority that comes with the job. A competent person is authorized to take prompt corrective measures. At the rack, that means I pull a sling the moment I find the defect. I don\'t need Ray\'s OK or Marco\'s. Tag it, red bin, log it, then help find a replacement.' },
+          narration: 'Esta es la autoridad que viene con el puesto. Una persona competente tiene autoridad para tomar medidas correctivas rápidas. En el rack, eso quiere decir que retiro una eslinga en cuanto encuentro el defecto. No necesito el visto bueno de Ray ni de Marco. La etiqueto, va al contenedor rojo, la anoto, y luego ayudo a conseguir un reemplazo.' },
 
-        { type: 'callout', variant: 'field-check', title: 'Field check',
-          body: 'Ask two people on your crew who the designated competent person for rigging inspection is. If they have to think about it, tell them, and tell them to bring you anything that looks wrong.',
+        { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+          body: 'Pregúntales a dos personas de tu cuadrilla quién es la persona competente designada para inspeccionar los aparejos. Si tienen que pensarlo, díselo, y diles que te traigan cualquier cosa que se vea mal.',
           input: true,
-          narration: 'Field check. Ask two people on your crew who the designated competent person for rigging inspection is. If they have to think, tell them, and tell them to bring you anything that looks wrong.' }
+          narration: 'Revisión en campo. Pregúntales a dos personas de tu cuadrilla quién es la persona competente designada para inspeccionar los aparejos. Si tienen que pensarlo, díselo, y diles que te traigan cualquier cosa que se vea mal.' }
       ]
     },
 
     /* ------------------------------------------------------------------ */
     {
-      id: 'm4-l2', title: 'In service or remove: the call', minutes: 15,
+      id: 'm4-l2', title: 'En servicio o retirar: la decisión', minutes: 15,
       blocks: [
-        { type: 'process', title: 'Run it through your hands', steps: [
-          { title: '1. Tag first', body: 'Legible ID with rated load for the hitch. No tag or can\'t read it: out. <cite>1926.251(a)(2)(iii)</cite>' },
-          { title: '2. Wire rope, end to end', body: 'Broken wires, kinks, crushed or birdcaged sections, heat discoloration, corrosion, damaged end fittings.' },
-          { title: '3. Chain, link by link', body: 'Stretched or bent links, nicks and gouges, wear past the limit, heat damage, cracked hooks.' },
-          { title: '4. Synthetics, every inch', body: 'Cuts, snags, holes, burns, melted or charred spots, broken stitching, knots, red core yarns or exposed core.' },
-          { title: '5. Hardware', body: 'Shackles: maker\'s pin, no bends. Hooks: latch works, throat not opened, no twist. Eyebolts: straight, threads clean.' }
+        { type: 'process', title: 'Pásala por tus manos', steps: [
+          { title: '1. Primero la etiqueta', body: 'Identificación legible con la capacidad nominal para el enganche. Sin etiqueta o no se lee: fuera. <cite>1926.251(a)(2)(iii)</cite>' },
+          { title: '2. Cable de acero, de punta a punta', body: 'Alambres rotos, cocas, partes aplastadas o en jaula de pájaro, cambio de color por calor, corrosión, terminales dañadas.' },
+          { title: '3. Cadena, eslabón por eslabón', body: 'Eslabones estirados o doblados, mellas y muescas, desgaste más allá del límite, daño por calor, ganchos agrietados.' },
+          { title: '4. Sintéticas, cada pulgada', body: 'Cortaduras, enganchones, agujeros, quemaduras, partes derretidas o carbonizadas, costuras rotas, nudos, hilos rojos o el núcleo expuesto.' },
+          { title: '5. Herrajes', body: 'Grilletes: perno del fabricante, sin dobleces. Ganchos: el pestillo funciona, la garganta no está abierta, sin torcedura. Cáncamos: derechos, roscas limpias.' }
         ],
-          narration: 'Run it through your hands. Tag first. Wire rope end to end. Chain link by link. Synthetics every inch. Then the hardware.',
-          sb: { visual: 'Gloved hands sliding along each sling type; inset close-ups of each defect.', search: 'sling inspection gloved hands', build: 'Rise Process block (5 steps).' } },
+          narration: 'Pásala por tus manos. Primero la etiqueta. El cable de acero de punta a punta. La cadena eslabón por eslabón. Las sintéticas, cada pulgada. Luego los herrajes.',
+          sb: { visual: 'Manos con guantes recorriendo cada tipo de eslinga; recuadros en primer plano de cada defecto.', search: 'sling inspection gloved hands', build: 'Bloque Process de Rise (5 pasos).' } },
 
-        { type: 'sort', id: 'm4-inspection-sort', title: 'The 6:45 rack check',
-          prompt: 'Your 6:45 daily inspection: twenty-four pieces of rigging from the Riverside rack. As the designated competent person, make the call on each one: keep it in service, or remove it and tag it out.',
+        { type: 'sort', id: 'm4-inspection-sort', title: 'La revisión del rack de las 6:45',
+          prompt: 'Tu inspección diaria de las 6:45: veinticuatro piezas de aparejo del rack de Riverside. Como persona competente designada, decide en cada una: la dejas en servicio, o la retiras y la etiquetas fuera de servicio.',
           buckets: [
-            { id: 'in', label: 'In service', hint: 'Passes the pre-shift check' },
-            { id: 'out', label: 'Remove from service', hint: 'Tag it, red bin, log it' }
+            { id: 'in', label: 'En servicio', hint: 'Pasa la revisión antes del turno' },
+            { id: 'out', label: 'Retirar de servicio', hint: 'Etiquétala, al contenedor rojo, anótala' }
           ],
           items: [
             /* wire rope */
-            { text: 'Wire rope sling: tag legible, no broken wires, eyes and sleeves clean', art: 'assets/art/eq-wr-good.svg', bucket: 'in',
-              fb: 'In service. Clean body, sound fittings, readable tag. This is what good looks like.' },
-            { text: 'Wire rope sling: a cluster of broken wires sticking out of one lay', art: 'assets/art/eq-wr-broken-wires.svg', bucket: 'out',
-              fb: 'Remove. OSHA pulls wire rope at broken wires over 10 % of the wires in 8 diameters; ASME is stricter (10 in one lay, or 5 in one strand in one lay). Wires sticking out is not a judgment call. <cite>1926.251(c)(4)(iv)</cite> <cite>ASME B30.9</cite>' },
-            { text: 'Wire rope sling: a sharp permanent bend where it was kinked', art: 'assets/art/eq-wr-kink.svg', bucket: 'out',
-              fb: 'Remove. A kink permanently deforms the strands. Straightening it doesn\'t fix it. <cite>1926.251(c)(7)</cite> <cite>ASME B30.9</cite>' },
-            { text: 'Wire rope sling: strands opened up like a cage', art: 'assets/art/eq-wr-birdcage.svg', bucket: 'out',
-              fb: 'Remove. Birdcaging means the rope structure has failed; the strands are no longer sharing the load. <cite>ASME B30.9</cite>' },
-            { text: 'Wire rope sling: a flattened section where something landed on it', art: 'assets/art/eq-wr-crushed.svg', bucket: 'out',
-              fb: 'Remove. Crushing distorts the rope structure. Land loads on dunnage, not on slings. <cite>ASME B30.9</cite>' },
-            { text: 'Wire rope sling: blue and brown discoloration bands near the eye', art: 'assets/art/eq-wr-heat.svg', bucket: 'out',
-              fb: 'Remove. Heat discoloration means the wire\'s strength may be gone, and a fiber core may be burned out inside. <cite>1926.251(c)(14)</cite> <cite>ASME B30.9</cite>' },
+            { text: 'Eslinga de cable de acero: etiqueta legible, sin alambres rotos, ojos y casquillos limpios', art: 'assets/art/eq-wr-good.svg', bucket: 'in',
+              fb: 'En servicio. Cuerpo limpio, terminales sanas, etiqueta legible. Así se ve una buena.' },
+            { text: 'Eslinga de cable de acero: un grupo de alambres rotos saliendo de un paso', art: 'assets/art/eq-wr-broken-wires.svg', bucket: 'out',
+              fb: 'Retirar. OSHA retira el cable cuando los alambres rotos pasan del 10 % de los alambres en 8 diámetros; ASME es más estricta (10 en un paso, o 5 en un torón en un paso). Alambres salidos no son cuestión de criterio. <cite>1926.251(c)(4)(iv)</cite> <cite>ASME B30.9</cite>' },
+            { text: 'Eslinga de cable de acero: un doblez fuerte y permanente donde se hizo una coca', art: 'assets/art/eq-wr-kink.svg', bucket: 'out',
+              fb: 'Retirar. Una coca deforma los torones para siempre. Enderezarla no la arregla. <cite>1926.251(c)(7)</cite> <cite>ASME B30.9</cite>' },
+            { text: 'Eslinga de cable de acero: torones abiertos como una jaula', art: 'assets/art/eq-wr-birdcage.svg', bucket: 'out',
+              fb: 'Retirar. La jaula de pájaro quiere decir que la estructura del cable falló; los torones ya no se reparten la carga. <cite>ASME B30.9</cite>' },
+            { text: 'Eslinga de cable de acero: una parte aplastada donde le cayó algo encima', art: 'assets/art/eq-wr-crushed.svg', bucket: 'out',
+              fb: 'Retirar. El aplastamiento deforma la estructura del cable. Baja las cargas sobre polines, no sobre las eslingas. <cite>ASME B30.9</cite>' },
+            { text: 'Eslinga de cable de acero: franjas de color azul y café cerca del ojo', art: 'assets/art/eq-wr-heat.svg', bucket: 'out',
+              fb: 'Retirar. El cambio de color por calor quiere decir que el alambre pudo perder su resistencia, y un alma de fibra puede estar quemada por dentro. <cite>1926.251(c)(14)</cite> <cite>ASME B30.9</cite>' },
             /* chain */
-            { text: 'Alloy chain sling: tag shows size, grade, rated load and maker; links even', art: 'assets/art/eq-ch-good.svg', bucket: 'in',
-              fb: 'In service. Tag complete, links uniform. Check its periodic date too. <cite>1926.251(b)(1)</cite>' },
-            { text: 'Alloy chain sling: a few links visibly longer and narrower than the rest', art: 'assets/art/eq-ch-stretched.svg', bucket: 'out',
-              fb: 'Remove. Stretched links mean the chain was overloaded. It won\'t hinge or share load the way it should. <cite>OSHA sling guidance (ASME B30.9)</cite>' },
-            { text: 'Alloy chain sling: a deep gouge cut into one link', art: 'assets/art/eq-ch-gouge.svg', bucket: 'out',
-              fb: 'Remove. Nicks and gouges are removal criteria, and wear past Table H-1 takes the whole assembly out. <cite>1926.251(b)(5)</cite> <cite>ASME B30.9</cite>' },
-            { text: 'Alloy chain sling: links look fine, but the ID tag is gone', art: 'assets/art/eq-ch-no-tag.svg', bucket: 'out',
-              fb: 'Remove. Chain slings carry durable ID with size, grade, rated capacity and maker. No tag, no lift. <cite>1926.251(b)(1)</cite> <cite>1926.251(a)(2)(iii)</cite>' },
+            { text: 'Eslinga de cadena de aleación: la etiqueta muestra tamaño, grado, capacidad nominal y fabricante; eslabones parejos', art: 'assets/art/eq-ch-good.svg', bucket: 'in',
+              fb: 'En servicio. Etiqueta completa, eslabones uniformes. Revisa también su fecha de inspección periódica. <cite>1926.251(b)(1)</cite>' },
+            { text: 'Eslinga de cadena de aleación: unos eslabones se ven más largos y angostos que los demás', art: 'assets/art/eq-ch-stretched.svg', bucket: 'out',
+              fb: 'Retirar. Eslabones estirados quieren decir que la cadena se sobrecargó. Ya no articula ni reparte la carga como debe. <cite>OSHA sling guidance (ASME B30.9)</cite>' },
+            { text: 'Eslinga de cadena de aleación: una muesca profunda en un eslabón', art: 'assets/art/eq-ch-gouge.svg', bucket: 'out',
+              fb: 'Retirar. Las mellas y muescas son criterio de retiro, y el desgaste más allá de la Tabla H-1 saca todo el ensamble. <cite>1926.251(b)(5)</cite> <cite>ASME B30.9</cite>' },
+            { text: 'Eslinga de cadena de aleación: los eslabones se ven bien, pero no tiene etiqueta', art: 'assets/art/eq-ch-no-tag.svg', bucket: 'out',
+              fb: 'Retirar. Las eslingas de cadena llevan identificación permanente con tamaño, grado, capacidad nominal y fabricante. Sin etiqueta no hay izaje. <cite>1926.251(b)(1)</cite> <cite>1926.251(a)(2)(iii)</cite>' },
             /* synthetics */
-            { text: 'Web sling: tag legible, webbing clean, edges intact', art: 'assets/art/eq-web-good.svg', bucket: 'in',
-              fb: 'In service. Readable tag, no cuts or burns.' },
-            { text: 'Web sling: a cut across the edge of the webbing', art: 'assets/art/eq-web-cut.svg', bucket: 'out',
-              fb: 'Remove. Snags, punctures, tears or cuts take a web sling out immediately. Edges are where they start. <cite>1926.251(e)(8)(iii)</cite>' },
-            { text: 'Web sling: a hard, glossy, melted patch', art: 'assets/art/eq-web-burn.svg', bucket: 'out',
-              fb: 'Remove. Melting or charring of any part of the surface. Usually weld spatter or a hot load. <cite>1926.251(e)(8)(ii)</cite>' },
-            { text: 'Web sling: looks good, but only a torn stub where the tag was', art: 'assets/art/eq-web-no-tag.svg', bucket: 'out',
-              fb: 'Remove. A web sling is marked with maker, rated loads per hitch and material. Without it, you can\'t rate it. <cite>1926.251(e)(1)</cite> <cite>1926.251(a)(2)(iii)</cite>' },
-            { text: 'Web sling: red warning yarns showing through a worn spot', art: 'assets/art/eq-web-red-core.svg', bucket: 'out',
-              fb: 'Remove. Red core yarns are the maker\'s built-in damage warning. Don\'t wait for red to show, though: a sling without red can still be done. <cite>Manufacturer guidance (Lift-All)</cite>' },
-            { text: 'Roundsling: cover intact, no core yarns visible, tag legible', art: 'assets/art/eq-round-good.svg', bucket: 'in',
-              fb: 'In service. Cover whole, tag readable. If core yarns ever show, it\'s done. <cite>OSHA sling guidance (ASME B30.9)</cite>' },
+            { text: 'Eslinga de reata: etiqueta legible, reata limpia, orillas sanas', art: 'assets/art/eq-web-good.svg', bucket: 'in',
+              fb: 'En servicio. Etiqueta legible, sin cortaduras ni quemaduras.' },
+            { text: 'Eslinga de reata: una cortadura en la orilla de la reata', art: 'assets/art/eq-web-cut.svg', bucket: 'out',
+              fb: 'Retirar. Enganchones, perforaciones, desgarres o cortaduras sacan una eslinga de reata de inmediato. Las orillas son donde empiezan. <cite>1926.251(e)(8)(iii)</cite>' },
+            { text: 'Eslinga de reata: una parte dura, brillosa y derretida', art: 'assets/art/eq-web-burn.svg', bucket: 'out',
+              fb: 'Retirar. Derretido o carbonizado en cualquier parte de la superficie. Casi siempre es chisporroteo de soldadura o una carga caliente. <cite>1926.251(e)(8)(ii)</cite>' },
+            { text: 'Eslinga de reata: se ve bien, pero de la etiqueta solo queda un pedazo roto', art: 'assets/art/eq-web-no-tag.svg', bucket: 'out',
+              fb: 'Retirar. Una eslinga de reata lleva marcado el fabricante, la capacidad nominal por enganche y el material. Sin eso, no sabes cuánto aguanta. <cite>1926.251(e)(1)</cite> <cite>1926.251(a)(2)(iii)</cite>' },
+            { text: 'Eslinga de reata: hilos rojos de advertencia que se ven por una parte gastada', art: 'assets/art/eq-web-red-core.svg', bucket: 'out',
+              fb: 'Retirar. Los hilos rojos son el aviso de daño que pone el fabricante. Pero no esperes a ver rojo: una eslinga sin rojo visible también puede estar acabada. <cite>Manufacturer guidance (Lift-All)</cite>' },
+            { text: 'Eslinga redonda: funda sana, sin hilos del núcleo visibles, etiqueta legible', art: 'assets/art/eq-round-good.svg', bucket: 'in',
+              fb: 'En servicio. Funda entera, etiqueta legible. Si algún día se ven los hilos del núcleo, ya no sirve. <cite>OSHA sling guidance (ASME B30.9)</cite>' },
             /* hardware */
-            { text: 'Screw-pin shackle: maker\'s pin fully seated, rating legible, body straight', art: 'assets/art/eq-shackle-good.svg', bucket: 'in',
-              fb: 'In service. Right pin, fully engaged, readable rating. <cite>1926.251(f)(1)</cite>' },
-            { text: 'Shackle: the bow is visibly bent', art: 'assets/art/eq-shackle-bent.svg', bucket: 'out',
-              fb: 'Remove. Bent, twisted or stretched means it was overloaded or side-loaded past its limit. <cite>ASME B30.26</cite>' },
-            { text: 'Shackle: a hex bolt and nut where the pin should be', art: 'assets/art/eq-shackle-bolt-pin.svg', bucket: 'out',
-              fb: 'Remove. Only the manufacturer\'s pin. A hardware-store bolt has no rating here. <cite>ASME B30.26</cite>' },
-            { text: 'Crane hook: spring latch closes across the throat; no wear or twist', art: 'assets/art/eq-hook-good.svg', bucket: 'in',
-              fb: 'In service. The latch closes the throat and keeps slack slings in the hook. <cite>1926.1433(d)(4)(iii)</cite>' },
-            { text: 'Crane hook: latch missing', art: 'assets/art/eq-hook-no-latch.svg', bucket: 'out',
-              fb: 'Remove from use until fixed. Crane hooks need latches, and workers in the fall zone need self-closing latches. <cite>1926.1433(d)(4)</cite> <cite>1926.1425(c)(2)</cite>' },
-            { text: 'Hook: throat spread open compared with the original outline', art: 'assets/art/eq-hook-throat-open.svg', bucket: 'out',
-              fb: 'Remove. ASME pulls a hook when the throat opening grows more than 5 % (no more than 1/4 in.). An opened throat means overload. <cite>ASME B30.10</cite>' },
-            { text: 'Hook: tip twisted out of line with the shank', art: 'assets/art/eq-hook-twisted.svg', bucket: 'out',
-              fb: 'Remove. Any visible twist from the plane of the hook is a removal criterion. <cite>ASME B30.10</cite>' },
-            { text: 'Shouldered eyebolt: seated flush, threads clean, shank straight', art: 'assets/art/eq-eyebolt-shoulder.svg', bucket: 'in',
-              fb: 'In service. Shoulder down flush, straight shank. Load it in the plane of the eye. <cite>Manufacturer guidance (Crosby)</cite>' }
+            { text: 'Grillete de perno roscado: perno del fabricante bien asentado, capacidad legible, cuerpo derecho', art: 'assets/art/eq-shackle-good.svg', bucket: 'in',
+              fb: 'En servicio. El perno correcto, bien apretado, capacidad legible. <cite>1926.251(f)(1)</cite>' },
+            { text: 'Grillete: el arco se ve doblado', art: 'assets/art/eq-shackle-bent.svg', bucket: 'out',
+              fb: 'Retirar. Doblado, torcido o estirado quiere decir que se sobrecargó o se le dio carga lateral más allá de su límite. <cite>ASME B30.26</cite>' },
+            { text: 'Grillete: un tornillo hexagonal con tuerca donde debería ir el perno', art: 'assets/art/eq-shackle-bolt-pin.svg', bucket: 'out',
+              fb: 'Retirar. Solo el perno del fabricante. Un tornillo de ferretería aquí no tiene capacidad nominal. <cite>ASME B30.26</cite>' },
+            { text: 'Gancho de grúa: el pestillo de resorte cierra la garganta; sin desgaste ni torcedura', art: 'assets/art/eq-hook-good.svg', bucket: 'in',
+              fb: 'En servicio. El pestillo cierra la garganta y mantiene las eslingas flojas dentro del gancho. <cite>1926.1433(d)(4)(iii)</cite>' },
+            { text: 'Gancho de grúa: le falta el pestillo', art: 'assets/art/eq-hook-no-latch.svg', bucket: 'out',
+              fb: 'Retirar de uso hasta que se repare. Los ganchos de grúa necesitan pestillo, y si hay trabajadores en la zona de caída de la carga, el pestillo tiene que cerrar solo. <cite>1926.1433(d)(4)</cite> <cite>1926.1425(c)(2)</cite>' },
+            { text: 'Gancho: garganta abierta comparada con la forma original', art: 'assets/art/eq-hook-throat-open.svg', bucket: 'out',
+              fb: 'Retirar. ASME retira un gancho cuando la abertura de la garganta crece más del 5 % (no más de 1/4 de pulgada). Una garganta abierta quiere decir sobrecarga. <cite>ASME B30.10</cite>' },
+            { text: 'Gancho: la punta torcida, fuera de línea con el vástago', art: 'assets/art/eq-hook-twisted.svg', bucket: 'out',
+              fb: 'Retirar. Cualquier torcedura visible fuera del plano del gancho es criterio de retiro. <cite>ASME B30.10</cite>' },
+            { text: 'Cáncamo con hombro: asentado al ras, roscas limpias, vástago derecho', art: 'assets/art/eq-eyebolt-shoulder.svg', bucket: 'in',
+              fb: 'En servicio. Hombro al ras, vástago derecho. Cárgalo en el plano del ojo. <cite>Manufacturer guidance (Crosby)</cite>' }
           ],
-          narration: 'My six forty-five daily inspection. Twenty-four pieces of rigging. You make the call on each: keep it in service, or remove it and tag it out.',
-          sb: { visual: 'Illustrated equipment close-ups (eq-*.svg) as drag cards; two bins: green In service, red Remove from service.', search: 'damaged wire rope sling; damaged web sling; bent shackle',
-                build: 'Storyline drag-and-drop: 24 drag items in 4 rounds of 6 (wire rope, chain, synthetics, hardware), 2 drop targets, item-level feedback layers; variable M4_SortScore. Swap in real photos if Upchurch provides them.' } },
+          narration: 'Mi inspección diaria de las seis cuarenta y cinco. Veinticuatro piezas de aparejo. Tú decides en cada una: la dejas en servicio, o la retiras y la etiquetas fuera de servicio.',
+          sb: { visual: 'Primeros planos ilustrados del equipo (eq-*.svg) como tarjetas para arrastrar; dos contenedores: verde En servicio, rojo Retirar de servicio.', search: 'damaged wire rope sling; damaged web sling; bent shackle',
+                build: 'Arrastrar y soltar en Storyline: 24 elementos en 4 rondas de 6 (cable de acero, cadena, sintéticas, herrajes), 2 destinos, capas de retroalimentación por elemento; variable M4_SortScore. Cambiar por fotos reales si Upchurch las proporciona.' } },
 
-        { type: 'callout', variant: 'tip', title: 'OSHA or ASME? Use the stricter one',
-          body: 'OSHA\'s construction rule pulls wire rope at broken wires over 10 % of the wires in 8 diameters. ASME B30.9 is tighter: 10 in one lay or 5 in one strand. Upchurch rigs to the stricter number.',
+        { type: 'callout', variant: 'tip', title: '¿OSHA o ASME? Usa la más estricta',
+          body: 'La regla de construcción de OSHA retira el cable de acero cuando los alambres rotos pasan del 10 % de los alambres en 8 diámetros. ASME B30.9 es más estricta: 10 en un paso o 5 en un torón. En Upchurch aparejamos con el número más estricto.',
           cite: '1926.251(c)(4)(iv); ASME B30.9',
-          narration: 'OSHA or ASME? The construction rule pulls wire rope at broken wires over ten percent in eight diameters. ASME is tighter. We rig to the stricter number.' },
+          narration: '¿OSHA o ASME? La regla de construcción retira el cable de acero cuando los alambres rotos pasan del diez por ciento en ocho diámetros. ASME es más estricta. Nosotros aparejamos con el número más estricto.' },
 
-        { type: 'checkreview', id: 'm4-log-review', title: 'Audit the log: my first week as CP',
-          intro: 'Tuesday\'s Riverside rigging log, my first week as the competent person. Four entries should never have been marked "Pass." Tap each row you would not sign.',
-          columns: ['Date', 'Item / ID', 'Inspected by', 'Result', 'Notes'],
+        { type: 'checkreview', id: 'm4-log-review', title: 'Audita el registro: mi primera semana como persona competente',
+          intro: 'El registro de aparejos del martes en Riverside, en mi primera semana como persona competente. Cuatro entradas nunca debieron marcarse "Aprobado". Toca cada fila que tú no firmarías.',
+          columns: ['Fecha', 'Equipo / ID', 'Inspeccionó', 'Resultado', 'Notas'],
           rows: [
-            { cells: ['11/17/2026', 'Wire rope sling S-14', 'Tasha (designated CP)', 'Pass', 'Tag legible, no broken wires, eyes OK'] },
-            { cells: ['11/17/2026', 'Web sling W-03', 'Tasha (designated CP)', 'Pass', 'Tag faded, can\'t read rating; webbing OK'],
-              error: { text: 'A sling with an illegible marking can\'t be used, no matter how good the webbing looks. Remove it.', cite: '1926.251(a)(2)(iii)' } },
-            { cells: ['11/17/2026', 'Chain sling C-02', 'Tasha (designated CP)', 'Pass', 'Daily OK. Last periodic: 08/2025'],
-              error: { text: 'Last periodic inspection was over 12 months ago. Chain slings get a thorough periodic inspection at least every 12 months, on record.', cite: '1926.251(b)(6)' } },
-            { cells: ['11/17/2026', 'Shackle SH-7 (3/4 in.)', 'Tasha (designated CP)', 'Pass', 'Pin lost; replaced with 3/4 in. bolt'],
-              error: { text: 'A bolt is not a shackle pin. Tag the shackle out until it has its maker\'s pin.', cite: 'ASME B30.26' } },
-            { cells: ['11/17/2026', 'Web sling W-06', 'Tasha (designated CP)', 'Pass', 'Small cut at edge, taped over'],
-              error: { text: 'Cuts take a web sling out immediately. Tape hides the damage; it doesn\'t fix it.', cite: '1926.251(e)(8)(iii)' } },
-            { cells: ['11/17/2026', 'Hook block, crane 1', 'Tasha (designated CP)', 'Pass', 'Latch closes, throat measured, no twist'] },
-            { cells: ['11/17/2026', 'Wire rope sling S-09', 'Tasha (designated CP)', 'Removed', 'Kinked leg; tagged DO NOT USE, red bin'] }
+            { cells: ['11/17/2026', 'Eslinga de cable de acero S-14', 'Tasha (persona competente)', 'Aprobado', 'Etiqueta legible, sin alambres rotos, ojos bien'] },
+            { cells: ['11/17/2026', 'Eslinga de reata W-03', 'Tasha (persona competente)', 'Aprobado', 'Etiqueta desteñida, no se lee la capacidad; reata bien'],
+              error: { text: 'Una eslinga con marca ilegible no se puede usar, por más buena que se vea la reata. Retírala.', cite: '1926.251(a)(2)(iii)' } },
+            { cells: ['11/17/2026', 'Eslinga de cadena C-02', 'Tasha (persona competente)', 'Aprobado', 'Diaria bien. Última periódica: 08/2025'],
+              error: { text: 'La última inspección periódica fue hace más de 12 meses. Las eslingas de cadena llevan una inspección periódica a fondo por lo menos cada 12 meses, con registro.', cite: '1926.251(b)(6)' } },
+            { cells: ['11/17/2026', 'Grillete SH-7 (3/4 pulg.)', 'Tasha (persona competente)', 'Aprobado', 'Se perdió el perno; se cambió por tornillo de 3/4 pulg.'],
+              error: { text: 'Un tornillo no es un perno de grillete. Etiqueta el grillete fuera de servicio hasta que tenga el perno del fabricante.', cite: 'ASME B30.26' } },
+            { cells: ['11/17/2026', 'Eslinga de reata W-06', 'Tasha (persona competente)', 'Aprobado', 'Cortadura chica en la orilla, tapada con cinta'],
+              error: { text: 'Las cortaduras sacan una eslinga de reata de inmediato. La cinta esconde el daño; no lo arregla.', cite: '1926.251(e)(8)(iii)' } },
+            { cells: ['11/17/2026', 'Bloque de gancho, grúa 1', 'Tasha (persona competente)', 'Aprobado', 'El pestillo cierra, garganta medida, sin torcedura'] },
+            { cells: ['11/17/2026', 'Eslinga de cable de acero S-09', 'Tasha (persona competente)', 'Retirada', 'Ramal con coca; etiquetada NO USAR, contenedor rojo'] }
           ],
           findCount: 4,
-          narration: 'Here is Tuesday\'s rigging log from my first week as the competent person. I got four of these wrong. Tap each row you would not sign.',
-          sb: { visual: 'Clipboard-style log; flagged rows get a red margin mark.', build: 'Storyline: each row a button with Selected state; Submit compares with the 4 error rows; feedback layer lists each miss with reason and cite. Rise alt: Labeled graphic on a log image.' } }
+          narration: 'Este es el registro de aparejos del martes, de mi primera semana como persona competente. Me equivoqué en cuatro. Toca cada fila que tú no firmarías.',
+          sb: { visual: 'Registro estilo tabla con clip; las filas marcadas llevan una marca roja en el margen.', build: 'Storyline: cada fila es un botón con estado Seleccionado; Enviar compara con las 4 filas con error; la capa de retroalimentación lista cada error con el motivo y la cita. Alternativa en Rise: gráfico con etiquetas sobre una imagen del registro.' } }
       ]
     },
 
     /* ------------------------------------------------------------------ */
     {
-      id: 'm4-l3', title: 'Tag it out the same shift', minutes: 10,
+      id: 'm4-l3', title: 'Etiquétala fuera de servicio en el mismo turno', minutes: 10,
       blocks: [
         { type: 'quote', speaker: 'ray', mood: 'pushback',
-          text: 'Pull that sling and we\'re short one for the RTU pick. Put it on the bottom of the pile and use it last.',
-          narration: 'Ray has a point about the schedule. He does not have a point about the sling.' },
+          text: 'Si sacas esa eslinga, nos falta una para el izaje de la unidad de techo. Ponla hasta abajo del montón y úsala al último.',
+          narration: 'Ray tiene razón con lo del programa. Con lo de la eslinga, no.' },
 
         { type: 'mcq', id: 'm4-decide-pile',
-          question: 'Ray wants the cut web sling at the bottom of the pile to "use last." Your call as the competent person?',
+          question: 'Ray quiere poner la eslinga de reata cortada hasta abajo del montón para "usarla al último". ¿Qué decides como persona competente?',
           options: [
-            { text: 'Agree. Bottom of the pile, light picks only.', correct: false,
-              fb: 'Bottom of the pile is how it ends up on the hook next week, under a load nobody planned for it. Damaged slings come out immediately.' },
-            { text: 'Remove it now: tag it DO NOT USE, red bin, log it, and get a replacement sling before the RTU pick.', correct: true,
-              fb: 'Right. Removed immediately, out of the work area, and the schedule problem gets solved with a sling that\'s good. That call is yours; it doesn\'t wait on Ray. <cite>1926.251(a)(6)</cite> <cite>1926.251(a)(3)</cite> <cite>1926.32(f)</cite>' },
-            { text: 'Cut it up right now so nobody uses it.', correct: false,
-              fb: 'Destroying it is fine eventually, but first tag and log it so the inspection record shows what happened and why.' }
+            { text: 'Estás de acuerdo. Hasta abajo del montón, solo para izajes ligeros.', correct: false,
+              fb: 'Hasta abajo del montón es como termina en el gancho la semana que entra, con una carga que nadie planeó para ella. Las eslingas dañadas salen de inmediato.' },
+            { text: 'Retirarla ya: etiquetarla NO USAR, al contenedor rojo, anotarla y conseguir una eslinga de reemplazo antes del izaje de la unidad de techo.', correct: true,
+              fb: 'Correcto. Se retira de inmediato, fuera del área de trabajo, y el problema del programa se resuelve con una eslinga que esté buena. Esa decisión es tuya; no espera a Ray. <cite>1926.251(a)(6)</cite> <cite>1926.251(a)(3)</cite> <cite>1926.32(f)</cite>' },
+            { text: 'Cortarla en pedazos ahorita para que nadie la use.', correct: false,
+              fb: 'Destruirla está bien después, pero primero etiquétala y anótala para que el registro de inspección muestre qué pasó y por qué.' }
           ],
-          explain: 'Damaged or defective slings are removed from service immediately, and rigging not in use is removed from the immediate work area.',
+          explain: 'Las eslingas dañadas o defectuosas se retiran de servicio de inmediato, y los aparejos que no se están usando se retiran del área inmediata de trabajo.',
           cite: '1926.251(a)(6)',
-          narration: 'Ray wants to put the cut sling at the bottom of the pile. He\'s the foreman. It\'s still your call. What do you do?' },
+          narration: 'Ray quiere poner la eslinga cortada hasta abajo del montón. Él es el capataz. Pero la decisión sigue siendo tuya. ¿Qué haces?' },
 
-        { type: 'sequence', id: 'm4-tagout', title: 'Tag-out, in order',
-          prompt: 'Put the tag-out steps in the order you\'d do them at the rack.',
+        { type: 'sequence', id: 'm4-tagout', title: 'Etiquetar fuera de servicio, en orden',
+          prompt: 'Pon en orden los pasos para etiquetar fuera de servicio, como los harías en el rack.',
           items: [
-            'Stop: don\'t hang it, even for a "light one"',
-            'Tag it DO NOT USE with date, defect and your name',
-            'Move it to the red bin or locked box, out of the work area',
-            'Log it on the inspection record and tell the foreman',
-            'Get a good replacement before the pick',
-            'Destroy it or return it to the maker per Upchurch policy'
+            'Para: no la cuelgues, ni para "una ligerita"',
+            'Etiquétala NO USAR con la fecha, el defecto y tu nombre',
+            'Llévala al contenedor rojo o a la caja con candado, fuera del área de trabajo',
+            'Anótala en el registro de inspección y avísale al capataz',
+            'Consigue un reemplazo bueno antes del izaje',
+            'Destrúyela o devuélvela al fabricante según la política de Upchurch'
           ],
-          fb: 'Stop, tag, isolate, log, replace, then dispose. Tagging before you walk away is what keeps it from drifting back onto the rack.',
-          narration: 'Put the tag-out steps in order.',
-          sb: { visual: 'Six step cards with icons: hand, tag, red bin, clipboard, new sling, scissors.', build: 'Storyline sequence drag (6 items) or Rise Sorting activity.' } },
+          fb: 'Parar, etiquetar, apartar, anotar, reemplazar y luego desechar. Etiquetarla antes de irte es lo que evita que regrese sola al rack.',
+          narration: 'Pon en orden los pasos para etiquetar fuera de servicio.',
+          sb: { visual: 'Seis tarjetas de pasos con íconos: mano, etiqueta, contenedor rojo, tabla con clip, eslinga nueva, tijeras.', build: 'Arrastre de secuencia en Storyline (6 elementos) o actividad Sorting de Rise.' } },
 
-        { type: 'callout', variant: 'warning', title: 'Unused rigging is a hazard too',
-          body: 'Slings left lying in the lift zone get stepped on, driven over and crushed, then hung tomorrow. Put rigging away when it\'s not in use.',
+        { type: 'callout', variant: 'warning', title: 'Los aparejos sin usar también son un peligro',
+          body: 'Las eslingas tiradas en la zona del izaje se pisan, les pasan encima con el equipo y se aplastan, y mañana alguien las cuelga. Guarda los aparejos cuando no se están usando.',
           cite: '1926.251(a)(3)',
-          narration: 'Unused rigging is a hazard too. Slings lying in the lift zone get crushed, then hung tomorrow. Put them away.' },
+          narration: 'Los aparejos sin usar también son un peligro. Las eslingas tiradas en la zona del izaje se aplastan, y mañana alguien las cuelga. Guárdalas.' },
 
-        { type: 'callout', variant: 'note', title: 'Your records',
-          body: 'Alloy chain slings: a thorough periodic inspection at least every 12 months, and a record of the most recent month each one was inspected. Daily checks: OSHA doesn\'t require a record, but a log or dated tag shows what you pulled and why. Check every chain\'s periodic date on Mondays.',
+        { type: 'callout', variant: 'note', title: 'Tus registros',
+          body: 'Eslingas de cadena de aleación: una inspección periódica a fondo por lo menos cada 12 meses, y un registro del mes más reciente en que se inspeccionó cada una. Revisiones diarias: OSHA no exige registro, pero un registro o marbete con fecha muestra qué retiraste y por qué. Revisa los lunes la fecha periódica de cada cadena.',
           cite: '1926.251(b)(6)',
-          narration: 'Records. Alloy chain gets a thorough periodic inspection at least every twelve months, and you keep a record of the most recent month for each sling. The daily check doesn\'t need a record by OSHA, but a log or dated tag shows what you pulled and why. I check every chain\'s date on Mondays.' },
+          narration: 'Los registros. La cadena de aleación lleva una inspección periódica a fondo por lo menos cada doce meses, y guardas un registro del mes más reciente de cada eslinga. OSHA no pide registro de la revisión diaria, pero un registro o marbete con fecha muestra qué retiraste y por qué. Yo reviso los lunes la fecha de cada cadena.' },
 
-        { type: 'callout', variant: 'tip', title: 'Make it easy to bring you bad gear',
-          body: 'Thank whoever brings you a damaged sling, even if it\'s their mistake. Pull it in front of the crew and say the defect out loud. Once Dee sees a tag-out costs her nothing, she starts finding them before you do.',
-          narration: 'Make it easy to bring you bad gear. Thank whoever brings it, even if it was their mistake. Pull it in front of the crew and say the defect out loud. Once Dee sees a tag-out costs her nothing, she starts finding them before I do.' },
+        { type: 'callout', variant: 'tip', title: 'Que sea fácil traerte el equipo malo',
+          body: 'Dale las gracias a quien te traiga una eslinga dañada, aunque haya sido su culpa. Retírala frente a la cuadrilla y di el defecto en voz alta. Cuando Dee ve que etiquetar algo no le cuesta nada, empieza a encontrarlas antes que tú.',
+          narration: 'Que sea fácil traerte el equipo malo. Dale las gracias a quien lo traiga, aunque haya sido su culpa. Retíralo frente a la cuadrilla y di el defecto en voz alta. Cuando Dee ve que etiquetar algo no le cuesta nada, empieza a encontrarlas antes que yo.' },
 
-        { type: 'reflect', id: 'm4-reflect', prompt: 'Think of the last sling you saw that should have come out of service. What made it easy for everyone to keep using it?',
-          placeholder: 'Private. Not graded.',
-          narration: 'Gut check. Think of the last sling that should have come out of service. What made it easy to keep using it?' },
+        { type: 'reflect', id: 'm4-reflect', prompt: 'Piensa en la última eslinga que viste que debió salir de servicio. ¿Qué hizo que a todos les resultara fácil seguir usándola?',
+          placeholder: 'Privado. No se califica.',
+          narration: 'Pregúntate con honestidad. Piensa en la última eslinga que debió salir de servicio. ¿Qué hizo que fuera fácil seguir usándola?' },
 
-        { type: 'callout', variant: 'monday', title: 'Monday',
-          body: 'Print the rigging inspection checklist. As the designated competent person, run your whole rack with it before the first pick, red-bin anything that fails, check every chain\'s periodic date, and post the log where the crew can see it.',
-          narration: 'Monday. Print the rigging inspection checklist. Run your whole rack before the first pick, check every chain\'s periodic date, and post the log.' },
+        { type: 'callout', variant: 'monday', title: 'Para el lunes',
+          body: 'Imprime la lista de verificación para inspección de aparejos. Como persona competente designada, revisa todo tu rack con ella antes del primer izaje, manda al contenedor rojo lo que no pase, revisa la fecha periódica de cada cadena y pon el registro donde la cuadrilla lo vea.',
+          narration: 'Para el lunes. Imprime la lista de verificación para inspección de aparejos. Revisa todo tu rack antes del primer izaje, revisa la fecha periódica de cada cadena y pon el registro a la vista.' },
 
-        { type: 'download', title: 'Rigging inspection checklist', desc: 'Pre-shift checks with remove-if criteria for every sling type and hardware, tag-out steps, and the daily / periodic log.',
+        { type: 'download', title: 'Lista de verificación para inspección de aparejos', desc: 'Revisiones antes de cada turno con criterios para retirar cada tipo de eslinga y herraje, pasos para etiquetar fuera de servicio y el registro diario / periódico.',
           file: 'jobaids/rigging-inspection-checklist.html', pdf: 'jobaids/pdf/rigging-inspection-checklist.pdf' }
       ]
     }
   ],
 
   kc: {
-    title: 'Module 4 knowledge check',
+    title: 'Repaso de conocimientos del módulo 4',
     questions: [
-      { id: 'm4-kc1', question: 'Under 1926.251, when are slings and all fastenings and attachments inspected?',
+      { id: 'm4-kc1', question: 'Según 1926.251, ¿cuándo se inspeccionan las eslingas y todos sus sujetadores y accesorios?',
         options: [
-          { text: 'Each day before being used, by a competent person designated by the employer', correct: true, fb: 'Right. Plus more often during use when service conditions warrant.' },
-          { text: 'Once a week by the crane operator', correct: false, fb: 'The operator inspects the crane. Rigging is inspected each day before use.' },
-          { text: 'Once a year by the manufacturer', correct: false, fb: 'Yearly periodic checks are in addition to the daily inspection.' }
+          { text: 'Cada día antes de usarlas, por una persona competente designada por el empleador', correct: true, fb: 'Correcto. Y más seguido durante el uso cuando las condiciones del servicio lo pidan.' },
+          { text: 'Una vez a la semana, por el operador de grúa', correct: false, fb: 'El operador inspecciona la grúa. Los aparejos se inspeccionan cada día antes del uso.' },
+          { text: 'Una vez al año, por el fabricante', correct: false, fb: 'Las revisiones periódicas anuales van además de la inspección diaria.' }
         ],
-        explain: 'Each day before use, the sling and all fastenings and attachments are inspected by a competent person designated by the employer; damaged slings come out immediately.',
+        explain: 'Cada día antes del uso, una persona competente designada por el empleador inspecciona la eslinga y todos sus sujetadores y accesorios; las eslingas dañadas salen de inmediato.',
         cite: '1926.251(a)(6)' },
-      { id: 'm4-kc2', question: 'Which web sling condition is NOT on its own a reason to remove the sling?',
+      { id: 'm4-kc2', question: '¿Cuál condición de una eslinga de reata NO es, por sí sola, motivo para retirarla?',
         options: [
-          { text: 'Melted or charred spot on the surface', correct: false, fb: 'Melting or charring is a removal criterion.' },
-          { text: 'Dusty and dirty, with the tag legible and no damage', correct: true, fb: 'Right. Dirt alone isn\'t damage. Clean it and inspect it properly.' },
-          { text: 'Broken or worn stitches', correct: false, fb: 'Broken or worn stitching is a removal criterion.' }
+          { text: 'Una parte derretida o carbonizada en la superficie', correct: false, fb: 'Derretido o carbonizado es criterio de retiro.' },
+          { text: 'Con polvo y sucia, pero con la etiqueta legible y sin daño', correct: true, fb: 'Correcto. La suciedad sola no es daño. Límpiala e inspecciónala bien.' },
+          { text: 'Costuras rotas o gastadas', correct: false, fb: 'Las costuras rotas o gastadas son criterio de retiro.' }
         ],
-        explain: 'Synthetic web slings are removed for acid or caustic burns, melting or charring, snags, punctures, tears or cuts, broken or worn stitches, and distorted fittings.',
+        explain: 'Las eslingas sintéticas de reata se retiran por quemaduras de ácido o cáusticos, partes derretidas o carbonizadas, enganchones, perforaciones, desgarres o cortaduras, costuras rotas o gastadas, y accesorios deformados.',
         cite: '1926.251(e)(8)' },
-      { id: 'm4-kc3', question: 'During your daily inspection, chain sling C-02 looks fine, but its record shows the last thorough periodic inspection was 15 months ago. Your call?',
+      { id: 'm4-kc3', question: 'En tu inspección diaria, la eslinga de cadena C-02 se ve bien, pero su registro dice que la última inspección periódica a fondo fue hace 15 meses. ¿Qué decides?',
         options: [
-          { text: 'Take it out of service until it gets its periodic inspection, and record the month', correct: true, fb: 'Right. At least every 12 months, with a record; more often for severe service.' },
-          { text: 'Keep it in service. It passed today\'s check, and no record is needed', correct: false, fb: 'The daily check doesn\'t replace the periodic one, and chain is the one sling type OSHA requires a record for.' },
-          { text: 'Keep it in service until the next overload', correct: false, fb: 'After an overload it comes out right away; periodic inspection is scheduled, at least yearly.' }
+          { text: 'Sacarla de servicio hasta que le hagan su inspección periódica, y anotar el mes', correct: true, fb: 'Correcto. Por lo menos cada 12 meses, con registro; más seguido en servicio severo.' },
+          { text: 'Dejarla en servicio. Pasó la revisión de hoy y no hace falta registro', correct: false, fb: 'La revisión diaria no reemplaza a la periódica, y la cadena es el único tipo de eslinga para el que OSHA exige registro.' },
+          { text: 'Dejarla en servicio hasta la próxima sobrecarga', correct: false, fb: 'Después de una sobrecarga sale de inmediato; la inspección periódica se programa, por lo menos una vez al año.' }
         ],
-        explain: 'Alloy steel chain slings get a thorough periodic inspection at intervals not exceeding 12 months, and the employer keeps a record of the most recent month each sling was inspected.',
+        explain: 'Las eslingas de cadena de acero de aleación llevan una inspección periódica a fondo a intervalos de no más de 12 meses, y el empleador guarda un registro del mes más reciente en que se inspeccionó cada eslinga.',
         cite: '1926.251(b)(6)' },
-      { id: 'm4-kc4', question: 'A crane hook\'s throat has opened noticeably. What does ASME B30.10 say?',
+      { id: 'm4-kc4', question: 'La garganta de un gancho de grúa se abrió notablemente. ¿Qué dice ASME B30.10?',
         options: [
-          { text: 'Fine until it opens 15 %', correct: false, fb: '15 % is an older OSHA general-industry figure for overhead cranes. ASME B30.10 is tighter.' },
-          { text: 'Remove it: a throat opening increase over 5 % (max 1/4 in.) is a removal criterion', correct: true, fb: 'Right. An opened throat is evidence of overload.' },
-          { text: 'Bend it back and keep using it', correct: false, fb: 'Never heat or bend a hook back. It goes out of service.' }
+          { text: 'Está bien hasta que se abra un 15 %', correct: false, fb: 'El 15 % es una cifra antigua de OSHA para industria general, para grúas puente. ASME B30.10 es más estricta.' },
+          { text: 'Retirarlo: si la abertura de la garganta crece más del 5 % (máximo 1/4 de pulgada), es criterio de retiro', correct: true, fb: 'Correcto. Una garganta abierta es señal de sobrecarga.' },
+          { text: 'Doblarlo de regreso y seguir usándolo', correct: false, fb: 'Nunca calientes ni dobles un gancho para regresarlo a su forma. Sale de servicio.' }
         ],
-        explain: 'ASME B30.10 removes hooks for throat opening increases over 5 % (not to exceed 1/4 in.), any visible twist, wear over 10 %, cracks, or missing ID.',
+        explain: 'ASME B30.10 retira los ganchos cuando la abertura de la garganta crece más del 5 % (sin pasar de 1/4 de pulgada), con cualquier torcedura visible, desgaste de más del 10 %, grietas o sin identificación.',
         cite: 'ASME B30.10' }
     ]
   }
