@@ -22,7 +22,7 @@ All 16 YouTube videos stay English: no Spanish version of the same video exists 
 IPAF, JLG, Haulotte, WorkSafeBC, Genie, Manlift, Quick Reach, Drilling Contractor). Titles and captions say
 "(video en inglés)"; the 12 branded title-card posters were regenerated in Spanish. Notes: `aerial-lifts-mewp-es/dev/videos-english.txt`.
 
-## Voices (Kokoro-82M, `"lang": "es"`)
+## Voices (Kokoro-82M, `"lang": "es-419"` — Latin-American pronunciation, "s" not "θ")
 | Character | Voice | Note |
 |---|---|---|
 | Tasha (narrator) | `ef_dora` (native) | ≈168 wpm |
