@@ -21,6 +21,9 @@
       disclaimer: 'Riverside Medical Office and every character in this course are fictional composites. No real incident or company is named.',
       filePrefix: 'Excavation-CP',
       examMinutes: 25,
+      certPrefix: 'EXCP',
+      certStandards: '29 CFR 1926.650(b) · Subpart P (1926.650–652) · Appendices A–F',
+      fieldHero: 'img_m6_hero',
       fieldVerification: [
         ['Confirms utility locates and marks are current, and exposes a line by safe hand digging or vacuum excavation before machine digging nearby', 'Module 3'],
         ['Walks an open excavation and identifies existing and predictable hazards, including spoil, equipment, water and atmosphere', 'Module 4'],

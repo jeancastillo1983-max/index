@@ -199,6 +199,11 @@
 .ix-hs-start { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s-3); text-align: center;
   background: color-mix(in srgb, var(--surface) 84%, transparent); padding: var(--s-4); cursor: default; z-index: 2; backdrop-filter: blur(2px); }
 .ix-hs-start p { margin: 0; font-size: var(--step-1); max-width: 34ch; }
+@media (max-width: 560px) {   /* small scenes: keep the start prompt inside the picture */
+  .ix-hs-start { gap: var(--s-2); padding: var(--s-2); }
+  .ix-hs-start p { font-size: .85rem; line-height: 1.3; }
+  .ix-hs-start .ix-btn, .ix-hs-start button { padding: 6px 12px; font-size: .85rem; }
+}
 .ix-hs-card:empty { display: none; }
 .ix-hs-detail { border: 1.5px solid var(--accent); border-radius: var(--radius); padding: var(--s-4); background: var(--surface-2); display: grid; gap: var(--s-2); animation: ix-in .25s var(--ease); }
 .ix-hs-detail.is-missed { border-color: var(--bad); }
@@ -308,6 +313,7 @@
 
 /* ============================================================ CHECKREVIEW */
 .ix-review-table { min-width: 560px; }
+.ix-review-table:not(:has(th:nth-child(4))) { min-width: 0; }  /* two-column reviews fit a phone without side-scrolling */
 .ix-review-row { cursor: pointer; transition: background-color .15s; }
 .ix-review-row:hover td { background: var(--surface-2); }
 .ix-flag-col { width: 40px; }
