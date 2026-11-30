@@ -1,6 +1,7 @@
-# Escaleras de mano y escaleras fijas — Spanish edition (`ladders-stairways-es`)
+# Persona Competente en Escaleras de Mano y Escaleras Fijas — Spanish edition (`ladders-stairways-es`)
 
-Spanish edition of **Ladders & Stairways** (`ladders-stairways/`). Same 75 minutes, 4 modules + exam, lessons,
+Spanish edition of **Ladders & Stairways Competent Person** (`ladders-stairways/`). The learner is the competent
+person; online exam, then field verification before the employer designates them. Same 75 minutes, 4 modules + exam, lessons,
 blocks, interactions, ids, hotspot scenes (`stair`, `ladders`), exam slots / question pools and answer keys.
 Only the language changes. Translation rules and glossary: [TRANSLATION-GUIDE.md](TRANSLATION-GUIDE.md).
 
@@ -10,10 +11,12 @@ Only the language changes. Translation rules and glossary: [TRANSLATION-GUIDE.md
 - Exam (same slots, same answer positions), hotspot scenes (labels, why, fix), media alt text and captions,
   course metadata, home facts, field verification items, certificate wording (**pending the client's legal
   review**, marked in `content/course.js`).
-- All 4 job aids (`jobaids/*.html` → PDFs), same page counts as the English (1 / 2 / 2 / 2):
-  pocket card, 60-second pre-use inspection + competent person log, stairway & ladder walk, 10-minute talk +
-  training record (the training record is a compliance form: **client review required**, marked in the HTML).
-  The defect tag reads **NO USAR**.
+- All 5 job aids (`jobaids/*.html` → PDFs), same page counts as the English (1 / 2 / 2 / 2 / 2):
+  access-plan card (*Tarjeta del plan de acceso*), CP ladder inspection checklist + inspection and tag-out log,
+  stairway audit checklist, 10-minute crew training + crew training record, and the field verification sign-off
+  with employer designation (*Firma de verificación en campo*). The training record and the sign-off are compliance
+  forms: **client legal review required**, marked in the HTML. The defect tag reads **NO USAR**.
+  "Type I or better" is marked as Upchurch company policy (client to confirm), as in the English.
 - Text baked into illustrations and video title cards.
 - Player UI via `FP.t` (`js/i18n.js`); deliverable labels via `tools/labels.json`.
 
@@ -28,7 +31,7 @@ All 5 YouTube references stay English: no Spanish version of these videos exists
 Titles and captions say "(video en inglés)". The three branded title cards (posters that failed the PPE rule)
 were regenerated in Spanish (`ladders-stairways-es/dev/title-cards.js`).
 
-## Voices (Kokoro-82M, lang `es`)
+## Voices (Kokoro-82M, lang `es-419`)
 Kokoro-82M with `"lang": "es-419"` (espeak-ng Latin-American Spanish phonemes: seseo, matching the US Latin-American
 text; plain `es` gives Castilian ceceo). 138 clips, 24.7 min, ≈158 wpm.
 
@@ -55,7 +58,8 @@ de la mañana", Tipo IA → "Tipo uno A", MEP, CPWR, pulg., lb). Auditions: `dev
 - `COURSE=ladders-stairways-es node tools/validate.js`, `smoke-test.js`, `exam-test.js pass|fail`.
 
 ## For a qualified bilingual reviewer
-- Certificate wording (legal review), field verification items, the 1926.1060 training record job aid.
+- Certificate wording (legal review), the field verification sign-off and employer designation text
+  (1926.32(f)), field verification items, and the 1926.1060 crew training record.
 - Regional word choices: written for a general US Latin-American crew (e.g. *tablaroca*, *escalera de gato*,
   *peralte*, *agarradera*). "Escalera fija" is used for stairways (as in the course title); fixed ladders are
   *escaleras de gato* to keep the two apart.

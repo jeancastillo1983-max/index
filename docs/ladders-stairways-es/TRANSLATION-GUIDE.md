@@ -1,4 +1,4 @@
-# Guía de traducción — Escaleras de mano y escaleras fijas (ladders-stairways-es)
+# Guía de traducción — Persona Competente en Escaleras de Mano y Escaleras Fijas (ladders-stairways-es)
 
 Spanish edition of `ladders-stairways/`. Same 75 minutes, modules, lessons, blocks, interactions, ids, exam slots
 and answer keys as the English course. **Only the language changes.** Same rules as the Fall Protection Spanish
@@ -37,7 +37,7 @@ friendly; Rosa direct. Aim ≤ 60 words per block body.
 | stepladder | escalera de tijera |
 | fixed ladder | escalera de gato (escalera vertical fija) |
 | stairway / stairs | escalera fija (in running text "la escalera" when clear); Stair 2 → Escalera 2 |
-| job-made ladder / double-cleated ladder | escalera hecha en obra / escalera de doble carril (doble listón) |
+| job-made ladder / double-cleated ladder | escalera hecha en obra / escalera de doble listón |
 | single-rail ladder | escalera de un solo larguero |
 | rung / step / cleat | peldaño / peldaño (escalón) / listón |
 | side rail | larguero |
@@ -77,8 +77,15 @@ friendly; Rosa direct. Aim ≤ 60 words per block body.
 | gang box / ladder rack | caja de herramientas / rack de escaleras |
 | hand line / bucket on a rope | soga / cubeta con cuerda |
 | tool belt | cinturón de herramientas |
-| training record / retraining | registro de capacitación / recapacitación |
+| training record / retraining | registro de capacitación / volver a capacitar |
 | walk (inspection walk) / corrective action log | recorrido / bitácora de acciones correctivas |
+| stairway audit / audit checklist | auditoría de la escalera fija / lista de auditoría |
+| access plan / access-plan card | plan de acceso / tarjeta del plan de acceso |
+| approve / send it back / stop the work | aprobar / regresarla / parar el trabajo |
+| inspection and tag-out log / tag no. | bitácora de inspección y etiquetado / no. de etiqueta |
+| field verification sign-off / designation / employer designation | firma de verificación en campo / designación / designación del empleador |
+| prompt corrective measures (1926.32(f)) | medidas correctivas inmediatas |
+| Observed / Pass / Redo | Observado / Pasa / Repetir |
 | foreman / superintendent / apprentice / journeyman | capataz / superintendente / aprendiz / oficial |
 | "field check" / "Monday" callouts | "Revisión en campo" / "Para el lunes" |
 | job aid / knowledge check | ayuda de trabajo / repaso de conocimientos |
