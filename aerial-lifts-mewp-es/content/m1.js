@@ -1,269 +1,269 @@
 /* ==========================================================================
    Module 1 — How MEWPs hurt people (25 min · Rise + Storyline)
-   The four killers: tip-over, falls/ejection (incl. catapult), crushing/entrapment, electrocution.
+   Spanish edition. The four killers: tip-over, falls/ejection (incl. catapult), crushing/entrapment, electrocution.
    Thread start: Ray clips to the building steel from the boom basket.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm1', num: 1, title: 'How MEWPs hurt people', minutes: 25,
+  id: 'm1', num: 1, title: 'Cómo lastiman las plataformas elevadoras', minutes: 25,
   build: 'Rise + Storyline',
-  tagline: 'Four ways it goes wrong. Four things you can check before you go up.',
+  tagline: 'Cuatro formas en que sale mal. Cuatro cosas que puedes revisar antes de subir.',
   hero: 'img_m1_hero',
   objectives: [
-    'Name the four main ways MEWP incidents hurt people: tip-over, falls and ejection, crushing and entrapment, and electrocution.',
-    'Match a real-world situation to the hazard behind it and to the control that prevents it.',
-    'Explain the catapult effect and why a boom-lift lanyard goes to the platform anchor, never to the building.'
+    'Nombrar las cuatro formas principales en que los accidentes con plataformas elevadoras (MEWP) lastiman a la gente: volcadura, caídas y expulsión, aplastamiento y atrapamiento, y electrocución.',
+    'Relacionar una situación real con el peligro que hay detrás y con el control que lo evita.',
+    'Explicar el efecto catapulta y por qué en un elevador de pluma el cordón va al anclaje de la plataforma, nunca al edificio.'
   ],
   citations: ['1926.453(b)(2)(iii)', '1926.453(b)(2)(iv)', '1926.453(b)(2)(v)', '1926.453(b)(2)(vi)', '1926.453(b)(2)(vii)', '1926.451(g)(1)', '1926.416(a)(1)', '1926.502(d)', 'OSHA Hazard Alert 3842', 'NIOSH, Aerial lift deaths 2011–2014'],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l1', title: 'Decide first: four calls before lunch', minutes: 8, blocks: [
-      { type: 'hero', kicker: 'Module 1 · How MEWPs hurt people', title: 'Four calls before lunch',
-        text: `Before I tell you anything, make four calls I had to make on one Riverside morning. Quick. Like the real thing.`,
+    { id: 'm1-l1', title: 'Primero decide: cuatro decisiones antes de la comida', minutes: 8, blocks: [
+      { type: 'hero', kicker: 'Módulo 1 · Cómo lastiman las plataformas elevadoras', title: 'Cuatro decisiones antes de la comida',
+        text: `Antes de decirte nada, toma cuatro decisiones que yo tuve que tomar una mañana en Riverside. Rápido. Como en la vida real.`,
         media: 'img_m1_hero',
-        narration: `Module one. Before I tell you anything, make four calls I had to make on one Riverside morning. Go with your gut. That's what you'd have on site.`,
-        sb: { visual: 'Full-bleed photo of boom and scissor lifts working on a building.', search: 'boom lift scissor lift construction site', build: 'Rise banner block.' } },
+        narration: `Módulo uno. Antes de decirte nada, toma cuatro decisiones que yo tuve que tomar una mañana en Riverside. Hazle caso a tu instinto. Eso es lo que tendrías en la obra.`,
+        sb: { visual: 'Foto a sangre completa de elevadores de pluma y plataformas de tijera trabajando en un edificio.', search: 'boom lift scissor lift construction site', build: 'Bloque banner de Rise.' } },
 
-      { type: 'scenario', id: 'm1-four-calls', title: 'Four calls before lunch',
-        intro: `Riverside, a Tuesday. You're supervising the lifts. Four things land on you before 11:00.`,
+      { type: 'scenario', id: 'm1-four-calls', title: 'Cuatro decisiones antes de la comida',
+        intro: `Riverside, un martes. Tú supervisas las plataformas elevadoras. Te caen cuatro cosas antes de las 11:00.`,
         start: 'c1',
         nodes: {
           c1: { speaker: 'dee',
-            text: `7:20, atrium. Dee is 18 ft up in the scissor. "The next hanger run is over there. Can I just drive over the cords and that pile of drywall scraps? It's faster than coming down."`,
+            text: `7:20, atrio. Dee está a 18 pies de altura en la tijera. "La siguiente línea de colgantes está allá. ¿Puedo pasar nada más por encima de los cables y ese montón de pedazos de tablaroca? Es más rápido que bajar."`,
             choices: [
-              { text: `"Come down, clear the path, then move it."`, next: 'c2', tone: 'good',
-                fb: `Right. An elevated scissor rolling a wheel over debris can rock enough to tip. Clear the path, travel low, and follow the manufacturer's elevated-drive limits.`, cite: 'OSHA 3842; 1926.452(w)(6)(i)' },
-              { text: `"Go slow and you'll be fine."`, next: 'c2', tone: 'bad',
-                fb: `Slow doesn't fix a wheel dropping off a drywall pile at 18 ft. Riding rules need a surface free of pits, holes and obstructions. That's a <b>tip-over</b> setup.`, cite: '1926.452(w)(6)(i)' },
-              { text: `"Have someone kick the cords out of the way while you drive."`, next: 'c2', tone: 'ok',
-                fb: `Better, but now a ground worker is beside a moving lift and the drywall is still there. Lower, clear, then travel.`, cite: 'OSHA 3842' }
+              { text: `"Baja, despeja el camino y luego muévela."`, next: 'c2', tone: 'good',
+                fb: `Correcto. Una tijera elevada que pasa una rueda sobre escombro puede mecerse lo suficiente para volcarse. Despeja el camino, trasládate abajo y respeta los límites del fabricante para manejar elevado.`, cite: 'OSHA 3842; 1926.452(w)(6)(i)' },
+              { text: `"Ve despacio y no pasa nada."`, next: 'c2', tone: 'bad',
+                fb: `Ir despacio no arregla una rueda que se cae de un montón de tablaroca a 18 pies. Para moverse con gente arriba, la superficie tiene que estar libre de baches, hoyos y obstáculos. Eso es una <b>volcadura</b> esperando pasar.`, cite: '1926.452(w)(6)(i)' },
+              { text: `"Que alguien quite los cables con el pie mientras manejas."`, next: 'c2', tone: 'ok',
+                fb: `Mejor, pero ahora hay un trabajador en el suelo junto a una máquina en movimiento, y la tablaroca sigue ahí. Baja, despeja y luego trasládate.`, cite: 'OSHA 3842' }
             ] },
           c2: { speaker: 'ray',
-            text: `8:05, north face. Ray is in the boom basket at the curtain-wall anchor clips. His lanyard is hooked around the spandrel beam. "Stronger than that little ring, Tasha."`,
+            text: `8:05, fachada norte. Ray está en la canasta de la pluma, en los clips de anclaje del muro cortina. Su cordón está enganchado alrededor de la viga de enjuta. "Es más fuerte que ese anillito, Tasha."`,
             choices: [
-              { text: `"Clip back to the platform anchor before you do anything else."`, next: 'c3', tone: 'good',
-                fb: `Right. Belting off to an adjacent structure is prohibited. If the boom moves, drops or the machine gets hit, he's tied to a building that doesn't move with him.`, cite: '1926.453(b)(2)(iii)' },
-              { text: `"Fine, as long as the beam is rated for 5,000 lb."`, next: 'c3', tone: 'bad',
-                fb: `Strength isn't the problem. The lift and the building move separately. That's a <b>fall and ejection</b> setup: he can be pulled out of the basket or left hanging off the steel.`, cite: '1926.453(b)(2)(iii)' },
-              { text: `"Leave it. He's been doing this 28 years."`, next: 'c3', tone: 'bad',
-                fb: `Twenty-eight years doesn't change what happens if the basket moves away from that beam. Say it now.`, cite: '1926.453(b)(2)(iii)' }
+              { text: `"Engánchate otra vez al anclaje de la plataforma antes de hacer cualquier otra cosa."`, next: 'c3', tone: 'good',
+                fb: `Correcto. Está prohibido amarrarse a una estructura de al lado. Si la pluma se mueve, baja o alguien le pega a la máquina, él queda amarrado a un edificio que no se mueve con él.`, cite: '1926.453(b)(2)(iii)' },
+              { text: `"Está bien, siempre y cuando la viga aguante 5,000 libras."`, next: 'c3', tone: 'bad',
+                fb: `La resistencia no es el problema. La plataforma y el edificio se mueven por separado. Eso es una <b>caída y expulsión</b> esperando pasar: lo pueden jalar fuera de la canasta o dejarlo colgando del acero.`, cite: '1926.453(b)(2)(iii)' },
+              { text: `"Déjalo. Lleva 28 años haciendo esto."`, next: 'c3', tone: 'bad',
+                fb: `Veintiocho años no cambian lo que pasa si la canasta se aleja de esa viga. Díselo ahora.`, cite: '1926.453(b)(2)(iii)' }
             ] },
           c3: { speaker: 'nina',
-            text: `9:40, main entry. Nina's operator is raising the 45-ft boom under the entry canopy steel, looking down at the glass rack, back to the canopy.`,
+            text: `9:40, entrada principal. El operador de Nina está subiendo la pluma de 45 pies debajo del acero de la marquesina, mirando hacia abajo al rack de vidrio y luego otra vez a la marquesina.`,
             choices: [
-              { text: `"Stop. Look up first. Approach the steel slowly, facing it, with a spotter."`, next: 'c4', tone: 'good',
-                fb: `Right. Raising blind toward overhead steel can pin the operator against the controls. Face the direction of travel, go slow near structures, use a spotter.`, cite: 'OSHA 3842; ANSI/SAIA A92.22' },
-              { text: `"The machine has sensors. It'll stop by itself."`, next: 'c4', tone: 'bad',
-                fb: `Not every machine has secondary guarding, and none of it replaces looking up. That's a <b>crushing and entrapment</b> setup.`, cite: 'ANSI/SAIA A92.22' },
-              { text: `"Have her stop at the canopy height and go up from there by feel."`, next: 'c4', tone: 'ok',
-                fb: `Stopping is good. "By feel" isn't. Face the steel, feather the controls, and have someone on the ground watching the gap.`, cite: 'OSHA 3842' }
+              { text: `"Alto. Primero mira hacia arriba. Acércate al acero despacio, de frente, con un observador."`, next: 'c4', tone: 'good',
+                fb: `Correcto. Subir a ciegas hacia acero que está arriba puede aplastar al operador contra los controles. Mira hacia donde te mueves, ve despacio cerca de estructuras y usa un observador.`, cite: 'OSHA 3842; ANSI/SAIA A92.22' },
+              { text: `"La máquina tiene sensores. Se va a parar sola."`, next: 'c4', tone: 'bad',
+                fb: `No todas las máquinas tienen protección secundaria, y nada de eso reemplaza mirar hacia arriba. Eso es un <b>aplastamiento y atrapamiento</b> esperando pasar.`, cite: 'ANSI/SAIA A92.22' },
+              { text: `"Que pare a la altura de la marquesina y de ahí suba al tanteo."`, next: 'c4', tone: 'ok',
+                fb: `Parar está bien. "Al tanteo", no. De frente al acero, controles suaves, y alguien en el suelo vigilando el espacio.`, cite: 'OSHA 3842' }
             ] },
           c4: { speaker: 'vic',
-            text: `10:50, north lot. Vic radios: "Your boom is swinging toward the River Road line. That's 13.2 kV. How close are they?" The operator guesses "plenty."`,
+            text: `10:50, estacionamiento norte. Vic llama por radio: "Tu pluma va girando hacia la línea de River Road. Son 13.2 kV. ¿Qué tan cerca están?" El operador calcula: "lejos".`,
             choices: [
-              { text: `"Stop all movement. Get a spotter on it. Keep the whole machine and load at least 10 feet away, or relocate."`, next: 'end', tone: 'good',
-                fb: `Right. Treat every line as energized. At least 10 ft from lines up to 50 kV, more for higher voltage, unless the utility de-energizes or guards it.`, cite: '1926.416(a)(1); OSHA Aerial Lifts fact sheet' },
-              { text: `"It's insulated wire. Just don't touch it."`, next: 'end', tone: 'bad',
-                fb: `Overhead line covering isn't rated insulation. Treat every line as energized. That's an <b>electrocution</b> setup.`, cite: '1926.416(a)(1)' },
-              { text: `"Keep the basket away from it. The boom doesn't matter."`, next: 'end', tone: 'bad',
-                fb: `Any part of the machine, the load, or a tool can make contact. The whole MEWP stays at least 10 ft away.`, cite: '1926.416(a)(1); OSHA 3842' }
+              { text: `"Paren todo movimiento. Pongan un observador. Mantengan toda la máquina y la carga a 10 pies como mínimo, o muévanse."`, next: 'end', tone: 'good',
+                fb: `Correcto. Trata toda línea como energizada. Mínimo 10 pies de líneas de hasta 50 kV, más para voltajes mayores, a menos que la compañía eléctrica la desenergice o la proteja.`, cite: '1926.416(a)(1); OSHA Aerial Lifts fact sheet' },
+              { text: `"Es cable aislado. Nada más no lo toquen."`, next: 'end', tone: 'bad',
+                fb: `El forro de una línea aérea no es aislamiento certificado. Trata toda línea como energizada. Eso es una <b>electrocución</b> esperando pasar.`, cite: '1926.416(a)(1)' },
+              { text: `"Mantengan la canasta lejos. La pluma no importa."`, next: 'end', tone: 'bad',
+                fb: `Cualquier parte de la máquina, la carga o una herramienta puede hacer contacto. Toda la plataforma elevadora se queda a 10 pies como mínimo.`, cite: '1926.416(a)(1); OSHA 3842' }
             ] },
-          end: { end: true, outcome: 'good', title: 'Four calls, four killers',
-            text: `Dee's drive was a tip-over. Ray's beam was a fall and ejection. The canopy was a crush. The line was electrocution. Those four cover most of the deaths. The rest of this course is how you stop each one.`,
+          end: { end: true, outcome: 'good', title: 'Cuatro decisiones, cuatro asesinos',
+            text: `El traslado de Dee era una volcadura. La viga de Ray era una caída y expulsión. La marquesina era un aplastamiento. La línea era una electrocución. Esos cuatro cubren la mayoría de las muertes. El resto del curso es cómo detener cada uno.`,
             cite: 'NIOSH, Aerial lift deaths 2011–2014' }
         },
-        narration: `You're supervising the lifts on a Tuesday. Four things land on you before eleven. Make each call.`,
-        sb: { visual: 'Four scene cards: atrium scissor over debris, Ray in the boom basket clipped to the spandrel beam, boom rising under the canopy steel, boom swinging toward the River Road line. Character avatar on each card.', search: 'scissor lift atrium; boom lift curtain wall; power lines boom lift', build: 'Storyline: 4 decision slides + 1 end slide. Choices branch to the next call regardless of answer; feedback layer per choice (tone colour). Variable M1_Good counts good calls; end slide shows "x of 4" and names the four killers.' } },
+        narration: `Un martes, tú supervisas las plataformas elevadoras. Te caen cuatro cosas antes de las once. Toma cada decisión.`,
+        sb: { visual: 'Cuatro tarjetas de escena: tijera en el atrio sobre escombro, Ray en la canasta de la pluma enganchado a la viga de enjuta, pluma subiendo bajo el acero de la marquesina, pluma girando hacia la línea de River Road. Avatar del personaje en cada tarjeta.', search: 'scissor lift atrium; boom lift curtain wall; power lines boom lift', build: 'Storyline: 4 diapositivas de decisión + 1 diapositiva final. Las opciones pasan a la siguiente decisión sea cual sea la respuesta; capa de retroalimentación por opción (color según el tono). La variable M1_Good cuenta las buenas decisiones; la diapositiva final muestra "x de 4" y nombra los cuatro asesinos.' } },
 
-      { type: 'callout', variant: 'note', title: 'Notice what all four had in common',
-        body: `Nobody was a bad operator. Every call was about something <b>around</b> the machine: ground, an anchor point, overhead steel, a wire. That's where you look first.`,
-        narration: `Notice what those four had in common. Nobody was a bad operator. Every call was about something around the machine. The ground, an anchor point, overhead steel, a wire. That's where you look first.` },
+      { type: 'callout', variant: 'note', title: 'Fíjate qué tenían en común las cuatro',
+        body: `Nadie era mal operador. Cada decisión era sobre algo <b>alrededor</b> de la máquina: el suelo, un punto de anclaje, acero arriba, un cable. Ahí es donde miras primero.`,
+        narration: `Fíjate qué tenían en común esas cuatro. Nadie era mal operador. Cada decisión era sobre algo alrededor de la máquina. El suelo, un punto de anclaje, acero arriba, un cable. Ahí es donde miras primero.` },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check', input: true,
-        body: `Which of the four would you most likely have let ride on your own job? Jot down why. Nobody sees this but you.`,
-        narration: `Which of those four would you most likely have let ride on your own job? Jot down why. Nobody sees this but you.` }
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo', input: true,
+        body: `¿Cuál de las cuatro habrías dejado pasar más fácil en tu propia obra? Anota por qué. Nadie lo ve más que tú.`,
+        narration: `¿Cuál de esas cuatro habrías dejado pasar más fácil en tu propia obra? Anota por qué. Nadie lo ve más que tú.` }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l2', title: 'The four killers', minutes: 10, blocks: [
+    { id: 'm1-l2', title: 'Los cuatro asesinos', minutes: 10, blocks: [
       { type: 'labeled', src: 'assets/art/m1-four-hazards.svg',
-        alt: 'Four panels: a boom lift tipping on a slope with a wheel sunk in soft fill; a boom whipping as a wheel drops into a pothole while the worker stays clipped to the platform; a scissor lift rising toward a duct and sprinkler main; a boom lift inside the danger zone of an overhead power line.',
+        alt: 'Cuatro paneles: un elevador de pluma volcándose en una pendiente con una rueda hundida en relleno blando; una pluma que se sacude cuando una rueda cae en un bache mientras el trabajador sigue enganchado a la plataforma; una plataforma de tijera subiendo hacia un ducto y la tubería principal de rociadores; un elevador de pluma dentro de la zona de peligro de una línea eléctrica aérea.',
         markers: [
-          { x: 25, y: 18, title: '1 · Tip-over', body: `Soft ground, a slope past the rating, a curb or hole, wind, overload, driving elevated over junk. <b>Control:</b> firm, level ground, mats, stay inside the ratings, travel low.` },
-          { x: 75, y: 18, title: '2 · Falls and ejection', body: `Leaning out, climbing rails, an open gate, or getting thrown when the boom whips. <b>Control:</b> guardrails, feet on the floor, harness and lanyard to the platform anchor on booms.` },
-          { x: 25, y: 68, title: '3 · Crushing and entrapment', body: `Pinned between the rail and a duct, beam or canopy, or caught by the machine on the ground. <b>Control:</b> look up, go slow near structures, spotter, keep people out of the stack.` },
-          { x: 75, y: 68, title: '4 · Electrocution', body: `The boom, the load or a tool gets too close to an energized line. <b>Control:</b> treat every line as live, at least 10 ft from lines up to 50 kV, more above.` }
+          { x: 25, y: 18, title: '1 · Volcadura', body: `Suelo blando, una pendiente mayor que la permitida, una banqueta o un hoyo, viento, sobrecarga, manejar elevado sobre basura. <b>Control:</b> terreno firme y nivelado, tapetes, mantenerse dentro de las capacidades, trasladarse abajo.` },
+          { x: 75, y: 18, title: '2 · Caídas y expulsión', body: `Inclinarse hacia afuera, subirse a los barandales, una puerta abierta, o salir disparado cuando la pluma se sacude. <b>Control:</b> barandales, pies en el piso, arnés y cordón al anclaje de la plataforma en las plumas.` },
+          { x: 25, y: 68, title: '3 · Aplastamiento y atrapamiento', body: `Prensado entre el barandal y un ducto, una viga o una marquesina, o atrapado por la máquina en el suelo. <b>Control:</b> mira arriba, ve despacio cerca de estructuras, observador, nadie dentro del mecanismo de tijera.` },
+          { x: 75, y: 68, title: '4 · Electrocución', body: `La pluma, la carga o una herramienta se acerca demasiado a una línea energizada. <b>Control:</b> trata toda línea como viva, mínimo 10 pies de líneas de hasta 50 kV, más por encima.` }
         ],
-        narration: `Here they are, the four killers. Tip-over. Falls and ejection. Crushing and entrapment. Electrocution. Tap each one. Notice that every hazard comes with a control you can actually do.`,
-        sb: { visual: 'Four-panel flat illustration assets/art/m1-four-hazards.svg (1600×900), numbered 1–4, no text.', search: 'n/a (custom illustration)', build: 'Rise: Labeled graphic, 4 markers. Storyline: 4 hotspots with layers.' } },
+        narration: `Aquí están, los cuatro asesinos. Volcadura. Caídas y expulsión. Aplastamiento y atrapamiento. Electrocución. Toca cada uno. Fíjate que cada peligro trae un control que de verdad puedes aplicar.`,
+        sb: { visual: 'Ilustración plana de cuatro paneles assets/art/m1-four-hazards.svg (1600×900), numerados del 1 al 4, sin texto.', search: 'n/a (custom illustration)', build: 'Rise: Labeled graphic, 4 marcadores. Storyline: 4 zonas activas con capas.' } },
 
-      { type: 'text', heading: 'Where the deaths come from',
-        body: [`Between 2011 and 2014, 87 workers died on aerial and scissor lifts. 48 of them fell. The rest were mostly tip-overs, crushing and electrocution.`,
-               `Same four, every year. The fixes are known, and most of them take minutes. <cite>NIOSH, aerial lift deaths 2011–2014</cite>`],
-        narration: `Between twenty eleven and twenty fourteen, eighty-seven workers died on aerial and scissor lifts. Forty-eight of them fell. Most of the rest were tip-overs, crushing and electrocution. Same four, every year. And the fixes are known. Most take minutes.` },
+      { type: 'text', heading: 'De dónde vienen las muertes',
+        body: [`Entre 2011 y 2014, murieron 87 trabajadores en elevadores de pluma y plataformas de tijera. 48 de ellos se cayeron. Los demás fueron, sobre todo, volcaduras, aplastamientos y electrocuciones.`,
+               `Los mismos cuatro, cada año. Las soluciones se conocen y la mayoría toma minutos. <cite>NIOSH, aerial lift deaths 2011–2014</cite>`],
+        narration: `Entre dos mil once y dos mil catorce, murieron ochenta y siete trabajadores en elevadores de pluma y plataformas de tijera. Cuarenta y ocho de ellos se cayeron. Casi todos los demás fueron volcaduras, aplastamientos y electrocuciones. Los mismos cuatro, cada año. Y las soluciones se conocen. La mayoría toma minutos.` },
 
-      { type: 'sort', id: 'm1-sort-killers', title: 'Which killer is it?',
-        prompt: `Each card is a composite of a real kind of incident. Tap a card, then tap the hazard behind it.`,
+      { type: 'sort', id: 'm1-sort-killers', title: '¿Cuál asesino es?',
+        prompt: `Cada tarjeta resume un tipo real de incidente. Toca una tarjeta y luego toca el peligro que hay detrás.`,
         buckets: [
-          { id: 'tip', label: 'Tip-over', hint: 'Ground, slope, wind, load' },
-          { id: 'fall', label: 'Fall or ejection', hint: 'Out of the platform' },
-          { id: 'crush', label: 'Crush or entrapment', hint: 'Pinned or caught' },
-          { id: 'elec', label: 'Electrocution', hint: 'Lines and voltage' }
+          { id: 'tip', label: 'Volcadura', hint: 'Suelo, pendiente, viento, carga' },
+          { id: 'fall', label: 'Caída o expulsión', hint: 'Fuera de la plataforma' },
+          { id: 'crush', label: 'Aplastamiento o atrapamiento', hint: 'Prensado o atrapado' },
+          { id: 'elec', label: 'Electrocución', hint: 'Líneas y voltaje' }
         ],
         items: [
-          { text: `A boom is set up with one wheel on fresh fill behind a new curb. The fill gives as the platform swings out.`, bucket: 'tip',
-            fb: `Soft ground under a loaded wheel. Mats or a different spot, decided before anyone goes up.`, cite: '1926.453(b)(2)(vii)' },
-          { text: `A scissor is raised outdoors in gusty wind with a sheet of plywood leaning on the rails.`, bucket: 'tip',
-            fb: `Wind plus a sail. Outdoor scissors are generally limited to wind below 28 mph, and the manufacturer's rating rules.`, cite: 'OSHA 3842' },
-          { text: `Three workers, a glass unit and a crate of anchors go up on one boom platform "just this once."`, bucket: 'tip',
-            fb: `Over capacity. Manufacturer load limits can't be exceeded: people plus tools plus materials.`, cite: '1926.453(b)(2)(vi)' },
-          { text: `An occupant steps onto the scissor's midrail to reach a hanger rod.`, bucket: 'fall',
-            fb: `Standing on the rail puts the top rail below your knees. Feet on the deck. Reposition the lift instead.`, cite: 'OSHA 3842; 1926.451(g)(1)' },
-          { text: `A boom's wheel drops into a pothole while the basket is high. The occupant, not tied off, is thrown over the rail.`, bucket: 'fall',
-            fb: `That's the catapult effect. A harness and short lanyard to the platform anchor keeps you in the basket.`, cite: '1926.453(b)(2)(v)' },
-          { text: `A worker unclips "for a second" to reach further out over the rail.`, bucket: 'fall',
-            fb: `Stand firmly on the floor, stay clipped. If you can't reach, move the platform.`, cite: '1926.453(b)(2)(iv)' },
-          { text: `Raising a scissor under a duct, the operator's chest ends up pinned between the rail and the duct.`, bucket: 'crush',
-            fb: `Overhead entrapment. Look up before you go up, slow down near structure, keep your body clear of the rail line.`, cite: 'ANSI/SAIA A92.22' },
-          { text: `A laborer steps into the scissor stack to grab a dropped tool while the platform comes down.`, bucket: 'crush',
-            fb: `Nobody inside the machine's footprint while it moves. Stop, lower to the bottom, then retrieve.`, cite: 'OSHA 3842' },
-          { text: `A boom operator watching the glass unit swings the basket toward the River Road line.`, bucket: 'elec',
-            fb: `Treat every line as energized and keep the whole machine at least 10 ft away (up to 50 kV). Spotter on the line.`, cite: '1926.416(a)(1)' },
-          { text: `A worker on a scissor outside raises a 20-ft length of conduit upright under an overhead line.`, bucket: 'elec',
-            fb: `Tools and materials count. A long conductive piece can reach the line even when the platform can't.`, cite: '1926.416(a)(1); OSHA 3842' }
+          { text: `Una pluma está puesta con una rueda sobre relleno fresco detrás de una banqueta nueva. El relleno cede cuando la plataforma gira hacia afuera.`, bucket: 'tip',
+            fb: `Suelo blando bajo una rueda cargada. Tapetes u otro lugar, decidido antes de que alguien suba.`, cite: '1926.453(b)(2)(vii)' },
+          { text: `Se sube una tijera afuera con ráfagas de viento y una hoja de triplay recargada en los barandales.`, bucket: 'tip',
+            fb: `Viento más una vela. Las tijeras de exterior en general se limitan a vientos de menos de 28 millas por hora, y manda la capacidad del fabricante.`, cite: 'OSHA 3842' },
+          { text: `Tres trabajadores, una unidad de vidrio y una caja de anclas suben en una sola plataforma de pluma "nada más esta vez".`, bucket: 'tip',
+            fb: `Sobrecarga. No se pueden pasar los límites de carga del fabricante: personas más herramientas más materiales.`, cite: '1926.453(b)(2)(vi)' },
+          { text: `Un ocupante se para en el riel intermedio de la tijera para alcanzar una varilla colgante.`, bucket: 'fall',
+            fb: `Pararte en el barandal deja el riel superior debajo de tus rodillas. Pies en el piso. Mejor reacomoda la plataforma.`, cite: 'OSHA 3842; 1926.451(g)(1)' },
+          { text: `Una rueda de la pluma cae en un bache con la canasta arriba. El ocupante, sin amarrarse, sale disparado por encima del barandal.`, bucket: 'fall',
+            fb: `Ese es el efecto catapulta. Un arnés y un cordón corto al anclaje de la plataforma te mantienen dentro de la canasta.`, cite: '1926.453(b)(2)(v)' },
+          { text: `Un trabajador se desengancha "por un segundo" para alcanzar más lejos por encima del barandal.`, bucket: 'fall',
+            fb: `Párate firme en el piso y quédate enganchado. Si no alcanzas, mueve la plataforma.`, cite: '1926.453(b)(2)(iv)' },
+          { text: `Al subir una tijera debajo de un ducto, el pecho del operador queda prensado entre el barandal y el ducto.`, bucket: 'crush',
+            fb: `Atrapamiento por arriba. Mira arriba antes de subir, ve despacio cerca de estructuras y mantén el cuerpo fuera de la línea del barandal.`, cite: 'ANSI/SAIA A92.22' },
+          { text: `Un ayudante se mete en el mecanismo de tijera para agarrar una herramienta que se cayó mientras la plataforma baja.`, bucket: 'crush',
+            fb: `Nadie dentro del área de la máquina mientras se mueve. Para, baja hasta abajo y luego recoge la herramienta.`, cite: 'OSHA 3842' },
+          { text: `Un operador de pluma, con la vista en la unidad de vidrio, gira la canasta hacia la línea de River Road.`, bucket: 'elec',
+            fb: `Trata toda línea como energizada y mantén toda la máquina a 10 pies como mínimo (hasta 50 kV). Un observador vigilando la línea.`, cite: '1926.416(a)(1)' },
+          { text: `Un trabajador en una tijera afuera levanta en vertical un tramo de tubo conduit de 20 pies debajo de una línea aérea.`, bucket: 'elec',
+            fb: `Las herramientas y los materiales cuentan. Una pieza larga y conductora puede alcanzar la línea aunque la plataforma no llegue.`, cite: '1926.416(a)(1); OSHA 3842' }
         ],
-        sb: { visual: 'Ten incident cards (short text, small icon); four labeled bins with the m1-four-hazards panel thumbnails.', search: 'aerial lift accident icons', build: 'Storyline drag-and-drop: 10 drag items, 4 drop targets, per-item feedback layer; Submit enables when all are placed. Variable M1_SortScore.' } },
+        sb: { visual: 'Diez tarjetas de incidentes (texto corto, ícono pequeño); cuatro contenedores con etiqueta y miniaturas de los paneles de m1-four-hazards.', search: 'aerial lift accident icons', build: 'Arrastrar y soltar en Storyline: 10 elementos, 4 destinos, capa de retroalimentación por elemento; Enviar se activa cuando todos están colocados. Variable M1_SortScore.' } },
 
-      { type: 'cards', mode: 'myth', title: 'Myth or field truth?',
+      { type: 'cards', mode: 'myth', title: '¿Mito o verdad de campo?',
         cards: [
-          { front: `"Tie off to the steel. It's stronger than the basket anchor."`, verdict: 'myth',
-            back: `The building doesn't move with the lift. If the boom moves or drops, you're pulled out or left hanging off the beam. Platform anchor only.`, cite: '1926.453(b)(2)(iii)' },
-          { front: `"On a scissor lift, the guardrails are your fall protection."`, verdict: 'truth',
-            back: `OSHA treats scissors as mobile scaffolds: complete guardrails do the job. Gate closed, feet on the deck. Use an anchor too if the manufacturer or site rules call for it.`, cite: '1926.451(g)(1)' },
-          { front: `"A body belt is fine in a boom basket."`, verdict: 'myth',
-            back: `Body belts aren't allowed for fall arrest. Our rule: full-body harness with the lanyard to the platform anchor.`, cite: '1926.502(d); 1926.453(b)(2)(v)' },
-          { front: `"Tip-overs happen on rough terrain, not on a job like ours."`, verdict: 'myth',
-            back: `Soft fill at a curb, a sloped lot, a hole in a slab, wind on a panel, or an overload will tip a machine anywhere.`, cite: '1926.453(b)(2)(vii)' },
-          { front: `"Lines with that black coating are insulated."`, verdict: 'myth',
-            back: `Treat all overhead lines as energized. Covering on a line is weather protection, not insulation you can touch.`, cite: '1926.416(a)(1)' },
-          { front: `"Wind only matters on the big booms."`, verdict: 'myth',
-            back: `A scissor raised over 39 ft in high gusts blew over. Check the machine's wind rating before you raise it.`, cite: 'OSHA 3842' }
+          { front: `"Amárrate al acero. Es más fuerte que el anclaje de la canasta."`, verdict: 'myth',
+            back: `El edificio no se mueve con la plataforma. Si la pluma se mueve o baja, te jala hacia afuera o te deja colgando de la viga. Solo el anclaje de la plataforma.`, cite: '1926.453(b)(2)(iii)' },
+          { front: `"En una plataforma de tijera, los barandales son tu protección contra caídas."`, verdict: 'truth',
+            back: `OSHA trata las tijeras como andamios móviles: barandales completos cumplen. Puerta cerrada, pies en el piso. Usa también un anclaje si el fabricante o las reglas de la obra lo piden.`, cite: '1926.451(g)(1)' },
+          { front: `"Un cinturón de seguridad está bien en la canasta de una pluma."`, verdict: 'myth',
+            back: `Los cinturones no están permitidos para detener caídas. Nuestra regla: arnés de cuerpo completo con el cordón al anclaje de la plataforma.`, cite: '1926.502(d); 1926.453(b)(2)(v)' },
+          { front: `"Las volcaduras pasan en terreno accidentado, no en una obra como la nuestra."`, verdict: 'myth',
+            back: `Relleno blando junto a una banqueta, un estacionamiento con pendiente, un hoyo en una losa, viento sobre un panel o una sobrecarga vuelcan una máquina en cualquier lugar.`, cite: '1926.453(b)(2)(vii)' },
+          { front: `"Las líneas con ese forro negro están aisladas."`, verdict: 'myth',
+            back: `Trata todas las líneas aéreas como energizadas. El forro de una línea es protección contra el clima, no un aislamiento que puedas tocar.`, cite: '1926.416(a)(1)' },
+          { front: `"El viento solo importa en las plumas grandes."`, verdict: 'myth',
+            back: `Una tijera subida a más de 39 pies con ráfagas fuertes se volcó. Revisa la capacidad de viento de la máquina antes de subirla.`, cite: 'OSHA 3842' }
         ],
-        narration: `You've heard all of these on a jobsite. Some of them you've probably said. Call each one before you flip it.`,
-        sb: { visual: 'Six flip cards. Front: quote in big condensed type. Back: MYTH (red) or FIELD TRUTH (green) stamp plus 1–2 lines.', search: 'construction worker talking', build: 'Rise: Flashcards block (6 cards). Storyline: card states Normal/Flipped.' } },
+        narration: `Todas estas las has oído en la obra. Algunas seguro hasta las has dicho. Decide cada una antes de voltearla.`,
+        sb: { visual: 'Seis tarjetas que se voltean. Frente: la frase en letra condensada grande. Reverso: sello MITO (rojo) o VERDAD DE CAMPO (verde) más 1–2 líneas.', search: 'construction worker talking', build: 'Rise: bloque Flashcards (6 tarjetas). Storyline: estados de tarjeta Normal/Volteada.' } },
 
-      { type: 'video', media: 'vid_m1', caption: 'How aerial-lift incidents happen.',
-        watchFor: `Count how many of the four killers show up, and what the operator could have checked from the ground.`,
-        narration: `Watch this one for the moment it could have been stopped. Count how many of the four killers you see.`,
-        sb: { build: 'Rise: Multimedia › Embed (YouTube). Storyline: Web object or linked video.' } },
+      { type: 'video', media: 'vid_m1', caption: 'Cómo pasan los incidentes con plataformas elevadoras. (video en inglés)',
+        watchFor: `Cuenta cuántos de los cuatro asesinos aparecen, y qué pudo revisar el operador desde el suelo.`,
+        narration: `Mira este video buscando el momento en que se pudo detener. Cuenta cuántos de los cuatro asesinos ves.`,
+        sb: { build: 'Rise: Multimedia › Embed (YouTube). Storyline: objeto web o video enlazado.' } },
 
       { type: 'mcq', id: 'm1-q-common',
-        question: `Which question, asked before anyone goes up, prevents the most of these four?`,
+        question: `¿Qué pregunta, hecha antes de que alguien suba, evita más de estos cuatro?`,
         options: [
-          { text: `"Has everyone run this kind of lift before?"`, correct: false, fb: `Experience helps, but every one of Tuesday's calls involved an experienced hand.` },
-          { text: `"What's under it, over it and next to it, and is any of that going to change today?"`, correct: true, fb: `Right. Ground, overhead and power lines are where all four start.` },
-          { text: `"Is the battery charged?"`, correct: false, fb: `Worth checking, but a dead battery strands you. It doesn't tip you over.` }
+          { text: `"¿Todos han manejado este tipo de plataforma antes?"`, correct: false, fb: `La experiencia ayuda, pero en cada decisión del martes había alguien con experiencia.` },
+          { text: `"¿Qué hay debajo, arriba y al lado, y algo de eso va a cambiar hoy?"`, correct: true, fb: `Correcto. El suelo, lo que hay arriba y las líneas eléctricas son donde empiezan los cuatro.` },
+          { text: `"¿Está cargada la batería?"`, correct: false, fb: `Vale la pena revisarla, pero una batería muerta te deja atorado arriba. No te vuelca.` }
         ],
-        explain: `Tip-overs start under the machine, crushing starts over it, electrocution starts next to it, and falls start when the platform meets any of those. That's why ANSI/SAIA A92.22 puts a workplace risk assessment before use.`,
+        explain: `Las volcaduras empiezan debajo de la máquina, el aplastamiento empieza arriba, la electrocución empieza al lado, y las caídas empiezan cuando la plataforma se topa con cualquiera de esos. Por eso ANSI/SAIA A92.22 pone una evaluación de riesgos del lugar de trabajo antes del uso.`,
         cite: 'ANSI/SAIA A92.22',
-        narration: `Quick one. Which question prevents the most of these four?`,
-        sb: { build: 'Storyline: pick-one, feedback layers. Rise: Knowledge Check.' } }
+        narration: `Una rápida. ¿Qué pregunta evita más de estos cuatro?`,
+        sb: { build: 'Storyline: elegir una opción, capas de retroalimentación. Rise: Knowledge Check.' } }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l3', title: 'Catapult, ejection and Ray\'s beam', minutes: 7, blocks: [
-      { type: 'dialogue', title: 'Ray and the spandrel beam',
+    { id: 'm1-l3', title: 'Catapulta, expulsión y la viga de Ray', minutes: 7, blocks: [
+      { type: 'dialogue', title: 'Ray y la viga de enjuta',
         lines: [
-          { speaker: 'tasha', text: `Ray, your hook's on the beam again.` },
-          { speaker: 'ray', text: `That beam'll hold a truck. That little ring on the floor? I don't know.` },
-          { speaker: 'tasha', text: `The beam holds. The question is what happens when the basket moves and the beam doesn't.` },
-          { speaker: 'ray', text: `The basket isn't going anywhere. I'm parked.` },
-          { speaker: 'tasha', text: `Nina's truck backs in under you at ten. Humor me. Clip to the ring.` }
+          { speaker: 'tasha', text: `Ray, tu gancho está otra vez en la viga.` },
+          { speaker: 'ray', text: `Esa viga aguanta un camión. ¿Ese anillito en el piso? No sé.` },
+          { speaker: 'tasha', text: `La viga aguanta. La pregunta es qué pasa cuando la canasta se mueve y la viga no.` },
+          { speaker: 'ray', text: `La canasta no va a ningún lado. Estoy estacionado.` },
+          { speaker: 'tasha', text: `El camión de Nina se mete en reversa debajo de ti a las diez. Hazme el favor. Engánchate al anillo.` }
         ],
-        narration: `Ray, your hook's on the beam again. That beam'll hold a truck. That little ring on the floor? I don't know. The beam holds. The question is what happens when the basket moves and the beam doesn't. The basket isn't going anywhere. I'm parked. Nina's truck backs in under you at ten. Humor me. Clip to the ring.`,
-        sb: { visual: 'Character dialogue: Tasha (ground, radio) and Ray (in the boom basket) avatars, chat bubbles.', search: 'boom lift worker harness lanyard', build: 'Storyline dialogue slide, click-to-advance; Rise: scenario block conversation.' } },
+        narration: `Ray, tu gancho está otra vez en la viga. Esa viga aguanta un camión. ¿Ese anillito en el piso? No sé. La viga aguanta. La pregunta es qué pasa cuando la canasta se mueve y la viga no. La canasta no va a ningún lado. Estoy estacionado. El camión de Nina se mete en reversa debajo de ti a las diez. Hazme el favor. Engánchate al anillo.`,
+        sb: { visual: 'Diálogo de personajes: avatares de Tasha (en el suelo, con radio) y Ray (en la canasta de la pluma), globos de conversación.', search: 'boom lift worker harness lanyard', build: 'Diapositiva de diálogo en Storyline, avance con clic; Rise: conversación en bloque de escenario.' } },
 
-      { type: 'text', heading: 'The catapult effect',
-        body: [`A boom is a long lever. When a wheel drops into a hole, hits a curb, or something bumps the chassis, the tip whips. The higher and further out you are, the harder it whips.`,
-               `An unclipped occupant gets thrown over the rail. Someone clipped to a building beam gets yanked out of a basket that moved away.`],
-        narration: `Here's the physics. A boom is a long lever. When a wheel drops into a hole, hits a curb, or something bumps the chassis, the tip whips. The higher and further out you are, the harder it whips. If you're not clipped in, it throws you over the rail. If you're clipped to a building beam, the basket moves away and you get yanked out of it.` },
+      { type: 'text', heading: 'El efecto catapulta',
+        body: [`Una pluma es una palanca larga. Cuando una rueda cae en un hoyo, pega con una banqueta o algo golpea el chasis, la punta se sacude. Entre más alto y más lejos estés, más fuerte se sacude.`,
+               `Un ocupante sin engancharse sale disparado por encima del barandal. Alguien enganchado a una viga del edificio es jalado fuera de una canasta que se alejó.`],
+        narration: `Esta es la física. Una pluma es una palanca larga. Cuando una rueda cae en un hoyo, pega con una banqueta o algo golpea el chasis, la punta se sacude. Entre más alto y más lejos estés, más fuerte se sacude. Si no estás enganchado, te avienta por encima del barandal. Si estás enganchado a una viga del edificio, la canasta se aleja y te jala fuera de ella.` },
 
-      { type: 'process', title: 'Tie-off on a boom lift, every time',
+      { type: 'process', title: 'Amarre en un elevador de pluma, siempre',
         steps: [
-          { title: 'Full-body harness', body: `Fitted snug, dorsal D-ring between the shoulder blades. Body belts don't go on a boom for fall arrest.` },
-          { title: 'Short lanyard', body: `As short as the work allows, so you stay inside the basket. Check the manufacturer's spec for that anchor.` },
-          { title: 'Platform anchor only', body: `Clip to the anchor point the manufacturer put on the platform. Never the rail, the boom outside the basket, or the building.` },
-          { title: 'Feet on the floor', body: `No sitting or standing on the rails, no buckets, planks or ladders to gain height. Move the platform instead.` }
+          { title: 'Arnés de cuerpo completo', body: `Bien ajustado, con el anillo D dorsal entre los omóplatos. Los cinturones de seguridad no sirven en una pluma para detener caídas.` },
+          { title: 'Cordón corto', body: `Tan corto como el trabajo lo permita, para que te quedes dentro de la canasta. Revisa la especificación del fabricante para ese anclaje.` },
+          { title: 'Solo el anclaje de la plataforma', body: `Engánchate al punto de anclaje que el fabricante puso en la plataforma. Nunca al barandal, a la pluma fuera de la canasta ni al edificio.` },
+          { title: 'Pies en el piso', body: `No te sientes ni te pares en los barandales; nada de cubetas, tablones ni escaleras para ganar altura. Mejor mueve la plataforma.` }
         ],
-        narration: `Four things, every time you step into a boom basket. Full-body harness, fitted. A short lanyard, so you stay inside. Clip to the anchor the manufacturer put on the platform, never the rail and never the building. And keep your feet on the floor.`,
-        sb: { visual: 'Four-step strip: harness fit, short lanyard, platform anchor close-up, feet on floor.', search: 'boom lift harness lanyard anchor point', build: 'Rise: Process block, 4 steps.' } },
+        narration: `Cuatro cosas, cada vez que entras a la canasta de una pluma. Arnés de cuerpo completo, bien ajustado. Un cordón corto, para quedarte adentro. Engánchate al anclaje que el fabricante puso en la plataforma, nunca al barandal y nunca al edificio. Y mantén los pies en el piso.`,
+        sb: { visual: 'Tira de cuatro pasos: ajuste del arnés, cordón corto, acercamiento al anclaje de la plataforma, pies en el piso.', search: 'boom lift harness lanyard anchor point', build: 'Rise: bloque Process, 4 pasos.' } },
 
-      { type: 'callout', variant: 'receipt', title: 'The receipts', cite: '1926.453(b)(2)(iii)–(v); 1926.502(d)',
-        body: `No belting off to an adjacent pole, structure or equipment. Stand firmly on the floor of the basket. Lanyard attached to the boom or basket. Since 1998 a body belt can't be part of a fall arrest system.`,
-        narration: `The receipts. No belting off to an adjacent pole, structure or equipment. Stand firmly on the floor of the basket. Lanyard attached to the boom or basket. And since nineteen ninety-eight, a body belt can't be part of a fall arrest system.` },
+      { type: 'callout', variant: 'receipt', title: 'Los comprobantes', cite: '1926.453(b)(2)(iii)–(v); 1926.502(d)',
+        body: `Prohibido amarrarse a un poste, estructura o equipo de al lado. Párate firme en el piso de la canasta. Cordón amarrado a la pluma o a la canasta. Desde 1998 un cinturón no puede ser parte de un sistema de detención de caídas.`,
+        narration: `Los comprobantes. Prohibido amarrarse a un poste, estructura o equipo de al lado. Párate firme en el piso de la canasta. Cordón amarrado a la pluma o a la canasta. Y desde mil novecientos noventa y ocho, un cinturón no puede ser parte de un sistema de detención de caídas.` },
 
       { type: 'mcq', id: 'm1-q-catapult',
-        question: `Nina's truck backs into the boom's tire with Ray at 35 ft. Which setup keeps Ray in the basket?`,
+        question: `El camión de Nina pega en reversa contra la llanta de la pluma con Ray a 35 pies. ¿Qué arreglo mantiene a Ray dentro de la canasta?`,
         options: [
-          { text: `Harness, short lanyard, clipped to the platform anchor`, correct: true, fb: `Right. He moves with the basket, and the short lanyard keeps him inside it.` },
-          { text: `Harness, lanyard around the spandrel beam`, correct: false, fb: `The basket whips away from the beam. He's yanked out and left hanging off the building.` },
-          { text: `Gripping the top rail with both hands`, correct: false, fb: `Nobody out-grips a whipping boom. Clip in.` }
+          { text: `Arnés, cordón corto, enganchado al anclaje de la plataforma`, correct: true, fb: `Correcto. Se mueve con la canasta, y el cordón corto lo mantiene adentro.` },
+          { text: `Arnés, cordón alrededor de la viga de enjuta`, correct: false, fb: `La canasta se sacude y se aleja de la viga. Lo jala hacia afuera y lo deja colgando del edificio.` },
+          { text: `Agarrarse del riel superior con las dos manos`, correct: false, fb: `Nadie aguanta agarrado una pluma que se sacude. Engánchate.` }
         ],
-        explain: `A boom whips when the chassis is jolted. Tie-off to the platform anchor keeps you moving with the basket. Tie-off to adjacent structures is prohibited.`,
+        explain: `Una pluma se sacude cuando el chasis recibe un golpe. Amarrarte al anclaje de la plataforma te mantiene moviéndote con la canasta. Está prohibido amarrarse a estructuras de al lado.`,
         cite: '1926.453(b)(2)(iii); 1926.453(b)(2)(v)',
-        narration: `Back to Ray. Nina's truck backs into the boom's tire. Which setup keeps him in the basket?`,
-        sb: { build: 'Storyline: pick-one with an animation layer of the boom whip for each choice. Rise: Knowledge Check.' } },
+        narration: `Regresemos con Ray. El camión de Nina pega en reversa contra la llanta de la pluma. ¿Qué arreglo lo mantiene en la canasta?`,
+        sb: { build: 'Storyline: elegir una opción, con una capa de animación de la sacudida de la pluma para cada opción. Rise: Knowledge Check.' } },
 
       { type: 'reflect', id: 'm1-gut-tieoff',
-        prompt: `Gut check: where do people on your job actually clip in when they're in a boom basket? Be honest.`,
-        placeholder: `Only you see this. What you've seen, who, how often.`,
-        narration: `Gut check. Only you will see this. Where do people on your job actually clip in when they're in a boom basket?`,
-        sb: { build: 'Storyline text-entry (variable Gut_M1), ungraded.' } },
+        prompt: `Pregúntate: ¿dónde se enganchan de verdad en tu obra cuando están en la canasta de una pluma? Sé honesto.`,
+        placeholder: `Solo tú ves esto. Lo que has visto, quién, qué tan seguido.`,
+        narration: `Pregúntate. Solo tú vas a ver esto. ¿Dónde se enganchan de verdad en tu obra cuando están en la canasta de una pluma?`,
+        sb: { build: 'Texto libre en Storyline (variable Gut_M1), sin calificación.' } },
 
-      { type: 'checklist', id: 'm1-four-questions', title: 'Four questions before you go up',
+      { type: 'checklist', id: 'm1-four-questions', title: 'Cuatro preguntas antes de subir',
         items: [
-          `<b>Check it:</b> did this machine pass its walkaround and function test today, ground and platform controls?`,
-          `<b>Under it:</b> will the ground hold it, is it level enough for the rating, and is anything going to drive into it?`,
-          `<b>Over and next to it:</b> what steel, ducts or canopies am I raising toward, and how far is the nearest power line, really?`,
-          `<b>Getting down:</b> if it quits up there, who brings us down, from where, and how fast?`
+          `<b>Revísala:</b> ¿esta máquina pasó hoy su vuelta de inspección y la prueba de funciones, en los controles de tierra y de la plataforma?`,
+          `<b>Debajo:</b> ¿el suelo la va a aguantar, está lo bastante nivelado para su capacidad, y algo va a chocar contra ella?`,
+          `<b>Arriba y al lado:</b> ¿hacia qué acero, ductos o marquesinas voy a subir, y a qué distancia está de verdad la línea eléctrica más cercana?`,
+          `<b>Para bajar:</b> si se apaga allá arriba, ¿quién nos baja, desde dónde y qué tan rápido?`
         ],
-        narration: `Here's your Monday tool. Four questions before you go up. Check it. Under it. Over and next to it. Getting down. If you can't answer one of them, you're not going up yet.`,
-        sb: { visual: 'Pocket checklist with four tick boxes.', search: 'checklist clipboard construction', build: 'Rise: Checklist (Text + checkboxes via Storyline embed) or printable PDF.' } },
+        narration: `Esta es tu herramienta para el lunes. Cuatro preguntas antes de subir. Revísala. Debajo. Arriba y al lado. Para bajar. Si no puedes contestar una, todavía no subes.`,
+        sb: { visual: 'Lista de verificación de bolsillo con cuatro casillas.', search: 'checklist clipboard construction', build: 'Rise: lista de verificación (texto + casillas mediante un Storyline incrustado) o PDF imprimible.' } },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Before your first lift goes up, ask the four questions out loud with whoever's in the basket. Watch where they clip in. If it's not the platform anchor, fix it before they leave the ground.`,
-        narration: `Monday. Before your first lift goes up, ask the four questions out loud with whoever's going in the basket. Then watch where they clip in. If it's not the platform anchor, fix it before they leave the ground.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Antes de que suba tu primera plataforma, haz las cuatro preguntas en voz alta con quien vaya en la canasta. Fíjate dónde se enganchan. Si no es el anclaje de la plataforma, corrígelo antes de que se despeguen del suelo.`,
+        narration: `Para el lunes. Antes de que suba tu primera plataforma, haz las cuatro preguntas en voz alta con quien vaya a ir en la canasta. Luego fíjate dónde se enganchan. Si no es el anclaje de la plataforma, corrígelo antes de que se despeguen del suelo.` }
     ] }
   ],
 
-  kc: { title: 'Knowledge check: Module 1', questions: [
-    { question: `Ray's lanyard is hooked to a spandrel beam while he works from the boom basket. What's wrong with that?`,
+  kc: { title: 'Repaso de conocimientos: Módulo 1', questions: [
+    { question: `El cordón de Ray está enganchado a una viga de enjuta mientras trabaja desde la canasta de la pluma. ¿Qué tiene de malo?`,
       options: [
-        { text: `Nothing, if the beam can hold 5,000 lb.`, correct: false, fb: `Strength isn't the issue. The building doesn't move with the basket.` },
-        { text: `Belting off to an adjacent structure is prohibited. He clips to the platform anchor.`, correct: true, fb: `Right. If the lift moves or drops, he's pulled out or left hanging.` },
-        { text: `It's fine as long as the lift is parked with the brakes set.`, correct: false, fb: `Parked lifts still get bumped, settle and drift. The rule has no exception for parked.` }
+        { text: `Nada, si la viga aguanta 5,000 libras.`, correct: false, fb: `La resistencia no es el problema. El edificio no se mueve con la canasta.` },
+        { text: `Está prohibido amarrarse a una estructura de al lado. Se engancha al anclaje de la plataforma.`, correct: true, fb: `Correcto. Si la plataforma se mueve o baja, lo jala hacia afuera o lo deja colgando.` },
+        { text: `Está bien siempre que la plataforma esté estacionada con los frenos puestos.`, correct: false, fb: `Las plataformas estacionadas también reciben golpes, se asientan y se desplazan. La regla no tiene excepción para cuando está estacionada.` }
       ],
-      explain: `Belting off to an adjacent pole, structure or equipment while working from an aerial lift is not permitted. Attach the lanyard to the boom or basket at the manufacturer's anchor.`, cite: '1926.453(b)(2)(iii)' },
-    { question: `What is the "catapult effect" on a boom lift?`,
+      explain: `No se permite amarrarse a un poste, estructura o equipo de al lado mientras trabajas desde una plataforma elevadora. Engancha el cordón a la pluma o a la canasta, en el anclaje del fabricante.`, cite: '1926.453(b)(2)(iii)' },
+    { question: `¿Qué es el "efecto catapulta" en un elevador de pluma?`,
       options: [
-        { text: `The boom tip whips when the chassis is jolted, and can throw an occupant out of the basket.`, correct: true, fb: `Right. Harness, short lanyard, platform anchor.` },
-        { text: `The platform drops suddenly when hydraulic pressure is lost.`, correct: false, fb: `That's a mechanical failure, not the catapult effect.` },
-        { text: `The machine rolls downhill when the brakes aren't set.`, correct: false, fb: `That's a runaway or tip-over hazard, not catapult.` }
+        { text: `La punta de la pluma se sacude cuando el chasis recibe un golpe, y puede aventar a un ocupante fuera de la canasta.`, correct: true, fb: `Correcto. Arnés, cordón corto, anclaje de la plataforma.` },
+        { text: `La plataforma baja de golpe cuando se pierde la presión hidráulica.`, correct: false, fb: `Esa es una falla mecánica, no el efecto catapulta.` },
+        { text: `La máquina se va cuesta abajo cuando no tiene los frenos puestos.`, correct: false, fb: `Ese es un peligro de máquina sin control o de volcadura, no la catapulta.` }
       ],
-      explain: `A wheel dropping into a hole, hitting a curb, or a vehicle striking the chassis makes the boom whip. A short lanyard to the platform anchor keeps the occupant inside.`, cite: '1926.453(b)(2)(v)' },
-    { question: `On a scissor lift with complete guardrails and the gate closed, what is the fall protection?`,
+      explain: `Una rueda que cae en un hoyo, un golpe contra una banqueta o un vehículo que pega al chasis hacen que la pluma se sacuda. Un cordón corto al anclaje de la plataforma mantiene adentro al ocupante.`, cite: '1926.453(b)(2)(v)' },
+    { question: `En una plataforma de tijera con barandales completos y la puerta cerrada, ¿cuál es la protección contra caídas?`,
       options: [
-        { text: `The guardrails, with your feet on the deck.`, correct: true, fb: `Right. OSHA treats scissors as mobile scaffolds; guardrails do the job.` },
-        { text: `A body belt tied to the top rail.`, correct: false, fb: `Body belts aren't for fall arrest, and the top rail isn't an anchor.` },
-        { text: `None is needed under 20 ft.`, correct: false, fb: `Scaffold fall protection applies above 10 ft. Guardrails are how a scissor meets it.` }
+        { text: `Los barandales, con tus pies en el piso.`, correct: true, fb: `Correcto. OSHA trata las tijeras como andamios móviles; los barandales cumplen.` },
+        { text: `Un cinturón de seguridad amarrado al riel superior.`, correct: false, fb: `Los cinturones no son para detener caídas, y el riel superior no es un anclaje.` },
+        { text: `No se necesita debajo de 20 pies.`, correct: false, fb: `La protección contra caídas en andamios aplica arriba de 10 pies. Los barandales son la forma en que una tijera cumple.` }
       ],
-      explain: `Scissor lifts are covered as mobile scaffolds. Employees more than 10 ft up are protected by guardrails. Use an anchor too if the manufacturer or site rules require it.`, cite: '1926.451(g)(1)' },
-    { question: `The boom is swinging toward the 13.2 kV line on River Road. What's the minimum distance the whole machine keeps?`,
+      explain: `Las plataformas de tijera se tratan como andamios móviles. Los trabajadores a más de 10 pies de altura están protegidos por barandales. Usa también un anclaje si el fabricante o las reglas de la obra lo exigen.`, cite: '1926.451(g)(1)' },
+    { question: `La pluma va girando hacia la línea de 13.2 kV de River Road. ¿Cuál es la distancia mínima que mantiene toda la máquina?`,
       options: [
-        { text: `At least 10 feet, unless the utility de-energizes or guards the line.`, correct: true, fb: `Right. 10 ft for lines up to 50 kV, more above.` },
-        { text: `3 feet, because the line is coated.`, correct: false, fb: `Coating isn't insulation. Treat it as energized.` },
-        { text: `Just keep the basket away; the boom can be closer.`, correct: false, fb: `Any part of the machine, a tool or the load counts.` }
+        { text: `Al menos 10 pies, a menos que la compañía eléctrica desenergice o proteja la línea.`, correct: true, fb: `Correcto. 10 pies para líneas de hasta 50 kV, más por encima.` },
+        { text: `3 pies, porque la línea tiene forro.`, correct: false, fb: `El forro no es aislamiento. Trátala como energizada.` },
+        { text: `Nada más mantén lejos la canasta; la pluma puede estar más cerca.`, correct: false, fb: `Cualquier parte de la máquina, una herramienta o la carga cuenta.` }
       ],
-      explain: `Treat every overhead line as energized. OSHA guidance sets at least 10 ft from lines up to 50 kV; the employer must prevent any approach close enough for contact.`, cite: '1926.416(a)(1); OSHA Aerial Lifts fact sheet' }
+      explain: `Trata toda línea aérea como energizada. La guía de OSHA establece al menos 10 pies de líneas de hasta 50 kV; el empleador debe evitar cualquier acercamiento suficiente para hacer contacto.`, cite: '1926.416(a)(1); OSHA Aerial Lifts fact sheet' }
   ] }
 });

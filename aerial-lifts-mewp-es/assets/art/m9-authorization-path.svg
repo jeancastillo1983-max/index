@@ -55,15 +55,15 @@
   </g>
 
   <g fill="#22303C" font-size="30" font-weight="800" text-anchor="middle" letter-spacing="1">
-    <text x="165" y="245">THEORY</text>
-    <text x="450" y="245">HANDS-ON</text>
-    <text x="735" y="245">EVALUATION</text>
-    <text x="1020" y="245">FAMILIARIZE</text>
+    <text x="165" y="245">TEORÍA</text>
+    <text x="450" y="245">PRÁCTICA</text>
+    <text x="735" y="245">EVALUACIÓN</text>
+    <text x="1020" y="245">FAMILIARIZACIÓN</text>
   </g>
   <g fill="#4A5B6C" font-size="19" text-anchor="middle">
-    <text x="165" y="272">this course</text>
-    <text x="450" y="272">with a qualified trainer</text>
-    <text x="735" y="272">signed by an evaluator</text>
-    <text x="1020" y="272">each make and model</text>
+    <text x="165" y="272">este curso</text>
+    <text x="450" y="272">con un capacitador calificado</text>
+    <text x="735" y="272">firmada por un evaluador</text>
+    <text x="1020" y="272">en cada marca y modelo</text>
   </g>
 </svg>
