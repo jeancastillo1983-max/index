@@ -13,13 +13,13 @@
 
   /* ------------------------------------------------------------------ helpers */
   var KICKERS = {
-    scenario: 'Decide', hotspot: 'Spot the hazard', sort: 'Sort it', anchorjudge: 'Anchor or not',
-    sequence: 'Put it in order', match: 'Tag the diagram', clearance: 'Clearance math', swing: 'Swing fall',
-    checkreview: 'Find what they missed', toolbox: 'Toolbox talk builder', commitment: 'Commitment card'
+    scenario: 'ix.scenario', hotspot: 'ix.hotspot', sort: 'ix.sort', anchorjudge: 'ix.anchorjudge',
+    sequence: 'ix.sequence', match: 'ix.match', clearance: 'ix.clearance', swing: 'ix.swing',
+    checkreview: 'ix.checkreview', toolbox: 'ix.toolbox', commitment: 'ix.commitment'
   };
-  var TONE = { good: 'Strong call', ok: 'Partly right', bad: 'Risky call' };
-  var OUTCOME = { good: 'Good outcome', ok: 'Mixed outcome', bad: 'Bad outcome' };
-  var SEV = { 3: 'Could kill', 2: 'Serious injury', 1: 'Lower risk' };
+  var TONE = { get good() { return FP.t('tone.good'); }, get ok() { return FP.t('tone.ok'); }, get bad() { return FP.t('tone.bad'); } };
+  var OUTCOME = { get good() { return FP.t('outcome.good'); }, get ok() { return FP.t('outcome.ok'); }, get bad() { return FP.t('outcome.bad'); } };
+  var SEV = { get 3() { return FP.t('sev.3'); }, get 2() { return FP.t('sev.2'); }, get 1() { return FP.t('sev.1'); } };
 
   function safeCtx(ctx) {
     ctx = ctx || {};
@@ -65,13 +65,13 @@
   function shell(b, ctx, type) {
     var C = safeCtx(ctx);
     var titleId = FP.uid('ix-t');
-    var doneChip = h('span', { class: 'ix-done-chip', hidden: !C.isComplete() }, 'Completed');
+    var doneChip = h('span', { class: 'ix-done-chip', hidden: !C.isComplete() }, FP.t('ix.completed'));
     var body = h('div', { class: 'ix-body' });
     var live = h('div', { class: 'ix-sr', 'aria-live': 'polite' });
     var root = h('section', { class: 'ix ix--' + type, 'aria-labelledby': titleId, 'data-block': b.id || '' },
       h('header', { class: 'ix-head' },
-        h('div', { class: 'ix-head-row' }, h('p', { class: 'ix-kicker' }, h('span', { class: 'ix-kicker-mark', 'aria-hidden': 'true' }), b.kicker || KICKERS[type] || 'Activity'), doneChip),
-        b.title ? h('h3', { class: 'ix-title', id: titleId, html: b.title }) : h('span', { id: titleId, class: 'ix-sr', text: KICKERS[type] || 'Activity' }),
+        h('div', { class: 'ix-head-row' }, h('p', { class: 'ix-kicker' }, h('span', { class: 'ix-kicker-mark', 'aria-hidden': 'true' }), b.kicker || FP.t(KICKERS[type] || 'ix.activity')), doneChip),
+        b.title ? h('h3', { class: 'ix-title', id: titleId, html: b.title }) : h('span', { id: titleId, class: 'ix-sr', text: FP.t(KICKERS[type] || 'ix.activity') }),
         (b.intro || b.prompt) ? h('div', { class: 'ix-intro', html: FP.paras(b.intro || b.prompt) }) : null),
       body, live);
     return {
@@ -85,8 +85,8 @@
     var S = shell(b, ctx, 'scenario');
     if (b.clock) S.root.classList.add('has-clock');
     if (b.scored) S.root.classList.add('is-scored');
-    if (!b.kicker && b.clock) S.root.querySelector('.ix-kicker').lastChild.textContent = 'The clock is running';
-    if (!b.kicker && b.scored) S.root.querySelector('.ix-kicker').lastChild.textContent = 'Capstone shift';
+    if (!b.kicker && b.clock) S.root.querySelector('.ix-kicker').lastChild.textContent = FP.t('scn.clock');
+    if (!b.kicker && b.scored) S.root.querySelector('.ix-kicker').lastChild.textContent = FP.t('scn.capstone');
     var nodes = b.nodes || {};
     var st;
     var clock = null;
@@ -94,10 +94,10 @@
       var fill = h('span', { class: 'ix-clock-fill' });
       var val = h('b', { class: 'ix-clock-val' });
       clock = { wrap: h('div', { class: 'ix-clock', role: 'timer', 'aria-live': 'off' },
-        h('span', { class: 'ix-clock-label', text: b.clock.label || 'Time' }), h('span', { class: 'ix-clock-bar' }, fill), val), fill: fill, val: val };
+        h('span', { class: 'ix-clock-label', text: b.clock.label || FP.t('scn.time') }), h('span', { class: 'ix-clock-bar' }, fill), val), fill: fill, val: val };
       S.body.appendChild(clock.wrap);
     }
-    var trail = h('ol', { class: 'ix-trail', 'aria-label': 'Your decisions so far' });
+    var trail = h('ol', { class: 'ix-trail', 'aria-label': FP.t('scn.trail') });
     var stage = h('div', { class: 'ix-scn-stage' });
     S.body.appendChild(trail); S.body.appendChild(stage);
 
@@ -105,7 +105,7 @@
       if (!clock) return;
       var c = b.clock, lim = c.limit || 15, t = st.time;
       clock.fill.style.width = Math.min(100, t / lim * 100) + '%';
-      clock.val.textContent = fmt(t) + ' ' + (c.unit || 'min') + (t >= lim ? ' · past the limit' : '');
+      clock.val.textContent = fmt(t) + ' ' + (c.unit || FP.t('unit.minAbbr')) + (t >= lim ? FP.t('scn.pastLimit') : '');
       clock.wrap.classList.toggle('is-warn', t >= (c.warnAt || lim * 0.5) && t < lim);
       clock.wrap.classList.toggle('is-over', t >= lim);
     }
@@ -120,14 +120,14 @@
     function go(key, first) {
       var n = nodes[key];
       stage.innerHTML = '';
-      if (!n) { stage.appendChild(feedback('bad', 'Missing step', 'This branch is not built yet: ' + key)); return; }
+      if (!n) { stage.appendChild(feedback('bad', FP.t('scn.missingStep'), FP.t('scn.missingText', { key: key }))); return; }
       if (n.end) return renderEnd(n);
-      var choicesWrap = h('div', { class: 'ix-choices', role: 'group', 'aria-label': 'Your options' });
+      var choicesWrap = h('div', { class: 'ix-choices', role: 'group', 'aria-label': FP.t('scn.options') });
       var fbWrap = h('div', { class: 'ix-scn-fb' });
       var heading = h('div', { class: 'ix-scn-text', html: FP.paras(n.text) });
       var card = h('div', { class: 'ix-scn-node' + (n.media || n.art ? ' has-media' : '') },
         n.media ? mediaImg(n.media, 'ix-scn-media') : (n.art ? artImg(n.art, n.alt, 'ix-scn-media') : null),
-        h('div', { class: 'ix-scn-main' }, speaker(n.speaker), heading, FP.voiceButton ? FP.voiceButton(function () { return FP.nodeScript(n); }, 'Hear it') : null, choicesWrap, fbWrap));
+        h('div', { class: 'ix-scn-main' }, speaker(n.speaker), heading, FP.voiceButton ? FP.voiceButton(function () { return FP.nodeScript(n); }, FP.t('voice.hear')) : null, choicesWrap, fbWrap));
       (n.choices || []).forEach(function (c, i) {
         var bt = h('button', { type: 'button', class: 'ix-choice', on: { click: function () { choose(n, key, c, bt, choicesWrap, fbWrap); } } },
           h('span', { class: 'ix-choice-key', 'aria-hidden': 'true', text: String.fromCharCode(65 + i) }), h('span', { class: 'ix-choice-text', html: c.text }));
@@ -145,9 +145,9 @@
       st.time += +c.time || 0;
       renderClock(); renderTrail();
       if (c.fb) {
-        var label = TONE[c.tone] || 'Result';
-        if (b.clock && c.time) label += ' · +' + fmt(c.time) + ' ' + (b.clock.unit || 'min');
-        var next = btn('Continue', 'is-primary', function () { go(c.next); });
+        var label = TONE[c.tone] || FP.t('scn.result');
+        if (b.clock && c.time) label += ' · +' + fmt(c.time) + ' ' + (b.clock.unit || FP.t('unit.minAbbr'));
+        var next = btn(FP.t('scn.continue'), 'is-primary', function () { go(c.next); });
         var fbEl = feedback(c.tone || 'ok', label, c.fb, c.cite);
         fbEl.appendChild(h('div', { class: 'ix-actions' }, next));
         fbWrap.appendChild(fbEl);
@@ -159,13 +159,13 @@
       var total = st.path.reduce(function (s, p) { return s + p.score; }, 0);
       var bestTotal = st.path.reduce(function (s, p) { return s + p.best; }, 0);
       var head = h('div', { class: 'ix-outcome is-' + n.outcome },
-        h('p', { class: 'ix-outcome-label', text: OUTCOME[n.outcome] || 'Outcome' }),
+        h('p', { class: 'ix-outcome-label', text: OUTCOME[n.outcome] || FP.t('scn.outcome') }),
         h('h4', { class: 'ix-outcome-title', html: n.title || '' }));
       var box = h('div', { class: 'ix-scn-end' }, head,
         n.speaker ? speaker(n.speaker) : null,
-        h('div', { class: 'ix-scn-text', html: FP.paras(n.text) }), FP.voiceButton ? FP.voiceButton(function () { return FP.nodeScript(n); }, 'Hear it') : null, cite(n.cite));
-      if (b.clock) box.appendChild(h('p', { class: 'ix-clock-summary' }, (b.clock.label || 'Time') + ': ', h('b', { text: fmt(st.time) + ' ' + (b.clock.unit || 'min') }),
-        st.time > (b.clock.limit || 15) ? ' — past the ' + b.clock.limit + ' ' + (b.clock.unit || 'min') + ' limit.' : ' — inside the ' + (b.clock.limit || 15) + ' ' + (b.clock.unit || 'min') + ' limit.'));
+        h('div', { class: 'ix-scn-text', html: FP.paras(n.text) }), FP.voiceButton ? FP.voiceButton(function () { return FP.nodeScript(n); }, FP.t('voice.hear')) : null, cite(n.cite));
+      if (b.clock) box.appendChild(h('p', { class: 'ix-clock-summary' }, (b.clock.label || FP.t('scn.time')) + ': ', h('b', { text: fmt(st.time) + ' ' + (b.clock.unit || FP.t('unit.minAbbr')) }),
+        st.time > (b.clock.limit || 15) ? FP.t('scn.overLimit', { lim: b.clock.limit, unit: b.clock.unit || FP.t('unit.minAbbr') }) : FP.t('scn.inLimit', { lim: b.clock.limit || 15, unit: b.clock.unit || FP.t('unit.minAbbr') })));
       if (b.scored || st.path.some(function (p) { return p.cite || p.area; })) {
         var rows = st.path.map(function (p, i) {
           return h('tr', { class: 'is-' + p.tone }, h('td', { class: 'ix-num', text: String(i + 1) }), h('td', { html: p.text }),
@@ -174,13 +174,13 @@
             h('td', null, p.area ? h('span', { class: 'ix-area', text: p.area }) : null, cite(p.cite)));
         });
         box.appendChild(h('div', { class: 'ix-debrief' },
-          h('h5', { text: b.scored ? 'Debrief scorecard' : 'Your decisions' }),
-          b.scored ? h('p', { class: 'ix-score' }, h('b', { text: total + ' / ' + bestTotal }), ' points on the path you took · ', h('b', { text: String(st.path.filter(function (p) { return p.tone === 'good'; }).length) }), ' of ' + st.path.length + ' strong calls') : null,
+          h('h5', { text: b.scored ? FP.t('scn.scorecard') : FP.t('scn.decisions') }),
+          b.scored ? h('p', { class: 'ix-score' }, h('b', { text: total + ' / ' + bestTotal }), FP.t('scn.points'), h('b', { text: String(st.path.filter(function (p) { return p.tone === 'good'; }).length) }), FP.t('scn.strong', { n: st.path.length })) : null,
           h('div', { class: 'ix-table-wrap' }, h('table', { class: 'ix-table' },
-            h('thead', null, h('tr', null, h('th', { text: '#' }), h('th', { text: 'Your call' }), h('th', { text: 'Rating' }), b.scored ? h('th', { text: 'Pts' }) : null, h('th', { text: 'Area · receipt' }))),
+            h('thead', null, h('tr', null, h('th', { text: '#' }), h('th', { text: FP.t('scn.yourCall') }), h('th', { text: FP.t('scn.rating') }), b.scored ? h('th', { text: FP.t('scn.pts') }) : null, h('th', { text: FP.t('scn.areaReceipt') }))),
             h('tbody', null, rows)))));
       }
-      box.appendChild(h('div', { class: 'ix-actions' }, btn('Replay this scenario', 'is-ghost', start)));
+      box.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('scn.replay'), 'is-ghost', start)));
       stage.appendChild(box);
       focusEl(head);
       announce(S, (OUTCOME[n.outcome] || '') + '. ' + (n.title || ''));
@@ -207,18 +207,18 @@
       return o;
     });
     var decoys = (b.decoys && typeof b.decoys[0] === 'object') ? b.decoys : ((sc && sc.decoys) || []);
-    if (!src || !hazards.length) { S.body.appendChild(feedback('note', 'Scene not available', 'This scene has not been built yet.')); return S.root; }
+    if (!src || !hazards.length) { S.body.appendChild(feedback('note', FP.t('hs.noScene'), FP.t('hs.noSceneText'))); return S.root; }
 
     var st;
     var found = h('b', { text: '0' });
-    var counter = h('p', { class: 'ix-hs-count' }, 'Found ', found, ' of ' + hazards.length);
+    var counter = h('p', { class: 'ix-hs-count' }, FP.t('hs.found'), found, ' of ' + hazards.length);
     var ring = (b.timeLimit && FP.diagram) ? FP.diagram.timerRing(40) : null;
     var timeTxt = h('span', { class: 'ix-hs-time' });
-    var revealBtn = btn('Show me what I missed', 'is-ghost', reveal, { disabled: true });
-    var listBtn = btn('List mode', 'is-ghost', toggleList, { 'aria-pressed': 'false', title: 'Answer from a list instead of clicking the picture' });
+    var revealBtn = btn(FP.t('hs.reveal'), 'is-ghost', reveal, { disabled: true });
+    var listBtn = btn(FP.t('hs.listMode'), 'is-ghost', toggleList, { 'aria-pressed': 'false', title: FP.t('hs.listModeTitle') });
     var bar = h('div', { class: 'ix-hs-bar' }, counter, b.timeLimit ? h('div', { class: 'ix-hs-timer' }, ring && ring.el, timeTxt) : null, h('div', { class: 'ix-hs-tools' }, listBtn, revealBtn));
     var overlay = h('div', { class: 'ix-hs-overlay' });
-    var img = h('img', { src: src, alt: (sc && sc.title) || b.title || 'Jobsite scene', draggable: 'false' });
+    var img = h('img', { src: src, alt: (sc && sc.title) || b.title || FP.t('exam.jobsiteScene'), draggable: 'false' });
     var stage = h('div', { class: 'ix-hs-stage', style: { aspectRatio: w + ' / ' + hh } }, img, overlay);
     var startCover = null;
     var card = h('div', { class: 'ix-hs-card', 'aria-live': 'polite' });
@@ -243,9 +243,9 @@
       var el = (Date.now() - st.t0) / 1000;
       if (b.timeLimit) {
         var left = b.timeLimit - el;
-        timeTxt.textContent = left > 0 ? mmss(left) + ' left' : 'Time · ' + mmss(el);
+        timeTxt.textContent = left > 0 ? FP.t('hs.left', { t: mmss(left) }) : FP.t('hs.elapsed', { t: mmss(el) });
         if (ring) ring.set(Math.min(1, el / b.timeLimit), left <= 0 ? 'over' : (left < b.timeLimit * 0.25 ? 'warn' : ''));
-        if (left <= 0 && !st.timeUp) { st.timeUp = true; revealBtn.disabled = false; announce(S, 'Time is up. Keep looking, or see what you missed.'); card.prepend(feedback('ok', 'Time\'s up', 'Real walks don\'t have a buzzer, so keep looking if you want. Or see what you missed.')); }
+        if (left <= 0 && !st.timeUp) { st.timeUp = true; revealBtn.disabled = false; announce(S, FP.t('hs.timeUpSr')); card.prepend(feedback('ok', FP.t('hs.timeUp'), FP.t('hs.timeUpText'))); }
       } else if (el > 60) revealBtn.disabled = false;
       st.timer = root.setTimeout(tick, 500);
     }
@@ -255,8 +255,8 @@
       overlay.innerHTML = ''; card.innerHTML = ''; list.innerHTML = ''; after.innerHTML = ''; found.textContent = '0';
       revealBtn.disabled = true; stage.classList.remove('is-finished');
       if (b.timeLimit) {
-        startCover = h('div', { class: 'ix-hs-start' }, h('p', { html: 'Walk this area like it\'s your first lap of the day. Target: <b>' + mmss(b.timeLimit) + '</b>.' }),
-          btn('Start the walk', 'is-primary', function () { startCover.remove(); st.t0 = Date.now(); tick(); focusEl(stage); }));
+        startCover = h('div', { class: 'ix-hs-start' }, h('p', { html: FP.t('hs.cover', { t: mmss(b.timeLimit) }) }),
+          btn(FP.t('hs.startWalk'), 'is-primary', function () { startCover.remove(); st.t0 = Date.now(); tick(); focusEl(stage); }));
         stage.appendChild(startCover);
       } else tick();
       renderListPanel();
@@ -265,16 +265,16 @@
       var n = st.order.length;
       overlay.appendChild(h('span', { class: 'ix-hs-box' + (missed ? ' is-missed' : ''), style: { left: z.x + '%', top: z.y + '%', width: z.w + '%', height: z.h + '%' } }));
       var m = h('button', { type: 'button', class: 'ix-hs-mark' + (missed ? ' is-missed' : ''), style: { left: (z.x + z.w / 2) + '%', top: (z.y + z.h / 2) + '%' },
-        'aria-label': (missed ? 'Missed: ' : 'Found: ') + z.label, on: { click: function (e) { e.stopPropagation(); showCard(z, missed); } } }, missed ? '!' : String(n));
+        'aria-label': (missed ? FP.t('hs.missed') : FP.t('hs.foundLabel')) + z.label, on: { click: function (e) { e.stopPropagation(); showCard(z, missed); } } }, missed ? '!' : String(n));
       overlay.appendChild(m);
     }
     function showCard(z, missed) {
       card.innerHTML = '';
       card.appendChild(h('div', { class: 'ix-hs-detail' + (missed ? ' is-missed' : '') },
         h('div', { class: 'ix-hs-detail-head' }, h('span', { class: 'ix-sev ix-sev-' + (z.severity || 1), text: SEV[z.severity] || '' }),
-          h('h4', { html: (missed ? 'Missed: ' : '') + z.label })),
-        h('p', { html: '<b>Why it matters.</b> ' + (z.why || '') }),
-        z.fix ? h('p', { html: '<b>Fix it.</b> ' + z.fix }) : null,
+          h('h4', { html: (missed ? FP.t('hs.missed') : '') + z.label })),
+        h('p', { html: FP.t('hs.why') + (z.why || '') }),
+        z.fix ? h('p', { html: FP.t('hs.fix') + z.fix }) : null,
         cite(z.cite)));
     }
     function addFound(z, missed) {
@@ -285,7 +285,7 @@
         found.textContent = String(Object.keys(st.found).filter(function (k) { return st.found[k] === 'found'; }).length);
         list.appendChild(h('li', { class: 'ix-hs-li' }, h('b', { html: z.label }), ' ', cite(z.cite)));
         showCard(z, false);
-        announce(S, 'Found: ' + z.label);
+        announce(S, FP.t('hs.foundLabel') + z.label);
       }
       if (Object.keys(st.found).length === hazards.length) finishFind();
     }
@@ -300,8 +300,8 @@
       var dz = decoys.find(function (x) { return hit(px, py, x, 0.8); });
       if (dz) {
         card.innerHTML = '';
-        card.appendChild(feedback('good', 'Not a hazard: ' + FP.strip(dz.label), dz.why));
-        announce(S, 'Not a hazard. ' + dz.why);
+        card.appendChild(feedback('good', FP.t('hs.notHazard', { label: FP.strip(dz.label) }), dz.why));
+        announce(S, FP.t('hs.notHazardSr') + dz.why);
         return;
       }
       st.misses += 1;
@@ -326,24 +326,24 @@
       var secs = Math.round((Date.now() - st.t0) / 1000);
       var summary = feedback(nFound === hazards.length ? 'good' : (nFound >= hazards.length * 0.6 ? 'ok' : 'bad'),
         nFound + ' of ' + hazards.length + ' found' + (b.timeLimit ? ' in ' + mmss(secs) : ''),
-        nFound === hazards.length ? 'Clean walk. Tap any marker to review the receipts.' : 'Missed ones are marked <b>!</b> on the picture. Tap each one: the fix matters more than the find.');
+        nFound === hazards.length ? FP.t('hs.clean') : FP.t('hs.missedText'));
       after.appendChild(summary);
       var result = { found: nFound, total: hazards.length, misses: st.misses, seconds: secs, revealed: st.revealed };
-      if (b.rank && hazards.length >= 3) rankStep(result); else { after.appendChild(h('div', { class: 'ix-actions' }, btn('Walk it again', 'is-ghost', start))); S.done(result); }
+      if (b.rank && hazards.length >= 3) rankStep(result); else { after.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('hs.again'), 'is-ghost', start))); S.done(result); }
     }
     function rankStep(result) {
       var slots = [null, null, null];
       var cands = FP.shuffle(hazards);
       var slotEls = h('ol', { class: 'ix-rank-slots' });
       var pool = h('div', { class: 'ix-rank-pool' });
-      var checkBtn = btn('Check my ranking', 'is-primary', check, { disabled: true });
+      var checkBtn = btn(FP.t('hs.checkRank'), 'is-primary', check, { disabled: true });
       var out = h('div');
       function draw() {
         slotEls.innerHTML = ''; pool.innerHTML = '';
         slots.forEach(function (z, i) {
           slotEls.appendChild(h('li', { class: 'ix-rank-slot' + (z ? ' is-filled' : '') },
             h('span', { class: 'ix-rank-n', text: String(i + 1) }),
-            z ? h('button', { type: 'button', class: 'ix-chip is-placed', html: z.label + ' <span aria-hidden="true">×</span>', 'aria-label': 'Remove ' + FP.strip(z.label), on: { click: function () { slots[i] = null; draw(); } } }) : h('span', { class: 'ix-rank-empty', text: 'Tap a hazard below' })));
+            z ? h('button', { type: 'button', class: 'ix-chip is-placed', html: z.label + ' <span aria-hidden="true">×</span>', 'aria-label': FP.t('hs.remove', { label: FP.strip(z.label) }), on: { click: function () { slots[i] = null; draw(); } } }) : h('span', { class: 'ix-rank-empty', text: FP.t('hs.tapBelow') })));
         });
         cands.forEach(function (z) {
           if (slots.indexOf(z) >= 0) return;
@@ -358,31 +358,31 @@
         var ordered = picks[0] >= picks[1] && picks[1] >= picks[2];
         out.innerHTML = '';
         out.appendChild(feedback(ok && ordered ? 'good' : (ok ? 'ok' : 'bad'),
-          ok && ordered ? 'That\'s how a competent person ranks it' : (ok ? 'Right three, order is off' : 'Fix the killers first'),
+          ok && ordered ? FP.t('hs.rankGood') : (ok ? FP.t('hs.rankOrder') : FP.t('hs.rankBad')),
           '<ul class="ix-rank-review">' + slots.map(function (z, i) { return '<li><b>' + (i + 1) + '.</b> ' + z.label + ' — <span class="ix-sev ix-sev-' + (z.severity || 1) + '">' + (SEV[z.severity] || '') + '</span></li>'; }).join('') + '</ul>' +
-          (ok ? '' : '<p>Rank by what can kill someone today: unprotected edges and open holes at height come before housekeeping.</p>')));
-        out.appendChild(h('div', { class: 'ix-actions' }, btn('Walk it again', 'is-ghost', start)));
+          (ok ? '' : FP.t('hs.rankHelp'))));
+        out.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('hs.again'), 'is-ghost', start)));
         checkBtn.disabled = true;
         result.rankCorrect = ok && ordered;
         S.done(result);
       }
-      after.appendChild(h('div', { class: 'ix-rank' }, h('h4', { text: 'Now rank them: which three get fixed first?' }), slotEls, pool, h('div', { class: 'ix-actions' }, checkBtn), out));
+      after.appendChild(h('div', { class: 'ix-rank' }, h('h4', { text: FP.t('hs.rankTitle') }), slotEls, pool, h('div', { class: 'ix-actions' }, checkBtn), out));
       draw();
     }
     function renderListPanel() {
       listPanel.innerHTML = '';
       var items = FP.shuffle(hazards.map(function (z) { return { z: z, hz: true }; }).concat(decoys.map(function (z) { return { z: z, hz: false }; })));
-      listPanel.appendChild(h('p', { class: 'ix-help', text: 'For each item in the scene, decide: hazard or acceptable?' }));
+      listPanel.appendChild(h('p', { class: 'ix-help', text: FP.t('hs.listHelp') }));
       items.forEach(function (it) {
         var res = h('span', { class: 'ix-lm-res' });
-        var yes = btn('Hazard', 'is-small', function () { answer(true); }), no = btn('Acceptable', 'is-small', function () { answer(false); });
+        var yes = btn(FP.t('hs.hazard'), 'is-small', function () { answer(true); }), no = btn(FP.t('hs.acceptable'), 'is-small', function () { answer(false); });
         function answer(said) {
           yes.disabled = no.disabled = true;
           var right = said === it.hz;
           res.className = 'ix-lm-res is-' + (right ? 'good' : 'bad');
-          res.textContent = right ? 'Correct' : (it.hz ? 'It is a hazard' : 'This one is acceptable');
+          res.textContent = right ? FP.t('hs.correct') : (it.hz ? FP.t('hs.isHazard') : FP.t('hs.isAcceptable'));
           if (it.hz && !st.found[it.z.id]) addFound(it.z, !right);
-          else if (!it.hz) { card.innerHTML = ''; card.appendChild(feedback('good', 'Acceptable: ' + FP.strip(it.z.label), it.z.why)); }
+          else if (!it.hz) { card.innerHTML = ''; card.appendChild(feedback('good', FP.t('hs.acceptableLabel', { label: FP.strip(it.z.label) }), it.z.why)); }
         }
         listPanel.appendChild(h('div', { class: 'ix-lm-row' }, h('span', { class: 'ix-lm-label', html: it.z.label }), h('span', { class: 'ix-lm-btns' }, yes, no), res));
       });
@@ -400,11 +400,11 @@
   function renderSort(b, ctx, type) {
     var S = shell(b, ctx, type);
     var st;
-    var tray = h('div', { class: 'ix-tray', role: 'list', 'aria-label': 'Items to sort' });
+    var tray = h('div', { class: 'ix-tray', role: 'list', 'aria-label': FP.t('sort.items') });
     var bucketsWrap = h('div', { class: 'ix-buckets', style: '--cols: ' + Math.min(b.buckets.length, 3) });
     var fbWrap = h('div', { class: 'ix-sort-fb', 'aria-live': 'polite' });
     var after = h('div');
-    var help = h('p', { class: 'ix-help', text: 'Tap an item, then tap where it belongs. You can also drag.' });
+    var help = h('p', { class: 'ix-help', text: FP.t('sort.help') });
     S.body.appendChild(help); S.body.appendChild(tray); S.body.appendChild(bucketsWrap); S.body.appendChild(fbWrap); S.body.appendChild(after);
     var bucketEls = {};
     b.buckets.forEach(function (bk) {
@@ -438,7 +438,7 @@
       st.sel = i; armBuckets(true);
     }
     function place(bucketId) {
-      if (st.sel == null) { fbWrap.innerHTML = ''; fbWrap.appendChild(feedback('note', null, 'Pick an item first.')); return; }
+      if (st.sel == null) { fbWrap.innerHTML = ''; fbWrap.appendChild(feedback('note', null, FP.t('sort.pickFirst'))); return; }
       var it = st.items.find(function (x) { return x._i === st.sel; });
       if (!it || st.placed[it._i]) return;
       var right = it.bucket === bucketId;
@@ -452,20 +452,20 @@
         var placed = h('button', { type: 'button', class: 'ix-chip is-placed is-' + (right ? 'good' : 'shown'), html: (right ? '✓ ' : '↺ ') + it.text,
           on: { click: function () { fbWrap.innerHTML = ''; fbWrap.appendChild(feedback(right ? 'good' : 'ok', FP.strip(it.text), it.fb)); } } });
         bucketEls[it.bucket].drop.appendChild(placed);
-        fbWrap.appendChild(feedback(right ? 'good' : 'ok', right ? 'Right: ' + bkLabel : 'It goes in: ' + bkLabel, it.fb));
-        announce(S, (right ? 'Correct. ' : 'It goes in ' + bkLabel + '. ') + FP.strip(it.fb));
+        fbWrap.appendChild(feedback(right ? 'good' : 'ok', right ? FP.t('sort.right', { bucket: bkLabel }) : FP.t('sort.goesIn', { bucket: bkLabel }), it.fb));
+        announce(S, (right ? FP.t('sort.correctSr') : FP.t('sort.goesInSr', { bucket: bkLabel })) + FP.strip(it.fb));
       } else {
         it.el.classList.remove('is-shake'); void it.el.offsetWidth; it.el.classList.add('is-shake');
-        fbWrap.appendChild(feedback('bad', 'Not there', (it.hint || 'Look again. One more try.')));
-        announce(S, 'Not there. One more try.');
+        fbWrap.appendChild(feedback('bad', FP.t('sort.notThere'), (it.hint || FP.t('sort.lookAgain'))));
+        announce(S, FP.t('sort.notThereSr'));
       }
       st.sel = null; armBuckets(false);
       st.items.forEach(function (x) { x.el.classList.remove('is-selected'); });
       if (Object.keys(st.placed).length === b.items.length) {
-        tray.appendChild(h('p', { class: 'ix-tray-empty', text: 'All sorted.' }));
-        after.appendChild(feedback(st.first === b.items.length ? 'good' : 'ok', st.first + ' of ' + b.items.length + ' right on the first try',
-          b.summary || 'Tap any sorted item to see its reason again.'));
-        after.appendChild(h('div', { class: 'ix-actions' }, btn('Sort again', 'is-ghost', start)));
+        tray.appendChild(h('p', { class: 'ix-tray-empty', text: FP.t('sort.allSorted') }));
+        after.appendChild(feedback(st.first === b.items.length ? 'good' : 'ok', FP.t('sort.firstTry', { n: st.first, m: b.items.length }),
+          b.summary || FP.t('sort.summary')));
+        after.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('sort.again'), 'is-ghost', start)));
         S.done({ correct: st.first, total: b.items.length });
       }
     }
@@ -480,9 +480,9 @@
     var S = shell(b, ctx, 'sequence');
     var listEl = h('ol', { class: 'ix-seq' });
     var out = h('div', { 'aria-live': 'polite' });
-    var checkBtn = btn('Check order', 'is-primary', check);
+    var checkBtn = btn(FP.t('seq.check'), 'is-primary', check);
     var acts = h('div', { class: 'ix-actions' }, checkBtn);
-    S.body.appendChild(h('p', { class: 'ix-help', text: 'Drag the steps, or use the arrows, then check.' }));
+    S.body.appendChild(h('p', { class: 'ix-help', text: FP.t('seq.help') }));
     S.body.appendChild(listEl); S.body.appendChild(acts); S.body.appendChild(out);
     var order, tries, dragging = null;
     function start() {
@@ -501,8 +501,8 @@
           h('span', { class: 'ix-seq-grip', 'aria-hidden': 'true' }), h('span', { class: 'ix-seq-n', text: String(pos + 1) }),
           h('span', { class: 'ix-seq-text', html: b.items[ix] }),
           h('span', { class: 'ix-seq-btns' },
-            h('button', { type: 'button', class: 'ix-icon-btn', 'aria-label': 'Move up', disabled: pos === 0, on: { click: function () { move(pos, pos - 1); focusRow(pos - 1, 0); } } }, '▲'),
-            h('button', { type: 'button', class: 'ix-icon-btn', 'aria-label': 'Move down', disabled: pos === order.length - 1, on: { click: function () { move(pos, pos + 1); focusRow(pos + 1, 1); } } }, '▼')));
+            h('button', { type: 'button', class: 'ix-icon-btn', 'aria-label': FP.t('moveUp'), disabled: pos === 0, on: { click: function () { move(pos, pos - 1); focusRow(pos - 1, 0); } } }, '▲'),
+            h('button', { type: 'button', class: 'ix-icon-btn', 'aria-label': FP.t('moveDown'), disabled: pos === order.length - 1, on: { click: function () { move(pos, pos + 1); focusRow(pos + 1, 1); } } }, '▼')));
         li.addEventListener('dragstart', function (e) { dragging = pos; e.dataTransfer.setData('text/plain', String(pos)); li.classList.add('is-drag'); });
         li.addEventListener('dragend', function () { li.classList.remove('is-drag'); });
         li.addEventListener('dragover', function (e) { e.preventDefault(); });
@@ -518,17 +518,17 @@
       draw(marks);
       out.innerHTML = '';
       if (n === order.length) {
-        out.appendChild(feedback('good', 'That\'s the order', b.fb));
-        acts.innerHTML = ''; acts.appendChild(btn('Do it again', 'is-ghost', start));
+        out.appendChild(feedback('good', FP.t('seq.right'), b.fb));
+        acts.innerHTML = ''; acts.appendChild(btn(FP.t('seq.again'), 'is-ghost', start));
         S.done({ correct: true, tries: tries });
       } else {
-        out.appendChild(feedback('bad', n + ' of ' + order.length + ' in the right spot', 'Green rows are placed right. Move the red ones and check again, or see the right order.'));
+        out.appendChild(feedback('bad', FP.t('seq.nRight', { n: n, m: order.length }), FP.t('seq.nRightText')));
         acts.innerHTML = '';
         acts.appendChild(checkBtn);
-        acts.appendChild(btn('Show the right order', 'is-ghost', function () {
+        acts.appendChild(btn(FP.t('seq.show'), 'is-ghost', function () {
           order = b.items.map(function (_, i) { return i; }); draw(order.map(function () { return true; }));
-          out.innerHTML = ''; out.appendChild(feedback('ok', 'Here\'s the right order', b.fb));
-          acts.innerHTML = ''; acts.appendChild(btn('Try it again', 'is-ghost', start));
+          out.innerHTML = ''; out.appendChild(feedback('ok', FP.t('seq.here'), b.fb));
+          acts.innerHTML = ''; acts.appendChild(btn(FP.t('seq.tryAgain'), 'is-ghost', start));
           S.done({ correct: false, tries: tries });
         }));
       }
@@ -544,11 +544,11 @@
     var tray = h('div', { class: 'ix-tray' });
     var fb = h('div', { 'aria-live': 'polite' });
     var after = h('div');
-    S.body.appendChild(h('p', { class: 'ix-help', text: 'Tap a tag, then tap the spot it belongs on the diagram.' }));
+    S.body.appendChild(h('p', { class: 'ix-help', text: FP.t('match.help') }));
     S.body.appendChild(h('div', { class: 'ix-match-frame' }, stage)); S.body.appendChild(tray); S.body.appendChild(fb); S.body.appendChild(after);
     var st, targetEls = {};
     b.targets.forEach(function (t, i) {
-      var el = h('button', { type: 'button', class: 'ix-match-target', style: { left: t.x + '%', top: t.y + '%' }, 'aria-label': 'Spot ' + (i + 1) + (t.label ? ': ' + t.label : ''),
+      var el = h('button', { type: 'button', class: 'ix-match-target', style: { left: t.x + '%', top: t.y + '%' }, 'aria-label': FP.t('match.spot', { n: i + 1 }) + (t.label ? ': ' + t.label : ''),
         on: { click: function () { drop(t.id); }, dragover: function (e) { e.preventDefault(); el.classList.add('is-over'); }, dragleave: function () { el.classList.remove('is-over'); },
           drop: function (e) { e.preventDefault(); el.classList.remove('is-over'); var i2 = +e.dataTransfer.getData('text/plain'); if (!isNaN(i2)) { st.sel = i2; drop(t.id); } } } },
         h('span', { class: 'ix-match-dot', text: String(i + 1) }), h('span', { class: 'ix-match-label' }));
@@ -567,7 +567,7 @@
       });
     }
     function drop(targetId) {
-      if (st.sel == null) { fb.innerHTML = ''; fb.appendChild(feedback('note', null, 'Pick a tag first.')); return; }
+      if (st.sel == null) { fb.innerHTML = ''; fb.appendChild(feedback('note', null, FP.t('match.pickFirst'))); return; }
       var tag = b.tags[st.sel], chip = tray.querySelector('[data-i="' + st.sel + '"]');
       if (!chip) return;
       st.tries[st.sel] = (st.tries[st.sel] || 0) + 1;
@@ -580,17 +580,17 @@
         var lab = tEl.querySelector('.ix-match-label');
         lab.innerHTML = (lab.innerHTML ? lab.innerHTML + '<br>' : '') + tag.text;
         chip.remove(); st.done += 1;
-        fb.appendChild(feedback(right ? 'good' : 'ok', right ? 'Right spot' : 'It goes here (spot ' + (b.targets.findIndex(function (t) { return t.id === tag.target; }) + 1) + ')', tag.fb));
+        fb.appendChild(feedback(right ? 'good' : 'ok', right ? FP.t('match.right') : FP.t('match.goesHere', { n: b.targets.findIndex(function (t) { return t.id === tag.target; }) + 1 }), tag.fb));
       } else {
         chip.classList.remove('is-shake'); void chip.offsetWidth; chip.classList.add('is-shake');
-        fb.appendChild(feedback('bad', 'Not that spot', 'One more try.'));
+        fb.appendChild(feedback('bad', FP.t('match.notThat'), FP.t('match.oneMore')));
       }
       announce(S, FP.strip(fb.textContent));
       st.sel = null; stage.classList.remove('is-armed');
       Array.prototype.forEach.call(tray.children, function (c) { c.classList.remove('is-selected'); });
       if (st.done === b.tags.length) {
-        after.appendChild(feedback(st.first === b.tags.length ? 'good' : 'ok', st.first + ' of ' + b.tags.length + ' tagged right first try', b.fb || b.summary));
-        after.appendChild(h('div', { class: 'ix-actions' }, btn('Tag it again', 'is-ghost', start)));
+        after.appendChild(feedback(st.first === b.tags.length ? 'good' : 'ok', FP.t('match.firstTry', { n: st.first, m: b.tags.length }), b.fb || b.summary));
+        after.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('match.again'), 'is-ghost', start)));
         S.done({ correct: st.first, total: b.tags.length });
       }
     }
@@ -602,7 +602,7 @@
   FP.register('clearance', function (b, ctx) {
     var S = shell(b, ctx, 'clearance');
     var base = Object.assign({ connector: 'lanyard', L: 6, DD: 3.5, HS: 1, H: 5, A: 0, SM: 2, available: 14 }, b.setup || {});
-    var who = base.label || 'The worker';
+    var who = base.label || FP.t('clr.worker');
     var explore = b.mode === 'explore';
     var figure = h('div', { class: 'ix-clear-fig' });
     var readout = h('div', { class: 'ix-clear-readout' });
@@ -616,9 +616,9 @@
 
     function describe(s) {
       return [
-        s.connector === 'srl' ? 'Overhead SRL' : fmt(s.L) + ' ft shock-absorbing lanyard',
-        s.connector === 'srl' ? 'Anchor overhead' : (s.A === 0 ? 'Anchor at foot level' : 'Anchor ' + fmt(s.A) + ' ft above the surface'),
-        fmt(s.available) + ' ft to the level below'
+        s.connector === 'srl' ? FP.t('clr.srl') : FP.t('clr.lanyardFt', { n: fmt(s.L) }),
+        s.connector === 'srl' ? FP.t('clr.anchorOverhead') : (s.A === 0 ? FP.t('clr.anchorFoot') : FP.t('clr.anchorAbove', { n: fmt(s.A) })),
+        FP.t('clr.toLevel', { n: fmt(s.available) })
       ];
     }
     function drawChips(s) { chips.innerHTML = ''; describe(s).forEach(function (t) { chips.appendChild(h('span', { class: 'ix-pill', text: t })); }); }
@@ -631,15 +631,15 @@
     function drawReadout(r, s) {
       readout.innerHTML = '';
       var rows = [
-        ['Free fall', fmt(r.freeFall) + ' ft', r.freeFallOk ? 'good' : 'bad', r.freeFallOk ? '≤ 6 ft' : 'over 6 ft'],
-        ['Feet stop at', fmt(r.feet) + ' ft below', '', s.connector === 'srl' ? 'FF + DD + HS' : 'L + DD + HS + H − A'],
-        ['Needed (with ' + fmt(s.SM == null ? 2 : s.SM) + ' ft margin)', fmt(r.required) + ' ft', r.hits ? 'bad' : 'good', ''],
-        ['Available', fmt(r.available) + ' ft', '', '']
+        [FP.t('clr.freeFall'), FP.t('unit.ftN', { n: fmt(r.freeFall) }), r.freeFallOk ? 'good' : 'bad', r.freeFallOk ? FP.t('clr.ffOk') : FP.t('clr.ffOver')],
+        [FP.t('clr.feetStop'), FP.t('clr.ftBelow', { n: fmt(r.feet) }), '', s.connector === 'srl' ? 'FF + DD + HS' : 'L + DD + HS + H − A'],
+        [FP.t('clr.needed', { n: fmt(s.SM == null ? 2 : s.SM) }), FP.t('unit.ftN', { n: fmt(r.required) }), r.hits ? 'bad' : 'good', ''],
+        [FP.t('clr.available'), FP.t('unit.ftN', { n: fmt(r.available) }), '', '']
       ];
       readout.appendChild(h('table', { class: 'ix-readout' }, h('tbody', null, rows.map(function (x) {
         return h('tr', { class: x[2] ? 'is-' + x[2] : '' }, h('th', { scope: 'row', text: x[0] }), h('td', null, h('b', { text: x[1] }), x[3] ? h('span', { class: 'ix-readout-note', text: x[3] }) : null));
       }))));
-      readout.appendChild(h('p', { class: 'ix-verdict is-' + (r.contact ? 'bad' : (r.hits ? 'ok' : 'good')), text: r.contact ? who + ' hits the level below.' : (r.hits ? 'No contact, but no margin left. Not acceptable.' : who + ' stops clear, with margin.') }));
+      readout.appendChild(h('p', { class: 'ix-verdict is-' + (r.contact ? 'bad' : (r.hits ? 'ok' : 'good')), text: r.contact ? FP.t('clr.hits', { who: who }) : (r.hits ? FP.t('clr.noMargin') : FP.t('clr.clear', { who: who })) }));
     }
 
     function startPredict() {
@@ -647,18 +647,18 @@
       drawChips(cur); drawDiagram(cur, false); readout.innerHTML = ''; out.innerHTML = '';
       figure.classList.add('is-predicting');   // decide first: hide the numbers until the fall runs
       var pick = null;
-      var num = h('input', { type: 'number', inputmode: 'decimal', step: '0.5', min: '0', max: '60', id: FP.uid('ix-rc'), class: 'ix-input', placeholder: 'ft' });
-      var runBtn = btn('Run the fall', 'is-primary', run, { disabled: true });
-      var bHit = btn('Hits the level below', 'ix-predict', function () { choose('hits', bHit); }, { 'aria-pressed': 'false' });
-      var bClr = btn('Stops clear', 'ix-predict', function () { choose('clears', bClr); }, { 'aria-pressed': 'false' });
+      var num = h('input', { type: 'number', inputmode: 'decimal', step: '0.5', min: '0', max: '60', id: FP.uid('ix-rc'), class: 'ix-input', placeholder: FP.t('unit.ft') });
+      var runBtn = btn(FP.t('clr.run'), 'is-primary', run, { disabled: true });
+      var bHit = btn(FP.t('clr.predHits'), 'ix-predict', function () { choose('hits', bHit); }, { 'aria-pressed': 'false' });
+      var bClr = btn(FP.t('clr.predClear'), 'ix-predict', function () { choose('clears', bClr); }, { 'aria-pressed': 'false' });
       function choose(v, el) { pick = v; [bHit, bClr].forEach(function (x) { x.classList.toggle('is-selected', x === el); x.setAttribute('aria-pressed', x === el); }); update(); }
       function update() { runBtn.disabled = !(pick && (b.ask === 'hits' || num.value !== '')); }
       num.addEventListener('input', update);
       panel.innerHTML = '';
-      panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: 'Step 1 · Predict' }), h('p', { text: 'Before you run it: does ' + who + ' clear the level below?' }), h('div', { class: 'ix-predict-row' }, bHit, bClr)));
-      if (b.ask !== 'hits') panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: 'Step 2 · Do the math' }),
-        h('label', { for: num.id, text: 'Required clearance below the walking surface' }), h('div', { class: 'ix-input-row' }, num, h('span', { text: 'ft' })),
-        h('p', { class: 'ix-formula', html: base.connector === 'srl' ? 'FF + DD + HS + margin' : 'L + DD + HS + H − A + margin' })));
+      panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: FP.t('clr.step1') }), h('p', { text: FP.t('clr.predictQ', { who: who }) }), h('div', { class: 'ix-predict-row' }, bHit, bClr)));
+      if (b.ask !== 'hits') panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: FP.t('clr.step2') }),
+        h('label', { for: num.id, text: FP.t('clr.reqLabel') }), h('div', { class: 'ix-input-row' }, num, h('span', { text: FP.t('unit.ft') })),
+        h('p', { class: 'ix-formula', html: base.connector === 'srl' ? FP.t('clr.formulaSrl') : FP.t('clr.formula') })));
       panel.appendChild(h('div', { class: 'ix-actions' }, runBtn));
       function run() {
         runBtn.disabled = true;
@@ -671,14 +671,14 @@
           var numOk = b.ask === 'hits' || Math.abs(guess - r.required) <= 0.5;
           out.innerHTML = '';
           out.appendChild(feedback(predOk && numOk ? 'good' : (predOk || numOk ? 'ok' : 'bad'),
-            (predOk ? 'Your call was right' : 'Your call was wrong') + (b.ask === 'hits' ? '' : (numOk ? ' · math checks out' : ' · math is off (needed ' + fmt(r.required) + ' ft)')),
+            (predOk ? FP.t('clr.callRight') : FP.t('clr.callWrong')) + (b.ask === 'hits' ? '' : (numOk ? FP.t('clr.mathOk') : FP.t('clr.mathOff', { n: fmt(r.required) }))),
             b.explain || '', b.cite || '1926.502(d)(16)'));
           if (b.fixes && b.fixes.length) {
-            var fx = h('div', { class: 'ix-fixes' }, h('p', { class: 'ix-step-n', text: 'Fix it · try each option' }));
+            var fx = h('div', { class: 'ix-fixes' }, h('p', { class: 'ix-step-n', text: FP.t('clr.fixIt') }));
             b.fixes.forEach(function (f) { fx.appendChild(btn(f.label, 'ix-fix', function () { runFix(f); })); });
             out.appendChild(fx);
           }
-          out.appendChild(h('div', { class: 'ix-actions' }, btn('Start over', 'is-ghost', startPredict)));
+          out.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('clr.startOver'), 'is-ghost', startPredict)));
           S.done({ predicted: pick, correct: predOk, numeric: isNaN(guess) ? null : guess, required: r.required, hits: r.hits });
         });
       }
@@ -690,7 +690,7 @@
       diag.play(function () {
         drawReadout(r, cur);
         var note = out.querySelector('.ix-fixnote'); if (note) note.remove();
-        var fbEl = feedback(r.hits ? 'bad' : 'good', FP.strip(f.label) + ': ' + (r.hits ? 'still hits' : 'clears, needs ' + fmt(r.required) + ' of ' + fmt(r.available) + ' ft'), f.text || '');
+        var fbEl = feedback(r.hits ? 'bad' : 'good', FP.strip(f.label) + ': ' + (r.hits ? FP.t('clr.stillHits') : FP.t('clr.clearsNeeds', { r: fmt(r.required), a: fmt(r.available) })), f.text || '');
         fbEl.classList.add('ix-fixnote');
         out.insertBefore(fbEl, out.querySelector('.ix-fixes'));
       });
@@ -699,26 +699,26 @@
       cur = Object.assign({}, base);
       panel.innerHTML = '';
       function slider(key, label, min, max, step) {
-        var id = FP.uid('ix-sl'), val = h('b', { text: fmt(cur[key]) + ' ft' });
+        var id = FP.uid('ix-sl'), val = h('b', { text: FP.t('unit.ftN', { n: fmt(cur[key]) }) });
         var inp = h('input', { type: 'range', id: id, min: min, max: max, step: step, value: cur[key], class: 'ix-range',
-          on: { input: function () { cur[key] = +inp.value; val.textContent = fmt(cur[key]) + ' ft'; redraw(); } } });
+          on: { input: function () { cur[key] = +inp.value; val.textContent = FP.t('unit.ftN', { n: fmt(cur[key]) }); redraw(); } } });
         return h('div', { class: 'ix-slider' }, h('label', { for: id }, label + ' ', val), inp);
       }
       var conn = h('div', { class: 'ix-predict-row' });
       ['lanyard', 'srl'].forEach(function (c) {
-        var el = btn(c === 'srl' ? 'Overhead SRL' : 'Lanyard', 'ix-predict' + (cur.connector === c ? ' is-selected' : ''), function () { cur.connector = c; Array.prototype.forEach.call(conn.children, function (x) { x.classList.toggle('is-selected', x === el); }); redraw(); });
+        var el = btn(c === 'srl' ? FP.t('clr.srl') : FP.t('clr.lanyard'), 'ix-predict' + (cur.connector === c ? ' is-selected' : ''), function () { cur.connector = c; Array.prototype.forEach.call(conn.children, function (x) { x.classList.toggle('is-selected', x === el); }); redraw(); });
         conn.appendChild(el);
       });
-      panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: 'Connector' }), conn));
-      panel.appendChild(slider('A', 'Anchor height', 0, 8, 0.5));
-      panel.appendChild(slider('L', 'Lanyard length', 3, 6, 0.5));
-      panel.appendChild(slider('available', 'Clearance available', 6, 30, 0.5));
+      panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: FP.t('clr.connector') }), conn));
+      panel.appendChild(slider('A', FP.t('clr.anchorHeight'), 0, 8, 0.5));
+      panel.appendChild(slider('L', FP.t('clr.lanyardLength'), 3, 6, 0.5));
+      panel.appendChild(slider('available', FP.t('clr.clearanceAvail'), 6, 30, 0.5));
       var played = false;
       function redraw() { drawChips(cur); drawDiagram(cur, true); drawReadout(FP.clearance(cur), cur); if (!played) { played = true; S.done({ explored: true }); } }
       drawChips(cur); drawDiagram(cur, true); drawReadout(FP.clearance(cur), cur);
-      panel.appendChild(h('div', { class: 'ix-actions' }, btn('Play the fall', 'is-primary', function () { diag.play(); })));
+      panel.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('clr.play'), 'is-primary', function () { diag.play(); })));
     }
-    if (!FP.diagram) { S.body.appendChild(feedback('note', 'Diagram unavailable', 'art-diagrams.js did not load.')); return S.root; }
+    if (!FP.diagram) { S.body.appendChild(feedback('note', FP.t('clr.noDiagram'), FP.t('clr.noDiagramText'))); return S.root; }
     if (explore) startExplore(); else startPredict();
     return S.root;
   });
@@ -734,26 +734,26 @@
     var vv = b.v != null ? b.v : (b.R ? Math.sqrt(Math.max(1, b.R * b.R - d0 * d0)) : 4);
     var sw = FP.diagram.swing({ v: vv, max: range[1], d: d0 });
     var id = FP.uid('ix-sw');
-    var val = h('b', { text: fmt(d0) + ' ft' });
+    var val = h('b', { text: FP.t('unit.ftN', { n: fmt(d0) }) });
     var stats = h('div', { class: 'ix-swing-stats', 'aria-live': 'polite' });
     var inp = h('input', { type: 'range', id: id, min: range[0], max: range[1], step: 0.5, value: d0, class: 'ix-range',
-      on: { input: function () { val.textContent = fmt(+inp.value) + ' ft'; show(sw.set(+inp.value)); } } });
+      on: { input: function () { val.textContent = FP.t('unit.ftN', { n: fmt(+inp.value) }); show(sw.set(+inp.value)); } } });
     var played = false;
     function show(g) {
       var mph = Math.sqrt(2 * 32.2 * g.drop) * 0.6818;
       stats.innerHTML = '';
-      [['Line out', fmt(g.R) + ' ft'], ['Extra drop from the swing', fmt(g.drop) + ' ft'], ['Speed into the column', fmt(mph) + ' mph']].forEach(function (x, i) {
+      [[FP.t('sw.lineOut'), FP.t('unit.ftN', { n: fmt(g.R) })], [FP.t('sw.extraDrop'), FP.t('unit.ftN', { n: fmt(g.drop) })], [FP.t('sw.speed'), FP.t('sw.mph', { n: fmt(mph) })]].forEach(function (x, i) {
         stats.appendChild(h('div', { class: 'ix-stat' + (i > 0 && g.drop > 1 ? ' is-bad' : '') }, h('span', { text: x[0] }), h('b', { text: x[1] })));
       });
     }
     show(sw.geom());
     S.body.appendChild(h('div', { class: 'ix-clear-figwrap ix-swing-fig' }, sw.svg));
-    S.body.appendChild(h('div', { class: 'ix-slider' }, h('label', { for: id }, 'How far you work off to the side of the anchor: ', val), inp));
+    S.body.appendChild(h('div', { class: 'ix-slider' }, h('label', { for: id }, FP.t('sw.slider'), val), inp));
     S.body.appendChild(stats);
-    S.body.appendChild(h('div', { class: 'ix-actions' }, btn('Drop the worker', 'is-primary', function () {
+    S.body.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('sw.drop'), 'is-primary', function () {
       sw.play(function (g) { show(g); if (!played) { played = true; S.done({ offset: +inp.value, drop: g.drop }); } });
     })));
-    if (b.explain) S.body.appendChild(feedback('note', 'What to take to the deck', b.explain, b.cite));
+    if (b.explain) S.body.appendChild(feedback('note', FP.t('sw.takeaway'), b.explain, b.cite));
     return S.root;
   });
 
@@ -764,12 +764,12 @@
     var target = b.findCount || nErr;
     var flagged = {};
     var count = h('b', { text: '0' });
-    var checkBtn = btn('Check my flags', 'is-primary', check);
+    var checkBtn = btn(FP.t('cr.check'), 'is-primary', check);
     var out = h('div', { 'aria-live': 'polite' });
     var tbody = h('tbody');
     var table = h('table', { class: 'ix-table ix-review-table' },
-      h('thead', null, h('tr', null, h('th', { class: 'ix-flag-col', html: '<span class="ix-sr">Flag</span>' }), (b.columns || []).map(function (c) { return h('th', { html: c }); }))), tbody);
-    S.body.appendChild(h('p', { class: 'ix-help' }, 'Tap every row the inspector got wrong. Find ', h('b', { text: String(target) }), '. Flagged: ', count));
+      h('thead', null, h('tr', null, h('th', { class: 'ix-flag-col', html: '<span class="ix-sr">' + FP.t('cr.flag') + '</span>' }), (b.columns || []).map(function (c) { return h('th', { html: c }); }))), tbody);
+    S.body.appendChild(h('p', { class: 'ix-help' }, FP.t('cr.help1'), h('b', { text: String(target) }), FP.t('cr.help2'), count));
     S.body.appendChild(h('div', { class: 'ix-table-wrap' }, table));
     S.body.appendChild(h('div', { class: 'ix-actions' }, checkBtn));
     S.body.appendChild(out);
@@ -799,15 +799,15 @@
         if (r.error) {
           tr.classList.add(flagged[i] ? 'is-good' : 'is-missed');
           if (flagged[i]) hits++;
-          notes.appendChild(h('li', { class: flagged[i] ? 'is-good' : 'is-missed' }, h('b', { text: flagged[i] ? 'Caught · ' : 'Missed · ' }), h('span', { html: r.error.text }), ' ', cite(r.error.cite)));
+          notes.appendChild(h('li', { class: flagged[i] ? 'is-good' : 'is-missed' }, h('b', { text: flagged[i] ? FP.t('cr.caught') : FP.t('cr.missed') }), h('span', { html: r.error.text }), ' ', cite(r.error.cite)));
         } else if (flagged[i]) { tr.classList.add('is-false'); falseFlags++; }
       });
       out.innerHTML = '';
       out.appendChild(feedback(hits === nErr && !falseFlags ? 'good' : (hits >= target ? 'ok' : 'bad'),
-        'You caught ' + hits + ' of ' + nErr + (falseFlags ? ' · ' + falseFlags + ' row' + (falseFlags > 1 ? 's were' : ' was') + ' actually fine' : ''),
+        FP.t('cr.result', { h: hits, n: nErr }) + (falseFlags ? FP.t('cr.falseFlags', { n: falseFlags }) : ''),
         b.summary || ''));
       out.appendChild(notes);
-      out.appendChild(h('div', { class: 'ix-actions' }, btn('Review it again', 'is-ghost', build)));
+      out.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('cr.again'), 'is-ghost', build)));
       S.done({ caught: hits, errors: nErr, falseFlags: falseFlags });
     }
     build();
@@ -818,9 +818,9 @@
   FP.register('toolbox', function (b, ctx) {
     var S = shell(b, ctx, 'toolbox');
     var pick = {};
-    var groups = [['stories', 'Pick a story', 'story'], ['hazards', 'Pick a hazard on our site', 'hazard'], ['commitments', 'Pick the commitment you\'ll ask for', 'commitment']];
+    var groups = [['stories', FP.t('tb.pickStory'), 'story'], ['hazards', FP.t('tb.pickHazard'), 'hazard'], ['commitments', FP.t('tb.pickCommit'), 'commitment']];
     var out = h('div', { class: 'ix-tb-out' });
-    var makeBtn = btn('Build my talk', 'is-primary', make, { disabled: true });
+    var makeBtn = btn(FP.t('tb.build'), 'is-primary', make, { disabled: true });
     groups.forEach(function (g, gi) {
       var name = FP.uid('ix-tb');
       var opts = h('div', { class: 'ix-tb-opts', role: 'radiogroup', 'aria-label': g[1] });
@@ -829,28 +829,28 @@
         var inp = h('input', { type: 'radio', name: name, id: id, value: o.id, on: { change: function () { pick[g[2]] = o; makeBtn.disabled = !(pick.story && pick.hazard && pick.commitment); } } });
         opts.appendChild(h('label', { class: 'ix-tb-opt', for: id }, inp, h('span', null, h('b', { html: o.label }), o.text ? h('span', { class: 'ix-tb-opt-text', html: o.text }) : null)));
       });
-      S.body.appendChild(h('fieldset', { class: 'ix-step ix-tb-group' }, h('legend', null, h('span', { class: 'ix-step-n', text: 'Step ' + (gi + 1) }), ' ', g[1]), opts));
+      S.body.appendChild(h('fieldset', { class: 'ix-step ix-tb-group' }, h('legend', null, h('span', { class: 'ix-step-n', text: FP.t('tb.step', { n: gi + 1 }) }), ' ', g[1]), opts));
     });
     S.body.appendChild(h('div', { class: 'ix-actions' }, makeBtn));
     S.body.appendChild(out);
     function make() {
       var st = pick.story, hz = pick.hazard, cm = pick.commitment;
       var parts = [
-        ['0:00', 'Open', 'Phones down, hats on. Five minutes, then we go to work. Quick story first.'],
-        ['0:30', 'The story', FP.strip(st.text || st.label)],
-        ['2:00', 'Ask', 'Where on this job could that happen to one of us? (Wait. Let someone answer.)'],
-        ['2:30', 'Our hazard', FP.strip(hz.text || hz.label)],
-        ['3:30', 'The commitment', FP.strip(cm.text || cm.label) + ' I\'m asking every one of you for that today, and you can hold me to it too.'],
-        ['4:30', 'Close', 'If you see it, stop it, and nobody gets grief for stopping work. Questions? Let\'s go.']
+        ['0:00', FP.t('tb.open'), FP.t('tb.openText')],
+        ['0:30', FP.t('tb.story'), FP.strip(st.text || st.label)],
+        ['2:00', FP.t('tb.ask'), FP.t('tb.askText')],
+        ['2:30', FP.t('tb.hazard'), FP.strip(hz.text || hz.label)],
+        ['3:30', FP.t('tb.commitment'), FP.strip(cm.text || cm.label) + FP.t('tb.commitText')],
+        ['4:30', FP.t('tb.close'), FP.t('tb.closeText')]
       ];
       var text = parts.map(function (p) { return p[0] + '  ' + p[1].toUpperCase() + '\n' + p[2]; }).join('\n\n');
-      var pre = h('div', { class: 'ix-script', tabindex: '0', 'aria-label': 'Your toolbox talk script' },
+      var pre = h('div', { class: 'ix-script', tabindex: '0', 'aria-label': FP.t('tb.scriptLabel') },
         parts.map(function (p) { return h('div', { class: 'ix-script-row' }, h('span', { class: 'ix-script-t', text: p[0] }), h('div', null, h('b', { text: p[1] }), h('p', { text: p[2] }))); }));
       var copyMsg = h('span', { class: 'ix-copy-msg', 'aria-live': 'polite' });
       out.innerHTML = '';
-      out.appendChild(h('h4', { class: 'ix-subhead', text: 'Your 5-minute toolbox talk' }));
+      out.appendChild(h('h4', { class: 'ix-subhead', text: FP.t('tb.title') }));
       out.appendChild(pre);
-      out.appendChild(h('div', { class: 'ix-actions' }, btn('Copy script', 'is-ghost', function () { copyText(text, pre, copyMsg); }), copyMsg));
+      out.appendChild(h('div', { class: 'ix-actions' }, btn(FP.t('tb.copy'), 'is-ghost', function () { copyText(text, pre, copyMsg); }), copyMsg));
       S.done({ story: st.id, hazard: hz.id, commitment: cm.id });
     }
     return S.root;
@@ -858,10 +858,10 @@
 
   function copyText(text, selectEl, msgEl) {
     function fallback() {
-      try { var r = document.createRange(); r.selectNodeContents(selectEl); var sel = root.getSelection(); sel.removeAllRanges(); sel.addRange(r); msgEl.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.'; } catch (e) { msgEl.textContent = 'Select the text to copy it.'; }
+      try { var r = document.createRange(); r.selectNodeContents(selectEl); var sel = root.getSelection(); sel.removeAllRanges(); sel.addRange(r); msgEl.textContent = FP.t('copy.selected'); } catch (e) { msgEl.textContent = FP.t('copy.select'); }
     }
     try {
-      if (root.navigator && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { msgEl.textContent = 'Copied.'; }, fallback);
+      if (root.navigator && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { msgEl.textContent = FP.t('copy.copied'); }, fallback);
       else fallback();
     } catch (e) { fallback(); }
   }
@@ -870,17 +870,17 @@
   FP.register('commitment', function (b, ctx) {
     var S = shell(b, ctx, 'commitment');
     var id = FP.uid('ix-cm'), nid = FP.uid('ix-cmn');
-    var ta = h('textarea', { id: id, class: 'ix-textarea', rows: 3, maxlength: 180, placeholder: 'On Monday I will…' });
-    var name = h('input', { id: nid, class: 'ix-input', type: 'text', maxlength: 40, placeholder: 'Optional', autocomplete: 'name' });
-    var makeBtn = btn('Make my card', 'is-primary', make, { disabled: true });
+    var ta = h('textarea', { id: id, class: 'ix-textarea', rows: 3, maxlength: 180, placeholder: FP.t('cmt.placeholder') });
+    var name = h('input', { id: nid, class: 'ix-input', type: 'text', maxlength: 40, placeholder: FP.t('cmt.optional'), autocomplete: 'name' });
+    var makeBtn = btn(FP.t('cmt.make'), 'is-primary', make, { disabled: true });
     ta.addEventListener('input', function () { makeBtn.disabled = ta.value.trim().length < 8; });
     var ex = h('div', { class: 'ix-examples' });
     (b.examples || []).forEach(function (e) { ex.appendChild(h('button', { type: 'button', class: 'ix-chip is-small', html: e, on: { click: function () { ta.value = FP.strip(e); makeBtn.disabled = false; ta.focus(); } } })); });
     var out = h('div', { class: 'ix-cm-out' });
     S.body.appendChild(h('label', { for: id, class: 'ix-label', html: b.prompt }));
     S.body.appendChild(ta);
-    if (b.examples && b.examples.length) S.body.appendChild(h('div', null, h('p', { class: 'ix-help', text: 'Need a start? Tap one and make it yours.' }), ex));
-    S.body.appendChild(h('div', { class: 'ix-name-row' }, h('label', { for: nid, class: 'ix-label', text: 'Name on the card' }), name));
+    if (b.examples && b.examples.length) S.body.appendChild(h('div', null, h('p', { class: 'ix-help', text: FP.t('cmt.examples') }), ex));
+    S.body.appendChild(h('div', { class: 'ix-name-row' }, h('label', { for: nid, class: 'ix-label', text: FP.t('cmt.name') }), name));
     S.body.appendChild(h('div', { class: 'ix-actions' }, makeBtn));
     S.body.appendChild(out);
     function wrapLines(c, text, maxW) {
@@ -894,7 +894,7 @@
     if (cfgBrand.logoDark || cfgBrand.logo) { logoImg = new Image(); logoImg.src = cfgBrand.logoDark || cfgBrand.logo; }
     function make() {
       var text = ta.value.trim(), who = name.value.trim();
-      var cv = h('canvas', { width: 1200, height: 675, class: 'ix-cm-canvas', role: 'img', 'aria-label': 'Commitment card: ' + text });
+      var cv = h('canvas', { width: 1200, height: 675, class: 'ix-cm-canvas', role: 'img', 'aria-label': FP.t('cmt.canvasLabel', { text: text }) });
       var c = cv.getContext('2d');
       var brand = (root.FP_CONFIG && root.FP_CONFIG.brand && root.FP_CONFIG.brand.name) || 'UPCHURCH';
       var course = (root.COURSE && root.COURSE.meta && root.COURSE.meta.title) || 'Fall Protection Competent Person';
@@ -911,32 +911,32 @@
       }
       c.fillStyle = '#FFFFFF'; c.textBaseline = 'middle';
       c.font = '600 24px "Barlow Condensed", "Arial Narrow", Arial, sans-serif'; c.textAlign = 'right'; c.fillText(course.toUpperCase(), 1140, 60); c.textAlign = 'left';
-      c.fillStyle = '#0066CC'; c.font = '700 30px "Barlow Condensed", "Arial Narrow", Arial, sans-serif'; c.textBaseline = 'alphabetic'; c.fillText('MY COMMITMENT · STARTING MONDAY', 60, 200);
+      c.fillStyle = '#0066CC'; c.font = '700 30px "Barlow Condensed", "Arial Narrow", Arial, sans-serif'; c.textBaseline = 'alphabetic'; c.fillText(FP.t('cmt.heading'), 60, 200);
       c.fillStyle = '#14202B'; c.font = '600 52px "Public Sans", "Segoe UI", Arial, sans-serif';
       var lines = wrapLines(c, '“' + text + '”', 1080).slice(0, 5);
       lines.forEach(function (ln, i) { c.fillText(ln, 60, 280 + i * 66); });
       c.fillStyle = '#4F5D6A'; c.font = '500 26px "Public Sans", "Segoe UI", Arial, sans-serif';
-      var date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      var date = FP.longDate(new Date(), undefined);
       c.fillText((who ? who + ' · ' : '') + date, 60, 610);
-      var img = h('img', { class: 'ix-cm-img', alt: 'Your commitment card: ' + text });
+      var img = h('img', { class: 'ix-cm-img', alt: FP.t('cmt.alt', { text: text }) });
       try { img.src = cv.toDataURL('image/png'); } catch (e) { img = cv; }
       var msg = h('span', { class: 'ix-copy-msg', 'aria-live': 'polite' });
-      var cardText = 'My commitment (' + course + '): ' + text + (who ? ' — ' + who : '') + ', ' + date;
+      var cardText = FP.t('cmt.text', { course: course }) + text + (who ? ' — ' + who : '') + ', ' + date;
       var txt = h('p', { class: 'ix-cm-text', text: cardText });
       out.innerHTML = '';
       out.appendChild(h('figure', { class: 'ix-cm-fig' }, img));
       out.appendChild(h('div', { class: 'ix-actions' },
-        btn('Save card', 'is-primary', function () {
+        btn(FP.t('cmt.save'), 'is-primary', function () {
           try {
             cv.toBlob(function (blob) {
-              if (!blob) { msg.textContent = 'Saving is blocked here. Long-press or right-click the card to save it.'; return; }
-              var a = h('a', { href: URL.createObjectURL(blob), download: 'my-fall-protection-commitment.png' });
+              if (!blob) { msg.textContent = FP.t('cmt.blocked'); return; }
+              var a = h('a', { href: URL.createObjectURL(blob), download: FP.t('cmt.file') });
               document.body.appendChild(a); a.click(); a.remove();
-              msg.textContent = 'If nothing downloaded, long-press or right-click the card to save it.';
+              msg.textContent = FP.t('cmt.noDownload');
             });
-          } catch (e) { msg.textContent = 'Saving is blocked here. Long-press or right-click the card to save it.'; }
+          } catch (e) { msg.textContent = FP.t('cmt.blocked'); }
         }),
-        btn('Copy text', 'is-ghost', function () { copyText(cardText, txt, msg); }), msg));
+        btn(FP.t('cmt.copy'), 'is-ghost', function () { copyText(cardText, txt, msg); }), msg));
       out.appendChild(txt);
       S.done({ text: text });
     }
