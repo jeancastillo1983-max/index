@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjeta de distancia a líneas eléctricas — Plataformas elevadoras (MEWP)</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .cards { grid-auto-rows: 2.35in; gap: 0.16in 0.2in; }
+  .card { display: flex; flex-direction: column; gap: 3px; }
+  .card .k { font: 700 6.5pt/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+  .card .f { font: 700 9pt/1.2 var(--mono); background: #F1F4F6; border-left: 3px solid var(--orange); padding: 3px 5px; }
+  .card table { font-size: 7.2pt; margin: 0; }
+  .card th { font-size: 7pt; padding: 2px 4px; }
+  .card td { padding: 1.5px 4px; }
+  .card ol, .card ul { margin: 0; padding-left: 13px; }
+  .card li { margin: 0 0 1px; }
+  .stop { color: var(--bad); font-weight: 800; }
+  .row { display: flex; align-items: flex-end; }
+  .ja-head { margin-bottom: 8px; }
+  .dark { background: #10161C; color: #fff; border-color: #10161C; }
+  .dark h4 { color: #fff; } .dark .k { color: #FFC629; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Módulo 7 · Ayuda de trabajo · Plataformas elevadoras (MEWP)</div>
+      <h1 class="ja-title">Tarjeta de distancia a líneas eléctricas</h1>
+      <p class="ja-sub">Corta por las líneas punteadas. Una en tu cartera y otra en la caja del manual de cada plataforma.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="cards">
+    <!-- 1 Distances -->
+    <div class="card">
+      <div class="k">Tarjeta 1 · Distancia mínima</div>
+      <h4>Mantén todo a esta distancia</h4>
+      <table>
+        <tr><th>Voltaje de la línea</th><th>Mínimo</th></tr>
+        <tr><td><b>Hasta 50 kV</b> (casi toda la distribución)</td><td><b>10 pies</b></td></tr>
+        <tr><td>69 kV</td><td>10 pies 8 pulg.</td></tr>
+        <tr><td>115 kV</td><td>12 pies 2 pulg.</td></tr>
+        <tr><td>138 kV</td><td>13 pies 0 pulg.</td></tr>
+        <tr><td>230 kV</td><td>16 pies 0 pulg.</td></tr>
+        <tr><td>345 kV</td><td>19 pies 10 pulg.</td></tr>
+      </table>
+      <div>Más de 50 kV: 10 pies + 0.4 pulg. por cada kV arriba de 50, redondeado hacia arriba <cite>1926.600(a)(6)</cite>. ¿No sabes el voltaje? Aléjate más y pregúntale a la compañía eléctrica.</div>
+    </div>
+
+    <!-- 2 What counts -->
+    <div class="card">
+      <div class="k">Tarjeta 2 · Qué cuenta</div>
+      <h4>Mide desde lo que esté más cerca</h4>
+      <ul>
+        <li><b>Toda la máquina</b>: pluma, plumín (jib), plataforma, giro del contrapeso.</li>
+        <li><b>La carga</b>: vidrio, perfiles (mullions), tubo, conduit.</li>
+        <li><b>Lo que traigas en las manos</b>: pértigas, cintas, herramientas.</li>
+        <li>Las líneas <b>se mueven</b>: viento, se cuelgan con el calor, y la pluma rebota al frenar. Deja espacio.</li>
+        <li>Las plataformas de tijera también cuentan. <cite>OSHA HA-3842</cite></li>
+      </ul>
+      <div class="f">Trata toda línea como energizada.</div>
+    </div>
+
+    <!-- 3 Before setup -->
+    <div class="card">
+      <div class="k">Tarjeta 3 · Antes de instalarte</div>
+      <h4>Revisión de cinco minutos</h4>
+      <ol>
+        <li>Mira hacia arriba. Recorre todo el alcance y el área de giro.</li>
+        <li>Consigue el voltaje (por escrito si pasa de 50 kV).</li>
+        <li>Marca la línea en el piso: conos o cinta.</li>
+        <li>Colócate de modo que la máquina <b>no pueda</b> llegar a la zona.</li>
+        <li>Señalero con señales acordadas: alto, despacio, aléjate.</li>
+        <li>Revisa el viento: las líneas y las plumas se mueven.</li>
+      </ol>
+      <div><cite>1926.416(a)(1)</cite> <cite>1926.416(a)(3)</cite></div>
+    </div>
+
+    <!-- 4 Who says it's dead -->
+    <div class="card">
+      <div class="k">Tarjeta 4 · Solo una respuesta</div>
+      <h4>¿Quién puede decir que una línea es segura?</h4>
+      <div><b>La compañía eléctrica dueña de la línea.</b> No el electricista de la obra, no el contratista general, no "ya no zumba".</div>
+      <ul>
+        <li>Desenergizada <b>y aterrizada</b> por la compañía eléctrica, o</li>
+        <li>Protegida de forma efectiva (cubiertas que instala la compañía para tu trabajo).</li>
+      </ul>
+      <div>Llama con tiempo: programar cubiertas o cortar una línea toma días. <cite>1926.416(a)(1)</cite></div>
+    </div>
+
+    <!-- 5 If contact -->
+    <div class="card dark">
+      <div class="k">Tarjeta 5 · Si la máquina toca una línea</div>
+      <h4>Quédate arriba. Aléjense. Llamen.</h4>
+      <ol>
+        <li><b>En la plataforma: quédate ahí.</b> No te bajes, no toques metal.</li>
+        <li><b>Todos los demás: lejos.</b> Nadie toca la máquina ni a la persona arriba. El suelo cercano puede tener corriente.</li>
+        <li><b>Llama a la compañía eléctrica y al 911.</b> Da el número de poste o la ubicación.</li>
+        <li><b>Espera</b> a que la compañía confirme que la línea está muerta. Las líneas se pueden volver a energizar.</li>
+        <li><b>¿El fuego te obliga a bajar?</b> Salta lejos, pies juntos, sin tocar máquina y suelo a la vez. Aléjate arrastrando los pies. <span style="color:#C9D6E3">(guía de la compañía eléctrica)</span></li>
+      </ol>
+    </div>
+
+    <!-- 6 Riverside -->
+    <div class="card">
+      <div class="k">Tarjeta 6 · Nuestra obra</div>
+      <h4>Riverside: línea de River Road</h4>
+      <div>Distribución de 13.2 kV, a unos 30 pies de la fachada norte. <b>Mínimo 10 pies</b> de la pluma, plataforma, vidrio y herramientas.</div>
+      <div class="row">Emergencias de la compañía eléctrica: <span class="write" style="flex:1;margin-left:4px"></span></div>
+      <div class="row">Núm. de poste más cercano: <span class="write" style="flex:1;margin-left:4px"></span></div>
+      <div class="row">Señalero hoy: <span class="write" style="flex:1;margin-left:4px"></span></div>
+      <div class="f">Diez pies es el mínimo, no la meta.</div>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Regla de construcción: 1926.416(a)(1),(a)(3). El mínimo de 10 pies para líneas de hasta 50 kV es guía de OSHA para plataformas elevadoras (hoja informativa Aerial Lifts; Hazard Alert 3842). Arriba de 50 kV se usa la regla de equipo relacionada 1926.600(a)(6). El trabajo eléctrico en líneas es solo para linieros calificados.</span>
+    <span>MEWP-ES-2026 · M7</span>
+  </div>
+</div>
+</body>
+</html>
