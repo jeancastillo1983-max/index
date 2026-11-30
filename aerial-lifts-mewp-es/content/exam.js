@@ -1,14 +1,16 @@
 /* ==========================================================================
-   Final exam — Aerial Lifts & MEWPs: Operator and Occupant Safety
-   35 slots × 3 interchangeable questions (105 items). docs/aerial-lifts-mewp/BUILD-SPEC.md §5.
-   Blueprint: M1 3 · M2 4 · M3 5 · M4 5 · M5 5 · M6 5 · M7 4 · M8 4 = 35
-   Critical slots (7): x08 pre-start / remove from service · x13 ground and slope ·
-   x18 tie to the platform · x19 rated capacity · x23 entrapment / overhead crush ·
-   x28 power-line clearance · x32 rescue plan.
-   Option shorthand: a leading "+" marks a correct option (stripped at load).
-   Machine data (fictional, course-wide): 60-ft telescopic boom 500 lb unrestricted / 1,000 lb restricted;
-   32-ft electric scissor 700 lb total, extension deck 250 lb.
-   Power lines: at least 10 ft up to 50 kV; over 50 kV add 0.4 in per kV over 50 (1926.600(a)(6), related rule).
+   Examen final — Plataformas Elevadoras Móviles de Personal (MEWP): seguridad del operador y del ocupante
+   35 espacios × 3 preguntas intercambiables (105 preguntas). docs/aerial-lifts-mewp/BUILD-SPEC.md §5.
+   Plan: M1 3 · M2 4 · M3 5 · M4 5 · M5 5 · M6 5 · M7 4 · M8 4 = 35
+   Espacios críticos (7): x08 inspección previa / sacar de servicio · x13 terreno y pendiente ·
+   x18 amarrado a la plataforma · x19 capacidad nominal · x23 atrapamiento / aplastamiento arriba ·
+   x28 distancia de líneas eléctricas · x32 plan de rescate.
+   Atajo de opciones: un "+" al inicio marca la opción correcta (se quita al cargar).
+   Datos de las máquinas (ficticios, en todo el curso): pluma telescópica de 60 pies 500 libras sin restricción /
+   1,000 libras restringida; tijera eléctrica de 32 pies 700 libras en total, cubierta de extensión 250 libras.
+   Líneas eléctricas: por lo menos 10 pies hasta 50 kV; arriba de 50 kV agrega 0.4 pulgadas por kV arriba de 50
+   (1926.600(a)(6), regla relacionada). El balanceador también reconoce "Grupo"/"Tipo" para conservar
+   las mismas posiciones de respuesta que la edición en inglés.
    ========================================================================== */
 (function (C) {
   'use strict';
@@ -23,7 +25,7 @@
     var target = h % options.length;
     var cur = options.findIndex(function (o) { return o.correct; });
     if (cur < 0 || cur === target) return options;
-    if (options.every(function (o) { return /^(\d|Group|Type)/.test(o.text); })) return options;
+    if (options.every(function (o) { return /^(\d|Group|Type|Grupo|Tipo)/.test(o.text); })) return options;
     var out = options.slice();
     var t = out[target]; out[target] = out[cur]; out[cur] = t;
     return out;
@@ -47,685 +49,685 @@
   var slots = [
 
     /* =====================================================================
-       MODULE 1 — How MEWPs hurt people (3 slots)
+       MÓDULO 1 — Cómo lastiman las plataformas elevadoras (3 espacios)
        ===================================================================== */
-    { id: 'x01', area: 'm1', critical: false, scenario: true, tag: 'four hazards', pool: [
+    { id: 'x01', area: 'm1', critical: false, scenario: true, tag: 'cuatro peligros', pool: [
       mc('x01a', 'm1',
-        'Nina\'s boom lift is set up on the north lot. The left front tire sits on fresh fill behind the new curb, and the boom is reaching out over the slope. Which way of getting hurt is this setup most likely to produce?',
-        ['Electrocution', '+Tip-over', 'Crushing against an overhead structure', 'A fall through the platform gate'],
-        'Soft ground under one wheel plus a long reach out over a slope is a tip-over setup. Fix it before going up: move off the fill, or set the machine on firm ground or mats, level within the manufacturer\'s slope rating.',
+        'El elevador de pluma de Nina está instalado en el lote norte. La llanta delantera izquierda está sobre relleno nuevo detrás de la banqueta nueva, y la pluma se extiende sobre la pendiente. ¿Qué forma de lastimarse es más probable con este montaje?',
+        ['Electrocución', '+Volcadura', 'Aplastamiento contra una estructura de arriba', 'Una caída por la puerta de la plataforma'],
+        'Terreno blando bajo una rueda más un alcance largo sobre una pendiente es receta para una volcadura. Corrígelo antes de subir: sal del relleno o pon la máquina sobre terreno firme o tapetes, nivelada dentro de la pendiente que permite el fabricante.',
         '1926.453(b)(2)(vii); ANSI/SAIA A92.22'),
       mc('x01b', 'm1',
-        'Vic is raising a scissor lift in the atrium while looking down at his conduit. The sprinkler main is 18 inches above his head. Which hazard is he walking into?',
-        ['Tip-over from raising on an uneven floor', 'Electrocution from the energized conduit he is running', '+Crushing between platform and the main above', 'Ejection from the platform as it stops'],
-        'Raising toward an overhead structure while looking away is how people get pinned against it. Look up before you go up, stop well short, and feather the last few inches.',
+        'Vic está subiendo una plataforma de tijera en el atrio mientras mira hacia abajo, a su tubería conduit. La tubería principal de rociadores está a 18 pulgadas sobre su cabeza. ¿A qué peligro va directo?',
+        ['Volcadura por subir sobre un piso disparejo', 'Electrocución por el conduit energizado que está instalando', '+Aplastamiento entre la plataforma y la tubería de arriba', 'Salir expulsado de la plataforma cuando se detiene'],
+        'Subir hacia una estructura de arriba mientras miras a otro lado es como la gente queda atrapada contra ella. Mira arriba antes de subir, detente con buena distancia y avanza los últimos centímetros despacio.',
         'ANSI/SAIA A92.22; 1926.21(b)(2)'),
       mc('x01c', 'm1',
-        'Ray swings the 60-ft boom toward the north face to set a mullion. The jib passes about 6 feet from the 13.2 kV line on River Road. Which hazard is closest to killing him right now?',
-        ['Tip-over from the slope', 'A fall from the basket', 'Crushing against the canopy', '+Electrocution from the line']
-        , 'Six feet from a 13.2 kV line is inside the 10-ft minimum. Stop, back the boom away, and re-plan the setup so no part of the machine can reach within 10 feet.',
+        'Ray gira la pluma de 60 pies hacia la fachada norte para colocar un parteluz. El brazo auxiliar (jib) pasa a unos 6 pies de la línea de 13.2 kV de River Road. ¿Qué peligro está más cerca de matarlo ahora mismo?',
+        ['Volcadura por la pendiente', 'Una caída desde la canastilla', 'Aplastamiento contra la marquesina', '+Electrocución por la línea']
+        , 'Seis pies de una línea de 13.2 kV está dentro del mínimo de 10 pies. Detente, aleja la pluma y vuelve a planear el montaje para que ninguna parte de la máquina pueda llegar a menos de 10 pies.',
         '1926.416(a)(1); OSHA Aerial Lifts fact sheet')
     ] },
 
-    { id: 'x02', area: 'm1', critical: false, scenario: true, tag: 'catapult', pool: [
+    { id: 'x02', area: 'm1', critical: false, scenario: true, tag: 'efecto catapulta', pool: [
       mc('x02a', 'm1',
-        'Dee is in the basket of a boom lift with the boom extended. The operator drives the chassis over the new curb and the basket whips. What protects Dee from being thrown out?',
-        ['Both hands gripping the top rail of the basket the whole time', '+Her harness and lanyard attached to the platform anchor', 'Standing low with her knees bent and feet wide', 'Keeping the gate latched and the chain clipped'],
-        'A whip at the end of a long boom (catapult) can throw an occupant over the rail. Hands on the rail help, but only a harness and lanyard attached to the platform anchor keep her in the basket. Also: don\'t drive over curbs with the boom out.',
+        'Dee va en la canastilla de un elevador de pluma con la pluma extendida. El operador pasa el chasis sobre la banqueta nueva y la canastilla da un latigazo. ¿Qué evita que Dee salga disparada?',
+        ['Agarrarse del riel superior con las dos manos todo el tiempo', '+Su arnés y su cordón amarrados al anclaje de la plataforma', 'Quedarse agachada, con las rodillas dobladas y los pies abiertos', 'Mantener la puerta cerrada y la cadena enganchada'],
+        'Un latigazo en la punta de una pluma larga (efecto catapulta) puede lanzar a un ocupante por encima del barandal. Agarrarse ayuda, pero solo el arnés y el cordón amarrados al anclaje de la plataforma la mantienen adentro. Además: no pases sobre banquetas con la pluma extendida.',
         '1926.453(b)(2)(v); 1926.502(d)'),
       mc('x02b', 'm1',
-        'What usually causes the "catapult" effect that ejects people from a boom lift basket?',
-        ['A gust of wind hitting the side of a scissor lift at full height', '+A jolt at the chassis, like a wheel dropping in a hole, magnified by the boom', 'Raising the platform too slowly, so the hydraulics surge when it reaches the top', 'A battery that dies at height and drops the platform to the ground'],
-        'A small jolt at the chassis becomes a big whip at the end of a long boom. Drive slowly on smooth ground, avoid holes and curbs, and stay tied to the platform anchor.',
+        '¿Qué causa normalmente el "efecto catapulta" que expulsa a la gente de la canastilla de un elevador de pluma?',
+        ['Una ráfaga de viento que pega de lado a una plataforma de tijera en su altura máxima', '+Un golpe en el chasis, como una rueda que cae en un hoyo, que la pluma multiplica', 'Subir la plataforma demasiado despacio, y la hidráulica da un jalón al llegar arriba', 'Una batería que se muere en lo alto y deja caer la plataforma al suelo'],
+        'Un golpecito en el chasis se vuelve un latigazo grande en la punta de una pluma larga. Maneja despacio en terreno parejo, evita hoyos y banquetas, y quédate amarrado al anclaje de la plataforma.',
         'ANSI/SAIA A92.22; 1926.453(b)(2)(v)'),
       mc('x02c', 'm1',
-        'Marco asks why the glaziers have to clip in at all when the basket has rails. Which answer is right?',
-        ['They don\'t: rails are the fall protection on every MEWP, boom or scissor', '+A boom can whip and throw them over the rails, so they wear a harness clipped to the platform', 'Only when the platform is above 25 feet, where a fall could be fatal', 'Only when the decal on that particular boom says tie-off is required, since each brand is different'],
-        'Boom lifts move and whip. Rails don\'t stop an ejection. Federal OSHA requires a lanyard attached to the boom or basket on aerial lifts; for fall arrest that means a full-body harness.',
+        'Marco pregunta por qué los vidrieros tienen que amarrarse si la canastilla tiene barandal. ¿Cuál respuesta es la correcta?',
+        ['No tienen que: el barandal es la protección contra caídas en toda MEWP, de pluma o de tijera', '+Una pluma puede dar un latigazo y lanzarlos sobre el barandal, por eso usan arnés amarrado a la plataforma', 'Solo cuando la plataforma está a más de 25 pies, donde una caída puede ser mortal', 'Solo cuando la calcomanía de esa pluma dice que hay que amarrarse, porque cada marca es diferente'],
+        'Los elevadores de pluma se mueven y dan latigazos. El barandal no evita que te expulsen. OSHA federal exige un cordón amarrado a la pluma o a la canastilla en las plataformas elevadoras; para detener una caída, eso significa arnés de cuerpo completo.',
         '1926.453(b)(2)(v); 1926.502(d)')
     ] },
 
-    { id: 'x03', area: 'm1', critical: false, scenario: false, tag: 'how people die', pool: [
+    { id: 'x03', area: 'm1', critical: false, scenario: false, tag: 'cómo muere la gente', pool: [
       mc('x03a', 'm1',
-        'NIOSH counted 87 workers killed using aerial and scissor lifts from 2011 to 2014. What caused the largest share of those deaths?',
-        ['Electrocution', 'Tip-overs', '+Falls', 'Being struck by vehicles'],
-        'Falls: 48 of the 87 deaths. That\'s why tie-off on booms and intact guardrails on scissors are non-negotiable.',
+        'NIOSH contó 87 trabajadores muertos usando plataformas de pluma y de tijera de 2011 a 2014. ¿Qué causó la mayor parte de esas muertes?',
+        ['Electrocución', 'Volcaduras', '+Caídas', 'Ser golpeado por vehículos'],
+        'Caídas: 48 de las 87 muertes. Por eso amarrarse en las plumas y tener el barandal completo en las tijeras no se negocia.',
         'NIOSH, Aerial lifts (BLS data, 2011–2014)'),
       multi('x03b', 'm1',
-        'OSHA names the main causes of aerial lift deaths and injuries. Select all that OSHA lists.',
-        ['+Falls', '+Electrocutions', '+Collapses and tip-overs', 'Noise exposure', 'Hydraulic fluid burns'],
-        'Falls, electrocutions, and collapses or tip-overs. Each one has a control you can do before you go up: tie-off and guardrails, distance from lines, ground and slope checks.',
+        'OSHA nombra las causas principales de muertes y lesiones en plataformas elevadoras. Selecciona todas las que menciona OSHA.',
+        ['+Caídas', '+Electrocuciones', '+Colapsos y volcaduras', 'Exposición al ruido', 'Quemaduras con aceite hidráulico'],
+        'Caídas, electrocuciones y colapsos o volcaduras. Cada una tiene un control que puedes aplicar antes de subir: amarrarte y barandales, distancia de las líneas, revisar el terreno y la pendiente.',
         'OSHA Aerial Lifts fact sheet; OSHA Hazard Alert 3842'),
       mc('x03c', 'm1',
-        'OSHA\'s scissor-lift hazard alert says most scissor-lift injuries and deaths came from employers not addressing three things. Which three?',
-        ['Noise, dust and heat stress on the platform', '+Fall protection, stabilization and positioning', 'Training records, paperwork and posted signage', 'Battery charging, tire wear and hydraulic leaks'],
-        'Fall protection (guardrails), stabilization (firm level ground, good weather, no elevated driving unless designed for it) and positioning (away from power lines and overhead crush points).',
+        'La alerta de peligro de OSHA sobre plataformas de tijera dice que la mayoría de las lesiones y muertes vinieron de empleadores que no atendieron tres cosas. ¿Cuáles tres?',
+        ['Ruido, polvo y estrés por calor en la plataforma', '+Protección contra caídas, estabilización y posicionamiento', 'Registros de capacitación, papeleo y letreros a la vista', 'Carga de baterías, desgaste de llantas y fugas hidráulicas'],
+        'Protección contra caídas (barandales), estabilización (terreno firme y nivelado, buen clima, no manejar elevado salvo que esté diseñada para eso) y posicionamiento (lejos de líneas eléctricas y de puntos de aplastamiento arriba).',
         'OSHA Hazard Alert 3842')
     ] },
 
     /* =====================================================================
-       MODULE 2 — Know your machine: groups, types and the rules (4 slots)
+       MÓDULO 2 — Conoce tu máquina: grupos, tipos y las reglas (4 espacios)
        ===================================================================== */
-    { id: 'x04', area: 'm2', critical: false, scenario: true, tag: 'group/type', pool: [
+    { id: 'x04', area: 'm2', critical: false, scenario: true, tag: 'grupo/tipo', pool: [
       mc('x04a', 'm2',
-        'Owen delivers a self-propelled 60-ft telescopic boom. The platform can reach out past the wheels, and the operator drives it from the basket while elevated. What is its ANSI group and type?',
-        ['Group A, Type 1', 'Group A, Type 3', 'Group B, Type 1', '+Group B, Type 3'],
-        'Group B: the platform can go beyond the tipping lines. Type 3: it travels elevated, controlled from the platform. A self-propelled boom is typically 3B.',
+        'Owen entrega un elevador de pluma telescópica autopropulsado de 60 pies. La plataforma puede salir más allá de las ruedas, y el operador lo maneja desde la canastilla mientras está elevada. ¿Cuál es su grupo y tipo ANSI?',
+        ['Grupo A, Tipo 1', 'Grupo A, Tipo 3', 'Grupo B, Tipo 1', '+Grupo B, Tipo 3'],
+        'Grupo B: la plataforma puede salir de las líneas de volteo. Tipo 3: se traslada elevada, controlada desde la plataforma. Una pluma autopropulsada normalmente es 3B.',
         'ANSI/SAIA A92.20'),
       mc('x04b', 'm2',
-        'The atrium scissor lifts go straight up, and Vic drives them from the platform with the deck raised. What is their ANSI group and type?',
-        ['Group A, Type 1', '+Group A, Type 3', 'Group B, Type 2', 'Group B, Type 3'],
-        'Group A: the platform stays inside the tipping lines. Type 3: travel elevated, controlled from the platform. A typical self-propelled scissor is 3A.',
+        'Las plataformas de tijera del atrio suben derecho, y Vic las maneja desde la plataforma con la cubierta elevada. ¿Cuál es su grupo y tipo ANSI?',
+        ['Grupo A, Tipo 1', '+Grupo A, Tipo 3', 'Grupo B, Tipo 2', 'Grupo B, Tipo 3'],
+        'Grupo A: la plataforma se queda dentro de las líneas de volteo. Tipo 3: se traslada elevada, controlada desde la plataforma. Una tijera autopropulsada típica es 3A.',
         'ANSI/SAIA A92.20'),
       mc('x04c', 'm2',
-        'A push-around vertical mast lift can only be moved when fully lowered. What is its ANSI group and type?',
-        ['+Group A, Type 1', 'Group A, Type 2', 'Group B, Type 1', 'Group B, Type 3'],
-        'Group A (platform stays within the tipping lines) and Type 1 (travel only in the stowed position). Never push it with anyone on it raised.',
+        'Un elevador de mástil vertical que se empuja a mano solo se puede mover cuando está totalmente abajo. ¿Cuál es su grupo y tipo ANSI?',
+        ['+Grupo A, Tipo 1', 'Grupo A, Tipo 2', 'Grupo B, Tipo 1', 'Grupo B, Tipo 3'],
+        'Grupo A (la plataforma se queda dentro de las líneas de volteo) y Tipo 1 (se traslada solo en posición recogida). Nunca lo empujes con alguien arriba y elevado.',
         'ANSI/SAIA A92.20')
     ] },
 
-    { id: 'x05', area: 'm2', critical: false, scenario: true, tag: 'which rule', pool: [
+    { id: 'x05', area: 'm2', critical: false, scenario: true, tag: 'qué regla aplica', pool: [
       mc('x05a', 'm2',
-        'Under federal OSHA construction rules, which set of rules covers the atrium scissor lifts?',
-        ['1926.453, the aerial lift rules for all MEWPs', '+The scaffold rules: 1926.451, 1926.452(w) and 1926.454', 'Subpart CC, cranes, because a scissor lifts people like a crane does', 'Only the manufacturer\'s manual; OSHA has no rule'],
-        'OSHA treats scissor lifts as mobile scaffolds, not aerial lifts. Guardrails are the fall protection, and scaffold training rules apply. Boom lifts are covered by 1926.453.',
+        'Según las reglas federales de OSHA para construcción, ¿qué reglas cubren las plataformas de tijera del atrio?',
+        ['1926.453, las reglas de plataformas elevadoras para todas las MEWP', '+Las reglas de andamios: 1926.451, 1926.452(w) y 1926.454', 'Subparte CC, grúas, porque una tijera levanta gente como una grúa', 'Solo el manual del fabricante; OSHA no tiene regla'],
+        'OSHA trata las plataformas de tijera como andamios móviles, no como plataformas elevadoras. El barandal es la protección contra caídas, y aplican las reglas de capacitación de andamios. Los elevadores de pluma los cubre la 1926.453.',
         '1926.451(g); 1926.452(w); 1926.454'),
       mc('x05b', 'm2',
-        'Nina\'s crew runs articulating and telescopic boom lifts on the curtain wall. Which OSHA section has the specific rules for these machines?',
-        ['1926.451, scaffolds', '+1926.453, aerial lifts', '1926.1400, cranes', '1926.1053, ladders'],
-        'Boom lifts (extensible and articulating boom platforms) are aerial lifts under 1926.453. Scissor lifts are the ones handled as mobile scaffolds.',
+        'La cuadrilla de Nina usa elevadores de brazo articulado y de pluma telescópica en el muro cortina. ¿Qué sección de OSHA tiene las reglas específicas para estas máquinas?',
+        ['1926.451, andamios', '+1926.453, plataformas elevadoras', '1926.1400, grúas', '1926.1053, escaleras'],
+        'Los elevadores de pluma (plataformas de pluma extensible y de brazo articulado) son plataformas elevadoras bajo la 1926.453. Las de tijera son las que se manejan como andamios móviles.',
         '1926.453(a)(1)'),
       mc('x05c', 'm2',
-        'Dee asks if she has to tie off in the scissor lift. The guardrails are complete and the gate closes. What does federal OSHA require?',
-        ['+Complete guardrails are the required fall protection; tie off too if the manufacturer or Upchurch requires it', 'She must also wear a body belt with a short lanyard clipped to the top rail at all times', 'She must tie off to the ceiling joists above her, since they are stronger than the rails', 'Nothing at all: scissor lifts have no fall protection rule because they move slowly'],
-        'Scissor lifts are scaffolds: guardrails are the fall protection above 10 feet. A harness is not federally required when the guardrails are intact, but follow the manufacturer or employer rule if one requires it, and never tie to the building.',
+        'Dee pregunta si tiene que amarrarse en la plataforma de tijera. El barandal está completo y la puerta cierra. ¿Qué exige OSHA federal?',
+        ['+El barandal completo es la protección requerida; amárrate también si el fabricante o Upchurch lo exige', 'También debe usar un cinturón corporal con un cordón corto enganchado al riel superior todo el tiempo', 'Debe amarrarse a las vigas del techo de arriba, porque son más fuertes que el barandal', 'Nada: las plataformas de tijera no tienen regla de protección contra caídas porque se mueven despacio'],
+        'Las tijeras son andamios: el barandal es la protección contra caídas a más de 10 pies. La ley federal no exige arnés si el barandal está completo, pero sigue la regla del fabricante o del empleador si la hay, y nunca te amarres al edificio.',
         '1926.451(g)(1); OSHA Hazard Alert 3842')
     ] },
 
-    { id: 'x06', area: 'm2', critical: false, scenario: true, tag: 'modification', pool: [
+    { id: 'x06', area: 'm2', critical: false, scenario: true, tag: 'modificaciones', pool: [
       mc('x06a', 'm2',
-        'Nina wants to bolt a glass-rack bracket to the boom platform rail so the crew can carry bigger units. When is that allowed?',
-        ['When a certified welder installs it and signs off on the welds', 'When the platform plus the bracket stays under its rated load', '+Only with written certification from the manufacturer or an equivalent entity', 'Never: no change to a MEWP is ever allowed, even with approval'],
-        'A field modification needs written certification that the lift still meets the standard and is at least as safe as before. The certifier is the manufacturer or an equivalent entity such as an NRTL. Use the manufacturer\'s approved accessory if one exists.',
+        'Nina quiere atornillar un soporte para vidrio al barandal de la plataforma de la pluma para cargar piezas más grandes. ¿Cuándo se permite?',
+        ['Cuando lo instala un soldador certificado y firma las soldaduras', 'Cuando la plataforma más el soporte queda debajo de su carga nominal', '+Solo con certificación por escrito del fabricante o de una entidad equivalente', 'Nunca: no se permite ningún cambio a una MEWP, ni con aprobación'],
+        'Una modificación en campo necesita certificación por escrito de que la plataforma sigue cumpliendo la norma y es por lo menos igual de segura que antes. Certifica el fabricante o una entidad equivalente, como un NRTL. Usa el accesorio aprobado por el fabricante si existe.',
         '1926.453(a)(2)'),
       mc('x06b', 'm2',
-        'Ray drilled holes in the platform floor so rain drains out. What is the right call?',
-        ['Fine, as long as the holes are small and away from the anchor', '+Tag it out and call Owen; a modification needs written manufacturer approval', 'Fine on scissor lifts, but not on booms, which are aerial lifts', 'Cover the holes with tape, note it on the pre-start, keep working'],
-        'Modifications change how the machine was designed and tested. Take it out of service until the manufacturer or an equivalent entity approves it in writing, or the platform is replaced.',
+        'Ray le hizo hoyos al piso de la plataforma para que escurra la lluvia. ¿Cuál es la decisión correcta?',
+        ['Está bien, si los hoyos son chicos y lejos del anclaje', '+Etiquétala fuera de servicio y llama a Owen; una modificación necesita aprobación escrita del fabricante', 'Está bien en tijeras, pero no en plumas, que son plataformas elevadoras', 'Tapa los hoyos con cinta, anótalo en la inspección y sigue trabajando'],
+        'Las modificaciones cambian cómo se diseñó y probó la máquina. Sácala de servicio hasta que el fabricante o una entidad equivalente lo apruebe por escrito, o se cambie la plataforma.',
         '1926.453(a)(2)'),
       mc('x06c', 'm2',
-        'The electrical sub\'s insulated bucket has a cracked liner, and someone wants to patch it with fiberglass. What does 1926.453 say?',
-        ['Patch it: any fiberglass repair restores the insulation', '+Don\'t alter the insulated portion in any way that could reduce its insulation', 'Insulation rules only matter when the crew works near lines above 50 kV', 'It\'s fine, as long as the crew isn\'t doing electrical work'],
-        'Don\'t alter the insulated portion. Take the unit out of service and send it to a qualified repair shop for repair and dielectric testing.',
+        'La canastilla aislada del subcontratista eléctrico tiene el forro interior estrellado, y alguien quiere parcharlo con fibra de vidrio. ¿Qué dice la 1926.453?',
+        ['Parchéalo: cualquier reparación con fibra de vidrio recupera el aislamiento', '+No alteres la parte aislada de ninguna forma que pueda reducir su aislamiento', 'Las reglas de aislamiento solo importan cerca de líneas de más de 50 kV', 'Está bien, mientras la cuadrilla no haga trabajo eléctrico'],
+        'No alteres la parte aislada. Saca la unidad de servicio y mándala a un taller calificado para repararla y hacerle la prueba dieléctrica.',
         '1926.453(b)(2)(xi)')
     ] },
 
-    { id: 'x07', area: 'm2', critical: false, scenario: true, tag: 'authorized / training path', pool: [
+    { id: 'x07', area: 'm2', critical: false, scenario: true, tag: 'autorizado / ruta de capacitación', pool: [
       mc('x07a', 'm2',
-        'A new glazier finished this online course this morning. Can he run Nina\'s boom lift this afternoon?',
-        ['Yes: the course certificate authorizes him to operate', '+Not yet: he needs hands-on training, a practical evaluation and familiarization', 'Yes, as long as Nina watches him from the ground the whole afternoon', 'Yes, if he only drives it stowed and stays below 20 ft'],
-        'Only authorized persons operate. This course is the theory part. Authorization also takes hands-on training, a practical evaluation by a qualified evaluator, and familiarization on each make and model.',
+        'Un vidriero nuevo terminó este curso en línea hoy en la mañana. ¿Puede operar el elevador de pluma de Nina esta tarde?',
+        ['Sí: el certificado del curso lo autoriza a operar', '+Todavía no: necesita capacitación práctica, una evaluación práctica y familiarización', 'Sí, si Nina lo vigila desde el suelo toda la tarde', 'Sí, si solo la maneja recogida y se queda abajo de 20 pies'],
+        'Solo operan personas autorizadas. Este curso es la parte teórica. La autorización también requiere capacitación práctica, una evaluación práctica por un evaluador calificado y familiarización en cada marca y modelo.',
         '1926.453(b)(2)(ii); ANSI/SAIA A92.24'),
       mc('x07b', 'm2',
-        'Dee is a trained scissor-lift operator. Owen drops off a different make of scissor. What does she need before she runs it?',
-        ['A brand-new full operator course and a new written test', '+Familiarization on that model: manuals, controls, emergency lowering, limits', 'Nothing: her operator training already covers every scissor on the market', 'A waiver signed by Vic accepting the risk for that machine'],
-        'Familiarization comes before operating any make or model you haven\'t used: where the manuals are, what each control does, emergency lowering, safety devices and that machine\'s limits.',
+        'Dee es operadora capacitada de plataformas de tijera. Owen deja una tijera de otra marca. ¿Qué necesita antes de operarla?',
+        ['Un curso de operador completo nuevo y un examen escrito nuevo', '+Familiarización en ese modelo: manuales, controles, descenso de emergencia, límites', 'Nada: su capacitación de operadora ya cubre todas las tijeras del mercado', 'Una carta firmada por Vic aceptando el riesgo de esa máquina'],
+        'La familiarización va antes de operar cualquier marca o modelo que no hayas usado: dónde están los manuales, qué hace cada control, el descenso de emergencia, los dispositivos de seguridad y los límites de esa máquina.',
         'ANSI/SAIA A92.24; ANSI/SAIA A92.22'),
       mc('x07c', 'm2',
-        'Who needs MEWP training under the ANSI A92 standards?',
-        ['Operators only; occupants and supervisors just need a briefing', 'Operators and the safety manager who signs the evaluations', '+Operators, occupants (instructed) and the supervisors who direct them', 'Everyone on site, including people who never go near a lift'],
-        'Operators get theory, practical training and evaluation; occupants are instructed on safe use, fall protection and emergency controls; supervisors who direct MEWP operators are trained too.',
+        '¿Quién necesita capacitación en MEWP según las normas ANSI A92?',
+        ['Solo los operadores; los ocupantes y supervisores solo necesitan una plática', 'Los operadores y el gerente de seguridad que firma las evaluaciones', '+Los operadores, los ocupantes (instruidos) y los supervisores que los dirigen', 'Todos en la obra, incluso los que nunca se acercan a una plataforma'],
+        'Los operadores reciben teoría, práctica y evaluación; a los ocupantes se les instruye sobre uso seguro, protección contra caídas y controles de emergencia; los supervisores que dirigen operadores de MEWP también se capacitan.',
         'ANSI/SAIA A92.24; 1926.21(b)(2)')
     ] },
 
     /* =====================================================================
-       MODULE 3 — Pre-start inspection and familiarization (5 slots, 1 critical)
+       MÓDULO 3 — Inspección previa al uso y familiarización (5 espacios, 1 crítico)
        ===================================================================== */
-    { id: 'x08', area: 'm3', critical: true, scenario: true, tag: 'pre-start / remove from service', pool: [
+    { id: 'x08', area: 'm3', critical: true, scenario: true, tag: 'inspección previa / sacar de servicio', pool: [
       mc('x08a', 'm3',
-        '6:55 a.m. During the walkaround of the 45-ft boom, Tasha finds hydraulic fluid dripping from a hose at the turntable. Ray says it\'s been "weeping like that all week." What does she do?',
-        ['Wipe it down, run it today, and write it up for Owen when he comes by at lunch', 'Run it low and slow with a spotter until Owen can look at it', '+Tag it out, take the key, and call Owen before anyone uses it', 'Let Ray decide, since he runs it most and knows the machine'],
-        'A defect found on the pre-start means the machine does not run until a qualified person repairs it. Tag it, take the key, report it. A leak can mean a failing hose under load.',
+        '6:55 a. m. En la vuelta de inspección a la pluma de 45 pies, Tasha encuentra aceite hidráulico goteando de una manguera en la tornamesa. Ray dice que "ha estado sudando así toda la semana". ¿Qué hace ella?',
+        ['La limpia, la usa hoy y le deja la nota a Owen cuando pase a la hora de la comida', 'La usa bajito y despacio con un vigía hasta que Owen la revise', '+La etiqueta fuera de servicio, se lleva la llave y llama a Owen antes de que alguien la use', 'Deja que Ray decida, porque él la usa más y conoce la máquina'],
+        'Un defecto encontrado en la inspección previa al uso significa que la máquina no se usa hasta que una persona calificada la repare. Etiquétala, llévate la llave, repórtalo. Una fuga puede ser una manguera que está fallando bajo carga.',
         '1926.453(b)(2)(i); ANSI/SAIA A92.22'),
       mc('x08b', 'm3',
-        'The scissor\'s ground-control test is fine, but the platform emergency stop doesn\'t stop the lift. Marco needs the duct hung by 10. What\'s the call?',
-        ['Use it: the ground controls still work as a backup', 'Use it, with a spotter standing at the ground controls all morning', '+Tag it out until it\'s repaired and get a different lift', 'Use it, but keep the platform below 10 feet today'],
-        'Controls must be tested each day before use and be in safe working condition. A failed e-stop takes the machine out of service. A spare lift is the schedule fix, not a workaround.',
+        'La prueba de los controles de tierra de la tijera sale bien, pero el paro de emergencia de la plataforma no detiene la máquina. Marco necesita el ducto colgado para las 10. ¿Qué decides?',
+        ['Úsala: los controles de tierra todavía sirven de respaldo', 'Úsala, con un vigía parado en los controles de tierra toda la mañana', '+Etiquétala fuera de servicio hasta que la reparen y consigue otra plataforma', 'Úsala, pero mantén la plataforma abajo de 10 pies hoy'],
+        'Los controles se prueban cada día antes de usar la máquina y deben estar en condiciones seguras. Un paro de emergencia que falla saca la máquina de servicio. Una plataforma de repuesto es la solución para el programa, no un atajo.',
         '1926.453(b)(2)(i); OSHA Hazard Alert 3842'),
       mc('x08c', 'm3',
-        'When must the pre-start inspection and function test be done?',
-        ['Once a week, by the rental company\'s technician on delivery day', 'Every 3 months or 150 hours of use, whichever comes first', '+Before use on each shift, including ground and platform control tests', 'Only after the machine is moved to a new area of the site'],
-        'Before each shift, before use. The frequent (3 months / 150 hours) and annual inspections are done by a qualified mechanic, and they don\'t replace the daily check.',
+        '¿Cuándo se debe hacer la inspección previa al uso y la prueba de funciones?',
+        ['Una vez por semana, por el técnico de la renta el día de la entrega', 'Cada 3 meses o 150 horas de uso, lo que pase primero', '+Antes de usarla en cada turno, incluyendo la prueba de controles de tierra y de plataforma', 'Solo después de mover la máquina a otra área de la obra'],
+        'Antes de cada turno, antes de usarla. Las inspecciones frecuentes (3 meses / 150 horas) y anuales las hace un mecánico calificado, y no reemplazan la revisión diaria.',
         '1926.453(b)(2)(i); ANSI/SAIA A92.22')
     ] },
 
-    { id: 'x09', area: 'm3', critical: false, scenario: true, tag: 'hotspot boom-inspect', pool: [
+    { id: 'x09', area: 'm3', critical: false, scenario: true, tag: 'escena boom-inspect', pool: [
       hot('x09a', 'm3', 'boom-inspect',
-        'Pre-start walkaround on the 45-ft boom. Select every defect that should take this lift out of service.',
+        'Vuelta de inspección previa a la pluma de 45 pies. Selecciona cada defecto que debe sacar esta máquina de servicio.',
         ['boom-tire-damage', 'boom-hyd-leak', 'boom-pin-retainer'],
-        'The chunked tire, the hydraulic leak and the missing pin retainer. Each one can fail under load. The current annual-inspection decal and the fuel cap are fine.',
+        'La llanta despedazada, la fuga hidráulica y el retenedor de perno que falta. Cada uno puede fallar bajo carga. La calcomanía de inspección anual vigente y el tapón de combustible están bien.',
         '1926.453(b)(2)(i); ANSI/SAIA A92.22'),
       hot('x09b', 'm3', 'boom-inspect',
-        'Pre-start walkaround on the 45-ft boom, platform end. Select every defect at the platform.',
+        'Vuelta de inspección previa a la pluma de 45 pies, lado de la plataforma. Selecciona cada defecto en la plataforma.',
         ['boom-gate-tied', 'boom-anchor-damaged', 'boom-estop-broken', 'boom-decal-missing'],
-        'Gate tied open, bent lanyard anchor, broken e-stop and missing capacity decal. Fix or tag out before anyone goes up: you can\'t tie off to a bent anchor or stay under a capacity you can\'t read.',
+        'Puerta amarrada abierta, anclaje para el cordón doblado, paro de emergencia roto y falta la calcomanía de capacidad. Repara o etiqueta fuera de servicio antes de que alguien suba: no te puedes amarrar a un anclaje doblado ni respetar una capacidad que no puedes leer.',
         '1926.453(b)(2)(v); 1926.453(b)(2)(vi)'),
       hot('x09c', 'm3', 'boom-inspect',
-        'Before running this boom, Tasha checks the paperwork and decals. Select every problem.',
+        'Antes de usar esta pluma, Tasha revisa los papeles y las calcomanías. Selecciona cada problema.',
         ['boom-manual-missing', 'boom-decal-missing'],
-        'The manual box is empty and the capacity decal is missing. The manual must be on the machine, and the operator has to know the rated load. The annual decal is current.',
+        'La caja del manual está vacía y falta la calcomanía de capacidad. El manual tiene que estar en la máquina, y el operador tiene que conocer la carga nominal. La calcomanía anual está vigente.',
         '1926.453(b)(2)(vi); ANSI/SAIA A92.22')
     ] },
 
-    { id: 'x10', area: 'm3', critical: false, scenario: true, tag: 'hotspot scissor-inspect', pool: [
+    { id: 'x10', area: 'm3', critical: false, scenario: true, tag: 'escena scissor-inspect', pool: [
       hot('x10a', 'm3', 'scissor-inspect',
-        'Pre-start on the atrium scissor. Select every defect in the guardrails and gate.',
+        'Inspección previa de la tijera del atrio. Selecciona cada defecto en el barandal y la puerta.',
         ['sc-rail-pin-missing', 'sc-gate-broken'],
-        'The missing rail pin and the gate that won\'t latch. On a scissor, the guardrails are the fall protection, so a rail problem means the lift doesn\'t go up.',
+        'El perno del barandal que falta y la puerta que no cierra. En una tijera, el barandal es la protección contra caídas: si el barandal tiene un problema, la plataforma no sube.',
         '1926.451(g)(4); OSHA Hazard Alert 3842'),
       hot('x10b', 'm3', 'scissor-inspect',
-        'Pre-start on the atrium scissor. Select every defect in the chassis and structure.',
+        'Inspección previa de la tijera del atrio. Selecciona cada defecto en el chasis y la estructura.',
         ['sc-pothole-guard', 'sc-arm-crack', 'sc-charger-cord'],
-        'Bent pothole guard, cracked scissor-arm weld and frayed charger cord. The safety arm is stowed correctly and the manual is present.',
+        'Protector contra baches doblado, soldadura del brazo de tijera estrellada y cable del cargador deshilachado. El brazo de seguridad está guardado bien y el manual está presente.',
         'ANSI/SAIA A92.22; 1926.453(b)(2)(i)'),
       hot('x10c', 'm3', 'scissor-inspect',
-        'Pre-start on the atrium scissor. Select every defect on the platform.',
+        'Inspección previa de la tijera del atrio. Selecciona cada defecto en la plataforma.',
         ['sc-controls-loose', 'sc-deck-pin', 'sc-rail-pin-missing'],
-        'Control box hanging by its cable, extension-deck pin missing, rail pin missing. A loose control box can be bumped into motion, and an unpinned deck can slide out.',
+        'La caja de control colgando de su cable, falta el perno de la cubierta de extensión y falta el perno del barandal. Una caja de control suelta se puede golpear y mover la máquina, y una cubierta sin perno se puede deslizar.',
         'ANSI/SAIA A92.22; 1926.451(g)(4)')
     ] },
 
-    { id: 'x11', area: 'm3', critical: false, scenario: true, tag: 'function test / order', pool: [
+    { id: 'x11', area: 'm3', critical: false, scenario: true, tag: 'prueba de funciones / orden', pool: [
       seq('x11a', 'm3',
-        'Put Tasha\'s pre-start on the 45-ft boom in order.',
-        ['Check the manual, decals and annual-inspection record',
-         'Walk around: tires, leaks, structure, pins, platform, gate and anchor',
-         'Function-test the ground controls, including emergency stop and emergency lowering',
-         'Function-test the platform controls, including e-stop and alarms',
-         'Record the results and tag out anything that failed'],
-        'Paperwork, walkaround, ground controls, platform controls, record. Testing ground controls first proves you can get someone down before anyone goes up.',
+        'Pon en orden la inspección previa al uso de Tasha en la pluma de 45 pies.',
+        ['Revisar el manual, las calcomanías y el registro de inspección anual',
+         'Dar la vuelta: llantas, fugas, estructura, pernos, plataforma, puerta y anclaje',
+         'Probar los controles de tierra, incluyendo el paro de emergencia y el descenso de emergencia',
+         'Probar los controles de la plataforma, incluyendo el paro de emergencia y las alarmas',
+         'Anotar los resultados y etiquetar fuera de servicio lo que haya fallado'],
+        'Papeles, vuelta, controles de tierra, controles de plataforma, registro. Probar primero los controles de tierra demuestra que puedes bajar a alguien antes de que alguien suba.',
         '1926.453(b)(2)(i); ANSI/SAIA A92.22'),
       mc('x11b', 'm3',
-        'Why does Tasha test the ground (lower) controls during every pre-start?',
-        ['They are the only controls the OSHA aerial-lift standard requires an operator to test', '+Lower controls override the upper controls: they bring the platform down in an emergency', 'The platform controls get tested by the mechanic, not the operator', 'Running them each morning keeps the battery and pump charged'],
-        'Lower controls override the upper controls. If they don\'t work, you have no way down when the operator can\'t run the machine.',
+        '¿Por qué Tasha prueba los controles de tierra (inferiores) en cada inspección previa?',
+        ['Son los únicos controles que la norma de OSHA para plataformas elevadoras pide que pruebe el operador', '+Los controles inferiores anulan los superiores: bajan la plataforma en una emergencia', 'Los controles de la plataforma los prueba el mecánico, no el operador', 'Usarlos cada mañana mantiene cargadas la batería y la bomba'],
+        'Los controles inferiores anulan los superiores. Si no funcionan, no tienes forma de bajar a alguien cuando el operador no puede manejar la máquina.',
         '1926.453(b)(2)(ix); 1926.453(b)(2)(i)'),
       mc('x11c', 'm3',
-        'Ray says the controls "were fine yesterday" and skips the function test. What does the rule say?',
-        ['Testing once per week is enough if nothing has changed', '+Lift controls must be tested each day before use', 'Only new operators need to test the controls each day', 'Testing is the rental company\'s job, not the operator\'s'],
-        'Controls get tested each day before use, every day. Yesterday is not today.',
+        'Ray dice que los controles "estaban bien ayer" y se salta la prueba de funciones. ¿Qué dice la regla?',
+        ['Probarlos una vez por semana basta si nada ha cambiado', '+Los controles se deben probar cada día antes de usar la máquina', 'Solo los operadores nuevos tienen que probar los controles cada día', 'Probarlos es trabajo de la compañía de renta, no del operador'],
+        'Los controles se prueban cada día antes de usar la máquina, todos los días. Ayer no es hoy.',
         '1926.453(b)(2)(i)')
     ] },
 
-    { id: 'x12', area: 'm3', critical: false, scenario: true, tag: 'frequent / annual / familiarization', pool: [
+    { id: 'x12', area: 'm3', critical: false, scenario: true, tag: 'frecuente / anual / familiarización', pool: [
       mc('x12a', 'm3',
-        'Owen checks the hour meter on a scissor that\'s been on site 10 weeks: 162 hours since its last frequent inspection. What\'s due?',
-        ['Nothing until the 3-month mark is reached', '+A frequent inspection now, because 150 hours came first', 'Only the annual inspection, which is due at 13 months', 'Just a careful pre-start inspection today'],
-        'Frequent inspection is due at 3 months or 150 hours, whichever comes first, done by a qualified mechanic.',
+        'Owen revisa el horómetro de una tijera que lleva 10 semanas en la obra: 162 horas desde su última inspección frecuente. ¿Qué toca?',
+        ['Nada hasta que se cumplan los 3 meses', '+Una inspección frecuente ya, porque las 150 horas llegaron primero', 'Solo la inspección anual, que toca a los 13 meses', 'Solo una inspección previa al uso bien hecha hoy'],
+        'La inspección frecuente toca a los 3 meses o 150 horas, lo que pase primero, y la hace un mecánico calificado.',
         'ANSI/SAIA A92.22'),
       mc('x12b', 'm3',
-        'How often is the annual inspection on a MEWP due?',
-        ['Every 24 months, at the rental yard', 'Every 12 months exactly, to the day', '+No later than 13 months after the last one', 'Only after a major repair to the boom or chassis'],
-        'No later than 13 months from the last annual, by a qualified person. Check the decal and the records during the pre-start.',
+        '¿Cada cuándo toca la inspección anual de una MEWP?',
+        ['Cada 24 meses, en el patio de la renta', 'Cada 12 meses exactos, al día', '+A más tardar 13 meses después de la anterior', 'Solo después de una reparación mayor a la pluma o al chasis'],
+        'A más tardar 13 meses después de la última anual, por una persona calificada. Revisa la calcomanía y los registros en la inspección previa.',
         'ANSI/SAIA A92.22'),
       multi('x12c', 'm3',
-        'Owen is familiarizing Dee on a new scissor. Select everything familiarization covers.',
-        ['+Where the manuals are stored and that they are on the machine', '+What each platform and ground control does', '+Emergency controls and emergency lowering', '+Safety devices and limits specific to that model', 'Rewriting the site\'s rescue plan'],
-        'Familiarization covers manuals, controls and indicators, emergency controls and procedures, operating limits, and safety devices specific to that make and model.',
+        'Owen está familiarizando a Dee con una tijera nueva. Selecciona todo lo que cubre la familiarización.',
+        ['+Dónde se guardan los manuales y que estén en la máquina', '+Qué hace cada control de la plataforma y de tierra', '+Los controles de emergencia y el descenso de emergencia', '+Los dispositivos de seguridad y los límites de ese modelo', 'Volver a escribir el plan de rescate de la obra'],
+        'La familiarización cubre los manuales, los controles e indicadores, los controles y procedimientos de emergencia, los límites de operación y los dispositivos de seguridad de esa marca y modelo.',
         'ANSI/SAIA A92.24')
     ] },
 
     /* =====================================================================
-       MODULE 4 — Plan the lift: workplace risk assessment (5 slots, 1 critical)
+       MÓDULO 4 — Planea el trabajo: evaluación de riesgos del lugar de trabajo (5 espacios, 1 crítico)
        ===================================================================== */
-    { id: 'x13', area: 'm4', critical: true, scenario: true, tag: 'ground conditions / slope', pool: [
+    { id: 'x13', area: 'm4', critical: true, scenario: true, tag: 'terreno / pendiente', pool: [
       mc('x13a', 'm4',
-        'After two days of rain, Nina wants to set the 60-ft boom on the fill behind the new north curb. A boot sinks an inch into the ground. What\'s the right call?',
-        ['Set up there, but keep the boom short and low all day', '+Don\'t: move to firm ground or use rated mats, and check the slope limit', 'Set up there, as long as the tilt alarm stays quiet once the boom is out', 'Let some air out of the tires to spread the wheel load'],
-        'Soft ground gives way under wheel loads, especially as the boom swings out. Firm, level support first: relocate or use rated mats, and stay within the slope rating.',
+        'Después de dos días de lluvia, Nina quiere poner la pluma de 60 pies sobre el relleno detrás de la banqueta nueva del lado norte. Una bota se hunde una pulgada en la tierra. ¿Qué decides?',
+        ['Instálala ahí, pero mantén la pluma corta y baja todo el día', '+No: muévete a terreno firme o usa tapetes certificados, y revisa el límite de pendiente', 'Instálala ahí, mientras la alarma de inclinación no suene con la pluma extendida', 'Sácales aire a las llantas para repartir el peso de las ruedas'],
+        'El terreno blando cede bajo el peso de las ruedas, sobre todo cuando la pluma gira hacia afuera. Primero apoyo firme y nivelado: cambia de lugar o usa tapetes certificados, y quédate dentro de la pendiente permitida.',
         '1926.453(b)(2)(vii); ANSI/SAIA A92.22'),
       mc('x13b', 'm4',
-        'The north lot slopes about 4° toward River Road. The boom\'s decal allows 5° for driving stowed but requires a level chassis for raising. Nina wants to raise it where it sits. What do you do?',
-        ['Raise it: 4° is under the 5° rating on the decal', '+Don\'t raise it: a driving slope rating isn\'t a raising rating', 'Raise it slowly, with the tilt alarm muted so it doesn\'t cut out', 'Chock the downhill wheels and then raise it there'],
-        'Slope limits for travel and for working at height are different. If the manual says level for elevation, find or build a level, firm position before raising.',
+        'El lote norte tiene una pendiente de unos 4° hacia River Road. La calcomanía de la pluma permite 5° para manejar recogida, pero pide el chasis nivelado para elevar. Nina quiere elevarla donde está. ¿Qué haces?',
+        ['Elévala: 4° está debajo de los 5° de la calcomanía', '+No la eleves: la pendiente para manejar no es la pendiente para elevar', 'Elévala despacio, con la alarma de inclinación silenciada para que no corte', 'Pon calzas en las ruedas de abajo y luego elévala ahí'],
+        'Los límites de pendiente para trasladarse y para trabajar en altura son distintos. Si el manual pide nivel para elevar, busca o prepara un lugar firme y nivelado antes de subir.',
         '1926.453(b)(2)(vii); ANSI/SAIA A92.20'),
       mc('x13c', 'm4',
-        'Ray parks the boom on an incline and plans to work from it. What does 1926.453 require before he goes up?',
-        ['Nothing extra, as long as the parking brake holds on the slope', '+Brakes set, and wheel chocks if they can be safely installed', 'Turn the front wheels toward the building face', 'A spotter on the downhill side, nothing more'],
-        'Brakes set, and wheel chocks on an incline when they can be safely installed. Outriggers, where used, go on pads or a solid surface.',
+        'Ray estaciona la pluma en una pendiente y piensa trabajar desde ahí. ¿Qué exige la 1926.453 antes de que suba?',
+        ['Nada más, mientras el freno de estacionamiento aguante en la pendiente', '+Frenos puestos, y calzas en las ruedas si se pueden poner con seguridad', 'Voltear las ruedas delanteras hacia la fachada del edificio', 'Un vigía del lado de abajo, nada más'],
+        'Frenos puestos, y calzas en las ruedas en una pendiente cuando se puedan poner con seguridad. Los estabilizadores, si se usan, van sobre bases o una superficie sólida.',
         '1926.453(b)(2)(vii)')
     ] },
 
-    { id: 'x14', area: 'm4', critical: false, scenario: true, tag: 'hotspot northlot', pool: [
+    { id: 'x14', area: 'm4', critical: false, scenario: true, tag: 'escena northlot', pool: [
       hot('x14a', 'm4', 'northlot',
-        'North lot, curtain-wall setup. Select every hazard that could tip the machine over.',
+        'Lote norte, montaje del muro cortina. Selecciona cada peligro que podría voltear la máquina.',
         ['nl-slope', 'nl-soft-ground', 'nl-overload', 'nl-wind'],
-        'Out of level on the slope, a wheel on soft fill, an overloaded platform and high wind on a glass unit. Any one can tip a boom; together they stack up.',
+        'Desnivelada en la pendiente, una rueda sobre relleno blando, la plataforma sobrecargada y viento fuerte sobre una pieza de vidrio. Cualquiera puede voltear una pluma; juntos se suman.',
         '1926.453(b)(2)(vi); 1926.453(b)(2)(vii); ANSI/SAIA A92.22'),
       hot('x14b', 'm4', 'northlot',
-        'North lot, curtain-wall setup. Select every hazard involving how people are protected or positioned at height.',
+        'Lote norte, montaje del muro cortina. Selecciona cada peligro relacionado con cómo se protege o se posiciona a la gente en altura.',
         ['nl-tie-beam', 'nl-overhead-crush', 'nl-power-line'],
-        'Tied to the building steel, raising under the canopy steel, and the boom near the 13.2 kV line. The worker clipped to the platform anchor in the other basket is right.',
+        'Amarrado al acero del edificio, subiendo bajo el acero de la marquesina y la pluma cerca de la línea de 13.2 kV. El trabajador enganchado al anclaje de la plataforma en la otra canastilla está bien.',
         '1926.453(b)(2)(iii); 1926.416(a)(1); ANSI/SAIA A92.22'),
       hot('x14c', 'm4', 'northlot',
-        'North lot. Select every hazard your workplace risk assessment should have caught before anyone went up.',
+        'Lote norte. Selecciona cada peligro que tu evaluación de riesgos del lugar de trabajo debió detectar antes de que alguien subiera.',
         ['nl-power-line', 'nl-soft-ground', 'nl-traffic', 'nl-wind'],
-        'The power line, the soft fill, the truck route under the boom and the wind. The barricaded lift is set up right.',
+        'La línea eléctrica, el relleno blando, la ruta de camiones bajo la pluma y el viento. La plataforma con barricadas está bien instalada.',
         'ANSI/SAIA A92.22; 1926.416(a)(3)')
     ] },
 
-    { id: 'x15', area: 'm4', critical: false, scenario: true, tag: 'wind', pool: [
+    { id: 'x15', area: 'm4', critical: false, scenario: true, tag: 'viento', pool: [
       mc('x15a', 'm4',
-        'The site anemometer reads gusts to 31 mph. Nina\'s boom is rated for 28 mph and she\'s about to lift a glass unit. What do you do?',
-        ['Go ahead: the average wind is under 28 mph, gusts don\'t count', 'Go ahead, but keep the glass flat and low on the platform deck', '+Stay down until the wind, gusts included, is within the rating', 'Go up without the glass and set it once the gusts pass'],
-        'Follow the manufacturer\'s rated wind speed, and gusts count. Large flat loads such as glass add wind load the rating may not cover.',
+        'El anemómetro de la obra marca ráfagas de hasta 31 mph. La pluma de Nina está clasificada para 28 mph y ella está por subir una pieza de vidrio. ¿Qué haces?',
+        ['Adelante: el viento promedio está debajo de 28 mph, las ráfagas no cuentan', 'Adelante, pero mantén el vidrio acostado y bajo sobre el piso de la plataforma', '+Quédate abajo hasta que el viento, con ráfagas, esté dentro del límite', 'Sube sin el vidrio y colócalo cuando pasen las ráfagas'],
+        'Sigue la velocidad de viento que da el fabricante, y las ráfagas cuentan. Las cargas grandes y planas como el vidrio agregan carga de viento que el límite tal vez no cubre.',
         'ANSI/SAIA A92.22; OSHA Hazard Alert 3842'),
       mc('x15b', 'm4',
-        'Vic wants to use one of the atrium scissors outside on the north face. Its decal says "INDOOR USE ONLY." What does that mean?',
-        ['It\'s fine outside if it\'s calm', '+It is rated for zero wind; it does not go outside', 'It can go outside, but with only one person aboard', 'It can go outside below 10 feet'],
-        'An indoor-only MEWP has a zero wind rating. Use an outdoor-rated machine and follow its wind and occupant limits.',
+        'Vic quiere usar una de las tijeras del atrio afuera, en la fachada norte. Su calcomanía dice "INDOOR USE ONLY" (solo para uso en interiores). ¿Qué significa?',
+        ['Está bien afuera si no hay viento', '+Está clasificada para cero viento; no sale afuera', 'Puede salir, pero con una sola persona arriba', 'Puede salir si se queda abajo de 10 pies'],
+        'Una MEWP solo para interiores tiene clasificación de cero viento. Usa una máquina para exteriores y respeta sus límites de viento y de ocupantes.',
         'ANSI/SAIA A92.20'),
       mc('x15c', 'm4',
-        'An outdoor-rated scissor\'s decal says 2 persons indoors, 1 person outdoors. Why?',
-        ['A printing error; the indoor number applies everywhere', '+Wind on people and gear outdoors cuts the stability margin', 'Outdoor work needs the second person on the ground as a spotter', 'Batteries drain faster outdoors in the cold and wind'],
-        'Wind pushes on everyone and everything on the platform. Follow the decal for the place you\'re working, indoors or out.',
+        'La calcomanía de una tijera para exteriores dice 2 personas adentro, 1 persona afuera. ¿Por qué?',
+        ['Un error de impresión; el número de interiores aplica en todos lados', '+El viento afuera sobre la gente y el equipo reduce el margen de estabilidad', 'Afuera, la segunda persona tiene que estar en el suelo como vigía', 'Las baterías se descargan más rápido afuera con el frío y el viento'],
+        'El viento empuja a todos y a todo lo que está en la plataforma. Sigue la calcomanía para el lugar donde trabajas, adentro o afuera.',
         'ANSI/SAIA A92.20; OSHA Hazard Alert 3842')
     ] },
 
-    { id: 'x16', area: 'm4', critical: false, scenario: true, tag: 'risk assessment content', pool: [
+    { id: 'x16', area: 'm4', critical: false, scenario: true, tag: 'contenido de la evaluación de riesgos', pool: [
       multi('x16a', 'm4',
-        'Tasha is filling out the workplace risk assessment for Nina\'s curtain-wall lift. Select everything it should cover.',
-        ['+Ground conditions and slope', '+Overhead structures and power lines', '+Wind and weather', '+Traffic and people below', '+How we rescue someone from the platform', 'The glazier\'s union local'],
-        'Ground, slope, overhead hazards, power lines, wind, traffic and the rescue plan. The point is to choose the right machine and setup before anyone goes up.',
+        'Tasha está llenando la evaluación de riesgos del lugar de trabajo para el trabajo de Nina en el muro cortina. Selecciona todo lo que debe cubrir.',
+        ['+Condiciones del terreno y pendiente', '+Estructuras de arriba y líneas eléctricas', '+Viento y clima', '+Tráfico y gente abajo', '+Cómo rescatamos a alguien de la plataforma', 'El sindicato local de los vidrieros'],
+        'Terreno, pendiente, peligros de arriba, líneas eléctricas, viento, tráfico y el plan de rescate. La idea es escoger la máquina y el montaje correctos antes de que alguien suba.',
         'ANSI/SAIA A92.22; 1926.416(a)(3)'),
       mc('x16b', 'm4',
-        'When is the workplace risk assessment done?',
-        ['After the first incident or near miss on that lift, while it\'s fresh', '+Before use on the task, and again when conditions change', 'Once per project, at mobilization, and filed', 'Only for boom lifts working over 40 feet high'],
-        'Before use, and revisit it when things change: rain, a new task, a new location, new overhead work.',
+        '¿Cuándo se hace la evaluación de riesgos del lugar de trabajo?',
+        ['Después del primer incidente o casi accidente con esa plataforma, cuando está fresco', '+Antes de usarla en la tarea, y otra vez cuando cambian las condiciones', 'Una vez por proyecto, al llegar a la obra, y se archiva', 'Solo para elevadores de pluma que trabajan a más de 40 pies'],
+        'Antes de usarla, y vuelve a revisarla cuando las cosas cambian: lluvia, una tarea nueva, otro lugar, trabajo nuevo arriba.',
         'ANSI/SAIA A92.22'),
       mc('x16c', 'm4',
-        'Marco asks what the risk assessment is really for. Best answer?',
-        ['Paperwork the owner needs for the insurance file', '+To pick the machine, setup, controls and rescue plan first', 'To decide which crew gets the lift and the overtime', 'To replace the operator\'s pre-start inspection'],
-        'The risk assessment drives the safe use plan: machine selection, position, controls and rescue. The pre-start inspection checks the machine; the risk assessment checks the job.',
+        'Marco pregunta para qué sirve de verdad la evaluación de riesgos. ¿Mejor respuesta?',
+        ['Papeleo que el dueño necesita para el expediente del seguro', '+Para escoger primero la máquina, el montaje, los controles y el plan de rescate', 'Para decidir qué cuadrilla se queda con la plataforma y las horas extra', 'Para reemplazar la inspección previa al uso del operador'],
+        'La evaluación de riesgos guía el plan de uso seguro: selección de máquina, posición, controles y rescate. La inspección previa revisa la máquina; la evaluación de riesgos revisa el trabajo.',
         'ANSI/SAIA A92.22')
     ] },
 
-    { id: 'x17', area: 'm4', critical: false, scenario: true, tag: 'traffic / exclusion zone', pool: [
+    { id: 'x17', area: 'm4', critical: false, scenario: true, tag: 'tráfico / zona de exclusión', pool: [
       mc('x17a', 'm4',
-        'The delivery route to the loading dock runs right under Nina\'s boom. What should the plan include?',
-        ['A sign at the gate that says "Look up: lift overhead"', '+Barricades and an exclusion zone, plus a flagger for trucks', 'Nothing: drivers can see a lift that size from the gate', 'Working only during lunch, when deliveries stop'],
-        'Isolate the work area. Traffic control and barricades keep vehicles from striking the machine and keep people out from under the platform.',
+        'La ruta de entregas al andén de carga pasa justo debajo de la pluma de Nina. ¿Qué debe incluir el plan?',
+        ['Un letrero en la entrada que diga "Mira arriba: plataforma trabajando"', '+Barricadas y una zona de exclusión, más un bandero para los camiones', 'Nada: los choferes pueden ver una plataforma de ese tamaño desde la entrada', 'Trabajar solo a la hora de la comida, cuando paran las entregas'],
+        'Aísla el área de trabajo. El control de tráfico y las barricadas evitan que los vehículos golpeen la máquina y mantienen a la gente fuera de debajo de la plataforma.',
         'OSHA Hazard Alert 3842; ANSI/SAIA A92.22'),
       mc('x17b', 'm4',
-        'Why keep people out from under a working boom platform?',
-        ['So they don\'t distract the operator during setting', '+Tools can fall from the platform and the boom swings there', 'Because OSHA bans anyone from walking within 50 ft of a working lift', 'So the motion alarm doesn\'t drain the battery'],
-        'Falling objects and the swinging boom. Barricade the area below and tie off tools where you can.',
+        '¿Por qué hay que mantener a la gente fuera de debajo de la plataforma de una pluma trabajando?',
+        ['Para que no distraigan al operador mientras coloca', '+Pueden caer herramientas de la plataforma y ahí gira la pluma', 'Porque OSHA prohíbe caminar a menos de 50 pies de una plataforma trabajando', 'Para que la alarma de movimiento no descargue la batería'],
+        'Objetos que caen y la pluma que gira. Pon barricadas abajo y amarra las herramientas donde puedas.',
         '1926.21(b)(2); ANSI/SAIA A92.22'),
       mc('x17c', 'm4',
-        'A forklift needs to pass the scissor lift in the atrium corridor. What\'s the safe setup?',
-        ['The forklift sounds its horn and passes slowly', '+Cones around the lift and a spotter to stop traffic', 'The scissor operator waves the forklift through', 'The forklift passes on the far side of the column, out of the swing'],
-        'Isolate the lift with cones or barricades and control traffic. A struck scissor can tip.',
+        'Un montacargas necesita pasar junto a la tijera en el pasillo del atrio. ¿Cuál es el montaje seguro?',
+        ['El montacargas toca el claxon y pasa despacio', '+Conos alrededor de la plataforma y un vigía que pare el tráfico', 'El operador de la tijera le hace señas al montacargas para que pase', 'El montacargas pasa por el otro lado de la columna, fuera del giro'],
+        'Aísla la plataforma con conos o barricadas y controla el tráfico. Una tijera golpeada se puede voltear.',
         'OSHA Hazard Alert 3842')
     ] },
 
     /* =====================================================================
-       MODULE 5 — On the platform: fall protection and capacity (5 slots, 2 critical)
+       MÓDULO 5 — En la plataforma: protección contra caídas y capacidad (5 espacios, 2 críticos)
        ===================================================================== */
-    { id: 'x18', area: 'm5', critical: true, scenario: true, tag: 'tie to the platform', pool: [
+    { id: 'x18', area: 'm5', critical: true, scenario: true, tag: 'amarrado a la plataforma', pool: [
       mc('x18a', 'm5',
-        'At the curtain wall, Ray clips his lanyard to the building steel "because it\'s stronger than that little ring." What\'s the right call?',
-        ['Fine: the beam is far stronger than the 5,000 lb rule requires', 'Fine, as long as he keeps the basket close to the beam', '+Clip to the platform anchor; tying off to the building is prohibited', 'Use a twin-leg lanyard: one leg to the beam, one to the platform'],
-        'If the boom moves or drops while he\'s tied to the building, he gets pulled out of the basket or left hanging from the steel. Tie only to the anchor the manufacturer provides on the platform.',
+        'En el muro cortina, Ray engancha su cordón al acero del edificio "porque es más fuerte que ese anillito". ¿Qué decides?',
+        ['Está bien: la viga es mucho más fuerte que lo que pide la regla de 5,000 libras', 'Está bien, mientras mantenga la canastilla cerca de la viga', '+Engánchate al anclaje de la plataforma; está prohibido amarrarse al edificio', 'Usa un cordón de dos ramales: uno a la viga y otro a la plataforma'],
+        'Si la pluma se mueve o baja mientras está amarrado al edificio, lo saca de la canastilla o lo deja colgado del acero. Amárrate solo al anclaje que pone el fabricante en la plataforma.',
         '1926.453(b)(2)(iii); 1926.453(b)(2)(v)'),
       mc('x18b', 'm5',
-        'Where does a boom-lift occupant attach the lanyard?',
-        ['To the top guardrail, right at the corner post', 'To the nearest building column or embed', '+To the manufacturer\'s anchor on the platform', 'To the other occupant\'s back D-ring'],
-        'To the boom or basket, at the manufacturer\'s anchor point. Never to a guardrail, a building or other equipment.',
+        '¿Dónde engancha su cordón un ocupante de un elevador de pluma?',
+        ['Al riel superior del barandal, justo en el poste de la esquina', 'A la columna o placa embebida más cercana del edificio', '+Al anclaje del fabricante en la plataforma', 'Al anillo D de la espalda del otro ocupante'],
+        'A la pluma o a la canastilla, en el punto de anclaje del fabricante. Nunca a un barandal, al edificio ni a otro equipo.',
         '1926.453(b)(2)(v); 1926.453(b)(2)(iii)'),
       mc('x18c', 'm5',
-        'Nina\'s glazier needs to reach a mullion 3 feet past the rail. He wants to clip to the mullion embed and lean out. What do you do?',
-        ['Let him: the embed is rated, and he stays clipped', 'Let him, if he keeps at least one foot on the platform floor', '+Stop him and reposition the platform so it\'s in reach', 'Give him a longer lanyard clipped to the platform'],
-        'No tying to the building and no leaning out. Move the machine, keep both feet on the floor and stay clipped to the platform.',
+        'El vidriero de Nina necesita alcanzar un parteluz a 3 pies más allá del barandal. Quiere engancharse a la placa embebida del parteluz y asomarse. ¿Qué haces?',
+        ['Déjalo: la placa está certificada y él sigue enganchado', 'Déjalo, si mantiene por lo menos un pie en el piso de la plataforma', '+Detenlo y reposiciona la plataforma para que quede a su alcance', 'Dale un cordón más largo enganchado a la plataforma'],
+        'Nada de amarrarse al edificio y nada de asomarse. Mueve la máquina, mantén los dos pies en el piso y quédate enganchado a la plataforma.',
         '1926.453(b)(2)(iii); 1926.453(b)(2)(iv)')
     ] },
 
-    { id: 'x19', area: 'm5', critical: true, scenario: true, tag: 'rated capacity', pool: [
+    { id: 'x19', area: 'm5', critical: true, scenario: true, tag: 'capacidad de la plataforma', pool: [
       num('x19a', 'm5',
-        'The 60-ft boom is rated 500 lb unrestricted. Nina (165 lb) and Ray (215 lb) are in the basket with 45 lb of tools and 30 lb of caulk and setting blocks. How many more pounds can they add and stay at or under the unrestricted rating?',
-        45, 0, 'lb',
-        '165 + 215 + 45 + 30 = 455 lb. 500 − 455 = 45 lb. Everything counts: people, tools and material. Never exceed the manufacturer\'s load limit.',
+        'La pluma de 60 pies tiene capacidad de 500 libras sin restricción. Nina (165 libras) y Ray (215 libras) están en la canastilla con 45 libras de herramienta y 30 libras de sellador y calzas. ¿Cuántas libras más pueden agregar y quedarse en o debajo de la capacidad sin restricción?',
+        45, 0, 'libras',
+        '165 + 215 + 45 + 30 = 455 libras. 500 − 455 = 45 libras. Todo cuenta: gente, herramienta y material. Nunca pases el límite de carga del fabricante.',
         '1926.453(b)(2)(vi)'),
       mc('x19b', 'm5',
-        'The 32-ft scissor is rated 700 lb. Vic (230 lb) and Dee (150 lb) load 180 lb of pipe and 60 lb of tools, then want to add a 120 lb box of fittings. What\'s the call?',
-        ['Add it: the rating has a safety factor built in', '+Don\'t: the total is 740 lb, so make two trips', 'Add it, but have Dee stand on the extension deck', 'Add it, as long as the overload alarm stays quiet'],
-        '740 lb is over 700. Never exceed the rated load. Make two trips, and don\'t lean on the overload alarm as your scale.',
+        'La tijera de 32 pies tiene capacidad de 700 libras. Vic (230 libras) y Dee (150 libras) cargan 180 libras de tubo y 60 libras de herramienta, y luego quieren subir una caja de conexiones de 120 libras. ¿Qué decides?',
+        ['Súbanla: la capacidad ya trae un factor de seguridad', '+No: el total es 740 libras, hagan dos viajes', 'Súbanla, pero que Dee se pare en la cubierta de extensión', 'Súbanla, mientras la alarma de sobrecarga no suene'],
+        '740 libras es más de 700. Nunca pases la carga nominal. Hagan dos viajes, y no usen la alarma de sobrecarga como báscula.',
         '1926.453(b)(2)(vi); 1926.454(a)(4)'),
       mc('x19c', 'm5',
-        'The boom is rated 500 lb unrestricted and 1,000 lb restricted. Nina\'s crew loads 820 lb (two people, a glass unit and the vacuum lifter). What does that mean?',
-        ['They can still work anywhere in the full envelope', '+They may work only inside the restricted range', 'They must add a third person to balance the load', 'The restricted rating applies only to indoor work'],
-        'Over 500 lb, the boom is in its restricted range: limited reach set by the manufacturer\'s chart. If the setup needs full reach, cut the load.',
+        'La pluma tiene capacidad de 500 libras sin restricción y 1,000 libras restringida. La cuadrilla de Nina carga 820 libras (dos personas, una pieza de vidrio y el levantador de ventosa). ¿Qué significa eso?',
+        ['Todavía pueden trabajar en cualquier punto del alcance completo', '+Solo pueden trabajar dentro del rango restringido', 'Tienen que subir a una tercera persona para equilibrar la carga', 'La capacidad restringida solo aplica a trabajo en interiores'],
+        'Con más de 500 libras, la pluma está en su rango restringido: alcance limitado según la tabla del fabricante. Si el montaje necesita el alcance completo, reduce la carga.',
         '1926.453(b)(2)(vi); ANSI/SAIA A92.20')
     ] },
 
-    { id: 'x20', area: 'm5', critical: false, scenario: true, tag: 'harness vs body belt', pool: [
+    { id: 'x20', area: 'm5', critical: false, scenario: true, tag: 'arnés vs. cinturón corporal', pool: [
       mc('x20a', 'm5',
-        'A visiting inspector shows up in a body belt with a 6 ft lanyard and wants to ride the boom. What does he need?',
-        ['Nothing more: a belt is fine with any shock-absorbing lanyard', '+A full-body harness: body belts aren\'t allowed for fall arrest', 'A second lanyard so he is double-tied to the basket', 'Nothing: visitors riding along are exempt from the rule'],
-        'A 6 ft lanyard can arrest a fall, so it\'s fall arrest, and body belts have been prohibited for fall arrest since 1998. Course and Upchurch rule: full-body harness, lanyard to the platform anchor.',
+        'Un inspector que viene de visita llega con un cinturón corporal y un cordón de 6 pies y quiere subir a la pluma. ¿Qué necesita?',
+        ['Nada más: un cinturón está bien con cualquier cordón amortiguador', '+Un arnés de cuerpo completo: los cinturones corporales no se permiten para detener caídas', 'Un segundo cordón para quedar doblemente amarrado a la canastilla', 'Nada: los visitantes que solo van de pasajeros están exentos de la regla'],
+        'Un cordón de 6 pies puede detener una caída, así que es detención de caídas, y los cinturones corporales están prohibidos para detener caídas desde 1998. Regla del curso y de Upchurch: arnés de cuerpo completo, cordón al anclaje de la plataforma.',
         '1926.502(d); 1926.453(b)(2)(v)'),
       mc('x20b', 'm5',
-        'When is a body belt still acceptable on an aerial lift under OSHA?',
-        ['Whenever the lanyard is 2 feet long or shorter', '+Only in restraint, where it keeps you from reaching the edge', 'Only on scissor lifts, never on boom lifts', 'Never, for any purpose, on any kind of lift, since January 1998'],
-        'A body belt is allowed only in restraint, where the tether keeps you from falling at all. Anything that could arrest a fall needs a full-body harness.',
+        '¿Cuándo se acepta todavía un cinturón corporal en una plataforma elevadora según OSHA?',
+        ['Siempre que el cordón mida 2 pies o menos', '+Solo como restricción, donde te impide llegar al borde', 'Solo en plataformas de tijera, nunca en elevadores de pluma', 'Nunca, para nada, en ningún tipo de plataforma, desde enero de 1998'],
+        'Un cinturón corporal se permite solo como restricción, donde el cordón evita que caigas del todo. Cualquier cosa que pueda detener una caída necesita arnés de cuerpo completo.',
         '1926.453(b)(2)(v); 1926.502(e)'),
       mc('x20c', 'm5',
-        'Dee asks why the boom lift needs a harness when the scissor doesn\'t. Best answer?',
-        ['Booms are taller, and the harness rule starts at 25 feet', '+Booms can eject people; scissors are scaffolds with guardrails', 'Scissor lifts never move while people are on them', 'Harnesses are optional on both; it\'s the crew\'s choice'],
-        'Booms are aerial lifts: always tied off to the boom or basket. Scissors are scaffolds: intact guardrails are the fall protection, unless the manufacturer or employer requires more.',
+        'Dee pregunta por qué el elevador de pluma necesita arnés y la tijera no. ¿Mejor respuesta?',
+        ['Las plumas son más altas, y la regla del arnés empieza a los 25 pies', '+Las plumas pueden expulsar gente; las tijeras son andamios con barandal', 'Las tijeras nunca se mueven con gente arriba', 'El arnés es opcional en las dos; lo decide la cuadrilla'],
+        'Las plumas son plataformas elevadoras: siempre amarrado a la pluma o a la canastilla. Las tijeras son andamios: el barandal completo es la protección contra caídas, salvo que el fabricante o el empleador pidan más.',
         '1926.453(b)(2)(v); 1926.451(g)(1)')
     ] },
 
-    { id: 'x21', area: 'm5', critical: false, scenario: true, tag: 'feet on the floor', pool: [
+    { id: 'x21', area: 'm5', critical: false, scenario: true, tag: 'pies en el piso', pool: [
       mc('x21a', 'm5',
-        'Vic is 2 feet short of the sprinkler hanger. He wants to stand on the midrail. What should he do?',
-        ['Stand on the midrail, as long as he holds the top rail', 'Set an upturned bucket on the deck and stand on that', '+Lower, reposition and raise so the work is within reach', 'Ask Dee to hold his belt and steady him while he reaches'],
-        'Stand firmly on the floor. No climbing or sitting on the rails, and no planks, ladders or buckets to gain height.',
+        'A Vic le faltan 2 pies para llegar al colgador de los rociadores. Quiere pararse en el riel intermedio. ¿Qué debe hacer?',
+        ['Pararse en el riel intermedio, mientras se agarre del riel superior', 'Poner una cubeta volteada en el piso y pararse en ella', '+Bajar, reposicionar y subir para que el trabajo quede a su alcance', 'Pedirle a Dee que lo agarre del cinturón mientras se estira'],
+        'Párate firme en el piso. Nada de subirte o sentarte en el barandal, y nada de tablones, escaleras o cubetas para ganar altura.',
         '1926.453(b)(2)(iv); OSHA Hazard Alert 3842'),
       mc('x21b', 'm5',
-        'Someone sets a 4-ft stepladder on the scissor deck to reach the duct. Why is that wrong?',
-        ['It isn\'t, as long as the ladder is fiberglass', '+It puts him above the guardrails, so they no longer work', 'It\'s only a problem with the deck above 20 feet', 'The ladder feet can damage the platform deck'],
-        'The guardrails protect only someone standing on the platform. A ladder or bucket puts you over the top. Use a taller lift.',
+        'Alguien pone una escalera de tijera de 4 pies en el piso de la tijera para alcanzar el ducto. ¿Por qué está mal?',
+        ['No está mal, si la escalera es de fibra de vidrio', '+Lo pone por encima del barandal, así que el barandal ya no sirve', 'Solo es problema con la plataforma a más de 20 pies', 'Las patas de la escalera pueden dañar el piso de la plataforma'],
+        'El barandal solo protege a alguien parado en la plataforma. Una escalera o una cubeta te ponen por encima. Usa una plataforma más alta.',
         '1926.453(b)(2)(iv); 1926.451(g)(4)'),
       mc('x21c', 'm5',
-        'Ray sits on the top rail of the boom basket to reach a sill. What does 1926.453 say?',
-        ['It\'s fine, as long as he stays tied off to the platform', '+Stand on the basket floor; never sit or climb on its edge', 'It\'s fine, as long as the boom is retracted', 'It\'s only a problem when it\'s windy'],
-        'Stand on the floor. Sitting or climbing on the edge is prohibited, tied off or not. Reposition the machine instead.',
+        'Ray se sienta en el riel superior de la canastilla para alcanzar un antepecho. ¿Qué dice la 1926.453?',
+        ['Está bien, mientras siga amarrado a la plataforma', '+Párate en el piso de la canastilla; nunca te sientes ni te subas al borde', 'Está bien, mientras la pluma esté retraída', 'Solo es problema cuando hace viento'],
+        'Párate en el piso. Sentarse o subirse al borde está prohibido, amarrado o no. Mejor reposiciona la máquina.',
         '1926.453(b)(2)(iv)')
     ] },
 
-    { id: 'x22', area: 'm5', critical: false, scenario: true, tag: 'scissor guardrails', pool: [
+    { id: 'x22', area: 'm5', critical: false, scenario: true, tag: 'barandal de la tijera', pool: [
       mc('x22a', 'm5',
-        'At what height does the scaffold rule require fall protection on a scissor lift platform?',
-        ['4 feet or more', '6 feet or more', '+More than 10 feet', '25 feet or more'],
-        'More than 10 feet above a lower level. Scissor lifts come with guardrails: keep them complete and the gate closed at every height.',
+        '¿A qué altura exige la regla de andamios protección contra caídas en la plataforma de una tijera?',
+        ['4 pies o más', '6 pies o más', '+Más de 10 pies', '25 pies o más'],
+        'A más de 10 pies sobre un nivel inferior. Las tijeras vienen con barandal: mantenlo completo y la puerta cerrada a cualquier altura.',
         '1926.451(g)(1)'),
       mc('x22b', 'm5',
-        'Dee props the scissor gate open with a bucket so she can pass pipe in. What\'s the fix?',
-        ['Fine, as long as she stays well away from the open gate side', '+Close and latch the gate; load material at ground level', 'Clip a spare lanyard across the opening as a rail', 'Fine, as long as the platform stays below 20 feet'],
-        'An open gate is an open side. Guardrails on all open sides is the protection. Load at the ground, then close the gate.',
+        'Dee deja la puerta de la tijera abierta con una cubeta para pasar tubo. ¿Cuál es la solución?',
+        ['Está bien, mientras ella se quede lejos del lado de la puerta abierta', '+Cierra la puerta con el seguro; carga el material a nivel del suelo', 'Engancha un cordón de repuesto de lado a lado como barandal', 'Está bien, mientras la plataforma se quede abajo de 20 pies'],
+        'Una puerta abierta es un lado abierto. La protección es barandal en todos los lados abiertos. Carga en el suelo y luego cierra la puerta.',
         '1926.451(g)(4); OSHA Hazard Alert 3842'),
       mc('x22c', 'm5',
-        'The extension deck on a scissor is rated 250 lb. Dee (150 lb) stands on it with a 40 lb tool bag and a 70 lb box of fittings. Is that OK?',
-        ['Yes: the whole platform is rated 700 lb', '+No: that\'s 260 lb, over the deck\'s 250 lb limit', 'Yes, as long as Vic stays back on the main deck', 'Yes, as long as the deck is fully extended'],
-        'The extension deck has its own limit. 260 lb is over 250. Move the box to the main deck or make two trips.',
+        'La cubierta de extensión de una tijera tiene capacidad de 250 libras. Dee (150 libras) se para en ella con una bolsa de herramienta de 40 libras y una caja de conexiones de 70 libras. ¿Está bien?',
+        ['Sí: toda la plataforma tiene capacidad de 700 libras', '+No: son 260 libras, más que el límite de 250 libras de la cubierta', 'Sí, mientras Vic se quede atrás en la cubierta principal', 'Sí, mientras la cubierta esté totalmente extendida'],
+        'La cubierta de extensión tiene su propio límite. 260 libras es más de 250. Pasa la caja a la cubierta principal o hagan dos viajes.',
         '1926.453(b)(2)(vi); 1926.454(a)(4)')
     ] },
 
     /* =====================================================================
-       MODULE 6 — Driving and positioning (5 slots, 1 critical)
+       MÓDULO 6 — Manejo y posicionamiento (5 espacios, 1 crítico)
        ===================================================================== */
-    { id: 'x23', area: 'm6', critical: true, scenario: true, tag: 'entrapment / overhead crush', pool: [
+    { id: 'x23', area: 'm6', critical: true, scenario: true, tag: 'atrapamiento / aplastamiento arriba', pool: [
       mc('x23a', 'm6',
-        'Dee is driving the scissor elevated under the atrium duct with her hands on the controls. The guardrail is 2 feet below the duct and closing. What should she have done?',
-        ['Driven faster to get past the duct before it closed in', 'Raised the platform higher to clear the bottom of the duct', '+Stopped short, checked clearance, and lowered before going under', 'Ducked below the top rail and kept driving under it'],
-        'Look up before you move up or under. Stop short of overhead structures, check clearance and approach slowly. Secondary guarding helps, but it\'s the backup, not the plan.',
+        'Dee maneja la tijera elevada debajo del ducto del atrio con las manos en los controles. El barandal está 2 pies abajo del ducto y acercándose. ¿Qué debió hacer?',
+        ['Manejar más rápido para pasar el ducto antes de que se cerrara el espacio', 'Subir más la plataforma para librar la parte de abajo del ducto', '+Detenerse antes, revisar el espacio libre y bajar antes de pasar por debajo', 'Agacharse debajo del riel superior y seguir manejando por debajo'],
+        'Mira arriba antes de subir o de pasar por debajo. Detente antes de las estructuras de arriba, revisa el espacio libre y acércate despacio. La protección secundaria ayuda, pero es el respaldo, no el plan.',
         'ANSI/SAIA A92.22; OSHA Hazard Alert 3842'),
       mc('x23b', 'm6',
-        'The scissor has a secondary guarding bar that stops functions when pressed. What is the right way to think about it?',
-        ['It means the operator no longer needs to watch overhead', '+It\'s a backup: you still plan the approach and look up', 'Tape it down: it causes nuisance stops near ducts', 'It only matters outdoors, under canopies and steel'],
-        'Secondary guarding reduces the chance of being crushed against an overhead structure. Never defeat it, and never rely on it instead of a careful approach.',
+        'La tijera tiene una barra de protección secundaria que detiene las funciones cuando se presiona. ¿Cuál es la forma correcta de pensar en ella?',
+        ['Significa que el operador ya no tiene que vigilar arriba', '+Es un respaldo: igual planeas cómo acercarte y miras arriba', 'Amárrala con cinta: causa paros molestos cerca de los ductos', 'Solo importa afuera, debajo de marquesinas y acero'],
+        'La protección secundaria reduce la posibilidad de quedar aplastado contra una estructura de arriba. Nunca la anules, y nunca dependas de ella en lugar de acercarte con cuidado.',
         'ANSI/SAIA A92.22'),
       mc('x23c', 'm6',
-        'Nina is raising the boom basket under the entry-canopy steel. She\'s facing the wall, leaning over the controls. What is the most immediate danger?',
-        ['Tip-over from the long reach toward the wall', '+Being crushed between controls and canopy steel', 'Electrocution from the canopy lighting', 'A dead battery stranding her at height'],
-        'Leaning over the controls while raising under steel is the classic entrapment setup: the operator gets pinned against the controls, which can keep the machine moving. Look up, stand upright, approach slowly.',
+        'Nina está subiendo la canastilla de la pluma bajo el acero de la marquesina de la entrada. Está de frente al muro, inclinada sobre los controles. ¿Cuál es el peligro más inmediato?',
+        ['Volcadura por el alcance largo hacia el muro', '+Quedar aplastada entre los controles y el acero de la marquesina', 'Electrocución por las luces de la marquesina', 'Una batería muerta que la deje atorada en lo alto'],
+        'Inclinarse sobre los controles mientras subes bajo acero es el montaje clásico de atrapamiento: el operador queda prensado contra los controles, y eso puede mantener la máquina en movimiento. Mira arriba, párate derecho, acércate despacio.',
         'ANSI/SAIA A92.22; 1926.21(b)(2)')
     ] },
 
-    { id: 'x24', area: 'm6', critical: false, scenario: true, tag: 'hotspot atrium', pool: [
+    { id: 'x24', area: 'm6', critical: false, scenario: true, tag: 'escena atrium', pool: [
       hot('x24a', 'm6', 'atrium',
-        'Atrium MEP rough-in. Select every hazard that puts a worker above or outside the guardrails.',
+        'Instalaciones MEP en el atrio. Selecciona cada peligro que pone a un trabajador por encima o fuera del barandal.',
         ['at-climb-rails', 'at-ladder-on-platform', 'at-gate-open'],
-        'Standing on the midrail, a stepladder on the deck and the gate propped open. The lift with its gate closed and occupants inside the rails is right.',
+        'Parado en el riel intermedio, una escalera de tijera en el piso de la plataforma y la puerta abierta con algo atravesado. La plataforma con la puerta cerrada y los ocupantes dentro del barandal está bien.',
         '1926.453(b)(2)(iv); 1926.451(g)(4)'),
       hot('x24b', 'm6', 'atrium',
-        'Atrium MEP rough-in. Select every hazard involving movement or travel of a scissor.',
+        'Instalaciones MEP en el atrio. Selecciona cada peligro relacionado con el movimiento o traslado de una tijera.',
         ['at-floor-opening', 'at-drive-debris', 'at-overhead-duct'],
-        'Driving toward an uncovered floor opening, driving elevated over cords and debris, and raising into the duct. The lift with a spotter and cones is set up right.',
+        'Manejar hacia un hueco en el piso sin cubierta, manejar elevada sobre cables y escombro, y subir contra el ducto. La plataforma con vigía y conos está bien instalada.',
         '1926.452(w)(6); ANSI/SAIA A92.22'),
       hot('x24c', 'm6', 'atrium',
-        'Atrium MEP rough-in. Select every crush or pinch hazard.',
+        'Instalaciones MEP en el atrio. Selecciona cada peligro de aplastamiento o prensado.',
         ['at-overhead-duct', 'at-ground-pinch'],
-        'The occupant near the duct while raising and the worker on the ground reaching into the scissor stack. Keep everyone clear of the scissor arms when the lift moves.',
+        'El ocupante cerca del ducto mientras sube y el trabajador en el suelo metiendo la mano entre los brazos de la tijera. Mantén a todos lejos de los brazos de la tijera cuando la plataforma se mueve.',
         'ANSI/SAIA A92.22')
     ] },
 
-    { id: 'x25', area: 'm6', critical: false, scenario: true, tag: 'elevated travel', pool: [
+    { id: 'x25', area: 'm6', critical: false, scenario: true, tag: 'traslado elevado', pool: [
       mc('x25a', 'm6',
-        'Ray wants to drive the 45-ft boom along the north face with Nina in the basket and the boom up. When is that allowed?',
-        ['Never: no aerial lift may travel with anyone elevated', 'Any time, as long as he drives at the slowest speed', '+Only if the machine is specifically designed for elevated travel', 'Only with a spotter walking beside the chassis'],
-        'An aerial lift is not moved with workers elevated unless it\'s specifically designed for that. Self-propelled Type 3 booms are; follow the manual\'s limits for ground, slope and speed.',
+        'Ray quiere manejar la pluma de 45 pies a lo largo de la fachada norte con Nina en la canastilla y la pluma arriba. ¿Cuándo se permite?',
+        ['Nunca: ninguna plataforma elevadora se puede trasladar con alguien elevado', 'Siempre, mientras maneje a la velocidad más baja', '+Solo si la máquina está diseñada específicamente para trasladarse elevada', 'Solo con un vigía caminando junto al chasis'],
+        'Una plataforma elevadora no se mueve con trabajadores elevados salvo que esté diseñada específicamente para eso. Las plumas autopropulsadas Tipo 3 lo están; sigue los límites del manual para terreno, pendiente y velocidad.',
         '1926.453(b)(2)(viii)'),
       mc('x25b', 'm6',
-        'Under the mobile-scaffold rule, what must the floor be like before workers ride a scissor that\'s being moved?',
-        ['Within 10° of level and swept clean', '+Within 3° of level, free of pits, holes and obstructions', 'Any surface the tires can climb at low speed', 'Paved or concrete, any slope the machine allows'],
-        'Within 3 degrees of level and free of pits, holes and obstructions. Clear the travel path before you drive elevated.',
+        'Según la regla de andamios móviles, ¿cómo debe estar el piso antes de que los trabajadores vayan arriba de una tijera que se está moviendo?',
+        ['Dentro de 10° de nivel y barrido', '+Dentro de 3° de nivel, sin hoyos, huecos ni obstáculos', 'Cualquier superficie que las llantas puedan subir a baja velocidad', 'Pavimento o concreto, con la pendiente que permita la máquina'],
+        'Dentro de 3 grados de nivel y sin hoyos, huecos ni obstáculos. Despeja la ruta antes de manejar elevado.',
         '1926.452(w)(6)(i)'),
       mc('x25c', 'm6',
-        'Before a boom lift is moved for travel between work areas, what does 1926.453 require?',
-        ['A new workplace risk assessment for the next area', '+Check that the boom is cradled and outriggers are stowed', 'A full frequent inspection by a qualified mechanic first', 'Disconnecting the platform controls for the move'],
-        'Boom cradled, outriggers stowed, then travel. Elevated travel only on machines designed for it.',
+        'Antes de mover un elevador de pluma para trasladarlo entre áreas de trabajo, ¿qué exige la 1926.453?',
+        ['Una nueva evaluación de riesgos del lugar de trabajo para la siguiente área', '+Revisar que la pluma esté en su soporte y los estabilizadores recogidos', 'Primero una inspección frecuente completa por un mecánico calificado', 'Desconectar los controles de la plataforma para el traslado'],
+        'Pluma en su soporte, estabilizadores recogidos, y luego trasladar. Traslado elevado solo en máquinas diseñadas para eso.',
         '1926.453(b)(2)(xii)')
     ] },
 
-    { id: 'x26', area: 'm6', critical: false, scenario: true, tag: 'travel path', pool: [
+    { id: 'x26', area: 'm6', critical: false, scenario: true, tag: 'ruta de traslado', pool: [
       mc('x26a', 'm6',
-        'The travel path across the atrium crosses a slab step-down and an uncovered floor opening near the stair. What does Vic do?',
-        ['Drive elevated and steer carefully around both of them', '+Lower it, get the opening covered, and use a spotter', 'Drive fast across them so the wheels bridge the gap', 'Raise it higher so the pothole guards deploy first'],
-        'Drop-offs and holes tip scissors. Lower before you move near them, protect the opening, and get a spotter.',
+        'La ruta de traslado por el atrio cruza un escalón en la losa y un hueco en el piso sin cubierta cerca de la escalera. ¿Qué hace Vic?',
+        ['Maneja elevada y le saca la vuelta con cuidado a los dos', '+La baja, hace que cubran el hueco y usa un vigía', 'Pasa rápido sobre ellos para que las ruedas brinquen el hueco', 'La sube más para que primero se abran los protectores contra baches'],
+        'Los desniveles y los huecos voltean las tijeras. Baja la plataforma antes de moverte cerca de ellos, protege el hueco y consigue un vigía.',
         '1926.452(w)(6)(i); OSHA Hazard Alert 3842'),
       mc('x26b', 'm6',
-        'The scissor\'s pothole guards are bent and won\'t deploy. Why does that matter when driving elevated?',
-        ['It doesn\'t: they are bumpers that protect the chassis paint', '+They keep it from tipping if a wheel drops; tag it out', 'They only matter outdoors on gravel and broken pavement', 'They protect the battery tray from curbs and ramps'],
-        'Pothole protection is a stability device. A failed device is a defect: tag it out.',
+        'Los protectores contra baches de la tijera están doblados y no se abren. ¿Por qué importa eso al manejar elevada?',
+        ['No importa: son defensas que cuidan la pintura del chasis', '+Evitan que se voltee si una rueda cae; etiquétala fuera de servicio', 'Solo importan afuera, en grava y pavimento roto', 'Protegen la charola de la batería de banquetas y rampas'],
+        'La protección contra baches es un dispositivo de estabilidad. Un dispositivo que falla es un defecto: etiquétala fuera de servicio.',
         'ANSI/SAIA A92.20; ANSI/SAIA A92.22'),
       mc('x26c', 'm6',
-        'Nina must drive the boom stowed across the north lot, which has a new curb and a soft patch. What\'s the safe approach?',
-        ['Drive straight across at top speed to get it done', '+Plan a route around them, drive slow and stowed, use a spotter', 'Raise the boom a little to see over the curb', 'Let some air out of the tires to cross the soft patch without sinking'],
-        'Plan the travel route as part of the risk assessment. Stowed, slow, around obstacles, with a spotter.',
+        'Nina tiene que cruzar el lote norte con la pluma recogida, y hay una banqueta nueva y una parte blanda. ¿Cuál es la forma segura?',
+        ['Cruzar derecho a toda velocidad para terminar rápido', '+Planear una ruta que les saque la vuelta, manejar despacio y recogida, con vigía', 'Subir un poco la pluma para ver por encima de la banqueta', 'Sacarles aire a las llantas para cruzar la parte blanda sin hundirse'],
+        'Planea la ruta de traslado como parte de la evaluación de riesgos. Recogida, despacio, sacándole la vuelta a los obstáculos, con vigía.',
         'ANSI/SAIA A92.22; 1926.453(b)(2)(xii)')
     ] },
 
-    { id: 'x27', area: 'm6', critical: false, scenario: true, tag: 'overhead approach', pool: [
+    { id: 'x27', area: 'm6', critical: false, scenario: true, tag: 'acercamiento a estructuras de arriba', pool: [
       seq('x27a', 'm6',
-        'Put the approach to the atrium duct in order.',
-        ['Stop short and look up: identify the duct, main and joists',
-         'Make sure everyone on the platform is inside the rails, upright and clear of the controls\' path',
-         'Raise or drive slowly, one function at a time',
-         'Stop with clearance between heads, hands and the overhead structure',
-         'Do the work with feet on the floor; reposition if it\'s out of reach'],
-        'Look, brief, feather, stop, work. Slow single functions near overhead structures leave time to react.',
+        'Pon en orden el acercamiento al ducto del atrio.',
+        ['Detente antes y mira arriba: identifica el ducto, la tubería principal y las vigas',
+         'Asegúrate de que todos en la plataforma estén dentro del barandal, derechos y fuera del camino de los controles',
+         'Sube o maneja despacio, una función a la vez',
+         'Detente dejando espacio libre entre cabezas, manos y la estructura de arriba',
+         'Haz el trabajo con los pies en el piso; reposiciona si no alcanzas'],
+        'Mira, avisa, despacio, detente, trabaja. Funciones sencillas y lentas cerca de estructuras de arriba te dan tiempo para reaccionar.',
         'ANSI/SAIA A92.22'),
       seq('x27b', 'm6',
-        'Put the steps for moving a scissor across the atrium in order.',
-        ['Walk the route: openings, slopes, debris, cords, overhead',
-         'Fix or barricade what you find and post a spotter',
-         'Lower the platform as far as the work allows',
-         'Tell everyone on the platform the lift is about to move',
-         'Drive slowly, watching the path and overhead'],
-        'Walk it, fix it, lower, warn, drive. Every person on the platform must know before the lift moves.',
+        'Pon en orden los pasos para mover una tijera por el atrio.',
+        ['Camina la ruta: huecos, pendientes, escombro, cables, lo que hay arriba',
+         'Corrige o pon barricadas a lo que encuentres y pon un vigía',
+         'Baja la plataforma lo más que permita el trabajo',
+         'Avisa a todos en la plataforma que la máquina se va a mover',
+         'Maneja despacio, vigilando la ruta y lo que hay arriba'],
+        'Camínala, corrígela, baja, avisa, maneja. Todas las personas en la plataforma deben saber antes de que la máquina se mueva.',
         '1926.452(w)(10); 1926.452(w)(6)'),
       mc('x27c', 'm6',
-        'When operating near overhead structures, why use one function at a time?',
-        ['It saves battery and hydraulic fluid on long shifts', '+Combined functions are harder to predict and stop near steel', 'The controls physically won\'t allow two functions at once', 'It is required only on booms, never on scissor lifts'],
-        'Single, slow functions near structures keep the motion predictable and give you room to stop.',
+        'Al operar cerca de estructuras de arriba, ¿por qué usar una función a la vez?',
+        ['Ahorra batería y aceite hidráulico en turnos largos', '+Las funciones combinadas son más difíciles de predecir y de parar cerca del acero', 'Los controles no permiten físicamente dos funciones a la vez', 'Solo se exige en plumas, nunca en plataformas de tijera'],
+        'Funciones sencillas y lentas cerca de estructuras mantienen el movimiento predecible y te dan espacio para parar.',
         'ANSI/SAIA A92.22')
     ] },
 
     /* =====================================================================
-       MODULE 7 — Power lines (4 slots, 1 critical)
+       MÓDULO 7 — Líneas eléctricas (4 espacios, 1 crítico)
        ===================================================================== */
-    { id: 'x28', area: 'm7', critical: true, scenario: true, tag: 'power-line clearance', pool: [
+    { id: 'x28', area: 'm7', critical: true, scenario: true, tag: 'distancia de líneas eléctricas', pool: [
       mc('x28a', 'm7',
-        'The line on River Road is 13.2 kV and energized. What is the minimum distance any part of Nina\'s boom lift, load or crew must keep from it?',
-        ['3 feet', '6 feet', '+10 feet', '20 feet'],
-        'At least 10 feet for lines up to 50 kV. Plan the setup so the machine can\'t reach that close, and treat the line as energized unless the utility confirms otherwise.',
+        'La línea de River Road es de 13.2 kV y está energizada. ¿Cuál es la distancia mínima que cualquier parte del elevador de pluma de Nina, la carga o la cuadrilla debe mantener de ella?',
+        ['3 pies', '6 pies', '+10 pies', '20 pies'],
+        'Por lo menos 10 pies para líneas de hasta 50 kV. Planea el montaje para que la máquina no pueda acercarse tanto, y trata la línea como energizada salvo que la compañía de luz confirme lo contrario.',
         '1926.416(a)(1); OSHA Aerial Lifts fact sheet'),
       mc('x28b', 'm7',
-        'Marco says the utility can\'t de-energize the River Road line until Thursday. Nina\'s only setup puts the boom tip 8 ft from it. What\'s the call?',
-        ['Go ahead with a dedicated spotter watching the line the whole time', 'Go ahead, as long as the boom is insulated', '+Don\'t: keep 10 ft, or wait for the utility to de-energize it', 'Go ahead, if the crew wears rubber gloves and boots'],
-        'Under 10 ft is not allowed for unqualified workers. The options are distance, or de-energize and ground, or guard by the utility. A spotter helps you keep distance; it doesn\'t replace it.',
+        'Marco dice que la compañía de luz no puede desenergizar la línea de River Road hasta el jueves. El único montaje de Nina deja la punta de la pluma a 8 pies de la línea. ¿Qué decides?',
+        ['Adelante, con un vigía dedicado a vigilar la línea todo el tiempo', 'Adelante, mientras la pluma sea aislada', '+No: mantén 10 pies, o espera a que la compañía de luz la desenergice', 'Adelante, si la cuadrilla usa guantes y botas de hule'],
+        'Menos de 10 pies no se permite para trabajadores no calificados. Las opciones son distancia, o desenergizar y aterrizar, o que la compañía de luz ponga protección. Un vigía te ayuda a mantener la distancia; no la reemplaza.',
         '1926.416(a)(1); OSHA Aerial Lifts fact sheet'),
       mc('x28c', 'm7',
-        'Ray says, "I\'ve got 11 feet from the basket to the line, we\'re good." What did he forget?',
-        ['Nothing: 11 feet is more than the 10 feet required', '+It counts from any part of the machine or load, and lines sway', 'The line is probably dead this far from a substation', 'The distance rule only matters on lines above 50 kV'],
-        'Measure from the closest part: boom, jib, glass unit, tools. Allow for sway, sag and boom movement. Ten feet is the floor, not the target.',
+        'Ray dice: "Tengo 11 pies de la canastilla a la línea, estamos bien". ¿Qué se le olvidó?',
+        ['Nada: 11 pies es más que los 10 pies requeridos', '+Se mide desde cualquier parte de la máquina o de la carga, y las líneas se mecen', 'La línea probablemente está muerta tan lejos de una subestación', 'La regla de distancia solo importa en líneas de más de 50 kV'],
+        'Mide desde la parte más cercana: pluma, jib, pieza de vidrio, herramientas. Considera el balanceo, la comba de la línea y el movimiento de la pluma. Diez pies es el mínimo, no la meta.',
         '1926.416(a)(1); OSHA Aerial Lifts fact sheet')
     ] },
 
-    { id: 'x29', area: 'm7', critical: false, scenario: true, tag: 'over 50 kV', pool: [
+    { id: 'x29', area: 'm7', critical: false, scenario: true, tag: 'más de 50 kV', pool: [
       num('x29a', 'm7',
-        'A 115 kV transmission line crosses the far end of the lot. Using the related equipment rule (10 ft plus 0.4 in for every kV over 50 kV), what is the minimum clearance in inches?',
-        146, 1, 'in',
-        '115 − 50 = 65 kV over. 65 × 0.4 in = 26 in. 120 in (10 ft) + 26 in = 146 in, about 12 ft 2 in. Get the voltage in writing from the utility.',
+        'Una línea de transmisión de 115 kV cruza el fondo del lote. Usando la regla de equipo relacionada (10 pies más 0.4 pulgadas por cada kV arriba de 50 kV), ¿cuál es la distancia mínima en pulgadas?',
+        146, 1, 'pulgadas',
+        '115 − 50 = 65 kV de más. 65 × 0.4 pulgadas = 26 pulgadas. 120 pulgadas (10 pies) + 26 pulgadas = 146 pulgadas, unos 12 pies 2 pulgadas. Pide el voltaje por escrito a la compañía de luz.',
         '1926.600(a)(6); 1926.416(a)(1)'),
       num('x29b', 'm7',
-        'A 69 kV line runs near a future parking deck. Using 10 ft plus 0.4 in per kV over 50 kV, what is the minimum clearance in inches? (Round to the nearest inch.)',
-        128, 1, 'in',
-        '69 − 50 = 19 kV over. 19 × 0.4 = 7.6 in. 120 + 7.6 = 127.6, about 128 in (10 ft 8 in).',
+        'Una línea de 69 kV pasa cerca de un futuro estacionamiento de varios niveles. Usando 10 pies más 0.4 pulgadas por kV arriba de 50 kV, ¿cuál es la distancia mínima en pulgadas? (Redondea a la pulgada más cercana.)',
+        128, 1, 'pulgadas',
+        '69 − 50 = 19 kV de más. 19 × 0.4 = 7.6 pulgadas. 120 + 7.6 = 127.6, unas 128 pulgadas (10 pies 8 pulgadas).',
         '1926.600(a)(6); 1926.416(a)(1)'),
       num('x29c', 'm7',
-        'A 138 kV line is near the hospital campus. Using 10 ft plus 0.4 in per kV over 50 kV, what is the minimum clearance in inches? (Round to the nearest inch.)',
-        155, 1, 'in',
-        '138 − 50 = 88 kV over. 88 × 0.4 = 35.2 in. 120 + 35.2 = 155.2, about 155 in (12 ft 11 in).',
+        'Una línea de 138 kV está cerca del campus del hospital. Usando 10 pies más 0.4 pulgadas por kV arriba de 50 kV, ¿cuál es la distancia mínima en pulgadas? (Redondea a la pulgada más cercana.)',
+        155, 1, 'pulgadas',
+        '138 − 50 = 88 kV de más. 88 × 0.4 = 35.2 pulgadas. 120 + 35.2 = 155.2, unas 155 pulgadas (12 pies 11 pulgadas).',
         '1926.600(a)(6); 1926.416(a)(1)')
     ] },
 
-    { id: 'x30', area: 'm7', critical: false, scenario: true, tag: 'contact response', pool: [
+    { id: 'x30', area: 'm7', critical: false, scenario: true, tag: 'qué hacer si hay contacto', pool: [
       mc('x30a', 'm7',
-        'The jib touches the line. The machine is energized and Nina is in the basket. What should she do first?',
-        ['Climb down the boom as fast as she safely can', 'Jump clear of the basket onto the ground below and run', '+Stay in the basket and move the boom away if the controls work', 'Call someone on the ground to help pull her out'],
-        'Stay put and keep others away. If the controls work, move away from the line. Climbing out makes you the path to ground.',
+        'El jib toca la línea. La máquina está energizada y Nina está en la canastilla. ¿Qué debe hacer primero?',
+        ['Bajar por la pluma lo más rápido que pueda con seguridad', 'Saltar de la canastilla al suelo y correr', '+Quedarse en la canastilla y alejar la pluma si los controles funcionan', 'Llamar a alguien en el suelo para que la ayude a salir'],
+        'Quédate donde estás y mantén a los demás lejos. Si los controles funcionan, aléjate de la línea. Si te sales, te vuelves el camino a tierra.',
         '1926.416(a)(1); OSHA Aerial Lifts fact sheet'),
       mc('x30b', 'm7',
-        'The boom is in contact with the line. Dee runs toward the ground controls to help. What should the crew do?',
-        ['Let her lower the boom quickly from the ground controls to free Nina', '+Stop her, keep everyone clear, call the utility and 911', 'Have her put on rubber boots and gloves first', 'Hand her a dry wooden pole to push the boom clear'],
-        'The ground around an energized machine can be live. Nobody touches the machine or goes near it until the utility says the line is dead.',
+        'La pluma está en contacto con la línea. Dee corre hacia los controles de tierra para ayudar. ¿Qué debe hacer la cuadrilla?',
+        ['Dejar que baje la pluma rápido desde los controles de tierra para liberar a Nina', '+Detenerla, mantener a todos lejos, llamar a la compañía de luz y al 911', 'Que primero se ponga botas y guantes de hule', 'Darle una vara de madera seca para empujar la pluma'],
+        'El suelo alrededor de una máquina energizada puede estar vivo. Nadie toca la máquina ni se acerca hasta que la compañía de luz diga que la línea está muerta.',
         '1926.416(a)(1)'),
       mc('x30c', 'm7',
-        'If a fire forces the operator to leave an energized machine, how should they get off?',
-        ['Step down normally, holding the rail, one foot at a time', '+Jump clear, land feet together, then shuffle away', 'Slide down the boom, staying on the insulated section', 'Run away quickly with long strides once on the ground'],
-        'Jump clear, land feet together, shuffle away. Only if staying is more dangerous than leaving.',
+        'Si un incendio obliga al operador a dejar una máquina energizada, ¿cómo debe bajarse?',
+        ['Bajarse normal, agarrado del barandal, un pie a la vez', '+Saltar lejos, caer con los pies juntos y luego alejarse arrastrando los pies', 'Deslizarse por la pluma, quedándose en la sección aislada', 'Correr rápido con pasos largos ya en el suelo'],
+        'Salta lejos, cae con los pies juntos, aléjate arrastrando los pies. Solo si quedarte es más peligroso que salir.',
         'OSHA Aerial Lifts fact sheet; 1926.21(b)(2)')
     ] },
 
-    { id: 'x31', area: 'm7', critical: false, scenario: true, tag: 'before work near lines', pool: [
+    { id: 'x31', area: 'm7', critical: false, scenario: true, tag: 'antes de trabajar cerca de líneas', pool: [
       mc('x31a', 'm7',
-        'Before the north-face work starts, what does 1926.416(a)(3) require of the employer?',
-        ['Nothing, until a boom actually gets close to a line', '+Locate energized circuits, post signs, and tell the crew', 'Ask the utility to insulate every line near the site before work', 'Rent an insulated boom for any work near the lines'],
-        'Find the lines, mark them, tell the crew. That\'s a pre-task duty, not a reaction.',
+        'Antes de empezar el trabajo en la fachada norte, ¿qué le exige la 1926.416(a)(3) al empleador?',
+        ['Nada, hasta que una pluma de verdad se acerque a una línea', '+Ubicar los circuitos energizados, poner letreros y avisar a la cuadrilla', 'Pedir a la compañía de luz que aísle todas las líneas cerca de la obra antes de trabajar', 'Rentar una pluma aislada para cualquier trabajo cerca de las líneas'],
+        'Ubica las líneas, márcalas, avisa a la cuadrilla. Es una obligación antes de la tarea, no una reacción.',
         '1926.416(a)(3)'),
       mc('x31b', 'm7',
-        'Vic says the River Road line is "probably just phone cable." How should the crew treat it?',
-        ['As phone cable, since Vic is a licensed electrician', '+As energized until the utility confirms otherwise', 'As dead, because it isn\'t humming or sparking', 'As safe to touch if it has a covering on it'],
-        'Treat every overhead line as energized until the utility confirms otherwise. Covers on lines are weather protection, not insulation you can touch.',
+        'Vic dice que la línea de River Road "probablemente es cable de teléfono". ¿Cómo la debe tratar la cuadrilla?',
+        ['Como cable de teléfono, porque Vic es electricista con licencia', '+Como energizada hasta que la compañía de luz confirme lo contrario', 'Como muerta, porque no zumba ni echa chispas', 'Como segura de tocar si tiene forro'],
+        'Trata toda línea aérea como energizada hasta que la compañía de luz confirme lo contrario. El forro de las líneas es protección contra el clima, no un aislamiento que puedas tocar.',
         'OSHA Aerial Lifts fact sheet; 1926.416(a)(1)'),
       mc('x31c', 'm7',
-        'Which of these protects a non-electrical crew working near an energized line?',
-        ['Using a wooden ladder on the platform near the line', 'Wearing rubber-soled boots and leather gloves', '+Keeping the distance, or de-energized and grounded lines', 'Putting an insulated bucket on whatever lift the crew happens to use'],
-        'Distance, or de-energize and ground, or utility guarding. Those are the options under 1926.416(a)(1).',
+        '¿Cuál de estas cosas protege a una cuadrilla no eléctrica que trabaja cerca de una línea energizada?',
+        ['Usar una escalera de madera en la plataforma cerca de la línea', 'Usar botas con suela de hule y guantes de cuero', '+Mantener la distancia, o que las líneas estén desenergizadas y aterrizadas', 'Poner una canastilla aislada en la plataforma que la cuadrilla tenga a la mano'],
+        'Distancia, o desenergizar y aterrizar, o protección de la compañía de luz. Esas son las opciones bajo la 1926.416(a)(1).',
         '1926.416(a)(1)')
     ] },
 
     /* =====================================================================
-       MODULE 8 — Rescue (4 slots, 1 critical)
+       MÓDULO 8 — Rescate (4 espacios, 1 crítico)
        ===================================================================== */
-    { id: 'x32', area: 'm8', critical: true, scenario: true, tag: 'rescue plan', pool: [
+    { id: 'x32', area: 'm8', critical: true, scenario: true, tag: 'plan de rescate', pool: [
       mc('x32a', 'm8',
-        'Nina\'s crew is about to go up at the curtain wall. Nobody on the ground knows where the emergency lowering is. What\'s missing?',
-        ['Nothing: 911 and the fire department\'s ladder truck can get them down', '+A rescue plan with a trained person at the ground controls', 'A second harness and lanyard stored on the platform', 'A taller boom so they can reach the roof as an exit'],
-        'Before anyone goes up: a documented rescue plan, a trained person on the ground who knows that machine\'s ground controls and emergency lowering, and a backup. 911 is not a plan.',
+        'La cuadrilla de Nina está por subir en el muro cortina. Nadie en el suelo sabe dónde está el descenso de emergencia. ¿Qué falta?',
+        ['Nada: el 911 y la escalera de los bomberos los pueden bajar', '+Un plan de rescate con una persona capacitada en los controles de tierra', 'Un segundo arnés y cordón guardados en la plataforma', 'Una pluma más alta para que puedan salir por el techo'],
+        'Antes de que alguien suba: un plan de rescate por escrito, una persona capacitada en el suelo que conozca los controles de tierra y el descenso de emergencia de esa máquina, y un respaldo. El 911 no es un plan.',
         'ANSI/SAIA A92.22; 1926.453(b)(2)(ix)'),
       multi('x32b', 'm8',
-        'Jordan is reviewing the site MEWP rescue plan. Select everything it should include.',
-        ['+Who on the ground is trained on each machine\'s ground controls and emergency lowering', '+How to bring down a suspended worker quickly', '+Equipment on hand and how to call for help', '+A backup method if the machine itself has failed', 'The superintendent\'s cell number only'],
-        'Who, how, with what and the backup. Train the ground person on each machine, and rehearse it.',
+        'Jordan está revisando el plan de rescate de MEWP de la obra. Selecciona todo lo que debe incluir.',
+        ['+Quién en el suelo está capacitado en los controles de tierra y el descenso de emergencia de cada máquina', '+Cómo bajar rápido a un trabajador suspendido', '+El equipo disponible y cómo pedir ayuda', '+Un método de respaldo si la máquina misma falló', 'Solo el número de celular del superintendente'],
+        'Quién, cómo, con qué y el respaldo. Capacita a la persona de tierra en cada máquina, y practíquenlo.',
         'ANSI/SAIA A92.22; 1926.502(d)(20)'),
       mc('x32c', 'm8',
-        'When should the rescue plan be in place?',
-        ['After the first emergency, so it reflects what happened', '+Before anyone goes up, as part of the risk assessment', 'Only for lifts working over 40 feet above the ground', 'Only if the rental company or the owner asks for one'],
-        'Before use. Know how you get down before you go up.',
+        '¿Cuándo debe estar listo el plan de rescate?',
+        ['Después de la primera emergencia, para que refleje lo que pasó', '+Antes de que alguien suba, como parte de la evaluación de riesgos', 'Solo para plataformas que trabajan a más de 40 pies del suelo', 'Solo si la compañía de renta o el dueño lo piden'],
+        'Antes de usarla. Sabe cómo vas a bajar antes de subir.',
         'ANSI/SAIA A92.22')
     ] },
 
-    { id: 'x33', area: 'm8', critical: false, scenario: true, tag: 'ground controls / emergency lowering', pool: [
+    { id: 'x33', area: 'm8', critical: false, scenario: true, tag: 'controles de tierra / descenso de emergencia', pool: [
       mc('x33a', 'm8',
-        'Ray is at about 40 ft at the curtain wall. He says he feels dizzy and can\'t run the controls. What does Tasha do first?',
-        ['Climb up the boom to reach him and run the controls', 'Call 911 and wait for the fire department\'s ladder', '+Tell Ray she\'s taking over and lower him from the ground controls', 'Send another lift up beside him so someone can pull him across'],
-        'Lower controls override the upper controls; that\'s what they\'re for. Bring him down, call for help, and keep the path clear.',
+        'Ray está a unos 40 pies en el muro cortina. Dice que se siente mareado y no puede manejar los controles. ¿Qué hace Tasha primero?',
+        ['Subir por la pluma para llegar a él y manejar los controles', 'Llamar al 911 y esperar la escalera de los bomberos', '+Decirle a Ray que ella toma el control y bajarlo desde los controles de tierra', 'Mandar otra plataforma junto a él para que alguien lo pase'],
+        'Los controles inferiores anulan los superiores; para eso son. Bájalo, pide ayuda y mantén despejado el camino.',
         '1926.453(b)(2)(ix)'),
       mc('x33b', 'm8',
-        'When may someone operate the lower controls while a worker is in the basket?',
-        ['Any time the ground person thinks it\'s needed', '+With permission from the platform occupant, or in an emergency', 'Only when the platform is below 10 feet and in plain sight', 'Never: the ground controls are for the mechanic'],
-        'Lower controls are not used without permission from the employee in the lift, except in an emergency.',
+        '¿Cuándo puede alguien operar los controles inferiores mientras hay un trabajador en la canastilla?',
+        ['Cuando la persona en el suelo crea que hace falta', '+Con permiso del ocupante de la plataforma, o en una emergencia', 'Solo cuando la plataforma está abajo de 10 pies y a la vista', 'Nunca: los controles de tierra son para el mecánico'],
+        'Los controles inferiores no se usan sin permiso del trabajador que está en la plataforma, salvo en una emergencia.',
         '1926.453(b)(2)(ix)'),
       mc('x33c', 'm8',
-        'The boom has lost all power at height. The ground controls do nothing. What\'s the next step in the plan?',
-        ['Wait for the battery to recover and try the controls again', '+Use the manual emergency lowering system and call the backup', 'Jump-start the machine from a pickup truck\'s battery', 'Have the occupant climb down the boom to the ground'],
-        'Most MEWPs have an auxiliary or manual lowering system for exactly this. Know where it is on each machine; familiarization covers it.',
+        'La pluma se quedó sin energía en lo alto. Los controles de tierra no hacen nada. ¿Cuál es el siguiente paso del plan?',
+        ['Esperar a que la batería se recupere y volver a probar los controles', '+Usar el sistema manual de descenso de emergencia y activar el respaldo', 'Pasarle corriente a la máquina con la batería de una camioneta', 'Que el ocupante baje por la pluma hasta el suelo'],
+        'La mayoría de las MEWP tienen un sistema auxiliar o manual de descenso justo para esto. Sabe dónde está en cada máquina; la familiarización lo cubre.',
         'ANSI/SAIA A92.24; ANSI/SAIA A92.22')
     ] },
 
-    { id: 'x34', area: 'm8', critical: false, scenario: true, tag: 'suspended worker', pool: [
+    { id: 'x34', area: 'm8', critical: false, scenario: true, tag: 'trabajador suspendido', pool: [
       seq('x34a', 'm8',
-        'A glazier was thrown from the basket and is hanging from his lanyard below the platform. Put the response in order.',
-        ['Call for help and start the rescue plan',
-         'Talk to him and keep him calm; have him use relief straps or move his legs if he can',
-         'Lower the platform carefully with the ground controls, watching his position',
-         'Get him to the ground and supported, and have him checked medically',
-         'Tag the gear and the machine out and report the incident'],
-        'Alarm, reassure, lower, care, report. Suspension can become dangerous within minutes, so the plan has to move fast.',
+        'Un vidriero salió expulsado de la canastilla y está colgando de su cordón debajo de la plataforma. Pon la respuesta en orden.',
+        ['Pedir ayuda y arrancar el plan de rescate',
+         'Hablarle y mantenerlo tranquilo; que use las cintas de alivio o mueva las piernas si puede',
+         'Bajar la plataforma con cuidado desde los controles de tierra, vigilando su posición',
+         'Llevarlo al suelo, apoyarlo y que lo revise un médico',
+         'Etiquetar fuera de servicio el equipo y la máquina, y reportar el incidente'],
+        'Alarma, calma, bajar, atender, reportar. La suspensión se puede volver peligrosa en minutos, así que el plan tiene que ser rápido.',
         '1926.502(d)(20); ANSI/SAIA A92.22'),
       mc('x34b', 'm8',
-        'Why is speed so important when someone is suspended in a harness?',
-        ['They will panic and may unclip themselves', '+Hanging still in a harness can turn deadly within minutes', 'The lanyard keeps stretching and may let them reach the ground', 'OSHA fines are higher after 30 minutes of hanging'],
-        'Suspension intolerance can develop within minutes. Plan for prompt rescue and get the worker down fast.',
+        '¿Por qué es tan importante la rapidez cuando alguien está suspendido en un arnés?',
+        ['Le va a dar pánico y puede desengancharse solo', '+Colgar quieto en un arnés puede volverse mortal en minutos', 'El cordón se sigue estirando y puede llegar al suelo', 'Las multas de OSHA suben después de 30 minutos colgado'],
+        'La intolerancia a la suspensión puede aparecer en minutos. Planea un rescate rápido y baja al trabajador pronto.',
         '1926.502(d)(20)'),
       mc('x34c', 'm8',
-        'After a fall arrest, the lanyard\'s energy absorber has deployed. What happens to it?',
-        ['Repack the absorber pouch and keep using it', '+Remove it from service; a deployed absorber is not reused', 'Move it to scissor-lift use only, where falls are short', 'Keep using it until the next annual inspection'],
-        'Components that arrested a fall are removed from service. A deployed absorber is done.',
+        'Después de detener una caída, el amortiguador del cordón se abrió. ¿Qué pasa con él?',
+        ['Se vuelve a empacar el amortiguador y se sigue usando', '+Se retira de servicio; un amortiguador abierto no se vuelve a usar', 'Se pasa a usar solo en tijeras, donde las caídas son cortas', 'Se sigue usando hasta la siguiente inspección anual'],
+        'Los componentes que detuvieron una caída se retiran de servicio. Un amortiguador abierto ya no sirve.',
         '1926.502(d)(19)')
     ] },
 
-    { id: 'x35', area: 'm8', critical: false, scenario: true, tag: 'rescue roles', pool: [
+    { id: 'x35', area: 'm8', critical: false, scenario: true, tag: 'papeles en el rescate', pool: [
       mc('x35a', 'm8',
-        'Who should be at the ground controls position when Nina\'s crew works at height?',
-        ['Whoever happens to be closest to the lift when something goes wrong', '+Someone trained on that machine\'s ground controls, close by', 'Only the safety manager, who owns the rescue plan', 'Nobody: the operator can always lower themselves'],
-        'The rescue plan names a trained ground person for each machine. Untrained people at the ground controls can make things worse.',
+        '¿Quién debe estar en la posición de los controles de tierra cuando la cuadrilla de Nina trabaja en altura?',
+        ['El que esté más cerca de la plataforma cuando algo salga mal', '+Alguien capacitado en los controles de tierra de esa máquina, cerca', 'Solo el gerente de seguridad, que es el dueño del plan de rescate', 'Nadie: el operador siempre se puede bajar solo'],
+        'El plan de rescate nombra a una persona de tierra capacitada para cada máquina. Gente sin capacitación en los controles de tierra puede empeorar las cosas.',
         'ANSI/SAIA A92.22; ANSI/SAIA A92.24'),
       mc('x35b', 'm8',
-        'The occupant (not the operator) is in the basket when the operator collapses. What should the occupant know how to do?',
-        ['Nothing: occupants just ride along and follow the operator\'s lead', '+Use the platform controls to bring it down, as briefed', 'Climb down the boom to get help from the ground', 'Step off onto the roof or the nearest floor slab'],
-        'Occupants are instructed on emergency controls and procedures for the machine they ride. That\'s why the briefing happens before going up.',
+        'El ocupante (no el operador) está en la canastilla cuando el operador se desmaya. ¿Qué debe saber hacer el ocupante?',
+        ['Nada: los ocupantes solo van de pasajeros y siguen al operador', '+Usar los controles de la plataforma para bajarla, como se le explicó', 'Bajar por la pluma para pedir ayuda en el suelo', 'Pasarse al techo o a la losa más cercana'],
+        'A los ocupantes se les instruye sobre los controles y procedimientos de emergencia de la máquina en la que van. Por eso la plática se da antes de subir.',
         'ANSI/SAIA A92.24'),
       mc('x35c', 'm8',
-        'Jordan wants to test the rescue plan. What\'s the best practice?',
-        ['File it with the site documents and wait', '+Run a timed drill using ground controls and manual lowering', 'Ask the rental company to test it at delivery of each machine', 'Read it aloud once at the morning huddle'],
-        'Practice it. A drill shows whether the trained person, the equipment and the timing are real.',
+        'Jordan quiere poner a prueba el plan de rescate. ¿Qué es lo mejor?',
+        ['Archivarlo con los documentos de la obra y esperar', '+Hacer un simulacro cronometrado con los controles de tierra y el descenso manual', 'Pedirle a la compañía de renta que lo pruebe al entregar cada máquina', 'Leerlo en voz alta una vez en la reunión de arranque'],
+        'Practícalo. Un simulacro muestra si la persona capacitada, el equipo y los tiempos son reales.',
         'ANSI/SAIA A92.22')
     ] }
   ];
 
   C.setExam({
-    title: 'Final assessment',
+    title: 'Evaluación final',
     minutes: 20,
     rules: { pass: 0.8, attempts: 3, criticalRequired: true, count: 35 },
     blueprint: { count: 35, critical: 7, pool: 3, areas: { m1: 3, m2: 4, m3: 5, m4: 5, m5: 5, m6: 5, m7: 4, m8: 4 } },
     intro: [
-      '35 questions drawn at random from the pools, mostly Riverside scenarios. Take your time; there is no clock.',
-      'To pass you need 80% (28 of 35) and every critical item correct. Critical items cover the pre-start inspection, ground and slope, tying off to the platform, rated capacity, overhead crushing, power-line distance and the rescue plan.',
-      'You have 3 attempts. If you miss, the course reopens the modules tied to what you missed. Review them before your next try.'
+      '35 preguntas tomadas al azar de los grupos de preguntas, casi todas escenarios de Riverside. Tómate tu tiempo; no hay reloj.',
+      'Para aprobar necesitas 80% (28 de 35) y todas las preguntas críticas correctas. Las preguntas críticas cubren la inspección previa al uso, el terreno y la pendiente, amarrarse a la plataforma, la capacidad de la plataforma, el aplastamiento contra estructuras de arriba, la distancia de las líneas eléctricas y el plan de rescate.',
+      'Tienes 3 intentos. Si no apruebas, el curso vuelve a abrir los módulos de lo que fallaste. Repásalos antes de tu siguiente intento.'
     ],
     certificate: C.meta ? C.meta.certificate : '',
     slots: slots
