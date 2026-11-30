@@ -1,39 +1,42 @@
 /* ==========================================================================
-   Module 4 — Inspecciona, etiqueta y capacita a la cuadrilla (15 min · Storyline + Rise)
-   Spanish edition of ladders-stairways/content/m4.js. Same ids, structure and citations.
-   Voice: Tasha (lead hand, competent person), first person, peer to peer ("tú").
+   Module 4 — Inspecciona, etiqueta, capacita y para el trabajo (15 min · Storyline + Rise)
+   Spanish edition of ladders-stairways/content/m4.js (v2, competent person level). Same ids, structure and citations.
+   Voice: Tasha (newly designated competent person), first person, peer to peer ("tú").
    Facts: docs/ladders-stairways/BUILD-SPEC.md §7 (1926.1053(a)(18)–(24), (b)(15)–(18), 1926.1060, 1926.501(b)(4)).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm4', num: 4, title: 'Inspecciona, etiqueta y capacita a la cuadrilla', minutes: 15,
+  id: 'm4', num: 4, title: 'Inspecciona, etiqueta, capacita y para el trabajo', minutes: 15,
   build: 'Storyline + Rise',
-  tagline: 'Una escalera mala que dejas en el rack es una escalera que alguien va a subir.',
+  tagline: 'Tu inspección, tu etiqueta, tu registro de capacitación, tu decisión de parar.',
   hero: 'img_m4_hero',
   objectives: [
-    'Inspeccionar una escalera portátil y decidir: dejarla en servicio, o ponerle la etiqueta "No usar" y retirarla hasta que se repare a su diseño original.',
-    'Reconocer cuándo una escalera de gato necesita un dispositivo de seguridad para escaleras, una SRL o una jaula (subida de 24 pies), y proteger una escotilla de techo abierta.',
-    'Capataces: capacitar a cada trabajador, como persona competente, en los cinco temas de 1926.1060, y saber cuándo volver a capacitar.'
+    'Como persona competente, inspeccionar las escaleras portátiles periódicamente y después de cualquier suceso que pueda afectar su uso seguro, y decidir: en servicio, o con la etiqueta "No usar" y retirada hasta que se repare a su diseño original.',
+    'Revisar una escalera de gato contra la regla de los 24 pies de subida y proteger una escotilla de techo abierta.',
+    'Dar la capacitación de escaleras de mano y escaleras fijas a la cuadrilla, como persona competente, en los cinco temas de 1926.1060, llevar el registro y volver a capacitar cuando haga falta.',
+    'Usar tu autoridad para parar o corregir un acceso inseguro, incluso el de la cuadrilla de un subcontratista, cuando el programa aprieta.'
   ],
-  citations: ['29 CFR 1926.1053(b)(15)', '29 CFR 1926.1053(b)(16)–(18)', '29 CFR 1926.1053(a)(12)', '29 CFR 1926.1053(a)(18)–(19)', '29 CFR 1926.1053(a)(24)',
-              '29 CFR 1926.501(b)(4)', '29 CFR 1926.1060(a)–(b)', '29 CFR 1926.32(f)', 'ANSI A14 duty ratings'],
+  citations: ['29 CFR 1926.32(f)', '29 CFR 1926.1053(b)(15)', '29 CFR 1926.1053(b)(16)–(18)', '29 CFR 1926.1053(a)(8)', '29 CFR 1926.1053(a)(12)', '29 CFR 1926.1053(a)(18)–(19)', '29 CFR 1926.1053(a)(24)',
+              '29 CFR 1926.501(b)(4)', '29 CFR 1926.1060(a)–(b)', 'ANSI A14 duty ratings'],
   jobAids: [
-    { title: 'Inspección de la escalera antes de usarla + etiquetado', file: 'jobaids/ladder-pre-use-inspection.html', pdf: 'jobaids/pdf/ladder-pre-use-inspection.pdf',
-      desc: 'Cada trabajador, cada escalera, cada vez. Cuándo retirar escaleras de tijera y de extensión, los pasos para etiquetarlas y el registro periódico de la persona competente.' },
-    { title: 'Charla de escaleras + registro de capacitación', file: 'jobaids/ladder-talk-training-record.html', pdf: 'jobaids/pdf/ladder-talk-training-record.pdf',
-      desc: 'Para capataces: una charla de 10 minutos que cubre los cinco temas de 1926.1060, el registro de capacitación y cuándo volver a capacitar.' }
+    { title: 'Lista de inspección de escaleras de la PC + registro de etiquetado', file: 'jobaids/ladder-pre-use-inspection.html', pdf: 'jobaids/pdf/ladder-pre-use-inspection.pdf',
+      desc: 'Tu inspección periódica y después de un suceso: cuándo retirar escaleras de tijera y de extensión, los cuatro pasos para etiquetar, una etiqueta "No usar" y el registro de inspección y etiquetado.' },
+    { title: 'Registro de capacitación de la cuadrilla + charla de 10 minutos', file: 'jobaids/ladder-talk-training-record.html', pdf: 'jobaids/pdf/ladder-talk-training-record.pdf',
+      desc: 'La charla que das como persona competente, con los cinco temas de 1926.1060, más el registro de capacitación y cuándo volver a capacitar.' },
+    { title: 'Firma de la verificación en campo', file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf',
+      desc: 'Las siete tareas de persona competente que tu gerente de seguridad observa en la obra antes de que te designen.' }
   ],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l1', title: 'Decide primero: en servicio o con etiqueta', minutes: 5, blocks: [
-      { type: 'hero', kicker: 'Módulo 4 · Inspecciona, etiqueta y capacita', title: 'En servicio o con etiqueta',
-        text: 'Viernes, 6:50 a. m. Diez escaleras en el rack del nivel 1. Antes de decirte qué reviso yo, sepáralas tú.',
+    { id: 'm4-l1', title: 'Decide primero: tu inspección periódica', minutes: 6, blocks: [
+      { type: 'hero', kicker: 'Módulo 4 · Inspecciona, etiqueta, capacita, para el trabajo', title: 'Tu inspección, tu decisión',
+        text: 'Viernes, 6:50 a. m. Diez escaleras en el rack del nivel 1, y yo soy la persona competente que firma el registro. Sepáralas tú.',
         media: 'img_m4_hero',
-        narration: 'Módulo cuatro. Viernes, diez para las siete. Hay diez escaleras en el rack del vestíbulo del nivel 1, y las cuadrillas las recogen a las siete. Antes de decirte qué reviso yo, sepáralas tú.',
+        narration: 'Módulo cuatro. Viernes, diez para las siete. Mi inspección periódica del rack de escaleras en el vestíbulo del nivel 1. Diez escaleras, y las cuadrillas las recogen a las siete. Yo soy la persona competente, así que lo que yo firme, eso suben. Sepáralas tú primero.',
         sb: { visual: 'Foto de banner: escaleras en un rack de obra, o un trabajador inspeccionando una escalera (con EPP).', search: 'construction ladder inspection worker', build: 'Bloque de banner de Rise.' } },
 
-      { type: 'sort', id: 'm4-sort-rack', title: 'El rack del viernes: ¿en servicio o con etiqueta?',
-        prompt: 'Toca cada escalera y luego toca a dónde va. Dos minutos, igual que yo.',
+      { type: 'sort', id: 'm4-sort-rack', title: 'Tu inspección periódica: ¿en servicio o con etiqueta?',
+        prompt: 'Tú eres la persona competente. Toca cada escalera y luego toca tu decisión. Dos minutos, igual que yo.',
         buckets: [
           { id: 'in', label: 'En servicio', hint: 'Segura para subir hoy' },
           { id: 'out', label: 'Etiquetar y retirar', hint: '"No usar", fuera del rack' }
@@ -55,12 +58,12 @@ COURSE.addModule({
             fb: 'Sin etiqueta, no hay clasificación. No puedes probar que aguanta al trabajador más sus herramientas. Etiquétala; pide una etiqueta de reemplazo al fabricante.' },
           { text: 'Escalera de madera pintada de azul sólido, los dos largueros', art: 'assets/art/equip-ladder-paint.svg', bucket: 'out',
             fb: 'La pintura opaca esconde grietas y madera podrida. A las de madera solo se les ponen etiquetas en una cara. Etiquétala. 1926.1053(a)(12).' },
-          { text: 'Escalera de tijera de 8 pies: pasta de tablaroca pegado en tres peldaños, por lo demás en buen estado', art: 'assets/art/equip-ladder-mud.svg', bucket: 'in',
-            fb: 'Esta es la trampa. La pasta es un peligro de resbalón, no un defecto. Ráspalo y vuelve a servicio. 1926.1053(b)(2).' },
+          { text: 'Escalera de tijera de 8 pies: pasta de tablaroca pegada en tres peldaños, por lo demás en buen estado', art: 'assets/art/equip-ladder-mud.svg', bucket: 'in',
+            fb: 'Esta es la trampa. La pasta es un peligro de resbalón, no un defecto. Ráspala y vuelve a servicio. 1926.1053(b)(2).' },
           { text: 'Escalera de extensión de aluminio: uniones de los peldaños blancas y picadas por la corrosión', art: 'assets/art/equip-ladder-corroded.svg', bucket: 'out',
             fb: 'Las piezas corroídas están en la lista de defectos. Las uniones picadas fallan con carga. Etiquétala. 1926.1053(b)(16).' }
         ],
-        narration: 'Toca cada escalera y luego toca a dónde va. En servicio, o etiquetar y retirar. Dos minutos, igual que yo.',
+        narration: 'Tú eres la persona competente haciendo la inspección periódica. Toca cada escalera y luego toca tu decisión. En servicio, o etiquetar y retirar. Dos minutos, igual que yo.',
         sb: { visual: 'Diez ilustraciones de escaleras (assets/art/equip-*.svg, 400×300) como tarjetas; dos destinos con estilo de rack y de bote de etiquetas rojas.', search: 'ladder inspection damaged rung', build: 'Storyline arrastrar y soltar: 10 elementos, 2 destinos (En servicio / Etiquetar y retirar); capa de retroalimentación por elemento con cita. Alternativa en Rise: actividad de clasificación.' } },
 
       { type: 'callout', variant: 'note', title: 'La que engañó a casi todos',
@@ -91,6 +94,18 @@ COURSE.addModule({
         body: 'Las escaleras portátiles con defectos estructurales (peldaños rotos o que faltan, largueros rotos o rajados, piezas corroídas o defectuosas) se marcan o etiquetan "No usar" de inmediato y se retiran hasta repararlas. La reparación devuelve el diseño original.',
         narration: 'Las escaleras portátiles con defectos estructurales se etiquetan o marcan de inmediato y se retiran hasta que se reparen. Y la reparación tiene que devolverles su diseño original.' },
 
+      { type: 'mcq', id: 'm4-mcq-occurrence',
+        question: '10:20 a. m. Nate te habla por radio: una plataforma de tijera se echó en reversa contra la escalera de extensión de 24 pies del entrepiso. "Se ve bien. Mi muchacho ya se va a subir otra vez." ¿Cuál es tu decisión?',
+        options: [
+          { text: 'Paras la subida. Tú la inspeccionas ahorita, antes de que alguien la use, y anotas lo que encuentres', correct: true, fb: 'Correcto. Un golpe es exactamente el tipo de suceso que activa tu inspección. "Se ve bien" desde el otro lado del piso no es una inspección.' },
+          { text: 'Está bien si el trabajador de Nate la revisa él mismo primero', correct: false, fb: 'Que el usuario la revise está bien, pero después de un suceso la inspecciona la persona competente.' },
+          { text: 'Que terminen hoy; está en la lista de inspección del viernes', correct: false, fb: 'La regla dice periódicamente y después de cualquier suceso. El viernes es demasiado tarde para una escalera que acaba de golpear una plataforma.' }
+        ],
+        explain: 'Una persona competente inspecciona las escaleras en busca de defectos visibles periódicamente y después de cualquier suceso que pueda afectar su uso seguro. El golpe de un vehículo es ese suceso.',
+        cite: '1926.1053(b)(15)',
+        narration: 'Diez y veinte. Nate te habla por radio. Una plataforma de tijera se echó en reversa contra la escalera de extensión del entrepiso. Dice que se ve bien y que su trabajador ya se va a subir otra vez. ¿Cuál es tu decisión?',
+        sb: { visual: 'Gráfico de llamada por radio con el avatar de Nate; escalera en el entrepiso con la plataforma al fondo.', build: 'Storyline: una sola opción, capas de retroalimentación por opción con cita.' } },
+
       { type: 'checkreview', id: 'm4-log-review', title: 'Encuentra lo que se le pasó al registro del mes pasado',
         intro: 'Este es el registro de escaleras de Riverside de la última inspección periódica. Tres entradas tienen un problema. Toca cada fila que tú no firmarías.',
         columns: ['Fecha', 'Escalera / ID', 'Inspeccionó', 'Resultado', 'Notas'],
@@ -109,10 +124,10 @@ COURSE.addModule({
         narration: 'Este es el registro de escaleras de Riverside de la última inspección periódica. Tres entradas tienen un problema. Toca cada fila que tú no firmarías.',
         sb: { visual: 'Tabla estilo tabla con clip; las filas marcadas llevan una marca roja al margen.', build: 'Storyline: cada fila es un botón con estado Seleccionado; Enviar compara con las 3 filas con error; la capa de retroalimentación lista cada omisión con su razón y cita.' } },
 
-      { type: 'callout', variant: 'tip', title: 'Capataz: quién inspecciona y cuándo',
-        body: 'Cada trabajador revisa la escalera antes de subir. Además, una persona competente la inspecciona periódicamente y después de cualquier cosa que la pueda afectar: una caída, un golpe de un vehículo, que se caiga de la camioneta. Anótalo para que lo puedas demostrar.',
+      { type: 'callout', variant: 'tip', title: 'Tu inspección, por escrito',
+        body: 'Los trabajadores revisan su escalera antes de subir. Tú inspeccionas periódicamente y después de cualquier cosa que la pueda afectar: una caída, un golpe de un vehículo, que se caiga de la camioneta. Anota cada escalera, cada hallazgo, cada etiqueta. Si no está por escrito, no puedes demostrar que pasó.',
         cite: '1926.1053(b)(15)',
-        narration: 'Capataces, esta les toca a ustedes. Cada trabajador revisa su escalera antes de subir. Además, una persona competente la inspecciona periódicamente, y después de cualquier cosa que la pueda dañar: una caída, una plataforma que se le estrella, que se caiga de la camioneta. Anótalo para que lo puedas comprobar.' },
+        narration: 'Esta te toca a ti. Los trabajadores revisan su escalera antes de subir. Además, tú inspeccionas periódicamente, y después de cualquier cosa que pueda dañar la escalera: una caída, una plataforma que se le estrella, que se caiga de la camioneta. Anota cada escalera, cada hallazgo, cada etiqueta. Si no está por escrito, no puedes demostrar que pasó.' },
 
       { type: 'video', media: 'vid_m4', caption: 'De CPWR, el Centro de Investigación y Capacitación en Construcción (video en inglés).',
         watchFor: 'Pon atención a cuáles problemas de escaleras aparecen más en las caídas en construcción. La mayoría los detecta una revisión de 60 segundos.',
@@ -122,10 +137,10 @@ COURSE.addModule({
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l2', title: 'La escalera de gato a la escotilla del techo', minutes: 3, blocks: [
+    { id: 'm4-l2', title: 'La escalera de gato a la escotilla del techo', minutes: 2, blocks: [
       { type: 'quote', speaker: 'marco', mood: 'calm',
-        text: 'El inspector del techo viene a las diez. La única forma de subir es la escalera de gato a la escotilla. ¿Esa cosa cumple, o necesito una jaula?',
-        narration: 'El inspector del techo viene a las diez. La única forma de subir es la escalera de gato a la escotilla. ¿Esa cosa cumple, o necesito una jaula?' },
+        text: 'El inspector del techo viene a las diez. La única forma de subir es la escalera de gato a la escotilla. Tú eres la persona competente: ¿necesito una jaula, o estamos bien?',
+        narration: 'El inspector del techo viene a las diez. La única forma de subir es la escalera de gato a la escotilla. Tú eres la persona competente. ¿Necesito una jaula, o estamos bien?' },
 
       { type: 'labeled', src: 'assets/art/m4-roof-hatch.svg',
         alt: 'Vista en corte: una escalera de gato de acero desde el piso del nivel 4, unos 12 pies hasta una escotilla de techo abierta, con un barandal de escotilla en el techo y largueros que sobresalen por encima del nivel del techo.',
@@ -144,7 +159,7 @@ COURSE.addModule({
         narration: 'Esta es la regla. Cuando la subida de una escalera de gato es de veinticuatro pies o más, lleva un dispositivo de seguridad para escaleras, o una línea de vida autorretráctil con plataformas de descanso, o una jaula o pozo con tramos de no más de cincuenta pies. Y fíjate en la segunda parte: una subida corta cuya parte de arriba queda a más de veinticuatro pies sobre un nivel más bajo también necesita protección.' },
 
       { type: 'mcq', id: 'm4-mcq-hatch',
-        question: 'La subida de la escalera del techo es de unos 12 pies. El inspector sube a las 10:00 con Marco. ¿Qué es lo único que te aseguras antes de que suban?',
+        question: 'La subida de la escalera del techo es de unos 12 pies. Marco y el inspector suben a las 10:00. ¿Qué le dices a Marco, y qué revisas antes de que suban?',
         options: [
           { text: 'Instalar una jaula en la escalera antes de que alguien la use', correct: false, fb: 'Una subida de 12 pies no activa la regla de los 24 pies. El riesgo más grande está arriba.' },
           { text: 'Que la escotilla abierta esté protegida con barandal y puerta, o que la cierren detrás de ellos', correct: true, fb: 'Correcto. Una escotilla abierta es un hueco en el techo. Protégela o ciérrala. 1926.501(b)(4).' },
@@ -158,19 +173,19 @@ COURSE.addModule({
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l3', title: 'La charla con la cuadrilla', minutes: 7, blocks: [
-      { type: 'text', heading: 'Capacitar es trabajo de una persona competente',
-        body: ['Todos los que usan escaleras de mano y escaleras fijas reciben capacitación, y quien capacita tiene que ser una persona competente: alguien que sabe detectar los peligros y tiene la autoridad para corregirlos.',
-               'Cinco temas. No es un video y una firma: es una plática, una demostración y tú viéndolos hacerlo.'],
+    { id: 'm4-l3', title: 'Capacita a la cuadrilla y lleva el registro', minutes: 4, blocks: [
+      { type: 'text', heading: 'Quien capacita tiene que ser una persona competente. Ese eres tú.',
+        body: ['Todos los que usan escaleras de mano y escaleras fijas reciben capacitación, y la Subparte X dice que quien capacita es una persona competente. No el video de seguridad, no la oficina del subcontratista.',
+               'Tú la das, tú los ves hacerlo y tú llevas el registro: nombre, fecha, temas cubiertos, lo que observaste y tu firma.'],
         cite: '1926.1060(a)(1)',
-        narration: 'Esta parte les toca a los capataces. Todos los que usan escaleras de mano y escaleras fijas reciben capacitación, y quien capacita tiene que ser una persona competente. Alguien que sabe detectar los peligros y tiene la autoridad para corregirlos. Cinco temas. No es un video y una firma. Es una plática, una demostración, y tú viéndolos hacerlo.' },
+        narration: 'Esta parte es tuya. Todos los que usan escaleras de mano y escaleras fijas en esta obra reciben capacitación, y la regla dice que quien capacita es una persona competente. No un video, no la oficina del subcontratista. Tú la das, tú los ves hacerlo y tú llevas el registro. Nombre, fecha, los temas, lo que los viste hacer, y tu firma.' },
 
       { type: 'accordion', title: 'Los cinco temas, en palabras sencillas',
         items: [
           { title: '1. Los peligros de caída de aquí', body: 'Nuestras escaleras fijas, nuestras escaleras de mano, nuestras aberturas: las bandejas de la escalera 2, el entrepiso, la escotilla del techo. Nada genérico.' },
           { title: '2. La protección contra caídas que usamos', body: 'Cómo se ponen, se mantienen y se quitan las barandas de escalera, los barandales de los descansos y el barandal de la escotilla, y quién lo hace.' },
           { title: '3. Armar, usar, colocar, cargar', body: 'Escoger la escalera, 1:4, 3 pies por encima, asegurada, apoyo parejo, de frente, siempre una mano, nada que te quite el equilibrio.' },
-          { title: '4. Clasificación de carga', body: 'La clasificación de carga cubre tu peso, tu EPP, tus herramientas y tu material. Tipo I o mejor en nuestras obras; Tipo IA si cargas material.' },
+          { title: '4. Clasificación de carga', body: 'La clasificación de carga cubre al trabajador, el EPP, las herramientas y el material. Política de Upchurch: Tipo I o mejor en nuestras obras; Tipo IA para quien cargue material.' },
           { title: '5. Las reglas mismas', body: 'Subparte X: lo que dice la norma, y que es lo mínimo, no la meta.' }
         ],
         cite: '1926.1060(a)(1)(i)–(v)',
@@ -178,9 +193,9 @@ COURSE.addModule({
         sb: { build: 'Acordeón de Rise, 5 filas.' } },
 
       { type: 'scenario', id: 'm4-crewtalk', title: 'La charla con la cuadrilla: 6:40 a. m., vestíbulo del nivel 1', scored: true,
-        intro: 'Estás capacitando a Dee y a Jules, la persona que Nate acaba de contratar. Ray está junto al café. Toma las decisiones.',
+        intro: 'Tú eres la persona competente y estás capacitando a Dee y a Jules, la persona que Nate acaba de contratar. Ray está junto al café. Toma las decisiones.',
         start: 'c1',
-        narration: 'Seis cuarenta de la mañana. Estás capacitando a Dee y a Jules, la persona que Nate acaba de contratar, en escaleras de mano y escaleras fijas. Ray está junto al café, escuchando. Toma las decisiones.',
+        narration: 'Seis cuarenta de la mañana. Tú eres la persona competente y estás capacitando a Dee y a Jules, la persona que Nate acaba de contratar, en escaleras de mano y escaleras fijas. Ray está junto al café, escuchando. Toma las decisiones.',
         sb: { visual: 'Fondo: assets/art/m4-talk.svg (Tasha y la cuadrilla en el rack de escaleras). Avatares según quién habla en cada nodo.', search: 'toolbox talk construction crew ladder', build: 'Storyline: 4 diapositivas de decisión + 3 de final. Variable numérica TalkScore (+ puntos de cada opción). La diapositiva de repaso lista cada decisión con puntos, área y cita.' },
         nodes: {
           c1: { speaker: 'ray', art: 'assets/art/m4-talk.svg',
@@ -190,7 +205,7 @@ COURSE.addModule({
                 fb: 'Mantuviste a Ray de tu lado y la capacitación fue de verdad. Diez minutos valen más que una firma.' },
               { text: 'Firmas la hoja por los dos; ya los corregirás en el piso después.', next: 'c2x', tone: 'bad', score: 0, area: 'Capacitación', cite: '1926.1060(a)(1)',
                 fb: 'Una hoja firmada sin capacitación es un registro de nada. Y Jules empezó hoy.' },
-              { text: 'Les das la tarjeta de bolsillo para que la lean en el receso.', next: 'c2', tone: 'ok', score: 4, area: 'Capacitación', cite: '1926.1060(a)(1)',
+              { text: 'Les das la tarjeta del plan de acceso para que la lean en el receso.', next: 'c2', tone: 'ok', score: 4, area: 'Capacitación', cite: '1926.1060(a)(1)',
                 fb: 'La tarjeta ayuda. Pero no es capacitación de una persona competente.' }
             ] },
           c2x: { speaker: 'tasha',
@@ -199,7 +214,7 @@ COURSE.addModule({
               { text: 'Bajas a Jules, la cambias por una de 8 pies y das los diez minutos ahorita, ahí mismo.', next: 'c3', tone: 'ok', score: 5, area: 'Capacitación', cite: '1926.1053(b)(13)',
                 fb: 'Buena recuperación. La capacitación sí se dio, una hora tarde y después de un casi accidente.' },
               { text: 'Le gritas que tenga cuidado y sigues caminando.', next: 'c3', tone: 'bad', score: 0, area: 'Capacitación', cite: '1926.1053(b)(13)',
-                fb: '"Ten cuidado" no corrige nada. Bájalo y consigue la escalera correcta.' }
+                fb: '"Ten cuidado" no corrige nada. Haz que baje y consigue la escalera correcta.' }
             ] },
           c2: { speaker: 'tasha',
             text: 'Le das a Jules una escalera de extensión de 20 pies para el entrepiso. ¿Qué le pides a Jules que te muestre?',
@@ -208,7 +223,7 @@ COURSE.addModule({
                 fb: 'Verlos hacerlo es como sabes. Colocación, amarre y subida en una sola demostración.' },
               { text: 'Le preguntas a Jules si ya ha usado una escalera de extensión.', next: 'c3', tone: 'ok', score: 4, area: 'Uso y colocación', cite: '1926.1060(a)(1)(iii)',
                 fb: 'Un "sí" no te dice nada. Pídele que te lo muestre.' },
-              { text: 'Le explicas la regla 1:4 y te saltas la demostración; lo demás lo aprenderá solo.', next: 'c3', tone: 'ok', score: 3, area: 'Uso y colocación', cite: '1926.1060(a)(1)(iii)',
+              { text: 'Le explicas la regla 1:4 y te saltas la demostración; lo demás lo aprenderá con la práctica.', next: 'c3', tone: 'ok', score: 3, area: 'Uso y colocación', cite: '1926.1060(a)(1)(iii)',
                 fb: 'Media lección. La colocación y la subida se aprenden haciéndolas.' }
             ] },
           c3: { speaker: 'dee',
@@ -232,17 +247,17 @@ COURSE.addModule({
                 fb: 'Volver a capacitar es parte de la regla, no un extra.' }
             ] },
           endgood: { end: true, outcome: 'good', title: 'Capacitados, con demostración y registro.',
-            text: 'Diez minutos el lunes, una demostración y volver a capacitar cuando hubo un error. Revisa tu tabla de puntos y luego llena el registro de capacitación de verdad.', cite: '1926.1060' },
+            text: 'Diez minutos, una demostración, un registro, y volver a capacitar cuando hubo un error. Revisa tu tabla de puntos y luego llena el registro de capacitación de verdad.', cite: '1926.1060' },
           endok: { end: true, outcome: 'ok', title: 'Capacitados, casi.',
             text: 'La charla se dio, pero quedó un hueco abierto. Revisa en la tabla de puntos las decisiones que te costaron.', cite: '1926.1060' },
           endbad: { end: true, outcome: 'bad', title: 'Una firma, no una capacitación.',
             text: 'La cuadrilla aprendió de escaleras como Dee: copiando. Revisa la tabla de puntos y repite la charla.', cite: '1926.1060' }
         } },
 
-      { type: 'callout', variant: 'tip', title: 'Capataz: vuelve a capacitar cuando…',
-        body: 'Alguien te demuestra que no lo trae (escalón de arriba, carga en una mano, escalera de tijera recargada). Cambia la obra o el equipo (escalera nueva, escalera de plataforma, escalera de gato). Volver a capacitar es "cuando sea necesario": tú decides y lo anotas.',
+      { type: 'callout', variant: 'tip', title: 'Vuelve a capacitar cuando…',
+        body: 'Alguien te demuestra que no lo trae (escalón de arriba, carga en una mano, escalera de tijera recargada). Cambia la obra o el equipo (escalera nueva, escalera de plataforma, escalera de gato). Llega una cuadrilla nueva de un subcontratista. Volver a capacitar es "cuando sea necesario": tú decides y lo anotas en el registro.',
         cite: '1926.1060(b)',
-        narration: 'Capataces, vuelvan a capacitar cuando alguien les demuestre que no lo trae, o cuando cambie la obra o el equipo. La regla dice cuando sea necesario. Eso lo hace su decisión, y su registro.' },
+        narration: 'Vuelve a capacitar cuando alguien te demuestre que no lo trae, cuando cambie la obra o el equipo, o cuando llegue una cuadrilla nueva de un subcontratista. La regla dice cuando sea necesario. Eso lo hace tu decisión, y tu registro.' },
 
       { type: 'toolbox', id: 'm4-toolbox', title: 'Arma tu charla de escaleras: diez minutos el lunes',
         stories: [
@@ -277,52 +292,99 @@ COURSE.addModule({
         narration: 'Una cosa. ¿Qué costumbre con escaleras vas a cambiar, o a exigir, el lunes? Escríbela con tus palabras y guarda la tarjeta donde la veas.',
         sb: { visual: 'Vista previa de la tarjeta con los colores de la marca, el texto del participante, nombre y fecha; se descarga como PNG.', build: 'Storyline: entrada de texto → variable Commitment; la capa de la tarjeta la muestra. Alternativa en Rise: entrada de texto + descarga de plantilla.' } },
 
+      { type: 'continue', label: 'Cuando el programa aprieta' }
+    ] },
+
+    /* ------------------------------------------------------------------ */
+    { id: 'm4-l4', title: 'Para el trabajo cuando el programa aprieta', minutes: 3, blocks: [
+      { type: 'text', heading: 'Autoridad que usas, o autoridad que pierdes',
+        body: ['Una persona competente detecta los peligros existentes y previsibles y tiene la autoridad para tomar medidas correctivas inmediatas. Inmediatas quiere decir mientras la gente está expuesta, no en la próxima junta.',
+               'Parar el trabajo es la herramienta. Ofrecer la forma segura más rápida de volver a arrancar es la habilidad.'],
+        cite: '1926.32(f)',
+        narration: 'Esta es la definición con la que te designaron. Una persona competente detecta los peligros existentes y previsibles, y tiene la autoridad para tomar medidas correctivas inmediatas. Inmediatas quiere decir mientras la gente está expuesta, no en la próxima junta. Parar el trabajo es la herramienta. Ofrecer la forma segura más rápida de volver a arrancar es la habilidad.' },
+
+      { type: 'scenario', id: 'm4-stopwork', title: '2:30 p. m.: la cuenta de las placas',
+        intro: 'Marco necesita el nivel 3 colgado para el lunes, para el recorrido del dueño. La cuadrilla de Nate va atrasada. Subes a la escalera 2.',
+        start: 's1',
+        narration: 'Dos y media. Marco necesita el nivel 3 colgado para el lunes, para el recorrido del dueño, y la cuadrilla de Nate va atrasada. Subes a la escalera 2.',
+        sb: { visual: 'Ilustración de la escalera 2 (assets/art/scene-stair.svg) de fondo; avatares de Nate y Marco según el nodo.', search: 'construction foreman stop work', build: 'Storyline: 2 diapositivas de decisión + 3 de final; capas de retroalimentación con cita.' },
+        nodes: {
+          s1: { speaker: 'nate', art: 'assets/art/scene-stair.svg',
+            text: 'Cuatro trabajadores de Nate están subiendo placas de tablaroca por la escalera 2. Las bandejas están vacías y la baranda de escalera del lado abierto está quitada. Nate: "Dos horas y terminamos. No me hagas esto."',
+            choices: [
+              { text: 'Paras la carga ahorita. Ofreces la solución: madera en las bandejas y la baranda otra vez puesta, unos 40 minutos con mi cuadrilla ayudando. Luego terminan.', next: 's2', tone: 'good',
+                fb: 'Paraste la exposición y le diste a Nate una hora para volver a arrancar. Eso es una medida correctiva inmediata, no un sermón.', cite: '1926.32(f); 1926.1052(b)(1); 1926.1052(c)(1)' },
+              { text: 'Dejas que terminen las dos horas, pero les dices que no se acerquen al lado abierto.', next: 'endbad', tone: 'bad',
+                fb: 'Dos horas más de gente cargando placas sobre bandejas vacías junto a un lado abierto. "No se acerquen" no es una baranda.', cite: '1926.1052(b)(1)' },
+              { text: 'Le dices a Nate que es su cuadrilla y su decisión, y lo reportas al gerente de seguridad.', next: 'endbad', tone: 'bad',
+                fb: 'Es tu obra y tu designación. La cuadrilla de un subcontratista en tu escalera es decisión tuya.', cite: '1926.32(f)' }
+            ] },
+          s2: { speaker: 'marco',
+            text: 'Marco te llama: "Nate dice que cerraste la escalera 2. No podemos perder la tarde."',
+            choices: [
+              { text: '"Cuarenta minutos, no la tarde. Madera en las bandejas, la baranda otra vez puesta, y luego cargan. Si alguien se cae en esa escalera, perdemos la semana."', next: 'endgood', tone: 'good',
+                fb: 'El argumento correcto para Marco: una parada corta y planeada contra un accidente que para la obra.', cite: '1926.32(f)' },
+              { text: 'Te echas para atrás: "Está bien, que terminen, nomás esta vez."', next: 'endok', tone: 'ok',
+                fb: 'Una vez es como empiezan las cien veces. Sostén la parada y dale a Marco la hora.', cite: '1926.1052(b)(1)' }
+            ] },
+          endgood: { end: true, outcome: 'good', title: 'Parado, corregido, otra vez en marcha.',
+            text: 'Cuarenta minutos después las bandejas tienen madera y la baranda está puesta. La cuadrilla de Nate termina a las seis. Anotas la parada y la corrección.', cite: '1926.32(f)' },
+          endok: { end: true, outcome: 'ok', title: 'Parado, y luego cedido.',
+            text: 'Lo encontraste y lo dijiste, pero cediste bajo presión. La próxima vez, dale primero a Marco la hora para volver a arrancar.', cite: '1926.32(f)' },
+          endbad: { end: true, outcome: 'bad', title: 'Visto, y se quedó igual.',
+            text: 'Nada cambió en esa escalera. La persona competente lo vio y la cuadrilla siguió subiendo. Repítelo y usa tu autoridad.', cite: '1926.32(f)' }
+        } },
+
       { type: 'callout', variant: 'monday', title: 'Para el lunes',
-        body: 'Imprime la hoja de inspección antes de usar y cuélgala en el rack de escaleras. Capataces: den la charla de diez minutos en la reunión de las 6:30, vean a cada persona armar una escalera y llenen el registro de capacitación.',
-        narration: 'Para el lunes: imprime la hoja de inspección antes de usar y cuélgala en el rack de escaleras. Capataces: den la charla de diez minutos en la reunión de arranque, vean a cada persona armar una, y llenen el registro.' },
+        body: 'Haz tu inspección periódica del rack de escaleras y llena el registro. Da la charla de diez minutos en la reunión de las 6:30, ve a cada persona armar una escalera y llena los registros de capacitación. Trae contigo la hoja de verificación en campo para que tu gerente de seguridad firme las tareas conforme las haces.',
+        narration: 'Para el lunes: haz tu inspección periódica del rack y llena el registro. Da la charla de diez minutos en la reunión de arranque, ve a cada persona armar una, y llena los registros de capacitación. Y trae contigo la hoja de verificación en campo, para que tu gerente de seguridad firme las tareas conforme las haces.' },
 
-      { type: 'download', title: 'Inspección de la escalera antes de usarla + etiquetado', desc: 'Cuándo retirar escaleras de tijera y de extensión, los cuatro pasos para etiquetar y el registro periódico de la persona competente.',
+      { type: 'download', title: 'Lista de inspección de escaleras de la PC + registro de etiquetado', desc: 'Inspección periódica y después de un suceso, cuándo retirar, los cuatro pasos para etiquetar, una etiqueta "No usar" y el registro.',
         file: 'jobaids/ladder-pre-use-inspection.html', pdf: 'jobaids/pdf/ladder-pre-use-inspection.pdf',
-        narration: 'Descarga la hoja de inspección de la escalera antes de usarla.' },
-      { type: 'download', title: 'Charla de escaleras + registro de capacitación', desc: 'Capataces: una charla de 10 minutos que cubre los cinco temas de 1926.1060, el registro de capacitación y cuándo volver a capacitar.',
+        narration: 'Descarga la lista de inspección y el registro de etiquetado.' },
+      { type: 'download', title: 'Registro de capacitación de la cuadrilla + charla de 10 minutos', desc: 'La charla con los cinco temas de 1926.1060, el registro de capacitación y cuándo volver a capacitar.',
         file: 'jobaids/ladder-talk-training-record.html', pdf: 'jobaids/pdf/ladder-talk-training-record.pdf',
-        narration: 'Capataces, descarguen el guion de la charla y el registro de capacitación.' },
+        narration: 'Descarga el guion de la charla y el registro de capacitación.' },
+      { type: 'download', title: 'Firma de la verificación en campo', desc: 'Las siete tareas de persona competente que tu gerente de seguridad observa en la obra antes de que te designen.',
+        file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf',
+        narration: 'Descarga la hoja de firma de la verificación en campo.' },
 
-      { type: 'text', heading: 'Lo que sigue: el examen y tu verificación en campo',
+      { type: 'text', heading: 'Lo que sigue: el examen, y luego la designación',
         body: ['Quince preguntas, unos diez minutos. Necesitas 80% para pasar, y las tres preguntas críticas tienen que estar bien. Tienes tres intentos.',
-               'Después, una persona competente te observa armar, inspeccionar y subir una escalera en la obra y firma tu verificación en campo. Ahí es cuando terminas.'],
-        narration: 'Ese es el curso. Sigue el examen: quince preguntas, unos diez minutos. Necesitas ochenta por ciento, y las tres preguntas críticas tienen que estar bien. Tienes tres intentos. Después, una persona competente te observa armar, inspeccionar y subir una escalera en la obra y firma tu verificación en campo. Ahí es cuando terminas.' }
+               'Después, tu gerente de seguridad te observa hacer las tareas de persona competente en una obra activa y firma la verificación en campo. Solo entonces te designan, con la autoridad de tu empleador para tomar medidas correctivas inmediatas.'],
+        cite: '1926.32(f)',
+        narration: 'Ese es el curso. Sigue el examen: quince preguntas, unos diez minutos. Necesitas ochenta por ciento, y las tres preguntas críticas tienen que estar bien. Tienes tres intentos. Después, tu gerente de seguridad te observa hacer las tareas de persona competente en una obra activa y firma la verificación en campo. Solo entonces te designan, con la autoridad de tu empleador para tomar medidas correctivas inmediatas.' }
     ] }
   ],
 
   kc: {
     title: 'Repaso de conocimientos del módulo 4',
     questions: [
-      { id: 'm4-kc1', question: 'A las 7:10 encuentras en el piso del nivel 2 una escalera de tijera de 6 pies con un larguero rajado. ¿Qué haces?',
+      { id: 'm4-kc1', question: 'En tu recorrido de las 7:10 encuentras una escalera de tijera de 6 pies con un larguero rajado, en uso en el nivel 2. Como persona competente, ¿qué haces?',
         options: [
-          { text: 'Le pones la etiqueta "No usar", la sacas de servicio y le avisas a la persona competente', correct: true, fb: 'Correcto. Márcala o etiquétala de inmediato y retírala hasta que se repare.' },
+          { text: 'Haces que el trabajador baje, le pones la etiqueta "No usar", la retiras, la anotas y le consigues una escalera en buen estado', correct: true, fb: 'Correcto. Márcala o etiquétala de inmediato y retírala hasta que se repare, y mantén a la cuadrilla trabajando con una buena.' },
           { text: 'Le pones cinta al larguero y una nota de que la usen con cuidado', correct: false, fb: 'La cinta no le devuelve el diseño, y "con cuidado" no corrige nada.' },
           { text: 'La dejas para la inspección del final del día', correct: false, fb: 'Las escaleras defectuosas se etiquetan y retiran de inmediato, no al final del día.' }
         ],
         explain: 'Las escaleras portátiles con defectos estructurales se marcan o etiquetan "No usar" de inmediato y se retiran de servicio hasta que se reparen a su diseño original.',
         cite: '1926.1053(b)(16); (b)(18)' },
-      { id: 'm4-kc2', question: 'Una escalera de tijera tiene pasta de tablaroca seco en tres peldaños y ningún otro daño. ¿Cuál es la decisión?',
+      { id: 'm4-kc2', question: 'En tu inspección periódica, una escalera de tijera tiene pasta de tablaroca seca en tres peldaños y ningún otro daño. ¿Cuál es tu decisión?',
         options: [
           { text: 'Etiquetarla: está defectuosa', correct: false, fb: 'La pasta no es un defecto estructural. Es un peligro de resbalón que se puede quitar.' },
           { text: 'Limpiar los peldaños, y se queda en servicio', correct: true, fb: 'Correcto. Las escaleras se mantienen libres de peligros de resbalón.' },
-          { text: 'Usarla así; la pasta agarra mejor', correct: false, fb: 'La pasta seca se descarapela y se pone resbaloso. Límpiala.' }
+          { text: 'Usarla así; la pasta agarra mejor', correct: false, fb: 'La pasta seca se descarapela y se pone resbalosa. Límpiala.' }
         ],
         explain: 'Las escaleras se mantienen libres de aceite, grasa y otros peligros de resbalón. Límpiala y déjala en servicio.',
         cite: '1926.1053(b)(2)' },
-      { id: 'm4-kc3', question: 'Según la Subparte X, ¿quién debe capacitar a los trabajadores que usan escaleras de mano y escaleras fijas?',
+      { id: 'm4-kc3', question: 'Nate dice que sus trabajadores nuevos vieron un video de escaleras en la oficina del subcontratista, así que ya están capacitados. ¿Qué exige la Subparte X?',
         options: [
-          { text: 'Cualquiera con tarjeta OSHA 10', correct: false, fb: 'Una tarjeta OSHA 10 no hace a nadie la persona competente que capacita.' },
-          { text: 'Una persona competente', correct: true, fb: 'Correcto. Capacitación de una persona competente, en los cinco temas, y volver a capacitar cuando sea necesario.' },
-          { text: 'El fabricante de la escalera', correct: false, fb: 'Las instrucciones del fabricante ayudan, pero capacita la persona competente del empleador.' }
+          { text: 'El video basta si el subcontratista guarda la hoja de asistencia', correct: false, fb: 'Un video no es capacitación de una persona competente sobre los peligros de nuestra obra.' },
+          { text: 'Capacitación de una persona competente en los cinco temas, incluidos los peligros de esta obra, con un registro', correct: true, fb: 'Correcto. Capacitación de una persona competente, en los cinco temas, y volver a capacitar cuando sea necesario. Guarda el registro.' },
+          { text: 'Solo el fabricante de la escalera puede capacitar sobre escaleras', correct: false, fb: 'Las instrucciones del fabricante ayudan, pero capacita una persona competente.' }
         ],
         explain: 'Cada empleado recibe capacitación de una persona competente sobre los peligros de caída, la protección que se usa, el uso de escaleras de mano y fijas, la capacidad de carga y las normas de la Subparte X; y se le vuelve a capacitar cuando sea necesario.',
         cite: '1926.1060(a)(1); (b)' },
-      { id: 'm4-kc4', question: 'Una escalera de gato tiene una subida total de 26 pies. ¿Cuál de estas opciones cumple la regla?',
+      { id: 'm4-kc4', question: 'Están instalando una escalera de gato de 26 pies por fuera, hasta el cuarto de máquinas del techo. ¿Con cuál de estas opciones la puedes aprobar?',
         options: [
           { text: 'Un dispositivo de seguridad para escaleras instalado en la escalera', correct: true, fb: 'Correcto. Es una de las tres opciones a partir de 24 pies de subida.' },
           { text: 'Nada: las escaleras de gato nunca necesitan protección contra caídas', correct: false, fb: 'A partir de 24 pies de subida, sí la necesitan.' },
