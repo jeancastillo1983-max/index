@@ -28,6 +28,8 @@
       certPrefix: 'MEWP-ES',
       certStandards: '29 CFR 1926.453 · 1926.451/.452(w)/.454 · 1926.21(b)(2) · ANSI/SAIA A92.20/.22/.24',
       passNote: 'Siguiente paso: capacitación práctica, la evaluación práctica con un evaluador calificado y la familiarización en cada marca y modelo antes de operar.',
+      fieldKicker: 'Antes de operar',
+      fieldNav: 'Evaluación práctica',
       fieldTitle: 'Evaluación práctica',
       fieldSub: 'En la máquina, con la plataforma que vas a operar. Firmada por un evaluador calificado.',
       fieldHero: 'img_boom_lift',
