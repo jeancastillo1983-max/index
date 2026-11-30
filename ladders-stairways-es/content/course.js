@@ -24,6 +24,7 @@
       filePrefix: 'Ladders-Stairways-ES',
       examMinutes: 10,
       program: 'Programa de seguridad en campo',
+      fieldKicker: 'Registro de capacitación',
       certPrefix: 'LADST-ES',
       certStandards: '29 CFR 1926 Subparte X (1926.1050–1926.1060) · ANSI A14',
       passNote: 'Lo que sigue: una persona competente te observa armar, inspeccionar y subir una escalera en la obra, y firma tu verificación en campo.',
