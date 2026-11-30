@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COURSE — Escaleras de mano y escaleras fijas (Spanish edition of Ladders & Stairways, 29 CFR 1926 Subpart X).
+   COURSE — Persona Competente en Escaleras de Mano y Escaleras Fijas (Spanish edition of Ladders & Stairways Competent Person, 29 CFR 1926 Subpart X).
    Metadata, characters, story world and registration helpers.
    Every other content file calls COURSE.addModule / addMedia / addScene / setExam.
    ========================================================================== */
@@ -7,42 +7,42 @@
   'use strict';
   var COURSE = {
     meta: {
-      id: 'LADST-ES-2026',
+      id: 'LADCP-ES-2026',
       lang: 'es',
-      title: 'Escaleras de mano y escaleras fijas',
-      subtitle: 'Cada subida empieza abajo: el armado, las escaleras y la decisión que tomas antes de que alguien suba.',
+      title: 'Persona Competente en Escaleras de Mano y Escaleras Fijas',
+      subtitle: 'Tú apruebas el armado, lo regresas o paras el trabajo. La cuadrilla sube cuando tú das el visto bueno.',
       org: 'Upchurch',
-      version: '1.0 (Nov 2026)',
+      version: '2.0 (Nov 2026)',
       minutes: 75,
-      audience: 'Todos los trabajadores de campo que usan escaleras de mano y escaleras fijas, y los capataces y personas competentes que los capacitan e inspeccionan',
-      standards: ['29 CFR 1926 Subparte X (1926.1050–1926.1060)', '29 CFR 1926.32(f) (persona competente)',
+      audience: 'Capataces, líderes de cuadrilla y personas competentes que planean el acceso, inspeccionan escaleras de mano y escaleras fijas, capacitan a la cuadrilla y paran el trabajo inseguro',
+      standards: ['29 CFR 1926.32(f) (persona competente)', '29 CFR 1926 Subparte X (1926.1050–1926.1060)',
                   'ANSI A14.1 / A14.2 / A14.5 (clasificaciones de carga de escaleras portátiles)', 'Diseño del curso: ANSI/ASSP Z490.1'],
       passRule: '80% en total, 100% en las preguntas críticas, 3 intentos',
       // TRADUCCIÓN PENDIENTE DE REVISIÓN LEGAL DEL CLIENTE (certificate wording — client legal review required)
-      certificate: 'Escaleras de mano y escaleras fijas: componente de conocimientos completado. Este certificado confirma únicamente que se completó la capacitación en línea. La capacitación sobre escaleras conforme a 29 CFR 1926.1060 queda completa cuando una persona competente también haya observado en la obra al trabajador armar, inspeccionar y subir una escalera, y haya firmado la verificación en campo.',
+      certificate: 'Persona Competente en Escaleras de Mano y Escaleras Fijas: componente de conocimientos completado. Este certificado confirma únicamente que se completó la capacitación en línea. El titular no queda designado como persona competente en escaleras de mano y escaleras fijas hasta que se firme la verificación en campo del empleador y el empleador le otorgue la autoridad para tomar medidas correctivas inmediatas conforme a 29 CFR 1926.32(f).',
       disclaimer: 'Riverside Medical Office y todos los personajes de este curso son composiciones ficticias. No se nombra ningún incidente ni empresa reales.',
       filePrefix: 'Ladders-Stairways-ES',
       examMinutes: 10,
-      program: 'Programa de seguridad en campo',
-      fieldKicker: 'Registro de capacitación',
-      certPrefix: 'LADST-ES',
-      certStandards: '29 CFR 1926 Subparte X (1926.1050–1926.1060) · ANSI A14',
-      passNote: 'Lo que sigue: una persona competente te observa armar, inspeccionar y subir una escalera en la obra, y firma tu verificación en campo.',
-      fieldTitle: 'Verificación en campo: escaleras de mano y escaleras fijas',
-      fieldSub: 'Observada en una obra activa por una persona competente',
+      program: 'Programa de personas competentes',
+      certPrefix: 'LADCP-ES',
+      certStandards: '29 CFR 1926.32(f) · Subparte X (1926.1050–1060) · ANSI A14',
+      passNote: 'Lo que sigue: el gerente de seguridad te observa hacer las tareas de persona competente en una obra activa. Quedas designado o designada solo después de que se firme esa verificación en campo.',
+      fieldTitle: 'Firma de la verificación en campo',
+      fieldSub: 'La llena el gerente de seguridad en una obra activa, antes de la designación',
       fieldHero: 'img_m4_hero',
-      fieldLead: 'El curso en línea es la mitad de conocimientos. Una persona competente (tu capataz o el gerente de seguridad) te observa hacer estas seis cosas en la obra y marca cada una como observada, aprobada o por repetir, con la fecha y una firma. El punto 6 es para los capataces que capacitan cuadrillas.',
-      fieldForm: { title: 'Charla de escaleras y registro de capacitación (para imprimir)', desc: 'Dos páginas: el guion de la charla de 10 minutos y el registro de capacitación con el armado, la inspección y la subida observados, firmado por la persona competente.', file: 'jobaids/ladder-talk-training-record.html', pdf: 'jobaids/pdf/ladder-talk-training-record.pdf' },
+      fieldLead: 'El curso en línea es la mitad de conocimientos. El gerente de seguridad te observa hacer estas siete tareas de persona competente en una obra real y marca cada una como observada, aprobada o por repetir, con la fecha y una firma. Quedas designado o designada solo después de que se firme y tu empleador te dé la autoridad para tomar medidas correctivas inmediatas.',
+      fieldForm: { title: 'Firma de la verificación en campo (para imprimir)', desc: 'Una página. Siete tareas de persona competente, cada una marcada como observada, aprobada o por repetir, con fecha y firmas.', file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' },
       durationLabel: '75 min',
-      homeFacts: [['75 min', 'a tu ritmo, 4 módulos + examen'], ['15–20 min', 'por módulo, con marcador'], ['80% + 100%', 'en total + preguntas críticas'], ['En campo', 'armar, inspeccionar, subir']],
-      fieldNote: 'Pasar el examen es la mitad de conocimientos. Una persona competente te observa armar, inspeccionar y subir una escalera en la obra, y firma la mitad de campo.',
+      homeFacts: [['75 min', 'a tu ritmo, 4 módulos + examen'], ['15–20 min', 'por módulo, con marcador'], ['80% + 100%', 'en total + preguntas críticas'], ['Firma en campo', 'antes de la designación']],
+      fieldNote: 'Pasar el examen es la mitad de conocimientos. El gerente de seguridad firma la mitad de campo antes de tu designación.',
       fieldVerification: [
-        ['Escoge la escalera correcta para una tarea real: tipo, largo, clasificación de carga y material (no conductora cerca de partes energizadas)', 'Módulo 1'],
-        ['Recorre una escalera fija e identifica barandas de escalera, pasamanos y barandales de descanso que faltan, y escaleras de bandejas sin rellenar', 'Módulo 2'],
-        ['Arma una escalera de extensión a 1:4, 3 pies por encima del descanso, asegurada, con la base y la parte de arriba despejadas', 'Módulo 3'],
-        ['Sube y baja de frente a la escalera, con al menos una mano en ella todo el tiempo, sin cargar nada que le quite el equilibrio', 'Módulo 3'],
-        ['Inspecciona una escalera portátil y la deja en servicio o le pone la etiqueta "No usar" y la retira, según corresponda', 'Módulo 4'],
-        ['(Capataces) Da la charla de escaleras a un miembro de la cuadrilla y llena el registro de capacitación', 'Módulo 4']
+        ['Planea el acceso de un área de trabajo real: escalera fija o de mano en cada desnivel de 19 pulgadas, un punto de acceso despejado y suficiente acceso para el tamaño de la cuadrilla y el tránsito', 'Módulo 1'],
+        ['Audita una escalera fija en uso o en construcción y corrige lo que no cumple (barandas, pasamanos, descansos, bandejas, escalones despejados)', 'Módulo 2'],
+        ['Verifica el armado de una escalera de extensión (tipo y clasificación de carga, 1:4, 3 pies por encima o agarradera, asegurada, apoyo, área despejada) y lo aprueba o lo corrige', 'Módulo 3'],
+        ['Inspecciona una escalera portátil, le pone la etiqueta "No usar" a una, la retira y la anota en el registro', 'Módulo 4'],
+        ['Corrige en el momento un uso inseguro de escalera de mano o escalera fija, incluso de la cuadrilla de un subcontratista (se acepta un juego de roles con el gerente de seguridad)', 'Módulos 3 y 4'],
+        ['Da la capacitación de 10 minutos sobre escaleras de mano y escaleras fijas a un miembro de la cuadrilla, cubriendo 1926.1060(a)(1)(i)–(v)', 'Módulo 4'],
+        ['Llena el registro de capacitación de ese miembro de la cuadrilla, listo para archivar', 'Módulo 4']
       ]
     },
 
@@ -87,10 +87,10 @@
     /* Module order is fixed; files register into these slots. */
     order: ['m1', 'm2', 'm3', 'm4'],
     outline: [
-      { id: 'm1', num: 1, title: 'Para subir: el acceso y la escalera correcta', minutes: 15, build: 'Rise + Storyline' },
-      { id: 'm2', num: 2, title: 'Escaleras fijas: barandas, descansos y escaleras de bandejas', minutes: 15, build: 'Storyline + Rise' },
-      { id: 'm3', num: 3, title: 'Ármala bien, súbela bien', minutes: 20, build: 'Storyline' },
-      { id: 'm4', num: 4, title: 'Inspecciona, etiqueta y capacita a la cuadrilla', minutes: 15, build: 'Storyline + Rise' },
+      { id: 'm1', num: 1, title: 'Tu autoridad y el plan de acceso', minutes: 15, build: 'Rise + Storyline' },
+      { id: 'm2', num: 2, title: 'Auditar escaleras fijas', minutes: 15, build: 'Storyline + Rise' },
+      { id: 'm3', num: 3, title: 'Aprueba el armado o regrésalo', minutes: 20, build: 'Storyline' },
+      { id: 'm4', num: 4, title: 'Inspecciona, etiqueta, capacita y para el trabajo', minutes: 15, build: 'Storyline + Rise' },
       { id: 'exam', num: 'Exam', title: 'Evaluación final', minutes: 10, build: 'LMS / cuestionario de Storyline' }
     ],
 
