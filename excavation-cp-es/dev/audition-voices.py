@@ -12,7 +12,7 @@ ROOT = paths.REPO
 spec = importlib.util.spec_from_file_location('ba', os.path.join(ROOT, 'tools', 'build-audio.py'))
 ba = importlib.util.module_from_spec(spec); spec.loader.exec_module(ba)
 
-# Spanish edition: native Kokoro Spanish voices (ef_dora, em_alex, em_santa) against English voices speaking with lang es.
+# Spanish edition: native Kokoro Spanish voices (ef_dora, em_alex, em_santa) against English voices speaking with lang es-419 (Latin-American).
 # Option A = the voice cast in excavation-cp-es/voices.json.
 CANDIDATES = {
     'tasha': ['ef_dora', 'af_heart', 'af_nicole', 'af_kore'],
