@@ -2,8 +2,8 @@
 """Spanish-edition copy of tools/audition-voices.py (run: COURSE=aerial-lifts-mewp-es ~/.cache/fpcp-tts/venv/bin/python aerial-lifts-mewp-es/dev/audition-voices.py).
 Voice audition pack: each character says one of their real lines in several candidate voices.
   ~/.cache/fpcp-tts/venv/bin/python tools/audition-voices.py
-Output: deliverables/FallProtection-CP_Voice-Auditions.zip (MP3s named <character>_<option>_<voice>.mp3 + README).
-Pick a voice per character, put it in tools/voices.json, rerun tools/build-audio.py."""
+Output: deliverables/aerial-lifts-mewp-es/MEWP-ES_Voice-Auditions.zip (MP3s named <character>_<option>_<voice>.mp3 + README).
+Pick a voice per character, put it in aerial-lifts-mewp-es/voices.json, rerun tools/build-audio.py."""
 import importlib.util, json, os, subprocess, tempfile, zipfile
 
 import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))  # copy in <course>/dev: shared helpers live in tools/
@@ -15,18 +15,26 @@ ba = importlib.util.module_from_spec(spec); spec.loader.exec_module(ba)
 # Spanish edition: native Kokoro Spanish voices (ef_dora, em_alex, em_santa) against English voices speaking with lang es.
 # Option A = the voice cast in aerial-lifts-mewp-es/voices.json.
 CANDIDATES = {
-    'tasha': ['ef_dora', 'af_heart', 'af_bella', 'af_nicole'],
-    'ray':   ['em_santa', 'em_alex', 'am_fenrir', 'am_onyx'],
-    'marco': ['em_alex', 'em_santa', 'am_michael', 'am_eric'],
-    'dee':   ['af_jessica', 'af_bella', 'af_nova', 'af_heart'],
-    'luis':  ['am_puck', 'am_echo', 'em_santa', 'am_michael'],
+    'tasha':    ['ef_dora', 'af_heart', 'af_nova', 'af_bella'],
+    'ray':      ['em_santa', 'em_alex', 'am_fenrir', 'am_adam'],
+    'marco':    ['em_alex', 'em_santa', 'am_michael', 'am_liam'],
+    'dee':      ['af_jessica', 'af_bella', 'af_heart', 'af_nova'],
+    'safety':   ['am_eric', 'em_alex', 'am_michael', 'am_liam'],
+    'narrator': ['am_liam', 'am_adam', 'em_alex', 'am_eric'],
+    'nina':     ['af_sarah', 'af_kore', 'af_nova', 'af_nicole'],
+    'vic':      ['am_onyx', 'am_fenrir', 'em_santa', 'am_puck'],
+    'owen':     ['am_echo', 'am_puck', 'am_adam', 'am_michael'],
 }
-LINES = {   # real lines from the Spanish course (m0, m1, m4, m5, m1)
-    'tasha': "Y esa soy yo, Tasha. Líder de cuadrilla en el equipo de concreto, recién designada persona competente en esta obra. Este curso trata de tres cosas: lo que notas, lo que toleras y lo que dices cuando el programa aprieta.",
-    'ray':   "Llevo veintiocho años haciendo esto. ¿Qué me va a enseñar un curso? Lo he hecho cien veces. El paquete se columpia, yo lo meto caminando. Treinta segundos.",
-    'marco': "El muro cortina arranca el jueves. ¿Podemos quitar el cable del lado este y nada más amarrar a esos muchachos? El barandal les estorba y no podemos perder otro día.",
-    'dee':   "Estoy bien. Estoy enganchada al anclaje de la losa, el que tiene la etiqueta. Ray dijo que aguanta cinco mil.",
-    'luis':  "Hice todo lo que me dijeron. Arnés, eslinga, enganchado a un anillo en el piso. Doce pies de altura. Aun así pegué contra el concreto. Nadie me dijo nunca que la eslinga necesita espacio.",
+LINES = {   # sample MEWP lines in Spanish, in each character's voice
+    'tasha':    "Soy Tasha, líder de cuadrilla aquí en Riverside. La plataforma elevadora no es el peligro: el peligro es el día. El terreno, las líneas eléctricas y la prisa. Hoy aprendemos a revisarla, planearla y bajar a salvo.",
+    'ray':      "Veintiocho años subiéndome a estas máquinas. ¿Inspección previa al uso? Claro que sí. La última vez que alguien se la saltó, la pluma se quedó trabada a cuarenta pies.",
+    'marco':    "El vidrio tiene que estar moviéndose a las ocho. Pero si la evaluación de riesgos dice que el terreno no aguanta, me lo dicen ahora, no a medio día.",
+    'dee':      "¿Me amarro al barandal o al punto de anclaje de la plataforma? En la de tijera nadie se amarra, pero en el elevador de pluma sí. Quiero estar segura.",
+    'safety':   "Nadie opera una plataforma elevadora hasta que yo firme su evaluación práctica y lo hayan familiarizado con ese modelo. El curso es la teoría; la máquina se aprende en la máquina.",
+    'narrator': "El capataz del subcontratista mueve la máquina con la canasta arriba, sin revisar la pendiente. Treinta segundos después, la alarma de inclinación empieza a sonar.",
+    'nina':     "Mi cuadrilla de vidriería sube a las siete. Dos personas y un panel de vidrio: revisa la capacidad de la plataforma antes de cargar. Si no da, hacemos dos viajes.",
+    'vic':      "Esa línea está energizada. Diez pies de distancia, como mínimo, y alguien en el suelo que no haga nada más que vigilarla. Sin excusas.",
+    'owen':     "Diferente modelo, diferentes controles. Aquí está el interruptor de habilitación, aquí el paro de emergencia y aquí la válvula de descenso de emergencia en la base.",
 }
 
 def main():

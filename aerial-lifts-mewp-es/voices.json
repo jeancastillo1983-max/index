@@ -1,38 +1,57 @@
 {
-  "_about": "Voice casting for course narration. Engine: Kokoro-82M (Apache-2.0), run offline by tools/build-audio.py. Change a voice or speed here and rerun the build; only that character's clips regenerate. Kokoro American voices: af_heart af_bella af_nicole af_aoede af_kore af_sarah af_nova af_sky af_alloy af_jessica af_river am_fenrir am_michael am_puck am_echo am_eric am_liam am_onyx am_adam am_santa Speeds target about 160-175 words per minute, the usual pace for training narration.",
+  "_about": "Reparto de voces para la narración en español (Kokoro-82M, Apache-2.0, generado sin conexión por tools/build-audio.py con lang es). / Spanish narration casting. Native Spanish Kokoro voices: ef_dora, em_alex, em_santa. English voices (af_*/am_*) speak Spanish with lang es (espeak-ng Spanish phonemes) where more distinct voices are needed. Options in deliverables/aerial-lifts-mewp-es/MEWP-ES_Voice-Auditions.zip; change a voice here and rerun build-audio.py. Speeds target about 150-175 words per minute.",
   "tasha": {
-    "voice": "af_heart",
+    "voice": "ef_dora",
     "speed": 0.9,
-    "note": "Narrator and lead hand. Warm, confident, natural pace."
+    "lang": "es",
+    "note": "Narradora y líder de cuadrilla. Voz nativa en español: cálida, segura, la más clara (≈168 ppm, ≈171 Hz)."
   },
   "ray": {
-    "voice": "am_fenrir",
-    "speed": 0.78,
-    "note": "Foreman, 28 years in. Lower, slower, weathered."
+    "voice": "em_santa",
+    "speed": 0.82,
+    "lang": "es",
+    "note": "Capataz, 28 años en el oficio. Voz nativa, más grave y pausada (≈152 ppm)."
   },
   "marco": {
-    "voice": "am_michael",
-    "speed": 0.92,
-    "note": "Superintendent. Measured, businesslike."
+    "voice": "em_alex",
+    "speed": 0.9,
+    "lang": "es",
+    "note": "Superintendente. Voz nativa, medida, de negocios (≈167 ppm)."
   },
   "dee": {
-    "voice": "af_bella",
-    "speed": 0.86,
-    "note": "Second-year apprentice. Younger, a touch quicker."
-  },
-  "luis": {
-    "voice": "am_puck",
-    "speed": 0.76,
-    "note": "Fall survivor. Quiet, slower, reflective."
+    "voice": "af_jessica",
+    "speed": 0.95,
+    "lang": "es",
+    "note": "Aprendiz de segundo año. La voz más aguda (≈209 Hz), joven, claramente distinta de Tasha (≈171 ppm)."
   },
   "safety": {
     "voice": "am_eric",
     "speed": 0.92,
-    "note": "Safety manager (no spoken lines yet)."
+    "lang": "es",
+    "note": "Jordan, gerente de seguridad. Firma las evaluaciones prácticas. Voz masculina más clara (≈157 Hz), ≈170 ppm."
   },
   "narrator": {
     "voice": "am_liam",
-    "speed": 0.92,
-    "note": "Generic crew voice, e.g. the sub's foreman."
+    "speed": 0.93,
+    "lang": "es",
+    "note": "Voz genérica de la cuadrilla, p. ej. el capataz del subcontratista (≈166 ppm)."
+  },
+  "nina": {
+    "voice": "af_sarah",
+    "speed": 1.05,
+    "lang": "es",
+    "note": "Capataz de vidriería (cancelería). Ágil y segura (≈189 Hz, ≈169 ppm)."
+  },
+  "vic": {
+    "voice": "am_onyx",
+    "speed": 0.95,
+    "lang": "es",
+    "note": "Capataz de electricistas. La voz más grave (≈84 Hz), deliberada (≈157 ppm)."
+  },
+  "owen": {
+    "voice": "am_echo",
+    "speed": 0.97,
+    "lang": "es",
+    "note": "Técnico de la flota de renta. Amable y práctico (≈110 Hz, ≈167 ppm)."
   }
 }

@@ -1,149 +1,149 @@
 /* ==========================================================================
    Module 0 — Start here: the lift is not the hazard, the day is (15 min · Rise)
-   Voice: Tasha, lead hand and the site's MEWP supervisor, first person.
+   Spanish edition. Voice: Tasha, lead hand and the site's MEWP supervisor, first person.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm0', num: 0, title: 'Start here: the lift is not the hazard, the day is', minutes: 15,
+  id: 'm0', num: 0, title: 'Empieza aquí: el peligro no es la máquina, es el día', minutes: 15,
   build: 'Rise',
-  tagline: 'Check it. Plan it. Tie to the platform. Know how you get down.',
+  tagline: 'Revísala. Planéalo. Amárrate a la plataforma. Sabe cómo vas a bajar.',
   hero: 'img_m0_hero',
   objectives: [
-    'Describe why MEWP incidents keep happening on jobs where everyone "knows how to run a lift."',
-    'Explain the four-step path to running a MEWP on an Upchurch job: this theory course, hands-on training, a practical evaluation and familiarization on each make and model.',
-    'Tell the difference between an operator, an occupant and a supervisor, and what each one owes the crew.'
+    'Describir por qué siguen pasando accidentes con plataformas elevadoras en obras donde todos "saben manejar un elevador".',
+    'Explicar los cuatro pasos para operar una plataforma elevadora (MEWP) en una obra de Upchurch: este curso teórico, entrenamiento práctico, una evaluación práctica y la familiarización con cada marca y modelo.',
+    'Distinguir entre operador, ocupante y supervisor, y lo que cada uno le debe a la cuadrilla.'
   ],
   citations: ['29 CFR 1926.21(b)(2)', '29 CFR 1926.453(b)(2)(ii)', '29 CFR 1926.454', 'ANSI/SAIA A92.22', 'ANSI/SAIA A92.24', 'NIOSH, Aerial lift deaths 2011–2014'],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l1', title: 'Why this matters', minutes: 8, blocks: [
-      { type: 'hero', kicker: 'Module 0 · Start here', title: 'The lift is not the hazard. The day is.',
-        text: `Wet ground, a hot line, a beam you didn't see, a schedule that won't wait. Fifteen minutes to see what this course is for.`,
+    { id: 'm0-l1', title: 'Por qué importa', minutes: 8, blocks: [
+      { type: 'hero', kicker: 'Módulo 0 · Empieza aquí', title: 'El peligro no es la máquina. Es el día.',
+        text: `Suelo mojado, una línea con corriente, una viga que no viste, un programa que no espera. Quince minutos para ver de qué se trata este curso.`,
         media: 'img_m0_hero',
-        narration: `Welcome back to Riverside. The steel's topped out, and now the whole job lives on lifts. Booms on the curtain wall, scissors in the atrium. Let's talk about why that changes everything, and what this course is for.`,
-        sb: { visual: 'Full-bleed photo: boom lifts at a building facade, workers in harnesses in the baskets.', search: 'boom lift construction curtain wall', build: 'Rise: Cover page + Banner block with image overlay.' } },
+        narration: `Bienvenido otra vez a Riverside. La estructura de acero ya está arriba, y ahora todo el trabajo depende de las plataformas elevadoras. Plumas en el muro cortina, tijeras en el atrio. Vamos a hablar de por qué eso lo cambia todo, y para qué sirve este curso.`,
+        sb: { visual: 'Foto a sangre completa: elevadores de pluma en la fachada de un edificio, trabajadores con arnés en las canastas.', search: 'boom lift construction curtain wall', build: 'Rise: página de portada + bloque Banner con imagen superpuesta.' } },
 
       { type: 'quote', speaker: 'ray', mood: 'pushback',
-        text: `I've run every lift on the market. Booms, scissors, the old ones with no computer. What's a course going to tell me?`,
-        narration: `I've run every lift on the market. Booms, scissors, the old ones with no computer. What's a course going to tell me?` },
+        text: `Yo he manejado todos los elevadores que hay. Plumas, tijeras, los viejos sin computadora. ¿Qué me va a enseñar un curso?`,
+        narration: `Yo he manejado todos los elevadores que hay. Plumas, tijeras, los viejos sin computadora. ¿Qué me va a enseñar un curso?` },
       { type: 'quote', speaker: 'tasha', mood: 'calm',
-        text: `Probably nothing about the joystick. A lot about the ground under it, the steel over it, and the wire next to it.`,
-        narration: `Probably nothing about the joystick. A lot about the ground under it, the steel over it, and the wire next to it. I'm Tasha, lead hand, and on this job I supervise the lifts. Ray's right that he can drive. That's not what hurts people.` },
+        text: `Del joystick, seguro nada. Del suelo debajo, del acero encima y del cable al lado, mucho.`,
+        narration: `Del joystick, seguro nada. Del suelo debajo, del acero encima y del cable al lado, mucho. Soy Tasha, líder de cuadrilla, y en esta obra superviso las plataformas elevadoras. Ray tiene razón: sabe manejar. Pero eso no es lo que lastima a la gente.` },
 
-      { type: 'text', heading: 'What this course is really about',
-        body: [`The controls are easy. People get hurt by what's around the machine: soft ground, a slope, a duct overhead, a power line, wind, a lanyard clipped to the wrong thing.`,
-               `Four habits carry this course: <b>check it</b>, <b>plan it</b>, <b>tie to the platform</b>, and <b>know how you get down</b>.`],
-        narration: `The controls are easy. Most of you learned them in ten minutes. People get hurt by what's around the machine. Soft ground. A slope. A duct overhead. A power line. Wind. A lanyard clipped to the wrong thing. Four habits carry this whole course. Check it. Plan it. Tie to the platform. Know how you get down.` },
+      { type: 'text', heading: 'De qué se trata este curso de verdad',
+        body: [`Los controles son fáciles. La gente se lastima por lo que hay alrededor de la máquina: suelo blando, una pendiente, un ducto arriba, una línea eléctrica, el viento, un cordón enganchado donde no va.`,
+               `Cuatro hábitos sostienen este curso: <b>revísala</b>, <b>planéalo</b>, <b>amárrate a la plataforma</b> y <b>sabe cómo vas a bajar</b>.`],
+        narration: `Los controles son fáciles. La mayoría los aprendió en diez minutos. La gente se lastima por lo que hay alrededor de la máquina. Suelo blando. Una pendiente. Un ducto arriba. Una línea eléctrica. El viento. Un cordón enganchado donde no va. Cuatro hábitos sostienen todo este curso. Revísala. Planéalo. Amárrate a la plataforma. Sabe cómo vas a bajar.` },
 
       { type: 'poll', id: 'm0-poll-walkaround',
-        question: `Be honest. Last month, how often did you go up in a lift without a real walkaround first?`,
+        question: `Sé honesto. El mes pasado, ¿cuántas veces subiste en una plataforma elevadora sin darle antes una vuelta de inspección de verdad?`,
         options: [
-          { label: 'Never. I walk it every shift.', pct: 22 },
-          { label: 'Once or twice', pct: 34 },
-          { label: 'Most days, if someone used it yesterday', pct: 31 },
-          { label: 'What walkaround?', pct: 13 }
+          { label: 'Nunca. La reviso cada turno.', pct: 22 },
+          { label: 'Una o dos veces', pct: 34 },
+          { label: 'Casi todos los días, si alguien la usó ayer', pct: 31 },
+          { label: '¿Cuál vuelta de inspección?', pct: 13 }
         ],
-        note: `Scripted peer results for this course. Most operators who answer honestly skip it when "somebody ran it yesterday." Module 3 is about why yesterday doesn't count.`,
-        narration: `Pick the one that's true, not the one that sounds good. Nobody sees your answer but you.`,
-        sb: { visual: 'Four large tap targets; bar chart animates in after choice.', search: 'construction worker boom lift inspection', build: 'Storyline: freeform pick-one, unscored. Results layer shows static bars (22/34/31/13). Variable Poll_M0 stored for the M9 debrief.' } },
+        note: `Resultados simulados de compañeros para este curso. La mayoría de los operadores que contestan con honestidad se la saltan cuando "alguien la usó ayer". El Módulo 3 explica por qué lo de ayer no cuenta.`,
+        narration: `Escoge la que es verdad, no la que suena bien. Nadie ve tu respuesta más que tú.`,
+        sb: { visual: 'Cuatro botones grandes; la gráfica de barras aparece después de elegir.', search: 'construction worker boom lift inspection', build: 'Storyline: elección libre de una opción, sin puntaje. La capa de resultados muestra barras fijas (22/34/31/13). Variable Poll_M0 guardada para la conversación final del M9.' } },
 
       { type: 'stats',
         items: [
-          { value: '87', label: 'workers killed operating an aerial lift or scissor lift in four years (all industries)', source: 'NIOSH, from BLS data, 2011–2014' },
-          { value: '48', label: 'of those 87 deaths were falls from one level to another', source: 'NIOSH, from BLS data, 2011–2014' },
-          { value: '142', label: 'construction workers killed and 1,450 injured in incidents involving aerial lifts', source: 'CPWR, from BLS data, 2011–2016' }
+          { value: '87', label: 'trabajadores murieron operando un elevador de pluma o una plataforma de tijera en cuatro años (todas las industrias)', source: 'NIOSH, con datos del BLS, 2011–2014' },
+          { value: '48', label: 'de esas 87 muertes fueron caídas de un nivel a otro', source: 'NIOSH, con datos del BLS, 2011–2014' },
+          { value: '142', label: 'trabajadores de la construcción muertos y 1,450 lesionados en incidentes con plataformas elevadoras', source: 'CPWR, con datos del BLS, 2011–2016' }
         ],
-        note: `Behind each number is a crew that went home short. The causes repeat: falls, tip-overs, crushing and power lines. Every one has a known, cheap fix, and you'll practice all of them.`,
-        narration: `Eighty-seven workers killed on aerial lifts and scissor lifts in four years. More than half of them fell. In construction alone, over a hundred and forty deaths and fourteen hundred injuries in six years. The causes repeat. Falls, tip-overs, crushing, power lines. And every one of them has a fix you can do on a Monday.`,
-        sb: { visual: 'Three stat tiles, numbers count up.', search: 'safety statistics icons', build: 'Rise: Statement block or three-column Image & Text. Verify NIOSH (cdc.gov/niosh/falls/aerial-lift) and CPWR fact sheet before each rollout.' } },
+        note: `Detrás de cada número hay una cuadrilla que regresó a casa con uno menos. Las causas se repiten: caídas, volcaduras, aplastamiento y líneas eléctricas. Cada una tiene una solución conocida y barata, y las vas a practicar todas.`,
+        narration: `Ochenta y siete trabajadores murieron en elevadores de pluma y plataformas de tijera en cuatro años. Más de la mitad se cayeron. Solo en la construcción, más de ciento cuarenta muertes y mil cuatrocientos lesionados en seis años. Las causas se repiten. Caídas, volcaduras, aplastamiento, líneas eléctricas. Y cada una tiene una solución que puedes aplicar el lunes.`,
+        sb: { visual: 'Tres recuadros de estadísticas; los números cuentan hacia arriba.', search: 'safety statistics icons', build: 'Rise: bloque Statement o Image & Text de tres columnas. Verificar NIOSH (cdc.gov/niosh/falls/aerial-lift) y la hoja informativa de CPWR antes de cada lanzamiento.' } },
 
-      { type: 'table', title: 'Riverside Medical Office, envelope phase',
-        headers: ['', 'Where the lifts work'],
+      { type: 'table', title: 'Riverside Medical Office, fase de cerramiento',
+        headers: ['', 'Dónde trabajan las plataformas'],
         rows: [
-          ['Curtain wall', 'East and north faces, from 60-ft telescopic and 45-ft articulating boom lifts'],
-          ['Atrium', 'Three stories of MEP rough-in from electric scissor lifts under ducts, the sprinkler main and joists'],
-          ['Roof', 'Two atrium skylights set from a boom reaching over the parapet'],
-          ['North lot', 'Slopes toward River Road; soft fill behind the new curb after two days of rain'],
-          ['Utilities', 'Energized 13.2 kV line along River Road, about 30 ft from the north face'],
-          ['Schedule', 'Dried in before the first freeze. Glazing is the critical path']
+          ['Muro cortina', 'Fachadas este y norte, desde elevadores de pluma telescópica de 60 pies y de brazo articulado de 45 pies'],
+          ['Atrio', 'Tres pisos de instalaciones MEP desde plataformas de tijera eléctricas, debajo de ductos, la tubería principal de rociadores y las vigas'],
+          ['Techo', 'Dos tragaluces del atrio, colocados desde una pluma que alcanza por encima del pretil'],
+          ['Estacionamiento norte', 'Tiene pendiente hacia River Road; relleno blando detrás de la banqueta nueva después de dos días de lluvia'],
+          ['Servicios', 'Línea energizada de 13.2 kV a lo largo de River Road, a unos 30 pies de la fachada norte'],
+          ['Programa', 'Cerrar el edificio antes de la primera helada. El vidrio es la ruta crítica']
         ],
-        note: `Riverside and everyone on it are fictional composites.`,
-        narration: `Here's the job. Booms on the curtain wall, scissors in the atrium, a skylight set over the parapet, a sloped lot that turned soft after the rain, and a live line along River Road. Keep that line in mind. It shows up a lot.` },
+        note: `Riverside y todas las personas en el proyecto son ficticios.`,
+        narration: `Este es el trabajo. Plumas en el muro cortina, tijeras en el atrio, un tragaluz colocado por encima del pretil, un estacionamiento con pendiente que se ablandó con la lluvia, y una línea con corriente a lo largo de River Road. No te olvides de esa línea. Aparece mucho.` },
 
       { type: 'charintro', characters: ['tasha', 'ray', 'dee', 'marco', 'nina', 'vic', 'owen', 'safety'],
-        narration: `Meet the crew. Me, Tasha. Ray, our foreman, twenty-eight years in. Dee, our apprentice, brand new to scissor lifts. Marco, the superintendent, with the freeze breathing down his neck. Nina, who runs the glazing crew and two of the booms. Vic, the electrical foreman, who owns the atrium scissors and respects that line on River Road. Owen, from the rental yard, who delivers the machines and knows every one of them. And Jordan, our safety manager, who signs your practical evaluation.`,
-        sb: { visual: 'Eight character cards with illustrated avatars, name, role, one line.', search: 'construction worker portrait hard hat', build: 'Rise: Flashcard grid (8). Storyline: character states for each.' } },
+        narration: `Conoce a la cuadrilla. Yo, Tasha. Ray, nuestro capataz, con veintiocho años en el oficio. Dee, nuestra aprendiz, nueva en las plataformas de tijera. Marco, el superintendente, con la helada pisándole los talones. Nina, que dirige la cuadrilla de vidrio y dos de las plumas. Vic, el capataz eléctrico, que maneja las tijeras del atrio y respeta la línea de River Road. Owen, del patio de renta, que entrega las máquinas y las conoce todas. Y Jordan, nuestro gerente de seguridad, que firma tu evaluación práctica.`,
+        sb: { visual: 'Ocho tarjetas de personajes con avatar ilustrado, nombre, puesto y una frase.', search: 'construction worker portrait hard hat', build: 'Rise: cuadrícula de Flashcards (8). Storyline: estados de personaje para cada uno.' } },
 
       { type: 'quote', speaker: 'dee', mood: 'worried',
-        text: `Honestly? I had a two-minute walk-through on the scissor. I watch what Ray does up there.`,
-        narration: `Honestly? I had a two-minute walk-through on the scissor. I watch what Ray does up there.` },
+        text: `¿La verdad? Me explicaron la tijera en dos minutos. Allá arriba hago lo que veo hacer a Ray.`,
+        narration: `¿La verdad? Me explicaron la tijera en dos minutos. Allá arriba hago lo que veo hacer a Ray.` },
 
-      { type: 'callout', variant: 'note', title: 'Follow the threads',
-        body: `Ray clips his lanyard to the building steel "because it's stronger than that little ring." Dee is driving a scissor she's never been shown. Both show up again. Watch for the moment someone could have said something.`,
-        narration: `Two threads to follow. Ray clips to the building steel because, in his words, it's stronger than that little ring. And Dee is running a scissor nobody really showed her. Both come back. Watch for the moment someone could have said something.` }
+      { type: 'callout', variant: 'note', title: 'Sigue estas historias',
+        body: `Ray engancha su cordón al acero del edificio "porque es más fuerte que ese anillito". Dee maneja una tijera que nadie le enseñó. Los dos vuelven a aparecer. Fíjate en el momento en que alguien pudo decir algo.`,
+        narration: `Dos historias para seguir. Ray se engancha al acero del edificio porque, según él, es más fuerte que ese anillito. Y Dee maneja una tijera que nadie le enseñó de verdad. Los dos vuelven a aparecer. Fíjate en el momento en que alguien pudo decir algo.` }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l2', title: 'How this course works, and what comes after it', minutes: 7, blocks: [
+    { id: 'm0-l2', title: 'Cómo funciona este curso y qué viene después', minutes: 7, blocks: [
       { type: 'mcq', id: 'm0-q-when',
-        question: `Gut check before we explain anything. You pass this course's final exam on Friday. When can you run the 60-ft boom on the north face?`,
+        question: `Pregúntate antes de que te expliquemos nada. Pasas el examen final de este curso el viernes. ¿Cuándo puedes manejar la pluma de 60 pies en la fachada norte?`,
         options: [
-          { text: `Friday afternoon. The certificate makes it official.`, correct: false, fb: `Close, but no. The certificate covers the theory part only.` },
-          { text: `After hands-on training, a signed practical evaluation, and familiarization on that make and model.`, correct: true, fb: `Right. Theory, then hands-on, then a qualified evaluator watches you, then you learn that specific machine.` },
-          { text: `As soon as your foreman says you're good.`, correct: false, fb: `Your foreman can assign you. Authorization comes after training, evaluation and familiarization.` }
+          { text: `El viernes en la tarde. El certificado lo hace oficial.`, correct: false, fb: `Casi, pero no. El certificado solo cubre la parte teórica.` },
+          { text: `Después del entrenamiento práctico, una evaluación práctica firmada y la familiarización con esa marca y modelo.`, correct: true, fb: `Correcto. Teoría, luego práctica, luego un evaluador calificado te observa, y luego aprendes esa máquina en particular.` },
+          { text: `En cuanto tu capataz diga que ya estás listo.`, correct: false, fb: `Tu capataz te puede asignar. La autorización llega después del entrenamiento, la evaluación y la familiarización.` }
         ],
-        explain: `Only authorized persons run an aerial lift. ANSI/SAIA A92.24 makes operator training theory plus hands-on practice plus an evaluation, and requires familiarization before you run a model you haven't used.`,
+        explain: `Solo las personas autorizadas operan una plataforma elevadora. ANSI/SAIA A92.24 dice que el entrenamiento del operador es teoría más práctica más una evaluación, y exige familiarización antes de manejar un modelo que no has usado.`,
         cite: '1926.453(b)(2)(ii); ANSI/SAIA A92.24',
-        narration: `Before I explain how this works, take a guess.`,
-        sb: { build: 'Storyline: pick-one, feedback layers per option, unscored. Rise alternative: Knowledge Check block.' } },
+        narration: `Antes de explicarte cómo funciona, adivina.`,
+        sb: { build: 'Storyline: elegir una opción, capas de retroalimentación por opción, sin puntaje. Alternativa en Rise: bloque Knowledge Check.' } },
 
-      { type: 'process', title: 'The four-step path to running a MEWP here',
+      { type: 'process', title: 'Los cuatro pasos para operar una plataforma elevadora aquí',
         steps: [
-          { title: '1 · Theory (this course)', body: `Hazards, rules, inspection, risk assessment, fall protection, power lines, rescue. About five hours, at your own pace.` },
-          { title: '2 · Hands-on training', body: `On a machine of the group and type you'll run, with a qualified trainer. Controls, travel, positioning, emergency lowering.` },
-          { title: '3 · Practical evaluation', body: `A qualified evaluator watches you do it for real and signs the operator practical evaluation form. Pass or redo.` },
-          { title: '4 · Familiarization', body: `Before you run a make or model you haven't used: manual on board, controls, safety devices, emergency lowering, ratings and anything special about that machine.` }
+          { title: '1 · Teoría (este curso)', body: `Peligros, reglas, inspección, evaluación de riesgos, protección contra caídas, líneas eléctricas, rescate. Unas cinco horas, a tu propio ritmo.` },
+          { title: '2 · Entrenamiento práctico', body: `En una máquina del grupo y tipo que vas a operar, con un instructor calificado. Controles, traslado, posicionamiento, descenso de emergencia.` },
+          { title: '3 · Evaluación práctica', body: `Un evaluador calificado te observa hacerlo de verdad y firma el formulario de evaluación práctica del operador. Pasas o lo repites.` },
+          { title: '4 · Familiarización', body: `Antes de manejar una marca o modelo que no has usado: manual a bordo, controles, dispositivos de seguridad, descenso de emergencia, capacidades y lo que tenga de especial esa máquina.` }
         ],
-        narration: `Here's the path. One, this course: the theory. Two, hands-on training on the kind of machine you'll run. Three, a practical evaluation, where a qualified evaluator watches you and signs off. Four, familiarization on every make and model before you run it the first time. Skip any one of those and you're not authorized. That's not paperwork. That's how you find out where the emergency lowering is before you need it.`,
-        sb: { visual: 'Four-step path graphic: book → hands on controls → clipboard sign-off → machine with checklist.', search: 'aerial lift training instructor', build: 'Rise: Process block, 4 steps, icon per step. Storyline: 4 tabs with next gating.' } },
+        narration: `Este es el camino. Uno, este curso: la teoría. Dos, entrenamiento práctico en el tipo de máquina que vas a manejar. Tres, una evaluación práctica, donde un evaluador calificado te observa y firma. Cuatro, familiarización con cada marca y modelo antes de manejarlo la primera vez. Si te saltas uno, no estás autorizado. No es papeleo. Así es como encuentras el descenso de emergencia antes de necesitarlo.`,
+        sb: { visual: 'Gráfico de cuatro pasos: libro → manos en los controles → firma en portapapeles → máquina con lista de verificación.', search: 'aerial lift training instructor', build: 'Rise: bloque Process, 4 pasos, un ícono por paso. Storyline: 4 pestañas con avance bloqueado.' } },
 
       { type: 'tabs',
         items: [
-          { title: 'Operator', body: [`<b>Who:</b> the person at the controls.`, `<b>Owes the crew:</b> a pre-start inspection, a workplace check before going up, staying inside the ratings, and knowing how to get everyone down. Theory + hands-on + evaluation + familiarization.`] },
-          { title: 'Occupant', body: [`<b>Who:</b> anyone else on the platform.`, `<b>Owes the crew:</b> fall protection on, feet on the floor, eyes overhead, and knowing how to use the platform controls and emergency stop if the operator can't. Gets this course plus a briefing on that machine.`] },
-          { title: 'Supervisor', body: [`<b>Who:</b> the foreman or lead who assigns the work.`, `<b>Owes the crew:</b> only trained, evaluated, familiarized operators; briefed occupants; a risk assessment and a rescue plan before anyone goes up; and stopping a lift that isn't right.`] }
+          { title: 'Operador', body: [`<b>Quién:</b> la persona en los controles.`, `<b>Le debe a la cuadrilla:</b> una inspección previa al uso, una revisión del área antes de subir, mantenerse dentro de las capacidades y saber cómo bajar a todos. Teoría + práctica + evaluación + familiarización.`] },
+          { title: 'Ocupante', body: [`<b>Quién:</b> cualquier otra persona en la plataforma.`, `<b>Le debe a la cuadrilla:</b> protección contra caídas puesta, los pies en el piso, la vista arriba, y saber usar los controles de la plataforma y el paro de emergencia si el operador no puede. Recibe este curso más una explicación de esa máquina.`] },
+          { title: 'Supervisor', body: [`<b>Quién:</b> el capataz o líder que asigna el trabajo.`, `<b>Le debe a la cuadrilla:</b> solo operadores entrenados, evaluados y familiarizados; ocupantes informados; una evaluación de riesgos y un plan de rescate antes de que alguien suba; y parar una plataforma que no está bien.`] }
         ],
-        narration: `Three roles, and you might wear all three in a week. The operator runs the machine. The occupant rides along, and still has to know how to bring it down if the operator can't. The supervisor puts people on machines, and owns the plan before anyone leaves the ground. Open each tab.`,
-        sb: { build: 'Rise: Tabs block (3 tabs). Storyline: 3 buttons with layers. Cite ANSI/SAIA A92.22 and A92.24 roles in the build note.' } },
+        narration: `Tres papeles, y puede que te toquen los tres en una semana. El operador maneja la máquina. El ocupante va de pasajero, y aun así tiene que saber bajarla si el operador no puede. El supervisor pone a la gente en las máquinas y es responsable del plan antes de que alguien se despegue del suelo. Abre cada pestaña.`,
+        sb: { build: 'Rise: bloque Tabs (3 pestañas). Storyline: 3 botones con capas. Citar los papeles de ANSI/SAIA A92.22 y A92.24 en la nota de desarrollo.' } },
 
       { type: 'coursemap',
-        narration: `Here's the map. Ten modules and a final exam, about five hours. Each module runs fifteen to thirty-five minutes, and the course bookmarks where you stop. Do one at lunch, pick up the next tomorrow.`,
-        sb: { visual: 'Riverside envelope-phase timeline: modules as phases of the job.', search: 'construction schedule timeline', build: 'Rise: Timeline or Process block generated from the module list.' } },
+        narration: `Este es el mapa. Diez módulos y un examen final, unas cinco horas. Cada módulo dura de quince a treinta y cinco minutos, y el curso guarda dónde te quedaste. Haz uno a la hora de la comida y sigue con el próximo mañana.`,
+        sb: { visual: 'Línea de tiempo de la fase de cerramiento de Riverside: los módulos como fases de la obra.', search: 'construction schedule timeline', build: 'Rise: bloque Timeline o Process generado de la lista de módulos.' } },
 
       { type: 'accordion',
         items: [
-          { title: 'How every module runs', body: `Decide first: most lessons open with a call you might get wrong. Then the why, with the rule as a receipt. Then something you can use Monday.` },
-          { title: 'Knowledge checks', body: `3 to 5 practice questions at the end of Modules 1 through 8. Not graded. Feedback says why and cites the rule.` },
-          { title: 'Final exam', body: `35 scenario questions from Riverside. You need 80% <b>and every one of the 7 critical items</b>, like tying to the platform and power-line distance. 3 attempts. Miss one and the course sends you back to that module first.` },
-          { title: 'The practical evaluation', body: `Eight items, observed on a real machine: pre-start inspection, familiarization, risk assessment, tie-off, driving and positioning, power-line distance, emergency lowering, briefing an occupant.` },
-          { title: 'What the certificate means', body: `It says you finished the theory. It does <b>not</b> authorize you to run a lift. The signed practical evaluation and familiarization do that.` }
+          { title: 'Cómo funciona cada módulo', body: `Primero decides: casi todas las lecciones empiezan con una decisión que podrías equivocar. Luego el porqué, con la regla como comprobante. Luego algo que puedes usar el lunes.` },
+          { title: 'Repasos de conocimientos', body: `De 3 a 5 preguntas de práctica al final de los Módulos 1 al 8. No cuentan para la calificación. La retroalimentación explica el porqué y cita la regla.` },
+          { title: 'Examen final', body: `35 preguntas de situaciones en Riverside. Necesitas 80% <b>y acertar las 7 preguntas críticas</b>, como amarrarte a la plataforma y la distancia a las líneas eléctricas. 3 intentos. Si fallas una, el curso te regresa primero a ese módulo.` },
+          { title: 'La evaluación práctica', body: `Ocho puntos, observados en una máquina real: inspección previa al uso, familiarización, evaluación de riesgos, amarre, manejo y posicionamiento, distancia a líneas eléctricas, descenso de emergencia y explicarle la máquina a un ocupante.` },
+          { title: 'Qué significa el certificado', body: `Dice que terminaste la teoría. <b>No</b> te autoriza a manejar una plataforma elevadora. Eso lo hacen la evaluación práctica firmada y la familiarización.` }
         ],
-        narration: `Open these when you want the details. The one to read twice is the last one. The certificate at the end says you finished the theory. It doesn't put you in the seat. The practical evaluation and familiarization do.` },
+        narration: `Ábrelos cuando quieras los detalles. El que debes leer dos veces es el último. El certificado al final dice que terminaste la teoría. No te sienta en los controles. Eso lo hacen la evaluación práctica y la familiarización.` },
 
-      { type: 'callout', variant: 'warning', title: 'The certificate is not the authorization',
-        body: `Only authorized persons run a lift. This course is the theory. Your authorization comes after hands-on training, a signed practical evaluation and familiarization on each make and model you'll run.`,
+      { type: 'callout', variant: 'warning', title: 'El certificado no es la autorización',
+        body: `Solo las personas autorizadas manejan una plataforma elevadora. Este curso es la teoría. Tu autorización llega después del entrenamiento práctico, una evaluación práctica firmada y la familiarización con cada marca y modelo que vas a manejar.`,
         cite: '1926.453(b)(2)(ii); ANSI/SAIA A92.24',
-        narration: `One more time, because people get this wrong. Passing this course does not authorize you to run a lift. The practical evaluation and familiarization do.` },
+        narration: `Una vez más, porque la gente se equivoca en esto. Pasar este curso no te autoriza a manejar una plataforma elevadora. Eso lo hacen la evaluación práctica y la familiarización.` },
 
       { type: 'reflect', id: 'm0-gut-lift',
-        prompt: `Gut check: which lift on your job would you least want to be in if it quit at full height? Why?`,
-        placeholder: `Only you see this. Which machine, where, and what worries you about it.`,
-        narration: `Gut check. Only you will see this. Which lift on your job would you least want to be in if it quit at full height? And why?`,
-        sb: { build: 'Storyline text-entry (variable Gut_M0), ungraded; or Rise open-ended Knowledge Check.' } },
+        prompt: `Pregúntate: ¿en cuál plataforma de tu obra menos te gustaría estar si se apagara a toda altura? ¿Por qué?`,
+        placeholder: `Solo tú ves esto. Cuál máquina, dónde y qué te preocupa de ella.`,
+        narration: `Pregúntate. Solo tú vas a ver esto. ¿En cuál plataforma de tu obra menos te gustaría estar si se apagara a toda altura? ¿Y por qué?`,
+        sb: { build: 'Texto libre en Storyline (variable Gut_M0), sin calificación; o Knowledge Check abierto en Rise.' } },
 
-      { type: 'callout', variant: 'monday', title: 'Before Monday',
-        body: `Walk to the lift you'll use next. Find the manual box and open it. Is the operator's manual in there, for that make and model? Find the ground controls and the emergency lowering. If you can't find them, ask before you go up.`,
-        narration: `Before Monday, walk to the lift you'll use next. Find the manual box and open it. Is the manual for that make and model actually in there? Then find the ground controls and the emergency lowering. If you can't find them, ask before you go up. You'll need that in Module 8.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Ve a la plataforma que vas a usar la próxima vez. Busca la caja del manual y ábrela. ¿Está ahí el manual del operador de esa marca y modelo? Encuentra los controles de tierra y el descenso de emergencia. Si no los encuentras, pregunta antes de subir.`,
+        narration: `Para el lunes, ve a la plataforma que vas a usar la próxima vez. Busca la caja del manual y ábrela. ¿De verdad está ahí el manual de esa marca y modelo? Luego encuentra los controles de tierra y el descenso de emergencia. Si no los encuentras, pregunta antes de subir. Lo vas a necesitar en el Módulo 8.` }
     ] }
   ]
 });

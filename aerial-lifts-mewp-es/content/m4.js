@@ -1,329 +1,329 @@
 /* ==========================================================================
    Module 4 — Plan the lift: the workplace risk assessment (35 min · Storyline)
-   Voice: Tasha (lead hand, site MEWP supervisor), first person, peer to peer.
+   Spanish edition. Voice: Tasha (lead hand, site MEWP supervisor), first person, peer to peer.
    Story: Nina's glazing crew sets up on the north lot after two days of rain,
    with the 13.2 kV line on River Road and glass on the critical path.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm4', num: 4, title: 'Plan the lift: the workplace risk assessment', minutes: 35,
+  id: 'm4', num: 4, title: 'Planea el trabajo: la evaluación de riesgos del lugar de trabajo', minutes: 35,
   build: 'Storyline',
-  tagline: 'Ten minutes on the ground buys the whole day in the air.',
+  tagline: 'Diez minutos en el suelo te compran todo el día en el aire.',
   hero: 'img_m4_hero',
   objectives: [
-    'Complete a workplace risk assessment before a MEWP is used: ground and slope, overhead structures, power lines, wind and weather, traffic, other trades and rescue.',
-    'Judge ground conditions and slope against the manufacturer\'s ratings, and choose mats, cribbing or another location when the ground won\'t hold.',
-    'Check wind at platform height against the rated wind speed, and account for materials that act as a sail.',
-    'Set an exclusion zone under every working boom and confirm the rescue plan before anyone goes up.'
+    'Hacer una evaluación de riesgos del lugar de trabajo antes de usar una MEWP: terreno y pendiente, estructuras arriba, líneas eléctricas, viento y clima, tráfico, otros oficios y rescate.',
+    'Juzgar el terreno y la pendiente contra lo que permite el fabricante, y escoger tapetes, calzas (cribbing) u otro lugar cuando el suelo no aguanta.',
+    'Revisar el viento a la altura de la plataforma contra la velocidad de viento nominal, y tomar en cuenta los materiales que funcionan como vela.',
+    'Marcar una zona de exclusión debajo de cada pluma trabajando y confirmar el plan de rescate antes de que alguien suba.'
   ],
   citations: ['ANSI/SAIA A92.22 (workplace risk assessment, rescue plan)', '1926.453(b)(2)(vi)', '1926.453(b)(2)(vii)', '1926.453(b)(2)(iii)',
               '1926.416(a)(1), (a)(3)', 'OSHA Aerial Lifts fact sheet', 'OSHA Hazard Alert 3842 (scissor lifts)', '1926.21(b)(2)'],
-  jobAids: [{ title: 'Workplace risk assessment form', file: 'jobaids/workplace-risk-assessment.html', pdf: 'jobaids/pdf/workplace-risk-assessment.pdf',
-              desc: 'One page, filled in at the spot before the lift goes up: ground, slope, overhead, power lines, wind, traffic, rescue. Page two is the filled-in Riverside north-lot example.' }],
+  jobAids: [{ title: 'Formulario de evaluación de riesgos del lugar de trabajo', file: 'jobaids/workplace-risk-assessment.html', pdf: 'jobaids/pdf/workplace-risk-assessment.pdf',
+              desc: 'Una página que se llena en el lugar antes de subir: terreno, pendiente, arriba, líneas eléctricas, viento, tráfico, rescate. La página dos es el ejemplo ya lleno del lote norte de Riverside.' }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l1', title: 'Decide first: the north lot after rain', minutes: 7, blocks: [
-      { type: 'hero', kicker: 'Module 4 · Plan the lift', title: 'The workplace risk assessment',
-        text: 'Two days of rain, a slope, a power line and glass on the critical path. Where does the boom go?',
+    { id: 'm4-l1', title: 'Decide primero: el lote norte después de la lluvia', minutes: 7, blocks: [
+      { type: 'hero', kicker: 'Módulo 4 · Planea el trabajo', title: 'La evaluación de riesgos del lugar de trabajo',
+        text: 'Dos días de lluvia, una pendiente, una línea eléctrica y vidrio en la ruta crítica. ¿Dónde va la pluma?',
         media: 'img_m4_hero',
-        narration: 'Module four. Two days of rain, a lot that slopes toward the road, a power line, and glass on the critical path. Before anybody goes up, somebody has to decide where the boom goes. Today that\'s you.',
-        sb: { visual: 'Full-bleed photo: boom lift at a building facade or curtain wall, crew in full PPE.', search: 'boom lift curtain wall glazing construction', build: 'Rise: Banner block with image overlay.' } },
+        narration: 'Módulo cuatro. Dos días de lluvia, un lote que baja hacia la calle, una línea eléctrica y vidrio en la ruta crítica. Antes de que alguien suba, alguien tiene que decidir dónde va la pluma. Hoy te toca a ti.',
+        sb: { visual: 'Foto a sangre completa: elevador de pluma en una fachada o muro cortina, cuadrilla con todo su EPP.', search: 'boom lift curtain wall glazing construction', build: 'Rise: bloque Banner con imagen superpuesta.' } },
 
       { type: 'quote', speaker: 'nina', mood: 'calm',
-        text: 'Corner unit goes in first. If I set the boom on that strip by the new curb, I\'m right under the corner. Ten minutes, we\'re moving glass.',
-        narration: 'Corner unit goes in first. If I set the boom on that strip by the new curb, I\'m right under the corner. Ten minutes, we\'re moving glass.' },
+        text: 'La pieza de la esquina va primero. Si pongo la pluma en esa franja junto a la banqueta nueva, quedo justo abajo de la esquina. Diez minutos y estamos moviendo vidrio.',
+        narration: 'La pieza de la esquina va primero. Si pongo la pluma en esa franja junto a la banqueta nueva, quedo justo abajo de la esquina. Diez minutos y estamos moviendo vidrio.' },
 
       { type: 'mcq', id: 'm4-decide-setup',
-        question: 'You\'re the MEWP supervisor on site. Nina\'s 60-ft telescopic boom has to reach the north corner, third floor. The strip by the new curb is fresh fill, soaked. The paved lot is firm but slopes about 4° toward River Road. What\'s your call?',
+        question: 'Tú eres el supervisor de MEWP en la obra. El elevador de pluma telescópica de 60 pies de Nina tiene que llegar a la esquina norte, tercer piso. La franja junto a la banqueta nueva es relleno fresco, empapado. El lote pavimentado está firme, pero baja como 4° hacia River Road. ¿Qué decides?',
         options: [
-          { text: 'Let her set up on the fill strip. It\'s closest, so the boom is shortest and most stable.', correct: false,
-            fb: 'Short boom, soft ground. Fresh fill after rain can give way under one wheel as the boom swings out. Closest is not the same as safest.' },
-          { text: 'Walk it with her first: ground, slope, overhead, the line, wind, traffic, rescue. Then pick the spot.', correct: true,
-            fb: 'Right. That walk is the workplace risk assessment, and it takes about ten minutes. You\'ll likely end up on the paved lot, within the slope rating, with more boom out.' },
-          { text: 'Put her on the paved lot. The tilt alarm will tell her if the slope is too much.', correct: false,
-            fb: 'The tilt alarm is a last warning, not a plan. Check the slope against the decal before you set up, not when the platform is already out.' }
+          { text: 'Que se ponga en la franja de relleno. Es lo más cerca, así la pluma va más corta y más estable.', correct: false,
+            fb: 'Pluma corta, suelo blando. El relleno fresco después de la lluvia puede ceder bajo una llanta cuando la pluma sale. Lo más cerca no es lo más seguro.' },
+          { text: 'Primero camínalo con ella: terreno, pendiente, arriba, la línea, viento, tráfico, rescate. Luego escoge el lugar.', correct: true,
+            fb: 'Correcto. Esa caminada es la evaluación de riesgos del lugar de trabajo, y toma como diez minutos. Lo más probable es que terminen en el lote pavimentado, dentro de la pendiente permitida, con más pluma afuera.' },
+          { text: 'Ponla en el lote pavimentado. La alarma de inclinación le avisa si la pendiente es demasiada.', correct: false,
+            fb: 'La alarma de inclinación es el último aviso, no un plan. Revisa la pendiente contra la calcomanía antes de instalarte, no cuando la plataforma ya está afuera.' }
         ],
-        explain: 'Before a MEWP is used, a qualified person assesses the workplace: ground, slope, overhead, power lines, weather, traffic and rescue.',
+        explain: 'Antes de usar una MEWP, una persona calificada evalúa el lugar de trabajo: terreno, pendiente, arriba, líneas eléctricas, clima, tráfico y rescate.',
         cite: 'ANSI/SAIA A92.22 (workplace risk assessment)',
-        narration: 'Make the call before I tell you anything. Fill strip, the paved lot, or something else?',
-        sb: { visual: 'Plan view sketch of the north lot: building, fill strip, curb, sloped lot, River Road, power line.', search: 'parking lot slope boom lift setup', build: 'Storyline: pick-one question, feedback layer per choice. Variable M4_FirstCall (text).' } },
+        narration: 'Decide antes de que te diga nada. ¿La franja de relleno, el lote pavimentado u otra cosa?',
+        sb: { visual: 'Croquis en planta del lote norte: edificio, franja de relleno, banqueta, lote en pendiente, River Road, línea eléctrica.', search: 'parking lot slope boom lift setup', build: 'Storyline: pregunta de una opción, capa de retroalimentación por opción. Variable M4_FirstCall (texto).' } },
 
-      { type: 'dialogue', title: 'Ten minutes on the ground',
+      { type: 'dialogue', title: 'Diez minutos en el suelo',
         lines: [
-          { speaker: 'tasha', text: 'Before you set it anywhere, walk it with me. Ground, slope, the line, wind, trucks.' },
-          { speaker: 'nina', text: 'Marco wants glass moving by eight.' },
-          { speaker: 'marco', text: 'I do. What does ten minutes buy me?' },
-          { speaker: 'tasha', text: 'A boom that\'s still standing at noon. If that wheel sinks with a unit on the platform, we lose the glass, the lift and the week.' },
-          { speaker: 'marco', text: 'Ten minutes. Go.' }
+          { speaker: 'tasha', text: 'Antes de ponerla en cualquier lado, camínalo conmigo. Terreno, pendiente, la línea, viento, camiones.' },
+          { speaker: 'nina', text: 'Marco quiere vidrio moviéndose a las ocho.' },
+          { speaker: 'marco', text: 'Así es. ¿Qué me compran diez minutos?' },
+          { speaker: 'tasha', text: 'Una pluma que sigue parada al mediodía. Si esa llanta se hunde con una pieza en la plataforma, perdemos el vidrio, el equipo y la semana.' },
+          { speaker: 'marco', text: 'Diez minutos. Vámonos.' }
         ],
-        narration: 'Before you set it anywhere, walk it with me. Ground, slope, the line, wind, trucks. Marco wants glass moving by eight. I do. What does ten minutes buy me? A boom that\'s still standing at noon. If that wheel sinks with a unit on the platform, we lose the glass, the lift and the week. Ten minutes. Go.',
-        sb: { visual: 'Dialogue: Tasha, Nina, Marco avatars on the north lot.', search: 'construction crew discussion jobsite', build: 'Storyline dialogue slide, click to advance each line.' } },
+        narration: 'Antes de ponerla en cualquier lado, camínalo conmigo. Terreno, pendiente, la línea, viento, camiones. Marco quiere vidrio moviéndose a las ocho. Así es. ¿Qué me compran diez minutos? Una pluma que sigue parada al mediodía. Si esa llanta se hunde con una pieza en la plataforma, perdemos el vidrio, el equipo y la semana. Diez minutos. Vámonos.',
+        sb: { visual: 'Diálogo: avatares de Tasha, Nina y Marco en el lote norte.', search: 'construction crew discussion jobsite', build: 'Diapositiva de diálogo en Storyline, clic para avanzar cada línea.' } },
 
-      { type: 'callout', variant: 'receipt', title: 'The receipt', cite: 'ANSI/SAIA A92.22; 1926.21(b)(2)',
-        body: 'Before a MEWP goes to work, a qualified person assesses the spot and picks controls for what they find. OSHA requires that workers be trained to recognize and avoid the unsafe conditions where they work. The risk assessment is where that happens, on paper.',
-        narration: 'Before a MEWP goes to work, a qualified person assesses the spot and picks controls for what they find. OSHA requires that workers be trained to recognize and avoid the unsafe conditions where they work. The risk assessment is where that happens, on paper.' },
+      { type: 'callout', variant: 'receipt', title: 'El respaldo', cite: 'ANSI/SAIA A92.22; 1926.21(b)(2)',
+        body: 'Antes de que una MEWP se ponga a trabajar, una persona calificada evalúa el lugar y escoge controles para lo que encuentra. OSHA exige que los trabajadores reciban capacitación para reconocer y evitar las condiciones peligrosas donde trabajan. La evaluación de riesgos es donde eso pasa, por escrito.',
+        narration: 'Antes de que una MEWP se ponga a trabajar, una persona calificada evalúa el lugar y escoge controles para lo que encuentra. OSHA exige que los trabajadores reciban capacitación para reconocer y evitar las condiciones peligrosas donde trabajan. La evaluación de riesgos es donde eso pasa, por escrito.' },
 
       { type: 'poll', id: 'm4-poll-wra',
-        question: 'On your last job, how often did anyone write down a risk assessment before a lift went up?',
+        question: 'En tu último trabajo, ¿qué tan seguido alguien escribió una evaluación de riesgos antes de subir un equipo?',
         options: [
-          { label: 'Every setup', pct: 14 },
-          { label: 'Once at the start of the job', pct: 37 },
-          { label: 'Only when the safety manager asked', pct: 31 },
-          { label: 'Never seen one', pct: 18 }
+          { label: 'En cada instalación', pct: 14 },
+          { label: 'Una vez, al inicio del trabajo', pct: 37 },
+          { label: 'Solo cuando lo pedía el gerente de seguridad', pct: 31 },
+          { label: 'Nunca he visto una', pct: 18 }
         ],
-        note: 'Scripted peer results for this course. Most crews do one at the start and never look at it again. But ground, weather and the work change every day.',
-        narration: 'Be honest. Nobody sees your answer but you.',
-        sb: { visual: 'Four tap targets; bars animate in after choice.', search: 'construction worker clipboard', build: 'Storyline freeform pick-one, no score. Results layer with static bars 14/37/31/18.' } }
+        note: 'Resultados de compañeros preparados para este curso. La mayoría de las cuadrillas hace una al principio y no la vuelve a ver. Pero el terreno, el clima y el trabajo cambian todos los días.',
+        narration: 'Sé honesto. Nadie ve tu respuesta más que tú.',
+        sb: { visual: 'Cuatro botones; las barras aparecen después de escoger.', search: 'construction worker clipboard', build: 'Storyline: pregunta libre de una opción, sin puntaje. Capa de resultados con barras fijas 14/37/31/18.' } }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l2', title: 'Spot the hazard: the north lot', minutes: 10, blocks: [
-      { type: 'text', heading: 'Your walk, my lot', media: 'img_parking_lot',
-        body: 'Here\'s the north lot at 9:20 with four booms working. I walked it at seven and it looked nothing like this. Find what changed.',
-        narration: 'Here\'s the north lot at nine twenty with four booms working. I walked it at seven and it looked nothing like this. Find what changed.' },
+    { id: 'm4-l2', title: 'Encuentra el peligro: el lote norte', minutes: 10, blocks: [
+      { type: 'text', heading: 'Tu caminada, mi lote', media: 'img_parking_lot',
+        body: 'Este es el lote norte a las 9:20 a. m. con cuatro plumas trabajando. Lo caminé a las siete y no se parecía en nada. Encuentra qué cambió.',
+        narration: 'Este es el lote norte a las nueve veinte con cuatro plumas trabajando. Lo caminé a las siete y no se parecía en nada. Encuentra qué cambió.' },
 
-      { type: 'hotspot', id: 'm4-hs-northlot', scene: 'northlot', title: 'Spot the hazard: the north lot',
-        intro: 'Tap every hazard you see. Some setups are done right, so don\'t tap everything. When you\'ve found six, or time runs out, rank the three you\'d fix first.',
+      { type: 'hotspot', id: 'm4-hs-northlot', scene: 'northlot', title: 'Encuentra el peligro: el lote norte',
+        intro: 'Toca cada peligro que veas. Algunas instalaciones están bien hechas, así que no toques todo. Cuando encuentres seis, o se acabe el tiempo, ordena los tres que corregirías primero.',
         timeLimit: 120, minFind: 6, rank: true,
         hazards: ['nl-power-line', 'nl-soft-ground', 'nl-slope', 'nl-tie-beam', 'nl-overload', 'nl-wind', 'nl-overhead-crush', 'nl-traffic'],
-        narration: 'Tap every hazard you see. Some setups are done right, so don\'t tap everything. When you\'ve found six, or time runs out, rank the three you\'d fix first.',
-        sb: { visual: 'Illustrated scene assets/art/scene-northlot.svg (1600×900). Regions from content/scenes.js \'northlot\'.', search: 'n/a (custom illustration)',
-              build: 'Storyline: one slide, 8 hotspot shapes (opacity 0) + 2 decoys (nl-barricade-ok, nl-harness-ok). Variable M4_HazFound (number). 120 s timer (soft). Each hotspot: Found state + layer with label/why/fix/cite. HazFound ≥ 6 or timer ends → Rank layer (drag top 3 into slots), feedback compares with severity (power line, soft ground, slope, tie-off, overload, crush = 3).' } },
+        narration: 'Toca cada peligro que veas. Algunas instalaciones están bien hechas, así que no toques todo. Cuando encuentres seis, o se acabe el tiempo, ordena los tres que corregirías primero.',
+        sb: { visual: 'Escena ilustrada assets/art/scene-northlot.svg (1600×900). Regiones de content/scenes.js \'northlot\'.', search: 'n/a (custom illustration)',
+              build: 'Storyline: una diapositiva, 8 zonas activas (opacidad 0) + 2 señuelos (nl-barricade-ok, nl-harness-ok). Variable M4_HazFound (número). Temporizador de 120 s (suave). Cada zona: estado Encontrado + capa con etiqueta/por qué/corrección/cita. HazFound ≥ 6 o fin del tiempo → capa de Orden (arrastrar los 3 principales a casillas); la retroalimentación compara con la severidad (línea eléctrica, suelo blando, pendiente, amarre, sobrecarga, aplastamiento = 3).' } },
 
-      { type: 'callout', variant: 'note', title: 'What the lot is really testing',
-        body: 'Most of these weren\'t there at seven. The wind picked up, a truck showed up, a crew loaded one more unit. A risk assessment isn\'t a form you file. It\'s a picture you keep checking against what\'s in front of you.',
-        narration: 'Most of these weren\'t there at seven. The wind picked up, a truck showed up, a crew loaded one more unit. A risk assessment isn\'t a form you file. It\'s a picture you keep checking against what\'s in front of you.' },
+      { type: 'callout', variant: 'note', title: 'Lo que el lote de verdad está probando',
+        body: 'Casi nada de esto estaba a las siete. Subió el viento, llegó un camión, una cuadrilla cargó una pieza más. Una evaluación de riesgos no es un papel que archivas. Es una foto que sigues comparando con lo que tienes enfrente.',
+        narration: 'Casi nada de esto estaba a las siete. Subió el viento, llegó un camión, una cuadrilla cargó una pieza más. Una evaluación de riesgos no es un papel que archivas. Es una foto que sigues comparando con lo que tienes enfrente.' },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check', input: true,
-        body: 'Think of the last lift you set up outside. What on that ground would you check now that you didn\'t then? Jot it down. Nobody sees this but you.',
-        narration: 'Think of the last lift you set up outside. What on that ground would you check now that you didn\'t then? Jot it down. Nobody sees this but you.' },
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo', input: true,
+        body: 'Piensa en el último equipo que instalaste afuera. ¿Qué revisarías hoy en ese terreno que no revisaste entonces? Anótalo. Nadie lo ve más que tú.',
+        narration: 'Piensa en el último equipo que instalaste afuera. ¿Qué revisarías hoy en ese terreno que no revisaste entonces? Anótalo. Nadie lo ve más que tú.' },
 
-      { type: 'testout', id: 'm4-testout-ground', title: 'You probably already know this',
-        text: 'Next lesson covers ground, slope and wind. Get all three right and you can skip it.',
+      { type: 'testout', id: 'm4-testout-ground', title: 'Probablemente ya sabes esto',
+        text: 'La siguiente lección cubre terreno, pendiente y viento. Contesta bien las tres y te la puedes saltar.',
         skips: ['m4-l3'],
         questions: [
-          { question: 'Where do you find the slope a boom lift may be set up on?', options: [
-            { text: 'The manufacturer\'s decal and operator\'s manual for that machine', correct: true, fb: 'Right. Every model is different, and the decal is the limit.' },
-            { text: 'OSHA sets 5 degrees for every MEWP', correct: false, fb: 'No single OSHA number. The manufacturer rates each machine.' },
-            { text: 'Whatever the tilt alarm allows', correct: false, fb: 'The alarm is the last warning, not the plan.' }] },
-          { question: 'A scissor lift is labeled for indoor use only. What wind can it be used in outdoors?', options: [
-            { text: 'None. Its rated wind speed is zero.', correct: true, fb: 'Right. Indoor-only units are rated for no wind at all.' },
-            { text: 'Up to 28 mph', correct: false, fb: '28 mph is a typical rating for outdoor-rated units, not indoor-only ones.' },
-            { text: 'Anything under 15 mph', correct: false, fb: 'Indoor-only means zero wind. Keep it inside.' }] },
-          { question: 'The ground looks firm but there\'s fresh backfill along a new curb. What do you do before driving onto it?', options: [
-            { text: 'Treat it as soft: stay off it, or use mats rated for the wheel load after it\'s checked', correct: true, fb: 'Right. Fresh fill, especially wet, can give way under one wheel.' },
-            { text: 'Drive on slowly and watch the tires', correct: false, fb: 'By the time you see the tire sink, the boom may already be out.' },
-            { text: 'Lay one sheet of plywood under the front wheels', correct: false, fb: 'Plywood isn\'t rated cribbing, and the wheel that sinks may be the one you didn\'t cover.' }] }
+          { question: '¿Dónde encuentras la pendiente en la que se puede instalar un elevador de pluma?', options: [
+            { text: 'En la calcomanía del fabricante y el manual del operador de esa máquina', correct: true, fb: 'Correcto. Cada modelo es diferente, y la calcomanía es el límite.' },
+            { text: 'OSHA pone 5 grados para todas las MEWP', correct: false, fb: 'No hay un solo número de OSHA. El fabricante clasifica cada máquina.' },
+            { text: 'Lo que deje la alarma de inclinación', correct: false, fb: 'La alarma es el último aviso, no el plan.' }] },
+          { question: 'Una plataforma de tijera dice que es solo para uso en interiores. ¿Con cuánto viento se puede usar afuera?', options: [
+            { text: 'Con nada. Su velocidad de viento nominal es cero.', correct: true, fb: 'Correcto. Los equipos solo para interiores están clasificados para cero viento.' },
+            { text: 'Hasta 28 mph', correct: false, fb: '28 mph es un valor típico para equipos clasificados para exteriores, no para los de solo interiores.' },
+            { text: 'Cualquier cosa abajo de 15 mph', correct: false, fb: 'Solo interiores quiere decir cero viento. Déjala adentro.' }] },
+          { question: 'El suelo se ve firme, pero hay relleno fresco a lo largo de una banqueta nueva. ¿Qué haces antes de meterte?', options: [
+            { text: 'Trátalo como blando: no te metas, o usa tapetes clasificados para la carga de la llanta después de revisarlo', correct: true, fb: 'Correcto. El relleno fresco, sobre todo mojado, puede ceder bajo una llanta.' },
+            { text: 'Métete despacio y vigila las llantas', correct: false, fb: 'Para cuando ves que la llanta se hunde, la pluma ya puede estar afuera.' },
+            { text: 'Pon una hoja de triplay debajo de las llantas de adelante', correct: false, fb: 'El triplay no es calza clasificada, y la llanta que se hunde puede ser la que no cubriste.' }] }
         ],
-        narration: 'Next lesson covers ground, slope and wind. Get all three right and you can skip it.',
-        sb: { build: 'Storyline: 3-question quiz on one slide or Rise Knowledge Check; all correct → set M4_L3_Skipped = true and mark lesson 3 complete.' } }
+        narration: 'La siguiente lección cubre terreno, pendiente y viento. Contesta bien las tres y te la puedes saltar.',
+        sb: { build: 'Storyline: cuestionario de 3 preguntas en una diapositiva o Knowledge Check de Rise; todo correcto → M4_L3_Skipped = true y lección 3 completa.' } }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l3', title: 'Ground, slope, wind and weather', minutes: 8, blocks: [
-      { type: 'text', heading: 'The machine is only as steady as what\'s under it',
+    { id: 'm4-l3', title: 'Terreno, pendiente, viento y clima', minutes: 8, blocks: [
+      { type: 'text', heading: 'La máquina es tan firme como lo que tiene abajo',
         body: [
-          'When a boom swings out, most of the weight shifts onto one or two wheels. Ground that held the machine stowed can fail under that one wheel.',
-          'That\'s why ground, slope and wind come before anything else on the form.'
+          'Cuando una pluma sale, casi todo el peso se carga en una o dos llantas. El suelo que aguantó la máquina guardada puede fallar bajo esa sola llanta.',
+          'Por eso el terreno, la pendiente y el viento van antes que todo en el formulario.'
         ],
-        narration: 'When a boom swings out, most of the weight shifts onto one or two wheels. Ground that held the machine stowed can fail under that one wheel. That\'s why ground, slope and wind come before anything else on the form.' },
+        narration: 'Cuando una pluma sale, casi todo el peso se carga en una o dos llantas. El suelo que aguantó la máquina guardada puede fallar bajo esa sola llanta. Por eso el terreno, la pendiente y el viento van antes que todo en el formulario.' },
 
       { type: 'tabs', items: [
-        { title: 'Ground', media: 'img_ground_mats',
-          body: 'Look for fresh fill, curb edges, trenches, utility vaults, covered holes and soft spots under puddles. If you\'re not sure it will hold a wheel, put down mats or cribbing rated for the load, or move.' },
-        { title: 'Slope', media: 'img_parking_lot',
-          body: 'Every machine has a slope rating on its decal, often just a few degrees. Measure it, don\'t eyeball it. Set the brakes, and chock the wheels on any incline when it\'s safe to place them.' },
-        { title: 'Wind', media: 'img_wind_flag',
-          body: 'Outdoor-rated MEWPs are typically rated for 28 mph; indoor-only units for zero. Wind at platform height beats wind at the truck. Glass, plywood and signs are sails. Check with an anemometer, and come down before gusts reach the rating.' },
-        { title: 'Weather and light',
-          body: 'Rain softens ground and makes decks slick. Lightning means everybody down. Ice and frost change traction. Low sun hides wires. Re-check the assessment when the weather turns.' }
+        { title: 'Terreno', media: 'img_ground_mats',
+          body: 'Busca relleno fresco, orillas de banqueta, zanjas, registros de servicios, huecos tapados y partes blandas debajo de charcos. Si no estás seguro de que aguante una llanta, pon tapetes o calzas clasificados para la carga, o muévete.' },
+        { title: 'Pendiente', media: 'img_parking_lot',
+          body: 'Cada máquina trae en la calcomanía la pendiente permitida, muchas veces solo unos grados. Mídela, no la calcules a ojo. Pon los frenos y calza las llantas en cualquier inclinación cuando se puedan poner con seguridad.' },
+        { title: 'Viento', media: 'img_wind_flag',
+          body: 'Las MEWP para exteriores casi siempre están clasificadas para 28 mph; las de solo interiores, para cero. El viento a la altura de la plataforma manda, no el del camión. El vidrio, el triplay y los letreros son velas. Mide con un anemómetro y baja antes de que las ráfagas lleguen al límite.' },
+        { title: 'Clima y luz',
+          body: 'La lluvia ablanda el suelo y hace resbalosas las superficies. Con rayos, todos abajo. El hielo y la escarcha cambian la tracción. El sol bajo esconde los cables. Repite la evaluación cuando cambie el clima.' }
       ],
-        narration: 'Four things on the ground decide your day in the air. Ground, slope, wind, weather. Tap through each one.',
-        sb: { visual: 'Tabs with photos: ground mats under a wheel, sloped lot, flag in wind, rain on a jobsite.', search: 'crane mats outrigger pads; wind flag; anemometer construction', build: 'Rise: Tabs block (4 tabs) with images.' } },
+        narration: 'Cuatro cosas en el suelo deciden tu día en el aire. Terreno, pendiente, viento y clima. Toca cada una.',
+        sb: { visual: 'Pestañas con fotos: tapetes bajo una llanta, lote en pendiente, bandera con viento, lluvia en una obra.', search: 'crane mats outrigger pads; wind flag; anemometer construction', build: 'Rise: bloque de Pestañas (4) con imágenes.' } },
 
-      { type: 'cards', mode: 'myth', title: 'Myth or field truth: ground and wind',
+      { type: 'cards', mode: 'myth', title: 'Mito o verdad de campo: terreno y viento',
         cards: [
-          { front: '"It\'s calm down here, so it\'s calm up there."', verdict: 'myth',
-            back: 'Wind is usually stronger at 40 feet than at the tailgate, and buildings funnel gusts around corners. Measure at platform height.', cite: 'Manufacturer rated wind speed' },
-          { front: '"No tilt alarm means I\'m level enough."', verdict: 'myth',
-            back: 'The alarm is the last warning. Check the slope against the decal before you set up, and never bypass or silence it.' },
-          { front: '"A glass unit on the platform changes how wind acts on the lift."', verdict: 'truth',
-            back: 'A big flat panel catches wind like a sail and pushes the platform sideways. Follow the manual on materials and wind; come down sooner when you\'re carrying glass.' },
-          { front: '"An indoor-only scissor is fine outside on a still day."', verdict: 'myth',
-            back: 'Indoor-only units are rated for zero wind. A breeze you barely feel can push one past its limit. Keep it inside.' },
-          { front: '"Mats spread the load so soft ground can carry it."', verdict: 'truth',
-            back: 'Rated mats or cribbing spread a wheel\'s load over more ground. Size them for the load, and still stay off fill edges, trenches and covered voids.' }
+          { front: '"Aquí abajo está calmado, así que allá arriba también."', verdict: 'myth',
+            back: 'El viento casi siempre es más fuerte a 40 pies que junto a la camioneta, y los edificios encajonan las ráfagas en las esquinas. Mide a la altura de la plataforma.', cite: 'Manufacturer rated wind speed' },
+          { front: '"Si no suena la alarma de inclinación, estoy bastante nivelado."', verdict: 'myth',
+            back: 'La alarma es el último aviso. Revisa la pendiente contra la calcomanía antes de instalarte, y nunca la anules ni la silencies.' },
+          { front: '"Una pieza de vidrio en la plataforma cambia cómo le pega el viento al equipo."', verdict: 'truth',
+            back: 'Un panel grande y plano agarra el viento como vela y empuja la plataforma de lado. Sigue el manual sobre materiales y viento; baja antes cuando cargas vidrio.' },
+          { front: '"Una tijera solo para interiores está bien afuera en un día sin viento."', verdict: 'myth',
+            back: 'Los equipos solo para interiores están clasificados para cero viento. Una brisa que casi no sientes la puede pasar de su límite. Déjala adentro.' },
+          { front: '"Los tapetes reparten la carga para que el suelo blando la aguante."', verdict: 'truth',
+            back: 'Los tapetes o calzas clasificados reparten la carga de una llanta en más suelo. Escógelos para la carga, y aun así no te metas a orillas de relleno, zanjas ni huecos tapados.' }
         ],
-        narration: 'Myth or field truth. Flip each card after you\'ve decided.',
-        sb: { visual: 'Five flip cards, front = statement, back = verdict badge + explanation.', search: 'n/a', build: 'Rise: Flashcard grid; or Storyline flip states with Myth/Truth badge.' } },
+        narration: 'Mito o verdad de campo. Voltea cada tarjeta después de decidir.',
+        sb: { visual: 'Cinco tarjetas para voltear: frente = frase, reverso = sello de veredicto + explicación.', search: 'n/a', build: 'Rise: cuadrícula de tarjetas; o estados de volteo en Storyline con sello Mito/Verdad.' } },
 
       { type: 'stats',
         items: [
-          { value: '28 mph', label: 'typical rated wind speed for outdoor-rated MEWPs (indoor-only units: 0)', source: 'ANSI/SAIA A92.20 summaries; OSHA Hazard Alert 3842' },
-          { value: '50+ mph', label: 'gusts that blew over a scissor lift raised about 40 ft, in a case OSHA describes', source: 'OSHA Hazard Alert 3842 (Feb 2016)' }
+          { value: '28 mph', label: 'velocidad de viento nominal típica de las MEWP para exteriores (las de solo interiores: 0)', source: 'Resúmenes de ANSI/SAIA A92.20; OSHA Hazard Alert 3842' },
+          { value: '50+ mph', label: 'ráfagas que tumbaron una plataforma de tijera subida como a 40 pies, en un caso que describe OSHA', source: 'OSHA Hazard Alert 3842 (febrero de 2016)' }
         ],
-        note: 'The lift in that case was raised in weather nobody should have gone up in. The control is simple: check the forecast and the gusts, and come down before the rating.',
-        narration: 'Twenty-eight miles an hour is the typical rated wind for an outdoor machine. Indoor-only units are rated for none. OSHA describes a scissor lift raised about forty feet in gusts over fifty that blew over. The fix is simple: check the forecast and the gusts, and come down before the rating.',
-        sb: { visual: 'Two stat tiles.', search: 'anemometer construction wind', build: 'Rise: Statement block or two-column text.' } },
+        note: 'En ese caso el equipo se subió con un clima en el que nadie debió subir. El control es sencillo: revisa el pronóstico y las ráfagas, y baja antes del límite.',
+        narration: 'Veintiocho millas por hora es el viento nominal típico de una máquina para exteriores. Las de solo interiores están clasificadas para nada de viento. OSHA describe una plataforma de tijera subida como a cuarenta pies que se volteó con ráfagas de más de cincuenta. La solución es sencilla: revisa el pronóstico y las ráfagas, y baja antes del límite.',
+        sb: { visual: 'Dos recuadros de cifras.', search: 'anemometer construction wind', build: 'Rise: bloque Statement o texto en dos columnas.' } },
 
-      { type: 'sequence', id: 'm4-seq-setup', title: 'Setting up on the lot',
-        prompt: 'Put Nina\'s setup in the order it should happen.',
+      { type: 'sequence', id: 'm4-seq-setup', title: 'Instalarse en el lote',
+        prompt: 'Pon la instalación de Nina en el orden en que debe pasar.',
         items: [
-          'Walk the travel path and the setup spot: ground, fill, holes, curbs',
-          'Check the slope against the decal rating',
-          'Place mats or cribbing where the ground needs it',
-          'Look up: power lines, canopy steel, brackets in the swing',
-          'Set cones and tape for the exclusion zone',
-          'Park, set the brakes and chock the wheels on the incline',
-          'Function-test ground and platform controls, then go up'
+          'Camina la ruta y el lugar de instalación: terreno, relleno, huecos, banquetas',
+          'Revisa la pendiente contra la calcomanía',
+          'Pon tapetes o calzas donde el suelo lo necesite',
+          'Mira arriba: líneas eléctricas, acero del techo, ménsulas en el giro',
+          'Pon conos y cinta para la zona de exclusión',
+          'Estaciona, pon los frenos y calza las llantas en la pendiente',
+          'Prueba los controles de tierra y de plataforma, y luego sube'
         ],
-        fb: 'Ground and slope first, because they decide whether you set up there at all. Overhead before the boom moves. The exclusion zone before anyone\'s up. Controls tested before every use.',
-        narration: 'Put Nina\'s setup in order. Then check it.',
-        sb: { visual: 'Seven step cards, shuffled.', search: 'n/a', build: 'Storyline: drag-and-drop sequence (7 items), Submit; correct/incorrect layers with fb text.' } },
+        fb: 'Terreno y pendiente primero, porque deciden si te instalas ahí o no. Lo de arriba antes de mover la pluma. La zona de exclusión antes de que alguien suba. Los controles se prueban antes de cada uso.',
+        narration: 'Pon la instalación de Nina en orden. Luego revísala.',
+        sb: { visual: 'Siete tarjetas de pasos, revueltas.', search: 'n/a', build: 'Storyline: secuencia de arrastrar y soltar (7 elementos), Enviar; capas correcto/incorrecto con el texto de fb.' } },
 
-      { type: 'video', media: 'vid_m4', caption: 'Ground conditions, slopes and wind for MEWPs.',
-        watchFor: 'Watch for how the operator checks the ground and the wind before the platform leaves the ground.',
-        narration: 'Watch for how the operator checks the ground and the wind before the platform leaves the ground.' }
+      { type: 'video', media: 'vid_m4', caption: 'Terreno, pendientes y viento para MEWP. (video en inglés)',
+        watchFor: 'Fíjate cómo el operador revisa el terreno y el viento antes de que la plataforma se despegue del suelo.',
+        narration: 'Fíjate cómo el operador revisa el terreno y el viento antes de que la plataforma se despegue del suelo.' }
     ]},
 
     /* ------------------------------------------------------------------ */
-    { id: 'm4-l4', title: 'Run the assessment with Nina', minutes: 10, blocks: [
-      { type: 'text', heading: 'You run this one',
-        body: 'Seven calls, ground to rescue. Each one is a line on the risk assessment form. Marco wants glass moving by eight.',
-        narration: 'You run this one. Seven calls, from the ground to the rescue plan. Each one is a line on the risk assessment form. And Marco wants glass moving by eight.' },
+    { id: 'm4-l4', title: 'Haz la evaluación con Nina', minutes: 10, blocks: [
+      { type: 'text', heading: 'Esta la llevas tú',
+        body: 'Siete decisiones, del terreno al rescate. Cada una es una línea del formulario de evaluación de riesgos. Marco quiere vidrio moviéndose a las ocho.',
+        narration: 'Esta la llevas tú. Siete decisiones, del terreno al plan de rescate. Cada una es una línea del formulario de evaluación de riesgos. Y Marco quiere vidrio moviéndose a las ocho.' },
 
-      { type: 'scenario', id: 'm4-wra', title: 'Workplace risk assessment: the north corner',
-        intro: 'North lot, 7:10 a.m. Nina\'s 60-ft telescopic boom, a 280-lb glass unit, the third-floor corner.',
+      { type: 'scenario', id: 'm4-wra', title: 'Evaluación de riesgos del lugar de trabajo: la esquina norte',
+        intro: 'Lote norte, 7:10 a. m. La pluma telescópica de 60 pies de Nina, una pieza de vidrio de 280 libras, la esquina del tercer piso.',
         start: 'n1',
-        narration: 'North lot, seven ten. Nina\'s sixty-foot telescopic boom, a two hundred eighty pound glass unit, and the third-floor corner.',
-        sb: { visual: 'Storyline scene: north lot backdrop (scene-northlot.svg, cropped); character avatars per node; form icon fills in one line per decision.', search: 'boom lift glazing curtain wall; anemometer; traffic cones', build: 'Storyline: branching, one slide per node, choice buttons → feedback layer → next. True/false variables per form line (M4_Ground, M4_Slope, M4_Line, M4_Overhead, M4_Load, M4_Wind, M4_Zone, M4_Rescue); ending chosen by the last choice, with a summary layer showing which lines were filled. Replay button.' },
+        narration: 'Lote norte, siete diez de la mañana. La pluma telescópica de sesenta pies de Nina, una pieza de vidrio de doscientas ochenta libras y la esquina del tercer piso.',
+        sb: { visual: 'Escena en Storyline: fondo del lote norte (scene-northlot.svg, recortado); avatar del personaje en cada nodo; el icono del formulario llena una línea por decisión.', search: 'boom lift glazing curtain wall; anemometer; traffic cones', build: 'Storyline: ramificado, una diapositiva por nodo, botones de opción → capa de retroalimentación → siguiente. Variables verdadero/falso por línea del formulario (M4_Ground, M4_Slope, M4_Line, M4_Overhead, M4_Load, M4_Wind, M4_Zone, M4_Rescue); el final lo decide la última opción, con una capa de resumen que muestra qué líneas se llenaron. Botón para repetir.' },
         nodes: {
           n1: { speaker: 'nina',
-            text: 'The fill strip by the new curb is closest to the corner. Your heel sinks two inches in it. The paved lot is firm and slopes about 4° toward River Road. Nina\'s boom decal says 5° maximum.',
+            text: 'La franja de relleno junto a la banqueta nueva es lo más cerca de la esquina. Tu talón se hunde dos pulgadas. El lote pavimentado está firme y baja como 4° hacia River Road. La calcomanía de la pluma de Nina dice 5° máximo.',
             choices: [
-              { text: 'Paved lot. Check the slope indicator reads inside 5° where she parks, brakes set, chocks in.', next: 'n2', tone: 'good',
-                fb: 'Firm ground, within the rating, brakes and chocks. That\'s line one and two on the form.', cite: '1926.453(b)(2)(vii)' },
-              { text: 'Fill strip, with plywood under the tires.', next: 'n1b', tone: 'bad',
-                fb: 'Plywood isn\'t rated cribbing, and wet fill at a curb edge can slump under one wheel.', cite: 'ANSI/SAIA A92.22' },
-              { text: 'Paved lot, set across the slope so she\'s closer. The tilt alarm will tell her if it\'s too much.', next: 'n1c', tone: 'bad',
-                fb: 'You\'d be using the alarm as a level. It sounds when you\'re already past the limit.' }
+              { text: 'Lote pavimentado. Revisa que el indicador de pendiente marque menos de 5° donde se estacione, frenos puestos, calzas puestas.', next: 'n2', tone: 'good',
+                fb: 'Suelo firme, dentro del límite, frenos y calzas. Esas son las líneas uno y dos del formulario.', cite: '1926.453(b)(2)(vii)' },
+              { text: 'Franja de relleno, con triplay debajo de las llantas.', next: 'n1b', tone: 'bad',
+                fb: 'El triplay no es calza clasificada, y el relleno mojado en la orilla de una banqueta puede ceder bajo una llanta.', cite: 'ANSI/SAIA A92.22' },
+              { text: 'Lote pavimentado, atravesada en la pendiente para quedar más cerca. La alarma de inclinación le avisa si es demasiado.', next: 'n1c', tone: 'bad',
+                fb: 'Estarías usando la alarma como nivel. Suena cuando ya te pasaste del límite.' }
             ] },
           n1b: { speaker: 'owen',
-            text: 'Owen, dropping off a second lift, looks at the plywood and shakes his head. "That fill\'s still moving. With the boom out over that wheel, you\'re one soft spot from a rollover."',
+            text: 'Owen, que viene a dejar otro equipo, mira el triplay y mueve la cabeza. "Ese relleno todavía se está asentando. Con la pluma afuera sobre esa llanta, estás a un punto blando de una volcadura."',
             choices: [
-              { text: 'Move to the paved lot, inside the slope rating, brakes set, chocks in.', next: 'n2', tone: 'ok',
-                fb: 'Good recovery. Owen knows these machines. Ask before you guess.', cite: '1926.453(b)(2)(vii)' }
+              { text: 'Muévete al lote pavimentado, dentro de la pendiente permitida, frenos puestos, calzas puestas.', next: 'n2', tone: 'ok',
+                fb: 'Buena corrección. Owen conoce estas máquinas. Pregunta antes de adivinar.', cite: '1926.453(b)(2)(vii)' }
             ] },
           n1c: { speaker: 'nina',
-            text: 'The first swing toward the corner and the amber beacon starts flashing. Nina stops everything. "That\'s the tilt alarm. We\'re out of level."',
+            text: 'En el primer giro hacia la esquina empieza a parpadear la luz ámbar. Nina para todo. "Es la alarma de inclinación. Estamos desnivelados."',
             choices: [
-              { text: 'Bring it in, stow, and reset on the paved lot within the rating. Then chock it.', next: 'n2', tone: 'ok',
-                fb: 'Right fix, late. Measure before you set up, not when the platform\'s out.', cite: 'Manufacturer slope rating' }
+              { text: 'Recógela, guárdala y vuelve a instalarte en el lote pavimentado dentro del límite. Luego cálzala.', next: 'n2', tone: 'ok',
+                fb: 'La corrección correcta, tarde. Mide antes de instalarte, no cuando la plataforma ya está afuera.', cite: 'Manufacturer slope rating' }
             ] },
           n2: { speaker: 'vic',
-            text: 'Vic walks over. "That\'s 13.2 kV on River Road. From where you\'re parked, a full swing west puts the tip about six feet from it."',
+            text: 'Vic se acerca. "Esa línea de River Road es de 13.2 kV. Desde donde estás, un giro completo al oeste pone la punta como a seis pies de la línea."',
             choices: [
-              { text: 'Mark a no-swing limit on that side, put a spotter on the line whose only job is the line, and plan every position at 10 ft or more. If the corner needs closer, call the utility.', next: 'n3', tone: 'good',
-                fb: 'Every part of the machine and the load stays at least 10 feet from a line up to 50 kV. The spotter has one job.', cite: '1926.416(a)(1); OSHA Aerial Lifts fact sheet' },
-              { text: 'Put a spotter on it. He can watch the line and the glass.', next: 'n3', tone: 'ok',
-                fb: 'A spotter helps, but not one splitting his eyes between the glass and the line. Set the limit too.', cite: '1926.416(a)(1)' },
-              { text: 'Tell Nina\'s operator to be careful on the west side.', next: 'n2b', tone: 'bad',
-                fb: '"Be careful" isn\'t a control. Nobody can judge six feet from forty feet away.' }
+              { text: 'Marca un límite de giro de ese lado, pon un observador cuyo único trabajo sea la línea, y planea cada posición a 10 pies o más. Si la esquina necesita más cerca, llama a la compañía de luz.', next: 'n3', tone: 'good',
+                fb: 'Toda la máquina y la carga se quedan por lo menos a 10 pies de una línea de hasta 50 kV. El observador tiene un solo trabajo.', cite: '1926.416(a)(1); OSHA Aerial Lifts fact sheet' },
+              { text: 'Pon un observador. Que vigile la línea y el vidrio.', next: 'n3', tone: 'ok',
+                fb: 'Un observador ayuda, pero no uno que reparte la vista entre el vidrio y la línea. Marca el límite también.', cite: '1926.416(a)(1)' },
+              { text: 'Dile al operador de Nina que tenga cuidado del lado oeste.', next: 'n2b', tone: 'bad',
+                fb: '"Ten cuidado" no es un control. Nadie puede calcular seis pies desde cuarenta pies de distancia.' }
             ] },
           n2b: { speaker: 'vic',
-            text: 'Vic doesn\'t smile. "Thirteen thousand volts doesn\'t care how careful he is. It can arc before he touches it."',
+            text: 'Vic no sonríe. "A trece mil voltios no les importa qué tan cuidadoso sea. Puede brincar el arco antes de que la toque."',
             choices: [
-              { text: 'Mark the limit, dedicated spotter, 10 ft or more at every position, utility if closer.', next: 'n3', tone: 'ok',
-                fb: 'Now it\'s a control. Write it on the form: voltage, distance, spotter\'s name.', cite: '1926.416(a)(1), (a)(3)' }
+              { text: 'Marca el límite, observador dedicado, 10 pies o más en cada posición, la compañía de luz si hace falta más cerca.', next: 'n3', tone: 'ok',
+                fb: 'Ahora sí es un control. Escríbelo en el formulario: voltaje, distancia, nombre del observador.', cite: '1926.416(a)(1), (a)(3)' }
             ] },
           n3: { speaker: 'nina',
-            text: 'Above the third-floor corner, curtain-wall brackets stick out from the slab edge, and the roof steel is right over that.',
+            text: 'Arriba de la esquina del tercer piso salen ménsulas del muro cortina en la orilla de la losa, y el acero del techo está justo encima.',
             choices: [
-              { text: 'Come up beside the opening, not under the brackets. Look up before every function, go slow near steel, hands inside the rails.', next: 'n4', tone: 'good',
-                fb: 'You just planned out a crush point. That\'s the overhead line on the form.', cite: 'ANSI/SAIA A92.22 (entrapment)' },
-              { text: 'Raise straight up and stop when you get close.', next: 'n4', tone: 'bad',
-                fb: '"Close" is where people get pinned between the rail and the steel. Plan the approach so you never come up under it.' }
+              { text: 'Sube al lado de la abertura, no debajo de las ménsulas. Mira arriba antes de cada movimiento, despacio cerca del acero, manos adentro de los barandales.', next: 'n4', tone: 'good',
+                fb: 'Acabas de eliminar un punto de aplastamiento con el plan. Esa es la línea de arriba en el formulario.', cite: 'ANSI/SAIA A92.22 (entrapment)' },
+              { text: 'Sube derecho y para cuando estés cerca.', next: 'n4', tone: 'bad',
+                fb: '"Cerca" es donde la gente queda prensada entre el barandal y el acero. Planea la subida para que nunca quedes debajo.' }
             ] },
           n4: { speaker: 'nina',
-            text: 'Two glaziers with gear, about 400 lb, plus the 280-lb unit and the cup lifter. The decal says 500 lb unrestricted.',
+            text: 'Dos vidrieros con su equipo, como 400 libras, más la pieza de 280 libras y la ventosa. La calcomanía dice 500 libras sin restricción.',
             choices: [
-              { text: 'That\'s well over 500. Send the unit up on the glass handler, or one glazier and the unit, after you weigh it out.', next: 'n5', tone: 'good',
-                fb: 'People plus tools plus materials, checked against the decal before anyone goes up.', cite: '1926.453(b)(2)(vi)' },
-              { text: 'Go. The overload sensor will stop it if it\'s too heavy.', next: 'n5', tone: 'bad',
-                fb: 'The sensor is a backstop, and older machines don\'t have one. You don\'t plan to exceed the rating.', cite: '1926.453(b)(2)(vi)' }
+              { text: 'Eso pasa por mucho las 500. Sube la pieza con el manipulador de vidrio, o un vidriero y la pieza, después de sacar el peso.', next: 'n5', tone: 'good',
+                fb: 'Personas más herramientas más materiales, comparados con la calcomanía antes de que alguien suba.', cite: '1926.453(b)(2)(vi)' },
+              { text: 'Adelante. El sensor de sobrecarga la para si está muy pesada.', next: 'n5', tone: 'bad',
+                fb: 'El sensor es un respaldo, y las máquinas viejas no lo traen. No planeas pasarte de la capacidad de la plataforma.', cite: '1926.453(b)(2)(vi)' }
             ] },
           n5: { speaker: 'marco',
-            text: 'Forecast: 15 mph this morning, gusts near 30 this afternoon. The decal: rated wind 28 mph. Marco: "We\'re fine till lunch, right?"',
+            text: 'Pronóstico: 15 mph en la mañana, ráfagas cerca de 30 en la tarde. La calcomanía: viento nominal de 28 mph. Marco: "Estamos bien hasta la comida, ¿no?"',
             choices: [
-              { text: 'Anemometer on the platform. Glass comes down well before gusts reach 28 or the unit gets hard to hold. Recheck at 11.', next: 'n6', tone: 'good',
-                fb: 'A stop trigger everyone knows ahead of time beats an argument at 40 feet.', cite: 'Manufacturer rated wind speed' },
-              { text: 'Feels calm at the truck. Go until it feels windy.', next: 'n6', tone: 'bad',
-                fb: 'Wind at 40 feet is stronger than at the truck, and the glass is a sail.' }
+              { text: 'Anemómetro en la plataforma. El vidrio baja mucho antes de que las ráfagas lleguen a 28 o de que la pieza se ponga difícil de sostener. Volver a revisar a las 11.', next: 'n6', tone: 'good',
+                fb: 'Un punto para parar que todos conocen de antemano es mejor que una discusión a 40 pies.', cite: 'Manufacturer rated wind speed' },
+              { text: 'Junto al camión se siente calmado. Sigue hasta que se sienta ventoso.', next: 'n6', tone: 'bad',
+                fb: 'El viento a 40 pies es más fuerte que junto al camión, y el vidrio es una vela.' }
             ] },
           n6: { speaker: 'tasha',
-            text: 'Last two lines. Glass deliveries come through the north gate at ten. And if the platform quits with two people at the third floor, who gets them down?',
+            text: 'Últimas dos líneas. Las entregas de vidrio entran por la puerta norte a las diez. Y si la plataforma se para con dos personas en el tercer piso, ¿quién las baja?',
             choices: [
-              { text: 'Cones and tape around the swing, trucks routed east with a spotter. Ray on the ground controls; he knows emergency lowering on this model; the plan is in the cab.', next: 'endGood', tone: 'good',
-                fb: 'Exclusion zone plus a named, trained ground person and a plan on the machine.', cite: 'ANSI/SAIA A92.22 (rescue plan)' },
-              { text: 'Cones around the base. Rescue? We\'ll call 911.', next: 'endOk', tone: 'ok',
-                fb: 'The zone is right. 911 is a phone call, not a rescue plan.', cite: 'ANSI/SAIA A92.22 (rescue plan)' },
-              { text: 'Trucks can roll under if they\'re quick. We\'ll figure out rescue if we need it.', next: 'endBad', tone: 'bad',
-                fb: 'Nobody under a working boom, and the rescue plan is set before anyone goes up.' }
+              { text: 'Conos y cinta alrededor del giro, camiones desviados al este con un observador. Ray en los controles de tierra; él sabe el descenso de emergencia de este modelo; el plan está en la máquina.', next: 'endGood', tone: 'good',
+                fb: 'Zona de exclusión más una persona en tierra con nombre y capacitada, y un plan en la máquina.', cite: 'ANSI/SAIA A92.22 (rescue plan)' },
+              { text: 'Conos alrededor de la base. ¿Rescate? Llamamos al 911.', next: 'endOk', tone: 'ok',
+                fb: 'La zona está bien. El 911 es una llamada, no un plan de rescate.', cite: 'ANSI/SAIA A92.22 (rescue plan)' },
+              { text: 'Los camiones pueden pasar por abajo si van rápido. El rescate lo vemos si hace falta.', next: 'endBad', tone: 'bad',
+                fb: 'Nadie debajo de una pluma trabajando, y el plan de rescate se arma antes de que alguien suba.' }
             ] },
-          endGood: { end: true, outcome: 'good', title: 'Glass moving at 8:15',
-            text: 'Fifteen minutes on the ground, one form, signed. Nina\'s first unit is in by nine. When the gusts came at 1:30, everyone already knew to come down.',
+          endGood: { end: true, outcome: 'good', title: 'Vidrio moviéndose a las 8:15',
+            text: 'Quince minutos en el suelo, un formulario, firmado. La primera pieza de Nina queda puesta a las nueve. Cuando llegaron las ráfagas a la 1:30, todos ya sabían que tenían que bajar.',
             cite: 'ANSI/SAIA A92.22' },
-          endOk: { end: true, outcome: 'ok', title: 'Moving, with a hole in the plan',
-            text: 'The setup is solid and the zone is up. But nobody named who runs the ground controls. If the platform stalls at 40 feet, you\'ll be making the rescue plan while two people wait.',
+          endOk: { end: true, outcome: 'ok', title: 'Trabajando, con un hueco en el plan',
+            text: 'La instalación está sólida y la zona está puesta. Pero nadie dijo quién maneja los controles de tierra. Si la plataforma se para a 40 pies, vas a estar armando el plan de rescate mientras dos personas esperan.',
             cite: 'ANSI/SAIA A92.22 (rescue plan)' },
-          endBad: { end: true, outcome: 'bad', title: 'A delivery truck under the boom',
-            text: 'At 10:05 a flatbed clips the cone you didn\'t set and stops under the platform. Nobody\'s hurt. The glass is cracked, Marco\'s lost a day, and you still don\'t have a rescue plan.',
+          endBad: { end: true, outcome: 'bad', title: 'Un camión de entregas debajo de la pluma',
+            text: 'A las 10:05 una plataforma de carga le pega al cono que no pusiste y se para debajo de la plataforma. Nadie sale herido. El vidrio está estrellado, Marco perdió un día y todavía no tienes plan de rescate.',
             cite: 'ANSI/SAIA A92.22' }
         } },
 
-      { type: 'dialogue', title: 'The right argument',
+      { type: 'dialogue', title: 'La discusión correcta',
         lines: [
-          { speaker: 'marco', text: 'Fifteen minutes for a form. Every morning?' },
-          { speaker: 'tasha', text: 'Every setup, and again when the weather turns. It\'s the cheapest fifteen minutes on the job.' },
-          { speaker: 'marco', text: 'Cheaper than a boom on its side in the lot, I\'ll give you that.' }
+          { speaker: 'marco', text: 'Quince minutos por un papel. ¿Cada mañana?' },
+          { speaker: 'tasha', text: 'Cada instalación, y otra vez cuando cambia el clima. Son los quince minutos más baratos de la obra.' },
+          { speaker: 'marco', text: 'Más baratos que una pluma tirada de lado en el lote, eso sí te lo acepto.' }
         ],
-        narration: 'Fifteen minutes for a form. Every morning? Every setup, and again when the weather turns. It\'s the cheapest fifteen minutes on the job. Cheaper than a boom on its side in the lot, I\'ll give you that.',
-        sb: { visual: 'Dialogue: Marco and Tasha avatars.', search: 'superintendent construction', build: 'Storyline dialogue slide, click to advance.' } },
+        narration: 'Quince minutos por un papel. ¿Cada mañana? Cada instalación, y otra vez cuando cambia el clima. Son los quince minutos más baratos de la obra. Más baratos que una pluma tirada de lado en el lote, eso sí te lo acepto.',
+        sb: { visual: 'Diálogo: avatares de Marco y Tasha.', search: 'superintendent construction', build: 'Diapositiva de diálogo en Storyline, clic para avanzar.' } },
 
-      { type: 'download', title: 'Workplace risk assessment form', file: 'jobaids/workplace-risk-assessment.html', pdf: 'jobaids/pdf/workplace-risk-assessment.pdf',
-        desc: 'Fill it in at the spot, before the lift goes up: ground, slope, overhead, power lines, wind, traffic, other trades, fall protection and rescue. Page two is Nina\'s filled-in north-lot example.',
-        sb: { build: 'Rise: attachment in a text block or Button linking to the PDF in the LMS package.' } },
+      { type: 'download', title: 'Formulario de evaluación de riesgos del lugar de trabajo', file: 'jobaids/workplace-risk-assessment.html', pdf: 'jobaids/pdf/workplace-risk-assessment.pdf',
+        desc: 'Llénalo en el lugar, antes de subir: terreno, pendiente, arriba, líneas eléctricas, viento, tráfico, otros oficios, protección contra caídas y rescate. La página dos es el ejemplo de Nina, ya lleno, del lote norte.',
+        sb: { build: 'Rise: archivo adjunto en un bloque de texto o Botón que enlaza al PDF en el paquete del LMS.' } },
 
-      { type: 'reflect', id: 'm4-reflect', prompt: 'Which line on that form gets skipped most on your jobs, and what would it take to make it stick?',
-        placeholder: 'For me it\'s…',
-        narration: 'Which line on that form gets skipped most on your jobs? And what would it take to make it stick?' },
+      { type: 'reflect', id: 'm4-reflect', prompt: '¿Qué línea de ese formulario es la que más se brincan en tus obras, y qué haría falta para que se respete?',
+        placeholder: 'Para mí es…',
+        narration: '¿Qué línea de ese formulario es la que más se brincan en tus obras? ¿Y qué haría falta para que se respete?' },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: 'Before the first lift goes up, walk the spot with the operator and fill in the risk assessment form together. Name the ground-control person out loud. Keep the form on the machine.',
-        narration: 'Monday. Before the first lift goes up, walk the spot with the operator and fill in the risk assessment form together. Name the ground-control person out loud. Keep the form on the machine.' }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: 'Antes de que suba el primer equipo, camina el lugar con el operador y llenen juntos el formulario de evaluación de riesgos. Di en voz alta quién va en los controles de tierra. Deja el formulario en la máquina.',
+        narration: 'Para el lunes. Antes de que suba el primer equipo, camina el lugar con el operador y llenen juntos el formulario de evaluación de riesgos. Di en voz alta quién va en los controles de tierra. Deja el formulario en la máquina.' }
     ]}
   ],
 
-  kc: { title: 'Knowledge check: planning the lift', questions: [
-    { id: 'm4-kc1', question: 'When is the workplace risk assessment done?', options: [
-      { text: 'Before the MEWP is used, and again when conditions change', correct: true, fb: 'Right. Ground, weather and the work change during the day.' },
-      { text: 'Once at the start of the project', correct: false, fb: 'The site changes every day. One assessment can\'t cover rain, wind and new trades.' },
-      { text: 'After an incident', correct: false, fb: 'Then it\'s an investigation. The assessment comes first.' }],
-      explain: 'A qualified person assesses the workplace before the MEWP is used and the controls follow from it. Re-check when conditions change.', cite: 'ANSI/SAIA A92.22' },
-    { id: 'm4-kc2', question: 'A boom lift has to work near a 13.2 kV distribution line. What is the minimum distance to keep every part of the machine and load from the line?', options: [
-      { text: '10 feet', correct: true, fb: 'Right. At least 10 feet for lines up to 50 kV, more above that.' },
-      { text: '6 feet', correct: false, fb: 'Too close. 10 feet is the minimum for lines up to 50 kV.' },
-      { text: '3 feet, if a spotter is watching', correct: false, fb: 'A spotter doesn\'t shrink the distance.' }],
-      explain: 'Treat lines as energized. Stay at least 10 ft from lines up to 50 kV unless the utility de-energizes and grounds them or they are effectively guarded.', cite: '1926.416(a)(1); OSHA Aerial Lifts fact sheet' },
-    { id: 'm4-kc3', question: 'Nina\'s boom is parked on a slight incline. What does the aerial lift rule require before she goes up?', options: [
-      { text: 'Brakes set, and wheel chocks installed if they can be safely placed', correct: true, fb: 'Right. Brakes always; chocks on an incline.' },
-      { text: 'Nothing, if the tilt alarm is quiet', correct: false, fb: 'The alarm doesn\'t replace brakes and chocks.' },
-      { text: 'A spotter at each wheel', correct: false, fb: 'Spotters help with traffic and lines; the rule calls for brakes and chocks.' }],
-      explain: 'Brakes set; outriggers (when used) on pads or a solid surface; wheel chocks on an incline when they can be safely installed.', cite: '1926.453(b)(2)(vii)' },
-    { id: 'm4-kc4', question: 'The wind at the truck is light, but the flag on the roof stands straight out. Nina has a glass unit on the platform. What\'s the right move?', options: [
-      { text: 'Measure wind at platform height and come down before gusts reach the rated wind speed; sooner with glass', correct: true, fb: 'Right. Measure where the platform is, and remember the glass is a sail.' },
-      { text: 'Keep working; it\'s calm at ground level', correct: false, fb: 'Wind at roof height is usually stronger than at the truck.' },
-      { text: 'Lower the platform halfway and keep setting glass', correct: false, fb: 'Halfway doesn\'t fix a gust over the rating, and the glass still catches it.' }],
-      explain: 'Follow the manufacturer\'s rated wind speed (outdoor-rated MEWPs are typically 28 mph; indoor-only units 0) and account for materials that catch wind.', cite: 'Manufacturer rated wind speed; OSHA Hazard Alert 3842' }
+  kc: { title: 'Repaso de conocimientos: planear el trabajo', questions: [
+    { id: 'm4-kc1', question: '¿Cuándo se hace la evaluación de riesgos del lugar de trabajo?', options: [
+      { text: 'Antes de usar la MEWP, y otra vez cuando cambian las condiciones', correct: true, fb: 'Correcto. El terreno, el clima y el trabajo cambian durante el día.' },
+      { text: 'Una vez al inicio del proyecto', correct: false, fb: 'La obra cambia todos los días. Una sola evaluación no cubre lluvia, viento y oficios nuevos.' },
+      { text: 'Después de un accidente', correct: false, fb: 'Eso ya es una investigación. La evaluación va primero.' }],
+      explain: 'Una persona calificada evalúa el lugar de trabajo antes de usar la MEWP, y los controles salen de ahí. Vuelve a revisar cuando cambian las condiciones.', cite: 'ANSI/SAIA A92.22' },
+    { id: 'm4-kc2', question: 'Un elevador de pluma tiene que trabajar cerca de una línea de distribución de 13.2 kV. ¿Cuál es la distancia mínima entre la línea y cualquier parte de la máquina y la carga?', options: [
+      { text: '10 pies', correct: true, fb: 'Correcto. Por lo menos 10 pies para líneas de hasta 50 kV, más arriba de eso.' },
+      { text: '6 pies', correct: false, fb: 'Demasiado cerca. 10 pies es el mínimo para líneas de hasta 50 kV.' },
+      { text: '3 pies, si hay un observador vigilando', correct: false, fb: 'Un observador no reduce la distancia.' }],
+      explain: 'Trata las líneas como energizadas. Quédate por lo menos a 10 pies de líneas de hasta 50 kV, a menos que la compañía de luz las desenergice y aterrice, o que estén protegidas de manera efectiva.', cite: '1926.416(a)(1); OSHA Aerial Lifts fact sheet' },
+    { id: 'm4-kc3', question: 'La pluma de Nina está estacionada en una pequeña inclinación. ¿Qué exige la regla de plataformas elevadoras antes de que suba?', options: [
+      { text: 'Frenos puestos, y calzas en las llantas si se pueden poner con seguridad', correct: true, fb: 'Correcto. Frenos siempre; calzas en pendiente.' },
+      { text: 'Nada, si la alarma de inclinación no suena', correct: false, fb: 'La alarma no reemplaza los frenos ni las calzas.' },
+      { text: 'Un observador en cada llanta', correct: false, fb: 'Los observadores ayudan con el tráfico y las líneas; la regla pide frenos y calzas.' }],
+      explain: 'Frenos puestos; estabilizadores (cuando se usan) sobre almohadillas o una superficie sólida; calzas en las llantas en pendiente cuando se pueden poner con seguridad.', cite: '1926.453(b)(2)(vii)' },
+    { id: 'm4-kc4', question: 'Junto al camión el viento es ligero, pero la bandera del techo está completamente estirada. Nina trae una pieza de vidrio en la plataforma. ¿Qué es lo correcto?', options: [
+      { text: 'Medir el viento a la altura de la plataforma y bajar antes de que las ráfagas lleguen a la velocidad nominal; antes si traes vidrio', correct: true, fb: 'Correcto. Mide donde está la plataforma, y recuerda que el vidrio es una vela.' },
+      { text: 'Seguir trabajando; a nivel del suelo está calmado', correct: false, fb: 'El viento a la altura del techo casi siempre es más fuerte que junto al camión.' },
+      { text: 'Bajar la plataforma a la mitad y seguir poniendo vidrio', correct: false, fb: 'A la mitad no se arregla una ráfaga arriba del límite, y el vidrio la sigue agarrando.' }],
+      explain: 'Sigue la velocidad de viento nominal del fabricante (las MEWP para exteriores normalmente 28 mph; las de solo interiores 0) y toma en cuenta los materiales que agarran viento.', cite: 'Manufacturer rated wind speed; OSHA Hazard Alert 3842' }
   ]}
 });

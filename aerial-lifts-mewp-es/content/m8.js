@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Module 8 — Rescue: getting them down (25 min · Rise + Storyline)
-   Voice: Tasha (site MEWP supervisor), first person, peer to peer.
+   Módulo 8 — Rescate: bajarlos (25 min · Rise + Storyline)
+   Voz: Tasha (supervisora de MEWP en la obra), primera persona, de compañera a compañero.
    Facts (docs/aerial-lifts-mewp/FACTS-VERIFIED.md): 1926.453(b)(2)(ix) boom platforms have upper
    and lower controls; lower controls override the upper; lower controls are not operated without
    permission from the person in the lift, except in an emergency. ANSI/SAIA A92.22: documented
@@ -9,294 +9,294 @@
    "per the manual and decals" of the machine.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm8', num: 8, title: 'Rescue: getting them down', minutes: 25,
+  id: 'm8', num: 8, title: 'Rescate: cómo bajarlos', minutes: 25,
   build: 'Rise + Storyline',
-  tagline: 'Know how you get down before you go up.',
+  tagline: 'Antes de subir, sabe cómo vas a bajar.',
   hero: 'img_m8_hero',
   objectives: [
-    'Use the ground controls and emergency lowering to bring down a platform when the operator can\'t.',
-    'Respond to a worker suspended in a harness below the platform: lower, reach, and get medical help fast.',
-    'Build and check a MEWP rescue plan before work starts: people, controls, communication and backup.'
+    'Usar los controles de tierra y el descenso de emergencia para bajar una plataforma cuando el operador no puede.',
+    'Responder cuando un trabajador queda colgado del arnés debajo de la plataforma: bajar, alcanzar y conseguir ayuda médica rápido.',
+    'Armar y revisar un plan de rescate para la MEWP antes de empezar: personas, controles, comunicación y respaldo.'
   ],
   citations: ['29 CFR 1926.453(b)(2)(ix)', 'ANSI/SAIA A92.22 (rescue plan)', '29 CFR 1926.502(d)(20)', 'OSHA SHIB 03-24-2004 (suspension/orthostatic intolerance)', 'ANSI/SAIA A92.24 (occupant training)'],
-  jobAids: [{ title: 'MEWP rescue plan', file: 'jobaids/mewp-rescue-plan.html', pdf: 'jobaids/pdf/mewp-rescue-plan.pdf',
-              desc: 'One-page rescue plan for each lift location, plus the Riverside north-lot plan filled in as an example.' }],
+  jobAids: [{ title: 'Plan de rescate para MEWP', file: 'jobaids/mewp-rescue-plan.html', pdf: 'jobaids/pdf/mewp-rescue-plan.pdf',
+              desc: 'Plan de rescate de una página para cada ubicación de la plataforma, más el plan del lote norte de Riverside ya llenado como ejemplo.' }],
 
   lessons: [
     /* ------------------------------------------------------------------ */
-    { id: 'm8-l1', title: 'Decide first: the platform won\'t come down', minutes: 6, blocks: [
-      { type: 'hero', kicker: 'Module 8 · Rescue', title: 'Getting them down',
-        text: `The lift is fine. The person running it isn't. Now what?`,
+    { id: 'm8-l1', title: 'Decide primero: la plataforma no baja', minutes: 6, blocks: [
+      { type: 'hero', kicker: 'Módulo 8 · Rescate', title: 'Cómo bajarlos',
+        text: `La máquina está bien. El que la maneja, no. ¿Y ahora qué?`,
         media: 'img_m8_hero',
-        narration: `Module eight. Rescue. Most of the time the lift is fine. It's the person on it who isn't. Before I say anything else, make a call.`,
-        sb: { visual: 'Full-bleed photo: boom lift raised beside a building face.', search: 'boom lift raised building facade', build: 'Rise: Banner block with image overlay.' } },
+        narration: `Módulo ocho. Rescate. Casi siempre la máquina está bien. El que no está bien es la persona que va arriba. Antes de decir otra cosa, toma una decisión.`,
+        sb: { visual: 'Foto a sangre completa: elevador de pluma levantado junto a la fachada de un edificio.', search: 'boom lift raised building facade', build: 'Rise: bloque Banner con imagen superpuesta.' } },
 
       { type: 'quote', speaker: 'ray', mood: 'worried',
-        text: `Tasha… I don't feel right. Dizzy. I can't… I'm going to sit down a second.`,
-        narration: `Tasha. I don't feel right. Dizzy. I can't. I'm going to sit down a second.` },
+        text: `Tasha… no me siento bien. Mareado. No puedo… me voy a sentar un segundo.`,
+        narration: `Tasha. No me siento bien. Mareado. No puedo. Me voy a sentar un segundo.` },
 
       { type: 'mcq', id: 'm8-decide',
-        question: `10:05 a.m. Ray is alone in the boom platform at about 40 ft on the north face. He's slumped against the rail and isn't answering the radio. What do you do first?`,
+        question: `10:05 a. m. Ray está solo en la plataforma del elevador de pluma, a unos 40 pies, en la cara norte. Está recargado en el barandal y no contesta el radio. ¿Qué haces primero?`,
         options: [
-          { text: `Call it out, send someone to call 911 and meet them at the gate, and go straight to the ground controls to bring him down.`, correct: true, fb: `Yes. The fastest way to Ray is the machine he's standing in. 911 runs at the same time.` },
-          { text: `Call 911 and keep everyone back until the fire department arrives.`, correct: false, fb: `Call 911, always. But waiting leaves Ray up there for the whole response time. Your crew can bring him down now.` },
-          { text: `Climb up the boom to reach him.`, correct: false, fb: `Now you have two people at height and no one on the ground controls.` },
-          { text: `Get a second lift and go up beside him.`, correct: false, fb: `That's a backup if the machine won't lower. The ground controls are faster.` }
+          { text: `Lo gritas por radio, mandas a alguien a llamar al 911 y a esperarlos en la entrada, y te vas directo a los controles de tierra para bajarlo.`, correct: true, fb: `Así es. El camino más rápido para llegar a Ray es la máquina donde está parado. El 911 corre al mismo tiempo.` },
+          { text: `Llamas al 911 y mantienes a todos lejos hasta que llegue el departamento de bomberos.`, correct: false, fb: `Llama al 911, siempre. Pero si esperas, Ray se queda allá arriba todo el tiempo que tarde la respuesta. Tu cuadrilla lo puede bajar ya.` },
+          { text: `Te subes por la pluma para llegar a él.`, correct: false, fb: `Ahora tienes dos personas en altura y nadie en los controles de tierra.` },
+          { text: `Traes otra plataforma y subes junto a él.`, correct: false, fb: `Ese es el respaldo si la máquina no baja. Los controles de tierra son más rápidos.` }
         ],
-        explain: `The lower (ground) controls can override the platform controls, so the crew on the ground can bring the platform down.`, cite: '1926.453(b)(2)(ix)',
-        narration: `It's five after ten. Ray is alone in the boom platform, about forty feet up on the north face. He's slumped against the rail and he isn't answering the radio. What's your first move?`,
-        sb: { visual: 'Illustration: boom raised at curtain wall, Ray slumped in platform; Tasha on radio at ground.', search: 'boom lift building facade', build: 'Storyline: pick-one with feedback layers; variable M8_FirstMove.' } },
+        explain: `Los controles inferiores (de tierra) pueden anular los controles de la plataforma, así que la cuadrilla en el suelo puede bajar la plataforma.`, cite: '1926.453(b)(2)(ix)',
+        narration: `Son las diez y cinco. Ray está solo en la plataforma del elevador de pluma, a unos cuarenta pies, en la cara norte. Está recargado en el barandal y no contesta el radio. ¿Qué haces primero?`,
+        sb: { visual: 'Ilustración: pluma levantada junto al muro cortina, Ray recargado en la plataforma; Tasha en el radio, en el suelo.', search: 'boom lift building facade', build: 'Storyline: elegir una con capas de retroalimentación; variable M8_FirstMove.' } },
 
-      { type: 'callout', variant: 'receipt', title: 'The receipt', cite: '1926.453(b)(2)(ix)',
-        body: `Boom lifts have platform and ground controls, and the ground controls override the platform. You don't run them without the operator's OK, except in an emergency. This is the emergency.`,
-        narration: `Here's the receipt. Boom lifts have platform controls and ground controls, and the ground controls override the platform. You don't run them without the operator's say-so, except in an emergency. This is the emergency.` },
+      { type: 'callout', variant: 'receipt', title: 'El respaldo', cite: '1926.453(b)(2)(ix)',
+        body: `Los elevadores de pluma tienen controles en la plataforma y en tierra, y los de tierra anulan los de la plataforma. No los usas sin el permiso del operador, salvo en una emergencia. Esto es una emergencia.`,
+        narration: `Aquí está el respaldo. Los elevadores de pluma tienen controles en la plataforma y controles en tierra, y los de tierra anulan los de la plataforma. No los usas sin permiso del operador, salvo en una emergencia. Y esto es una emergencia.` },
 
       { type: 'reflect', id: 'm8-gut-ground',
-        prompt: `Honest answer: on the lift you used last, could you find the ground controls and the emergency lowering in under a minute?`,
-        placeholder: 'Yes, no, or "I think so"…',
-        narration: `Honest answer. On the last lift you used, could you find the ground controls and the emergency lowering in under a minute? Nobody sees this but you.` },
+        prompt: `Respuesta honesta: en la última plataforma que usaste, ¿podrías encontrar los controles de tierra y el descenso de emergencia en menos de un minuto?`,
+        placeholder: 'Sí, no, o "creo que sí"…',
+        narration: `Respuesta honesta. En la última plataforma que usaste, ¿podrías encontrar los controles de tierra y el descenso de emergencia en menos de un minuto? Esto nadie lo ve más que tú.` },
 
-      { type: 'continue', label: 'The ground controls' }
+      { type: 'continue', label: 'Los controles de tierra' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm8-l2', title: 'Ground controls, emergency lowering, suspended worker', minutes: 8, blocks: [
+    { id: 'm8-l2', title: 'Controles de tierra, descenso de emergencia, trabajador colgado', minutes: 8, blocks: [
       { type: 'labeled', src: 'assets/art/m8-ground-controls.svg',
-        alt: 'Generic boom-lift ground control panel with a key switch, function enable button, boom, telescope and swing toggles, an auxiliary power button for emergency lowering, an emergency stop, an hour meter and a tilt/overload light.',
+        alt: 'Panel genérico de controles de tierra de un elevador de pluma: interruptor de llave, botón de habilitar función, palancas de pluma, telescopio y giro, botón de energía auxiliar para el descenso de emergencia, paro de emergencia, horómetro y luz de inclinación/sobrecarga.',
         markers: [
-          { x: 17, y: 38, title: 'Key switch', body: `Selects platform or ground control. Turn it to GROUND to take over from the platform.` },
-          { x: 39, y: 37, title: 'Function enable', body: `Most machines need it held while you run a function. Let go and it stops.` },
-          { x: 62, y: 72, title: 'Boom, telescope, swing', body: `Lower the platform with the same functions the operator uses. Watch the platform the whole time.` },
-          { x: 24, y: 70, title: 'Auxiliary power', body: `Emergency lowering when the engine or main power is out. Use it exactly as the decal and manual say.` },
-          { x: 80, y: 38, title: 'Emergency stop', body: `Stops everything. On many machines, ground and platform e-stops must both be pulled out to run.` },
-          { x: 80, y: 78, title: 'Alarm lights', body: `Tilt or overload light on? Read the manual before you move anything else.` }
+          { x: 17, y: 38, title: 'Interruptor de llave', body: `Escoge control de plataforma o de tierra. Gíralo a TIERRA (GROUND) para tomar el control desde abajo.` },
+          { x: 39, y: 37, title: 'Habilitar función', body: `En casi todas las máquinas lo tienes que mantener apretado mientras usas una función. Si lo sueltas, se para.` },
+          { x: 62, y: 72, title: 'Pluma, telescopio, giro', body: `Baja la plataforma con las mismas funciones que usa el operador. Vigila la plataforma todo el tiempo.` },
+          { x: 24, y: 70, title: 'Energía auxiliar', body: `Descenso de emergencia cuando el motor o la energía principal fallan. Úsalo tal como dicen la calcomanía y el manual.` },
+          { x: 80, y: 38, title: 'Paro de emergencia', body: `Para todo. En muchas máquinas, los paros de tierra y de plataforma tienen que estar jalados hacia afuera para que funcione.` },
+          { x: 80, y: 78, title: 'Luces de alarma', body: `¿Prendida la luz de inclinación o sobrecarga? Lee el manual antes de mover cualquier otra cosa.` }
         ],
-        narration: `Tap each marker. This is a generic panel. Yours will look different, which is exactly why familiarization matters. Key switch to ground. Hold function enable. Lower with the boom functions while you watch the platform. And if the power's out, the auxiliary power or manual lowering, exactly as the decal says.`,
-        sb: { visual: 'Custom SVG assets/art/m8-ground-controls.svg with 6 markers.', search: 'boom lift ground control panel', build: 'Rise: Labeled graphic, 6 markers. Note: generic panel; trainer shows the site machine during familiarization.' } },
+        narration: `Toca cada marcador. Este es un panel genérico. El tuyo se va a ver distinto, y justo por eso importa la familiarización. Llave a tierra. Mantén apretado habilitar función. Baja con las funciones de la pluma mientras vigilas la plataforma. Y si no hay energía, usa la energía auxiliar o el descenso manual, tal como dice la calcomanía.`,
+        sb: { visual: 'SVG propio assets/art/m8-ground-controls.svg con 6 marcadores.', search: 'boom lift ground control panel', build: 'Rise: gráfico etiquetado, 6 marcadores. Nota: panel genérico; el instructor muestra la máquina de la obra durante la familiarización.' } },
 
-      { type: 'process', title: 'Bringing down a platform from the ground',
+      { type: 'process', title: 'Bajar una plataforma desde el suelo',
         steps: [
-          { title: 'Call it, then go', body: `Shout it and radio it. One person calls 911 and meets them at the gate. You go to the ground controls.` },
-          { title: 'Look before you move', body: `Where is the platform? Against the wall, under a canopy, near a line? Plan the path down so it doesn't snag or crush.` },
-          { title: 'Take control', body: `Key to ground, pull out the e-stops, hold function enable. Retract and lower slowly, with a spotter watching the platform.` },
-          { title: 'No power? Emergency lowering', body: `Use the auxiliary power or manual lowering exactly as the decal and manual say. Know where it is before today.` },
-          { title: 'Down and handed off', body: `Help them out, keep them still, EMS takes over. The machine is tagged out until it's checked.` }
+          { title: 'Avisa y ve', body: `Grítalo y dilo por radio. Una persona llama al 911 y los espera en la entrada. Tú vas a los controles de tierra.` },
+          { title: 'Mira antes de mover', body: `¿Dónde está la plataforma? ¿Contra el muro, debajo de una marquesina, cerca de una línea? Planea el camino de bajada para que no se atore ni aplaste.` },
+          { title: 'Toma el control', body: `Llave a tierra, jala los paros de emergencia, mantén habilitar función. Retrae y baja despacio, con un vigía mirando la plataforma.` },
+          { title: '¿Sin energía? Descenso de emergencia', body: `Usa la energía auxiliar o el descenso manual tal como dicen la calcomanía y el manual. Debes saber dónde está antes de hoy.` },
+          { title: 'Abajo y entregado', body: `Ayúdalo a salir, que no se mueva, y que el personal de emergencias (EMS) se haga cargo. La máquina se etiqueta fuera de servicio hasta que la revisen.` }
         ],
-        narration: `Five steps. Call it, then go. Look before you move anything. Take control at the ground station and lower slowly with a spotter. If there's no power, use the emergency lowering exactly as the decal says. Then hand off to EMS and tag the machine.`,
-        sb: { visual: 'Five steps with icons: radio, eye, key, battery, ambulance.', search: 'boom lift ground controls emergency', build: 'Rise: Process block, 5 steps.' } },
+        narration: `Cinco pasos. Avisa y ve. Mira antes de mover cualquier cosa. Toma el control en la estación de tierra y baja despacio, con un vigía. Si no hay energía, usa el descenso de emergencia tal como dice la calcomanía. Luego entrégalo a emergencias y etiqueta la máquina.`,
+        sb: { visual: 'Cinco pasos con íconos: radio, ojo, llave, batería, ambulancia.', search: 'boom lift ground controls emergency', build: 'Rise: bloque Process, 5 pasos.' } },
 
-      { type: 'text', heading: 'When the harness catches someone outside the platform',
-        body: [`If a boom bucks or someone gets thrown, the lanyard to the platform anchor keeps them with the machine. Now they're hanging below the platform.`,
-               `Lowering the platform brings them down with it. Do it now, and slowly, watching what's under them. <cite>1926.502(d)(20)</cite>`],
-        narration: `Here's the other rescue. If a boom bucks, or somebody gets thrown, the lanyard to the platform anchor keeps them with the machine. That's the system working. Now they're hanging below the platform. Lowering the platform brings them down with it. Do it now, and slowly, watching what's underneath them.` },
+      { type: 'text', heading: 'Cuando el arnés detiene a alguien fuera de la plataforma',
+        body: [`Si la pluma da un brinco o alguien sale disparado, el cordón amarrado al anclaje de la plataforma lo mantiene con la máquina. Ahora está colgado debajo de la plataforma.`,
+               `Al bajar la plataforma, lo bajas con ella. Hazlo ya, y despacio, mirando lo que tiene debajo. <cite>1926.502(d)(20)</cite>`],
+        narration: `Este es el otro rescate. Si la pluma da un brinco, o alguien sale disparado, el cordón amarrado al anclaje de la plataforma lo mantiene con la máquina. Eso es el sistema funcionando. Ahora está colgado debajo de la plataforma. Al bajar la plataforma, lo bajas con ella. Hazlo ya, y despacio, mirando lo que tiene debajo.` },
 
       { type: 'accordion',
         items: [
-          { title: 'Why minutes matter', body: `Hanging still in a harness can cause suspension (orthostatic) intolerance: blood pools in the legs and the worker can pass out within minutes. <cite>OSHA SHIB 03-24-2004</cite>` },
-          { title: 'What the hanging worker does', body: `Stay calm, use relief straps if the harness has them, keep the legs moving, and keep talking.` },
-          { title: 'What you never do', body: `Climb the boom, lean out of another platform without being tied off, or unclip them before they're secured.` },
-          { title: 'After they\'re down', body: `EMS evaluation even if they say they're fine. The harness and lanyard that caught them come out of service.` }
+          { title: 'Por qué cuentan los minutos', body: `Quedarse colgado sin moverse en un arnés puede causar intolerancia por suspensión (ortostática): la sangre se junta en las piernas y el trabajador se puede desmayar en minutos. <cite>OSHA SHIB 03-24-2004</cite>` },
+          { title: 'Qué hace el que está colgado', body: `Mantener la calma, usar las correas de alivio si el arnés las trae, mover las piernas y seguir hablando.` },
+          { title: 'Lo que nunca haces', body: `Subirte por la pluma, asomarte fuera de otra plataforma sin estar amarrado, o desengancharlo antes de que esté asegurado.` },
+          { title: 'Cuando ya está abajo', body: `Que lo revise el personal de emergencias aunque diga que está bien. El arnés y el cordón que lo detuvieron salen de servicio.` }
         ],
-        narration: `Open each one. Why minutes matter. What the person hanging should do. What you never do. And what happens after they're down.`,
-        sb: { visual: 'Accordion with icons: clock, person, stop hand, ambulance.', search: 'first aid icon', build: 'Rise: Accordion block, 4 tabs.' } },
+        narration: `Abre cada una. Por qué cuentan los minutos. Qué debe hacer el que está colgado. Lo que nunca haces. Y qué pasa cuando ya está abajo.`,
+        sb: { visual: 'Acordeón con íconos: reloj, persona, mano de alto, ambulancia.', search: 'first aid icon', build: 'Rise: bloque Accordion, 4 pestañas.' } },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check', input: true,
-        body: `Name the person on the ground who could run the ground controls on your lift today. If you can't name them, that's the gap.`,
-        narration: `Name the person on the ground who could run the ground controls on your lift today. If you can't name anyone, you just found the gap.` },
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo', input: true,
+        body: `Di el nombre de la persona en el suelo que podría manejar los controles de tierra de tu plataforma hoy. Si no puedes nombrarla, ahí está el hueco.`,
+        narration: `Di el nombre de la persona en el suelo que podría manejar los controles de tierra de tu plataforma hoy. Si no puedes nombrar a nadie, acabas de encontrar el hueco.` },
 
-      { type: 'continue', label: 'Run the rescue' }
+      { type: 'continue', label: 'Haz el rescate' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm8-l3', title: 'Rescue clock: Ray at 40 feet', minutes: 11, blocks: [
-      { type: 'text', heading: 'You run this one',
-        body: [`It starts at 6:40, before anybody goes up. Then the day happens.`,
-               `Every choice costs time. The clock doesn't stop while you think.`],
-        narration: `You're Tasha. It starts at six forty, before anyone goes up. Then the day happens. Every choice costs time, and the clock doesn't stop while you think.` },
+    { id: 'm8-l3', title: 'Reloj de rescate: Ray a 40 pies', minutes: 11, blocks: [
+      { type: 'text', heading: 'Este lo manejas tú',
+        body: [`Empieza a las 6:40, antes de que nadie suba. Luego pasa lo que pasa en el día.`,
+               `Cada decisión cuesta tiempo. El reloj no se detiene mientras piensas.`],
+        narration: `Tú eres Tasha. Empieza a las seis cuarenta, antes de que nadie suba. Luego pasa lo que pasa en el día. Cada decisión cuesta tiempo, y el reloj no se detiene mientras piensas.` },
 
-      { type: 'scenario', id: 'm8-clock', title: 'Rescue clock: Ray at 40 feet',
-        intro: `Riverside north face, 60-ft boom lift. Every choice costs time. Watch the clock.`,
-        clock: { label: 'Time Ray has been stuck up there', unit: 'min', limit: 15, warnAt: 6 },
+      { type: 'scenario', id: 'm8-clock', title: 'Reloj de rescate: Ray a 40 pies',
+        intro: `Cara norte de Riverside, elevador de pluma de 60 pies. Cada decisión cuesta tiempo. Fíjate en el reloj.`,
+        clock: { label: 'Tiempo que Ray lleva atorado allá arriba', unit: 'min', limit: 15, warnAt: 6 },
         start: 'n0',
-        narration: `Six forty in the morning. Ray's boom is going up on the north face. You get one chance to check the rescue plan before the day starts.`,
-        sb: { visual: 'Storyline scene: north face, boom raised at curtain wall, canopy steel above the entry. Clock graphic top right. Avatars Ray, Dee, Nina, Marco.', search: 'boom lift building facade; construction ground controls', build: 'Storyline: number variable Clock (min) +time on each choice; Clock>=6 amber, >=15 red. Boolean PlanChecked set at n0 changes later nodes. Ends on separate layers with Replay.' },
+        narration: `Seis cuarenta de la mañana. La pluma de Ray va a subir en la cara norte. Tienes una sola oportunidad de revisar el plan de rescate antes de que empiece el día.`,
+        sb: { visual: 'Escena de Storyline: cara norte, pluma levantada junto al muro cortina, acero de la marquesina arriba de la entrada. Reloj arriba a la derecha. Avatares Ray, Dee, Nina, Marco.', search: 'boom lift building facade; construction ground controls', build: 'Storyline: variable numérica Clock (min) +time en cada decisión; Clock>=6 ámbar, >=15 rojo. Booleana PlanChecked en n0 cambia nodos posteriores. Finales en capas separadas con Repetir.' },
         nodes: {
           n0: { speaker: 'ray',
-            text: `6:40 a.m. Ray's running boom #2 alone on the north face today. The rescue plan says "ground controls, crew on the ground." He's keen to go: "Plan's fine. Everybody knows how a boom works."`,
+            text: `6:40 a. m. Hoy Ray maneja solo la pluma #2 en la cara norte. El plan de rescate dice "controles de tierra, cuadrilla en el suelo". Él ya quiere subir: "El plan está bien. Todos saben cómo funciona una pluma".`,
             choices: [
-              { text: `Two minutes: walk Dee to the ground station. Key switch, function enable, emergency lowering, where the manual is. Radio check with Ray.`, next: 'fall_c', tone: 'good', time: 0,
-                fb: `Two minutes now. Dee now knows the one panel that matters if Ray can't drive.` },
-              { text: `Trust it. Ray's run booms for 28 years.`, next: 'fall_u', tone: 'bad', time: 0,
-                fb: `Ray knows the platform controls. The question is who on the ground knows the ground controls.` }
+              { text: `Dos minutos: llevas a Dee a la estación de tierra. Interruptor de llave, habilitar función, descenso de emergencia, dónde está el manual. Prueba de radio con Ray.`, next: 'fall_c', tone: 'good', time: 0,
+                fb: `Dos minutos ahora. Dee ya conoce el único panel que importa si Ray no puede manejar.` },
+              { text: `Confías. Ray lleva 28 años manejando plumas.`, next: 'fall_u', tone: 'bad', time: 0,
+                fb: `Ray conoce los controles de la plataforma. La pregunta es quién en el suelo conoce los controles de tierra.` }
             ] },
           fall_c: { speaker: 'ray',
-            text: `10:05 a.m. Ray's at about 40 ft, platform tucked against the curtain wall under the entry canopy steel. He radios: “Dizzy. Chest's tight.” Then he slumps against the rail. The clock starts.`,
+            text: `10:05 a. m. Ray está a unos 40 pies, con la plataforma metida contra el muro cortina, debajo del acero de la marquesina de la entrada. Dice por radio: “Mareado. Siento el pecho apretado”. Luego se recarga en el barandal. Arranca el reloj.`,
             choices: [
-              { text: `Shout it, radio it: "Ray's down, north face." Marco calls 911 and sends Nina to the gate. You and Dee go to the ground controls.`, next: 'g1', tone: 'good', time: 1,
-                fb: `Rescue and 911 at the same time. Someone meets EMS so they don't wander the site.` },
-              { text: `Call 911 and wait for the fire department.`, next: 'wait911', tone: 'bad', time: 1,
-                fb: `Call 911, yes. But Ray's machine is right there, and you know how to bring it down.` },
-              { text: `Climb the boom to get to him.`, next: 'climb', tone: 'bad', time: 1,
-                fb: `Now there are two people at height and nobody at the controls.` }
+              { text: `Lo gritas y lo dices por radio: "Ray está mal, cara norte". Marco llama al 911 y manda a Nina a la entrada. Tú y Dee van a los controles de tierra.`, next: 'g1', tone: 'good', time: 1,
+                fb: `Rescate y 911 al mismo tiempo. Alguien recibe a emergencias para que no anden perdidos en la obra.` },
+              { text: `Llamas al 911 y esperas a los bomberos.`, next: 'wait911', tone: 'bad', time: 1,
+                fb: `Llama al 911, sí. Pero la máquina de Ray está ahí mismo, y tú sabes cómo bajarla.` },
+              { text: `Te subes por la pluma para llegar a él.`, next: 'climb', tone: 'bad', time: 1,
+                fb: `Ahora hay dos personas en altura y nadie en los controles.` }
             ] },
           fall_u: { speaker: 'ray',
-            text: `10:05 a.m. Ray's at about 40 ft, platform tucked against the curtain wall under the entry canopy steel. He radios: “Dizzy. Chest's tight.” Then he slumps against the rail. The clock starts.`,
+            text: `10:05 a. m. Ray está a unos 40 pies, con la plataforma metida contra el muro cortina, debajo del acero de la marquesina de la entrada. Dice por radio: “Mareado. Siento el pecho apretado”. Luego se recarga en el barandal. Arranca el reloj.`,
             choices: [
-              { text: `Shout it, radio it. Marco calls 911 and sends Nina to the gate. You and Dee go to the ground controls.`, next: 'g1u', tone: 'good', time: 1,
-                fb: `Right roles. Now find out if anyone on the ground knows this panel.` },
-              { text: `Call 911 and wait for the fire department.`, next: 'wait911', tone: 'bad', time: 1,
-                fb: `911 is a phone call, not a rescue plan.` }
+              { text: `Lo gritas y lo dices por radio. Marco llama al 911 y manda a Nina a la entrada. Tú y Dee van a los controles de tierra.`, next: 'g1u', tone: 'good', time: 1,
+                fb: `Los papeles correctos. Ahora averigua si alguien en el suelo conoce este panel.` },
+              { text: `Llamas al 911 y esperas a los bomberos.`, next: 'wait911', tone: 'bad', time: 1,
+                fb: `El 911 es una llamada, no un plan de rescate.` }
             ] },
           g1u: { speaker: 'dee',
-            text: `Minute 1. You're at the ground station. Dee's never seen it. Neither panel looks like the scissor she's used to. The key's in, set to PLATFORM. Nothing moves when you push the boom toggle.`,
+            text: `Minuto 1. Estás en la estación de tierra. Dee nunca la ha visto. Ningún panel se parece al de la tijera que ella usa. La llave está puesta, en PLATAFORMA. Nada se mueve cuando empujas la palanca de la pluma.`,
             choices: [
-              { text: `Find the manual and the decals: key to GROUND, pull out the e-stop, hold function enable.`, next: 'nopower', tone: 'ok', time: 4,
-                fb: `You got there by reading decals under pressure. Four minutes a two-minute walkthrough would have saved.` },
-              { text: `Wait for Owen from the rental company. He knows these machines.`, next: 'wait_owen', tone: 'bad', time: 1,
-                fb: `Owen is 40 minutes away.` }
+              { text: `Busca el manual y las calcomanías: llave a TIERRA, jala el paro de emergencia, mantén habilitar función.`, next: 'nopower', tone: 'ok', time: 4,
+                fb: `Llegaste leyendo calcomanías bajo presión. Cuatro minutos que una revisión de dos minutos te habría ahorrado.` },
+              { text: `Esperas a Owen, el de la compañía de renta. Él conoce estas máquinas.`, next: 'wait_owen', tone: 'bad', time: 1,
+                fb: `Owen está a 40 minutos.` }
             ] },
           wait_owen: { speaker: 'marco',
-            text: `Owen picks up on the third ring. “I'm on the interstate. Forty minutes. Key to ground, hold the green button.” Marco looks at you.`,
+            text: `Owen contesta al tercer timbrazo. “Voy en la autopista. Cuarenta minutos. Llave a tierra, mantén apretado el botón verde”. Marco te mira.`,
             choices: [
-              { text: `Do what Owen says, right now: key to GROUND, e-stop out, hold function enable.`, next: 'nopower', tone: 'ok', time: 3,
-                fb: `Good recovery. The phone call bought you the steps that the walkthrough would have.` }
+              { text: `Haz lo que dice Owen, ya: llave a TIERRA, paro de emergencia afuera, mantén habilitar función.`, next: 'nopower', tone: 'ok', time: 3,
+                fb: `Buena recuperación. La llamada te dio los pasos que te habría dado la revisión.` }
             ] },
           nopower: { speaker: 'tasha',
-            text: `Minute 6. The panel's live, but the engine coughs and dies. Fuel gauge on empty. Ray still isn't answering.`,
+            text: `Minuto 6. El panel ya tiene vida, pero el motor tose y se apaga. El medidor de combustible marca vacío. Ray sigue sin contestar.`,
             choices: [
-              { text: `Emergency lowering: auxiliary power, exactly as the decal says. Dee spots the platform from the side.`, next: 'path', tone: 'ok', time: 3,
-                fb: `That's what the auxiliary power is for. You found it on the decal, not from memory.` },
-              { text: `Send someone for fuel and wait.`, next: 'endslow', tone: 'bad', time: 9,
-                fb: `Nine more minutes with Ray slumped against the rail.` }
+              { text: `Descenso de emergencia: energía auxiliar, tal como dice la calcomanía. Dee vigila la plataforma desde un lado.`, next: 'path', tone: 'ok', time: 3,
+                fb: `Para eso es la energía auxiliar. La encontraste en la calcomanía, no de memoria.` },
+              { text: `Mandas a alguien por combustible y esperas.`, next: 'endslow', tone: 'bad', time: 9,
+                fb: `Nueve minutos más con Ray recargado en el barandal.` }
             ] },
           g1: { speaker: 'dee',
-            text: `Minute 1. You're at the ground station. Dee already has the key at GROUND and the e-stop out, like you showed her at 6:40. Ray's platform is tucked under the canopy steel.`,
+            text: `Minuto 1. Estás en la estación de tierra. Dee ya tiene la llave en TIERRA y el paro de emergencia afuera, como le enseñaste a las 6:40. La plataforma de Ray está metida debajo del acero de la marquesina.`,
             choices: [
-              { text: `Look first. Swing and retract the platform out from under the canopy, slowly, Dee spotting. Then lower.`, next: 'down_c', tone: 'good', time: 3,
-                fb: `Look before you move. The way down isn't always straight down.` },
-              { text: `Hold "boom down" full speed. Every second counts.`, next: 'snag', tone: 'bad', time: 1,
-                fb: `Straight down from under a canopy is how a platform snags, or pins the person in it.` }
+              { text: `Primero mira. Gira y retrae la plataforma para sacarla de debajo de la marquesina, despacio, con Dee de vigía. Luego baja.`, next: 'down_c', tone: 'good', time: 3,
+                fb: `Mira antes de mover. El camino de bajada no siempre es derecho hacia abajo.` },
+              { text: `Mantienes "pluma abajo" a toda velocidad. Cada segundo cuenta.`, next: 'snag', tone: 'bad', time: 1,
+                fb: `Bajar derecho desde debajo de una marquesina es como una plataforma se atora, o prensa a quien va adentro.` }
             ] },
           path: { speaker: 'dee',
-            text: `Minute 9. Auxiliary power is slow but it works. The platform is still under the canopy steel. Which way first?`,
+            text: `Minuto 9. La energía auxiliar es lenta, pero funciona. La plataforma sigue debajo del acero de la marquesina. ¿Hacia dónde primero?`,
             choices: [
-              { text: `Swing and retract out from under the canopy, then lower. Dee watches the gap.`, next: 'down_u', tone: 'good', time: 3,
-                fb: `Same rule on emergency power: clear the structure, then come down.` },
-              { text: `Straight down.`, next: 'snag', tone: 'bad', time: 1,
-                fb: `The platform rail catches the canopy steel.` }
+              { text: `Giras y retraes para salir de debajo de la marquesina, luego bajas. Dee vigila el espacio.`, next: 'down_u', tone: 'good', time: 3,
+                fb: `La misma regla con energía de emergencia: libra la estructura y luego baja.` },
+              { text: `Derecho hacia abajo.`, next: 'snag', tone: 'bad', time: 1,
+                fb: `El barandal de la plataforma se engancha en el acero de la marquesina.` }
             ] },
           snag: { speaker: 'nina',
-            text: `Nina, from the gate: “Stop! His rail's hung on the canopy!” The platform tilts against the steel. You stop.`,
+            text: `Nina, desde la entrada: “¡Alto! ¡Su barandal está atorado en la marquesina!”. La plataforma se inclina contra el acero. Te detienes.`,
             choices: [
-              { text: `Raise slightly to free it, then swing out and lower with Nina spotting.`, next: 'down_late', tone: 'ok', time: 3,
-                fb: `Recovered. A spotter and a look would have avoided it.` }
+              { text: `Subes un poco para liberarla, luego giras hacia afuera y bajas con Nina de vigía.`, next: 'down_late', tone: 'ok', time: 3,
+                fb: `Te recuperaste. Un vigía y una mirada lo habrían evitado.` }
             ] },
           down_c: { speaker: 'ray',
-            text: `Minute 5. The platform touches down. Ray's pale and sweating but answering now. “I'm fine. Give me ten minutes, I'll finish the panel.”`,
+            text: `Minuto 5. La plataforma toca el suelo. Ray está pálido y sudando, pero ya contesta. “Estoy bien. Dame diez minutos y termino el panel”.`,
             choices: [
-              { text: `Keep him seated and still. EMS is at the gate; they take over. Tag the machine until it's checked, and call Jordan.`, next: 'endgood', tone: 'good', time: 1,
-                fb: `Chest tightness and dizziness are EMS's call, not Ray's.` },
-              { text: `If he says he's fine, he's fine. Water and a break.`, next: 'endfine', tone: 'bad', time: 1,
-                fb: `"I'm fine" is adrenaline talking.` }
+              { text: `Lo mantienes sentado y quieto. Emergencias ya está en la entrada; ellos se hacen cargo. Etiquetas la máquina hasta que la revisen y llamas a Jordan.`, next: 'endgood', tone: 'good', time: 1,
+                fb: `El pecho apretado y el mareo los decide el personal de emergencias, no Ray.` },
+              { text: `Si dice que está bien, está bien. Agua y un descanso.`, next: 'endfine', tone: 'bad', time: 1,
+                fb: `"Estoy bien" es la adrenalina hablando.` }
             ] },
           down_u: { speaker: 'ray',
-            text: `Minute 12. The platform touches down. Ray's pale and sweating but answering. EMS pulls in behind Nina.`,
+            text: `Minuto 12. La plataforma toca el suelo. Ray está pálido y sudando, pero contesta. Emergencias llega detrás de Nina.`,
             choices: [
-              { text: `EMS takes over. Tag the machine. Fix the plan today: name who runs the ground controls on every lift, and check the fuel at 6:40.`, next: 'endlate', tone: 'ok', time: 1,
-                fb: `Right aftercare. The plan failed on the two things nobody checked.` }
+              { text: `Emergencias se hace cargo. Etiquetas la máquina. Arreglas el plan hoy: nombras quién maneja los controles de tierra de cada plataforma y revisas el combustible a las 6:40.`, next: 'endlate', tone: 'ok', time: 1,
+                fb: `Buen cuidado posterior. El plan falló en las dos cosas que nadie revisó.` }
             ] },
           down_late: { speaker: 'ray',
-            text: `The platform touches down. Ray's pale but answering. EMS takes over.`,
+            text: `La plataforma toca el suelo. Ray está pálido, pero contesta. Emergencias se hace cargo.`,
             choices: [
-              { text: `Tag the machine and the canopy for inspection, report it, fix the plan.`, next: 'endlate', tone: 'ok', time: 1,
-                fb: `Good finish. The snag cost minutes and could have cost more.` }
+              { text: `Etiquetas la máquina y la marquesina para inspección, lo reportas y arreglas el plan.`, next: 'endlate', tone: 'ok', time: 1,
+                fb: `Buen cierre. El atorón costó minutos y pudo costar más.` }
             ] },
           wait911: { speaker: 'marco',
-            text: `Marco's on with dispatch. The engine company has to find the gate, then figure out the machine. Ray hasn't moved.`,
+            text: `Marco está con la central de emergencias. Los bomberos tienen que encontrar la entrada y luego entender la máquina. Ray no se ha movido.`,
             choices: [
-              { text: `Keep waiting.`, next: 'end911', tone: 'bad', time: 12,
-                fb: `Twelve minutes of waiting with the ground controls ten steps away.` }
+              { text: `Sigues esperando.`, next: 'end911', tone: 'bad', time: 12,
+                fb: `Doce minutos esperando, con los controles de tierra a diez pasos.` }
             ] },
-          climb: { end: true, outcome: 'bad', title: 'Two people at height',
-            text: `Marco pulls you back before you're three feet up the boom. Climbing a boom is never the plan. The ground controls are. Replay it.`, cite: 'ANSI/SAIA A92.22' },
-          endgood: { end: true, outcome: 'good', title: 'Down in five minutes',
-            text: `Voice and radio in a minute, the platform out from under the steel and on the ground by minute 5, EMS at the gate. It worked because Dee saw the ground station at 6:40.`, cite: 'ANSI/SAIA A92.22' },
-          endfine: { end: true, outcome: 'ok', title: 'Fast rescue, bad finish',
-            text: `The rescue was fast. Then you let a man with chest tightness talk his way back onto a platform. EMS decides that, every time.`, cite: 'ANSI/SAIA A92.22' },
-          endlate: { end: true, outcome: 'ok', title: 'He\'s down. Too slow.',
-            text: `Ray's down and in good hands, but it took twice as long as it should have. The plan said "crew on the ground" and never named who, or checked the fuel.`, cite: 'ANSI/SAIA A92.22' },
-          endslow: { end: true, outcome: 'bad', title: 'Waiting on a gas can',
-            text: `The auxiliary power was on the panel the whole time. Fifteen minutes in, Ray's still up there. Know your emergency lowering before you need it.`, cite: 'ANSI/SAIA A92.24' },
-          end911: { end: true, outcome: 'bad', title: '911 is not a plan',
-            text: `The engine company arrives at minute 13 and still has to learn the machine. Call 911, always. But your crew is the rescue.`, cite: 'ANSI/SAIA A92.22' }
+          climb: { end: true, outcome: 'bad', title: 'Dos personas en altura',
+            text: `Marco te jala antes de que subas tres pies por la pluma. Subirse por la pluma nunca es el plan. Los controles de tierra sí lo son. Vuelve a intentarlo.`, cite: 'ANSI/SAIA A92.22' },
+          endgood: { end: true, outcome: 'good', title: 'Abajo en cinco minutos',
+            text: `Grito y radio en un minuto, la plataforma fuera de debajo del acero y en el suelo para el minuto 5, emergencias en la entrada. Funcionó porque Dee vio la estación de tierra a las 6:40.`, cite: 'ANSI/SAIA A92.22' },
+          endfine: { end: true, outcome: 'ok', title: 'Rescate rápido, mal final',
+            text: `El rescate fue rápido. Luego dejaste que un hombre con el pecho apretado se convenciera de volver a subir a una plataforma. Eso lo decide el personal de emergencias, siempre.`, cite: 'ANSI/SAIA A92.22' },
+          endlate: { end: true, outcome: 'ok', title: 'Ya está abajo. Muy lento.',
+            text: `Ray ya está abajo y en buenas manos, pero tardó el doble de lo que debía. El plan decía "cuadrilla en el suelo" y nunca dijo quién, ni revisó el combustible.`, cite: 'ANSI/SAIA A92.22' },
+          endslow: { end: true, outcome: 'bad', title: 'Esperando un galón de gasolina',
+            text: `La energía auxiliar estuvo en el panel todo el tiempo. Quince minutos después, Ray sigue allá arriba. Conoce tu descenso de emergencia antes de necesitarlo.`, cite: 'ANSI/SAIA A92.24' },
+          end911: { end: true, outcome: 'bad', title: 'El 911 no es un plan',
+            text: `Los bomberos llegan en el minuto 13 y todavía tienen que aprender la máquina. Llama al 911, siempre. Pero el rescate lo hace tu cuadrilla.`, cite: 'ANSI/SAIA A92.22' }
         } },
 
-      { type: 'callout', variant: 'tip', title: 'What the best run had in common',
-        body: [`Someone on the ground who had seen this panel. A radio. A runner at the gate.`,
-               `And a look up before lowering: the way down isn't always straight down.`],
-        narration: `Look at the run that went well. Somebody on the ground had seen that panel. There was a radio, and a runner at the gate. And someone looked up before lowering, because the way down isn't always straight down.` },
+      { type: 'callout', variant: 'tip', title: 'Lo que tuvo la mejor corrida',
+        body: [`Alguien en el suelo que ya había visto este panel. Un radio. Alguien en la entrada.`,
+               `Y una mirada hacia arriba antes de bajar: el camino de bajada no siempre es derecho hacia abajo.`],
+        narration: `Fíjate en la corrida que salió bien. Alguien en el suelo ya había visto ese panel. Había un radio, y alguien en la entrada. Y alguien miró hacia arriba antes de bajar, porque el camino de bajada no siempre es derecho hacia abajo.` },
 
-      { type: 'sequence', id: 'm8-plan-order', title: 'Build the rescue plan',
-        prompt: `Glazing starts Monday on the north face. Put the rescue plan steps in the order they have to happen.`,
+      { type: 'sequence', id: 'm8-plan-order', title: 'Arma el plan de rescate',
+        prompt: `El vidrio empieza el lunes en la cara norte. Pon los pasos del plan de rescate en el orden en que tienen que pasar.`,
         items: [
-          `Name each lift location and how a stuck or hurt worker would be brought down there`,
-          `Confirm each machine's ground controls and emergency lowering, and where the manual is`,
-          `Name a trained person on the ground for every lift that's up, every shift`,
-          `Set communication: radio channel, who calls 911, who meets EMS at the gate`,
-          `Pick a backup: a second MEWP that can reach, staged and charged`,
-          `Practice: lower a platform from the ground before work starts`,
-          `After any rescue: medical evaluation, tag the machine, report, fix the plan`
+          `Nombra cada ubicación de plataforma y cómo se bajaría ahí a un trabajador atorado o lastimado`,
+          `Confirma los controles de tierra y el descenso de emergencia de cada máquina, y dónde está el manual`,
+          `Nombra a una persona capacitada en el suelo para cada plataforma que esté arriba, en cada turno`,
+          `Define la comunicación: canal de radio, quién llama al 911, quién recibe a emergencias en la entrada`,
+          `Escoge un respaldo: una segunda MEWP que alcance, colocada y cargada`,
+          `Practica: baja una plataforma desde el suelo antes de empezar el trabajo`,
+          `Después de cualquier rescate: evaluación médica, etiquetar la máquina, reportar, arreglar el plan`
         ],
-        fb: `Locations, machines, people, communication, backup, practice, then review. Plans fail on the boring middle: who's on the ground, and has anyone actually run the panel.`,
-        narration: `Your turn. Put the rescue plan steps in order. Think about what has to be true before anyone goes up.`,
-        sb: { visual: 'Seven step cards with drag handles over a faded site plan of the north lot.', search: 'site plan drawing', build: 'Storyline: sequence drag-and-drop, 7 items, 2 attempts, feedback layer with correct order.' } },
+        fb: `Ubicaciones, máquinas, personas, comunicación, respaldo, práctica y luego revisión. Los planes fallan en la parte aburrida de en medio: quién está en el suelo, y si alguien de verdad ha manejado el panel.`,
+        narration: `Te toca. Pon en orden los pasos del plan de rescate. Piensa en lo que tiene que estar listo antes de que alguien suba.`,
+        sb: { visual: 'Siete tarjetas de pasos con agarraderas sobre un plano tenue del lote norte.', search: 'site plan drawing', build: 'Storyline: secuencia de arrastrar y soltar, 7 elementos, 2 intentos, capa de retroalimentación con el orden correcto.' } },
 
       { type: 'video', media: 'vid_m8',
-        caption: `MEWP emergency lowering and rescue.`,
-        watchFor: `Watch where the emergency lowering is on the machine, and how long it takes to bring a platform down on it.`,
-        narration: `Watch this one. Notice where the emergency lowering lives on the machine, and how long it really takes to bring a platform down with it.`,
-        sb: { visual: 'Embedded YouTube video with poster.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed. Storyline alt: Web Object.' } },
+        caption: `Descenso de emergencia y rescate en una MEWP. (video en inglés)`,
+        watchFor: `Fíjate dónde está el descenso de emergencia en la máquina, y cuánto tarda en bajar una plataforma con él.`,
+        narration: `Mira este. Fíjate dónde está el descenso de emergencia en la máquina, y cuánto tarda de verdad en bajar una plataforma con él.`,
+        sb: { visual: 'Video de YouTube incrustado con imagen de portada.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed. Alternativa en Storyline: Web Object.' } },
 
-      { type: 'download', title: 'MEWP rescue plan',
-        desc: `One page per lift location: the machine, the ground-control person, communication, emergency lowering, backup and drills. Page 2 is the Riverside north-lot plan filled in.`,
+      { type: 'download', title: 'Plan de rescate para MEWP',
+        desc: `Una página por ubicación de plataforma: la máquina, la persona en los controles de tierra, la comunicación, el descenso de emergencia, el respaldo y los simulacros. La página 2 es el plan del lote norte de Riverside ya llenado.`,
         file: 'jobaids/mewp-rescue-plan.html', pdf: 'jobaids/pdf/mewp-rescue-plan.pdf',
-        narration: `Here's the rescue plan template. Page two is our north-lot plan filled in, so you can see what good looks like.` },
+        narration: `Aquí está el formato del plan de rescate. La página dos es nuestro plan del lote norte ya llenado, para que veas cómo se ve uno bien hecho.` },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Before the first lift goes up, put the person who'll be on the ground at the ground station. Have them find the key switch, the e-stop and the emergency lowering, out loud.`,
-        narration: `Here's your Monday. Before the first lift goes up, put the person who'll stay on the ground at the ground station, and have them find the key switch, the e-stop and the emergency lowering, out loud.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Antes de que suba la primera plataforma, pon en la estación de tierra a la persona que se va a quedar abajo. Que encuentre el interruptor de llave, el paro de emergencia y el descenso de emergencia, en voz alta.`,
+        narration: `Esto es para el lunes. Antes de que suba la primera plataforma, pon en la estación de tierra a la persona que se va a quedar abajo, y que encuentre el interruptor de llave, el paro de emergencia y el descenso de emergencia, en voz alta.` }
     ] }
   ],
 
-  kc: { title: 'Knowledge check: rescue', questions: [
-    { question: `The operator of a boom lift is unresponsive in the raised platform. What's the fastest way to get them down?`,
+  kc: { title: 'Repaso de conocimientos: rescate', questions: [
+    { question: `El operador de un elevador de pluma no responde en la plataforma levantada. ¿Cuál es la forma más rápida de bajarlo?`,
       options: [
-        { text: `Use the ground controls to override the platform and lower it, with 911 called at the same time`, correct: true, fb: `Yes. Ground controls override the platform controls.` },
-        { text: `Wait for the fire department to bring a ladder truck`, correct: false, fb: `Call them, but don't wait. Your crew is the rescue.` },
-        { text: `Have someone climb the boom to reach the controls`, correct: false, fb: `That puts a second person at height.` }
+        { text: `Usar los controles de tierra para anular la plataforma y bajarla, llamando al 911 al mismo tiempo`, correct: true, fb: `Así es. Los controles de tierra anulan los controles de la plataforma.` },
+        { text: `Esperar a que los bomberos traigan un camión con escalera`, correct: false, fb: `Llámalos, pero no esperes. El rescate lo hace tu cuadrilla.` },
+        { text: `Que alguien se suba por la pluma para llegar a los controles`, correct: false, fb: `Eso pone a una segunda persona en altura.` }
       ],
-      explain: `Boom lifts have upper and lower controls; the lower controls can override the upper.`, cite: '1926.453(b)(2)(ix)' },
-    { question: `The engine won't run and the platform is still up. What do you use?`,
+      explain: `Los elevadores de pluma tienen controles superiores e inferiores; los inferiores pueden anular los superiores.`, cite: '1926.453(b)(2)(ix)' },
+    { question: `El motor no arranca y la plataforma sigue arriba. ¿Qué usas?`,
       options: [
-        { text: `The machine's emergency lowering or auxiliary power, exactly as the decal and manual say`, correct: true, fb: `Right. Know where it is before you need it.` },
-        { text: `Wait for fuel`, correct: false, fb: `The emergency lowering exists for exactly this.` },
-        { text: `A forklift to push the platform down`, correct: false, fb: `Never. Use the machine's own systems.` }
+        { text: `El descenso de emergencia o la energía auxiliar de la máquina, tal como dicen la calcomanía y el manual`, correct: true, fb: `Correcto. Debes saber dónde está antes de necesitarlo.` },
+        { text: `Esperar el combustible`, correct: false, fb: `El descenso de emergencia existe justo para esto.` },
+        { text: `Un montacargas para empujar la plataforma hacia abajo`, correct: false, fb: `Nunca. Usa los sistemas de la propia máquina.` }
       ],
-      explain: `Every MEWP has an emergency lowering method; familiarization shows you where it is on that model.`, cite: 'ANSI/SAIA A92.24' },
-    { question: `A worker was thrown from a boom platform and is hanging from the lanyard below it. Why is speed so important?`,
+      explain: `Toda MEWP tiene un método de descenso de emergencia; la familiarización te enseña dónde está en ese modelo.`, cite: 'ANSI/SAIA A92.24' },
+    { question: `Un trabajador salió disparado de la plataforma de una pluma y está colgado del cordón, debajo de ella. ¿Por qué importa tanto la rapidez?`,
       options: [
-        { text: `Hanging still in a harness can cause the worker to pass out within minutes`, correct: true, fb: `Right. Suspension (orthostatic) intolerance.` },
-        { text: `The lanyard will stretch until it fails`, correct: false, fb: `The lanyard holds. The danger is circulation.` },
-        { text: `It isn't urgent if the worker is talking`, correct: false, fb: `Talking now doesn't mean talking in ten minutes.` }
+        { text: `Quedarse colgado sin moverse en un arnés puede hacer que el trabajador se desmaye en minutos`, correct: true, fb: `Correcto. Intolerancia por suspensión (ortostática).` },
+        { text: `El cordón se va a estirar hasta romperse`, correct: false, fb: `El cordón aguanta. El peligro es la circulación.` },
+        { text: `No es urgente si el trabajador está hablando`, correct: false, fb: `Que hable ahora no quiere decir que hable en diez minutos.` }
       ],
-      explain: `Prompt rescue matters because suspension can quickly lead to loss of consciousness.`, cite: 'OSHA SHIB 03-24-2004; 1926.502(d)(20)' },
-    { question: `Which of these shows a MEWP rescue plan is real, not just paper? (Select all that apply.)`, multi: true,
+      explain: `El rescate rápido importa porque la suspensión puede llevar pronto a la pérdida del conocimiento.`, cite: 'OSHA SHIB 03-24-2004; 1926.502(d)(20)' },
+    { question: `¿Cuáles de estas muestran que un plan de rescate para MEWP es real y no solo papel? (Selecciona todas las que apliquen.)`, multi: true,
       options: [
-        { text: `A named person on the ground knows this machine's ground controls and emergency lowering`, correct: true, fb: `Yes.` },
-        { text: `The plan has been in the site binder since the job started`, correct: false, fb: `Age in a binder proves nothing.` },
-        { text: `The crew lowered a platform from the ground in a drill before work began`, correct: true, fb: `Yes. A drill finds the gaps.` },
-        { text: `Radio channel and gate runner are assigned`, correct: true, fb: `Yes.` }
+        { text: `Una persona nombrada en el suelo conoce los controles de tierra y el descenso de emergencia de esta máquina`, correct: true, fb: `Sí.` },
+        { text: `El plan está en la carpeta de la obra desde que empezó el trabajo`, correct: false, fb: `Que lleve tiempo en una carpeta no prueba nada.` },
+        { text: `La cuadrilla bajó una plataforma desde el suelo en un simulacro antes de empezar el trabajo`, correct: true, fb: `Sí. Un simulacro encuentra los huecos.` },
+        { text: `Están asignados el canal de radio y quién va a la entrada`, correct: true, fb: `Sí.` }
       ],
-      explain: `Real plans name people, check the machine and get practiced.`, cite: 'ANSI/SAIA A92.22' }
+      explain: `Los planes reales nombran personas, revisan la máquina y se practican.`, cite: 'ANSI/SAIA A92.22' }
   ] }
 });
