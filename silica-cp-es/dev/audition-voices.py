@@ -2,7 +2,7 @@
 """Spanish-edition copy of tools/audition-voices.py (run: COURSE=silica-cp-es ~/.cache/fpcp-tts/venv/bin/python silica-cp-es/dev/audition-voices.py).
 Voice audition pack: each character says one of their real lines in several candidate voices.
   ~/.cache/fpcp-tts/venv/bin/python tools/audition-voices.py
-Output: deliverables/FallProtection-CP_Voice-Auditions.zip (MP3s named <character>_<option>_<voice>.mp3 + README).
+Output: deliverables/silica-cp-es/Silica-CP-ES_Voice-Auditions.zip (MP3s named <character>_<option>_<voice>.mp3 + README).
 Pick a voice per character, put it in tools/voices.json, rerun tools/build-audio.py."""
 import importlib.util, json, os, subprocess, tempfile, zipfile
 
@@ -15,18 +15,22 @@ ba = importlib.util.module_from_spec(spec); spec.loader.exec_module(ba)
 # Spanish edition: native Kokoro Spanish voices (ef_dora, em_alex, em_santa) against English voices speaking with lang es.
 # Option A = the voice cast in silica-cp-es/voices.json.
 CANDIDATES = {
-    'tasha': ['ef_dora', 'af_heart', 'af_bella', 'af_nicole'],
-    'ray':   ['em_santa', 'em_alex', 'am_fenrir', 'am_onyx'],
-    'marco': ['em_alex', 'em_santa', 'am_michael', 'am_eric'],
-    'dee':   ['af_jessica', 'af_bella', 'af_nova', 'af_heart'],
-    'luis':  ['am_puck', 'am_echo', 'em_santa', 'am_michael'],
+    'tasha':  ['ef_dora', 'af_heart', 'af_bella', 'af_nicole'],
+    'ray':    ['em_santa', 'em_alex', 'am_fenrir', 'am_onyx'],
+    'marco':  ['em_alex', 'em_santa', 'am_michael', 'am_eric'],
+    'dee':    ['af_jessica', 'af_bella', 'af_nova', 'af_heart'],
+    'safety': ['am_eric', 'em_alex', 'am_michael', 'am_echo'],
+    'sal':    ['am_onyx', 'em_santa', 'am_fenrir', 'am_puck'],
+    'wes':    ['am_adam', 'am_echo', 'em_alex', 'am_liam'],
 }
-LINES = {   # real lines from the Spanish course (m0, m1, m4, m5, m1)
-    'tasha': "Y esa soy yo, Tasha. Líder de cuadrilla en el equipo de concreto, recién designada persona competente en esta obra. Este curso trata de tres cosas: lo que notas, lo que toleras y lo que dices cuando el programa aprieta.",
-    'ray':   "Llevo veintiocho años haciendo esto. ¿Qué me va a enseñar un curso? Lo he hecho cien veces. El paquete se columpia, yo lo meto caminando. Treinta segundos.",
-    'marco': "El muro cortina arranca el jueves. ¿Podemos quitar el cable del lado este y nada más amarrar a esos muchachos? El barandal les estorba y no podemos perder otro día.",
-    'dee':   "Estoy bien. Estoy enganchada al anclaje de la losa, el que tiene la etiqueta. Ray dijo que aguanta cinco mil.",
-    'luis':  "Hice todo lo que me dijeron. Arnés, eslinga, enganchado a un anillo en el piso. Doce pies de altura. Aun así pegué contra el concreto. Nadie me dijo nunca que la eslinga necesita espacio.",
+LINES = {   # real lines from the Spanish course (m2, m3, m4); Jordan's line is written for the audition
+    'tasha':  "En seco es un cañón de polvo, y Dee tiene la cara justo encima. Mójalo y barre, o agarra la aspiradora HEPA del carrito de Sal.",
+    'ray':    "¿Prueba de ajuste? Tengo esta barba desde el 98. No me la voy a rasurar por un pedazo de hule.",
+    'marco':  "Tasha, deja que los de pisos sigan hoy. Lo de las aspiradoras lo arreglamos mañana. El recorrido con el dueño es el jueves.",
+    'dee':    "Son las diez. La aspiradora de mi esmeriladora suena distinto y se está escapando polvo de la cubierta. Solo me falta una hora con esto. ¿Le sigo?",
+    'safety': "El plan escrito es mío, pero en el piso lo corres tú. Si algo cambia, me avisas y lo actualizamos ese mismo día.",
+    'sal':    "Agua en la hoja, en cada corte. Si ves que sale polvo de mi sierra, se me fue el agua. Primero arreglas el agua, luego cortas.",
+    'wes':    "Hoy vamos a esmerilar los altos de la losa. En seco. El agua me arruina las lecturas de humedad, y ya no me quedan días.",
 }
 
 def main():

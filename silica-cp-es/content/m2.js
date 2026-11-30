@@ -180,7 +180,7 @@ COURSE.addModule({
         sb: { visual: "Dee (avatar) en el Nivel 1 con esmeriladora y cubierta; luego afuera, en la acera, con martillo neumático y manguera de agua.", search: "jackhammer water dust suppression; grinder vacuum shroud",
               build: "Ramificación en Storyline: 3 diapositivas de decisión (plan, vac, hose), 2 diapositivas finales. Variable M2_DeeScore (número, +1 por cada respuesta buena). Banner de resultado en la diapositiva final según el tono. Repetir reinicia todo." } },
 
-      { type: "video", media: "vid_m2", caption: "Controles con agua y aspiradora en la práctica.",
+      { type: "video", media: "vid_m2", caption: "Controles con agua y aspiradora en la práctica (video en inglés).",
         watchFor: "Fíjate en que el agua llegue a la hoja, en que la cubierta se mantenga pegada a la superficie, y en la manguera y el filtro del colector. Pregúntate: ¿algo de esto está dejando polvo visible?",
         narration: "Fíjate en que el agua llegue a la hoja, en que la cubierta se mantenga pegada a la superficie, y en la manguera y el filtro del colector. Pregúntate: ¿algo de esto está dejando polvo visible?" },
 
