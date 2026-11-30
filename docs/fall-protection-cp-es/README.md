@@ -27,10 +27,10 @@ the project name *Riverside Medical Office*, US number format (5,000 libras; 3.5
 (no Spanish version on the same channel): their titles and captions say "(video en inglés)".
 Posters that failed the PPE rule were replaced by Spanish branded title cards. See `content/media.js`.
 
-## Voices (Kokoro-82M, lang `es`)
+## Voices (Kokoro-82M, lang `es-419` — Latin-American seseo; plain `es` is Castilian)
 | Character | Voice | Why |
 |---|---|---|
-| Tasha (narrator) | `ef_dora` (native Spanish) | Strongest, clearest voice; ≈170 wpm |
+| Tasha (narrator) | `ef_dora` (native Spanish, es-419) | Strongest, clearest voice; ≈170 wpm |
 | Ray | `em_santa` (native) | Deeper, slower (≈141 wpm), weathered |
 | Marco | `em_alex` (native) | Measured, businesslike (≈172 wpm) |
 | Dee | `af_jessica` speaking Spanish | Highest pitch (≈212 Hz vs Tasha 171 Hz): clearly distinct young voice |
