@@ -1,0 +1,21 @@
+Spanish edition video check — silica-cp-es/content/media.js  (checked 2026-11-29/30)
+Method: searched YouTube (results page) and osha.gov/video for Spanish versions from the SAME channel;
+each candidate verified with https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json
+(author_name = same channel, Spanish title, same topic) plus length/description from the YouTube search listing.
+Posters: thumbnails viewed for the PPE rule; failures replaced with a 1280x720 course title card in Spanish (no people).
+
+media id            | youtube id  | channel                                   | language | how verified / poster
+vid_m1              | -kQmLYqIR2A | U.S. Department of Labor                  | English  | no Spanish version on USDepartmentofLabor (osha.gov/video lists it English-only); Spanish title card
+vid_m2              | pfYI31pF4Ng | U.S. Department of Labor (OSHA)           | English  | no Spanish version (osha.gov/video: only "Handheld Grinders for Uses Other Than Mortar Removal" has Español); YouTube thumbnail (English text, OSHA title slate)
+vid_m2_drills       | Yzo-sZ_PSic | U.S. Department of Labor (OSHA)           | English  | no Spanish version; YouTube thumbnail
+vid_m2_jackhammer   | e2uRD2dJ8vs | U.S. Department of Labor (OSHA)           | English  | no Spanish version; Spanish title card
+vid_m2_masonry_saw  | Eu0s4-ZLw9I | U.S. Department of Labor (OSHA)           | English  | no Spanish version; Spanish title card
+vid_m2_tuckpointing | R7Ig2uGkHXU | Makita Tools USA                          | SPANISH  | SWAPPED from EiNb09TyIGk. oEmbed author "Makita Tools USA", title "MAKITA: Get OSHA Compliant - Soluciones de manejo de polvo para renovación de unions"; same 0:19 length and same description as the English spot (translated). Thumbnail shows a worker without visible hard hat/glasses -> Spanish title card
+vid_m3              | EqjKhLmC3Uk | DEWALT TV                                 | English  | no Spanish version on DEWALT TV (DEWALT CHILE has unrelated product clips, different channel); YouTube thumbnail
+vid_m4              | HAByIIzQSuU | U.S. Department of Labor                  | English  | no Spanish version found; Spanish title card
+vid_m4_ask_osha     | U9SKCKmtmS8 | CPWR – The Center for Construction Research and Training | SPANISH | SWAPPED from z8ZbbxRqBhU. oEmbed author CPWR, title "Pregúntele a OSHA: Cumplimiento de la norma 29 CFR 1926.1153 – Sílice cristalina respirable"; description says "original: https://youtu.be/z8ZbbxRqBhU" (1:01:42 vs 59:38). Thumbnail = webinar speaker, no PPE -> Spanish title card
+vid_extra_cabs      | tbvVaXl30Iw | CPWR – The Center for Construction Research and Training | English | no Spanish version on CPWR; YouTube thumbnail
+
+Removed posters (no longer referenced): assets/video/EiNb09TyIGk.jpg, assets/video/z8ZbbxRqBhU.jpg
+Regenerated with Spanish text (same file names): -kQmLYqIR2A, e2uRD2dJ8vs, Eu0s4-ZLw9I, HAByIIzQSuU; new: R7Ig2uGkHXU, U9SKCKmtmS8
+Note: OSHA's "Handheld Grinders for Uses Other Than Mortar Removal" has a Spanish version but is not used by this course.

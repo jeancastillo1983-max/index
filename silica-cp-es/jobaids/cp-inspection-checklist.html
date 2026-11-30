@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de verificación diaria de la persona competente en sílice</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .meta { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.4fr; gap: 8px 12px; margin-bottom: 10px; font-size: 9pt; }
+  .meta label { display: block; color: var(--muted); font: 700 8pt/1 var(--display); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+  table.walk td:nth-child(2), table.walk th:nth-child(2),
+  table.walk td:nth-child(3), table.walk th:nth-child(3),
+  table.walk td:nth-child(4), table.walk th:nth-child(4) { width: 34px; text-align: center; }
+  table.walk { font-size: 8.7pt; margin-bottom: 0; }
+  table.walk td { padding: 2.6px 6px; line-height: 1.3; }
+  table.walk th { padding: 4px 6px; }
+  table.walk td.sec { background: #E7EDF3 !important; font: 800 9.5pt/1.1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }
+  h2 { margin: 9px 0 5px; }
+  table.tasks td { height: 22px; font-size: 8.8pt; }
+  table.log td { height: 26px; }
+  .small { font-size: 8.5pt; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Persona Competente en Sílice · Ayuda de trabajo · Módulo 3</div>
+      <h1 class="ja-title">Inspección diaria de sílice</h1>
+      <p class="ja-sub">Inspecciones frecuentes y regulares de obra, materiales y equipo, para que el plan escrito se cumpla. <cite>1926.1153(g)(4)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="meta">
+    <div><label>Proyecto / área</label><span class="write"></span></div>
+    <div><label>Fecha</label><span class="write"></span></div>
+    <div><label>Hora</label><span class="write"></span></div>
+    <div><label>Inspeccionó (persona competente)</label><span class="write"></span></div>
+  </div>
+
+  <h2>1 · Tareas con polvo de hoy vs. el plan escrito</h2>
+  <table class="tasks">
+    <thead><tr><th style="width:26%">Tarea / herramienta</th><th style="width:16%">Quién (empresa)</th><th style="width:12%">Adentro o afuera</th><th style="width:12%">Horas</th><th>Renglón de la Tabla 1 · control · respirador</th><th style="width:44px">¿En plan?</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+    </tbody>
+  </table>
+  <p class="small muted" style="margin-top:3px">¿No está en el plan o en la Tabla 1? Avisa al responsable del plan antes de empezar. Fuera de la Tabla 1 = evaluación de la exposición. <cite>1926.1153(d)</cite></p>
+
+  <h2>2 · El recorrido</h2>
+  <table class="walk">
+    <thead><tr><th>Revisar</th><th>OK</th><th>Falla</th><th>N/A</th></tr></thead>
+    <tbody>
+      <tr><td class="sec" colspan="4">Herramientas con agua · sierras, sacanúcleos, esmeriladoras en húmedo <cite>Table 1</cite></td></tr>
+      <tr><td>Agua en la hoja o superficie de corte todo el corte: sin puntos secos ni mangueras dobladas o vacías</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Flujo que mantiene bajo el polvo visible; herramienta operada y mantenida según el fabricante <cite>(c)(2)(ii)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Lodo contenido y recogido en húmedo, no se deja secar para barrerlo</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">Cubierta + aspiradora · taladros, rotomartillos, esmeriladoras, pulidoras de piso <cite>Table 1</cite></td></tr>
+      <tr><td>Cubierta (shroud) bien asentada y sin daños; manguera conectada, sin rajaduras</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Filtro del colector 99 % o más, con limpieza del filtro (rejuntado/esmeriladoras: o preseparador ciclónico)</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Flujo de aire: lo que pide el fabricante; esmeriladoras manuales 25 cfm o más por pulgada de disco</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Ninguna shop vac o aspiradora de bolsa en lugar del colector; aspiradora HEPA para los hoyos</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">Respiradores <cite>(e)</cite> <cite>1910.134</cite></td></tr>
+      <tr><td>Respirador según renglón, adentro/afuera y total de horas de Tabla 1 hoy (más de 4 → columna &gt;4 h)</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Quien lo usa está en el programa: evaluación médica, prueba de ajuste, capacitación; rasurado donde sella</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">Limpieza <cite>(f)</cite></td></tr>
+      <tr><td>Nada de barrer ni cepillar en seco; rociado o aspiradora HEPA a la mano y en uso</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Nada de aire comprimido en ropa o superficies (salvo con ventilación que capture la nube, o sin alternativa factible)</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">Acceso, otras personas y aire <cite>(g)(1)(iv)</cite> <cite>(c)(2)(i)</cite></td></tr>
+      <tr><td>Área de trabajo con polvo marcada; adentro solo quienes hacen la tarea</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Otros oficios y empleadores fuera de la nube; vecinos (clínica, tomas de aire, pasillos) protegidos</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Adentro: extracción prendida y jalando el polvo lejos de la gente; sin neblina visible acumulándose</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">Materiales y papeles</td></tr>
+      <tr><td>SDS a la mano de los productos con sílice; plan escrito en la obra y al día</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Inspección diaria de sílice · reverso</div>
+      <h1 class="ja-title">Encontrado · Corregido · Avisado</h1>
+      <p class="ja-sub">Si no está por escrito con nombre y hora, no pasó. Una hoja toda en "OK" casi siempre significa que nadie revisó.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <table class="log">
+    <thead><tr><th style="width:24px">#</th><th style="width:16%">Lugar</th><th>Qué encontré</th><th>Medida correctiva</th><th style="width:18%">A quién avisé · hora</th><th style="width:44px">Cerrado</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>6</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+      <tr><td>7</td><td></td><td></td><td></td><td></td><td><i class="tick"></i></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2" style="margin-top:10px">
+    <div class="box warn">
+      <h3>Detén la tarea de inmediato si ves</h3>
+      <p class="small">Cortar, esmerilar o perforar en seco cuando el renglón pide agua o aspiradora · agua o aspiradora conectada pero sin funcionar · barrido en seco o sopleteo con aire · alguien en el polvo sin el respirador que pide el renglón · otra cuadrilla trabajando en la nube de polvo.</p>
+    </div>
+    <div class="box">
+      <h3>Avísale al responsable del plan el mismo día si</h3>
+      <p class="small">Aparece una tarea, herramienta o subcontratista nuevo · una tarea dura más de lo que el plan supuso (la línea de 4 horas) · una tarea pasa a interiores · un control no se puede hacer funcionar · algo está fuera de la Tabla 1.</p>
+    </div>
+  </div>
+
+  <h2>Ejemplos de registro</h2>
+  <table>
+    <tbody>
+      <tr><td style="width:24px">1</td><td style="width:16%">L1, eje C-4</td><td>Cuadrilla de pisos esmerilando con cubierta conectada a una shop vac de bolsa</td><td>Paré el esmerilado. Se cambió al extractor 99 % / con limpieza de filtro del carrito de Sal, 9:40.</td><td style="width:18%">Wes (pisos) 9:31</td><td style="width:44px">✓</td></tr>
+      <tr><td>2</td><td>L1, nave este</td><td>Dee barriendo en seco cerca del corte de sierra</td><td>Se roció y se barrió, aspiradora HEPA para lo fino. Le expliqué por qué.</td><td>Ray (capataz) 9:35</td><td>✓</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sig">
+    <div>Firma de la persona competente</div>
+    <div>Fecha</div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Riverside Medical Office es un proyecto ficticio de capacitación. Usa este formato en tu obra con tu plan escrito.</span>
+    <span>29 CFR 1926.1153(c), (f), (g)</span>
+  </div>
+</div>
+</body>
+</html>
