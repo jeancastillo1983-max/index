@@ -72,7 +72,7 @@
     },
     char: function (id) {
       var c = root.COURSE && root.COURSE.characters;
-      return (c && c[id]) || { id: id, name: id ? id.charAt(0).toUpperCase() + id.slice(1) : 'Crew', role: '' };
+      return (c && c[id]) || { id: id, name: id ? id.charAt(0).toUpperCase() + id.slice(1) : FP.t('crew'), role: '' };
     },
     scene: function (id) {
       var s = root.COURSE && root.COURSE.scenes;

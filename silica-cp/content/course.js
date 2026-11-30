@@ -21,6 +21,9 @@
       certificate: 'Silica Competent Person: Knowledge Component Complete. This certificate confirms completion of online training only. The holder is not designated as the competent person under 29 CFR 1926.1153(g)(4) until the employer\'s field verification is signed and the employer grants authority to take prompt corrective measures to eliminate or minimize respirable crystalline silica hazards.',
       disclaimer: 'Riverside Medical Office and every character in this course are fictional composites. No real incident or company is named. This course covers federal OSHA requirements only; state plans may differ.',
       filePrefix: 'Silica-CP',
+      certPrefix: 'SILICA',
+      certStandards: '29 CFR 1926.1153 · 1926.1153(g)(4)',
+      passNote: 'Next: your safety manager walks the field verification with you on site (Table 1 tasks, the written plan, housekeeping, access, a crew talk).',
       examMinutes: 10,
       fieldVerification: [
         ['Walks an active silica task and matches it to its Table 1 row: controls in place, working, and the right respirator for the shift length', 'Module 2'],
