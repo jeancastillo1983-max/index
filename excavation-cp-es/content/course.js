@@ -23,6 +23,9 @@
       disclaimer: 'Riverside Medical Office y todos los personajes de este curso son composiciones ficticias. No se nombra ningún incidente ni empresa reales.',
       filePrefix: 'Excavation-CP-ES',
       examMinutes: 25,
+      certPrefix: 'EXCP',
+      certStandards: '29 CFR 1926.650(b) · Subparte P (1926.650–652) · Apéndices A–F',
+      fieldHero: 'img_m6_hero',
       fieldVerification: [
         ['Confirma que la localización y las marcas de servicios públicos estén vigentes, y descubre una línea a mano con cuidado o con excavación por vacío antes de excavar con máquina cerca', 'Módulo 3'],
         ['Recorre una excavación abierta e identifica los peligros existentes y previsibles, incluidos el material excavado, el equipo, el agua y la atmósfera', 'Módulo 4'],

@@ -4,6 +4,7 @@
    Facts: docs/excavation-cp/BUILD-SPEC.md §7 (1926.651(c)–(h), (j), (l); 1926.652(f)).
    ========================================================================== */
 COURSE.addModule({
+  hero: 'img_m4_hero',
   id: 'm4', num: 4, title: 'Cómo leer la zanja abierta', minutes: 40,
   build: 'Storyline',
   tagline: 'La pared es solo una de las formas en que una zanja lastima a la gente.',
@@ -19,7 +20,7 @@ COURSE.addModule({
   lessons: [
     /* ------------------------------------------------------------------ */
     { id: 'm4-l1', title: 'Encuentra los peligros: lateral pluvial', minutes: 12, blocks: [
-      { type: 'hero', kicker: 'Módulo 4 · Cómo leer la zanja abierta', title: 'Lo que ves desde el borde',
+      { type: 'hero', media: 'img_m4_hero', kicker: 'Módulo 4 · Cómo leer la zanja abierta', title: 'Lo que ves desde el borde',
         text: `Antes de explicar nada, mira conmigo el lateral pluvial. Los mismos 90 segundos que tengo yo a las 7:10 antes de que entre la cuadrilla.`,
         narration: `Módulo cuatro. Antes de explicar nada, mira conmigo el lateral pluvial. Tienes los mismos noventa segundos que tengo yo a las siete y diez, antes de que la cuadrilla se meta.`,
         sb: { visual: 'Foto de una zanja abierta para servicios con una excavadora y la cuadrilla con todo su equipo de protección.', search: 'utility trench excavator pipe crew', build: 'Bloque Banner de Rise.' } },
@@ -65,6 +66,8 @@ COURSE.addModule({
         cite: '1926.651(c)(2)',
         narration: `Decide primero. El lateral pluvial va a medir cien pies de largo y seis pies y medio de hondo. ¿Cuál es el mínimo de escaleras que cumple la regla, y dónde van?`,
         sb: { build: 'Opción múltiple de Storyline, 1 intento, capa de retroalimentación por opción.' } },
+
+      { type: 'image', media: 'img_trench_ladder', size: 'inline', caption: 'Una escalera dentro de la caja, amarrada y lo bastante larga para pasar del borde. Sales por donde entraste: dentro de la protección.', narration: 'Escalera dentro de la caja, que pasa bien arriba del borde. Esa es tu salida, y se queda dentro de la protección.' },
 
       { type: 'art', src: 'assets/art/m4-egress.svg',
         alt: 'Vista en planta de una zanja de 100 pies con dos escaleras, cada una cubre 25 pies de recorrido hacia ambos lados, y un corte que muestra una escalera dentro de una caja de zanja que sobresale 3 pies arriba del borde de la zanja.',

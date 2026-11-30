@@ -5,6 +5,7 @@
    Slope math: setback per side = depth × ratio (H:V); top width = bottom + 2 × setback.
    ========================================================================== */
 COURSE.addModule({
+  hero: "img_m6_hero",
   id: "m6", num: 6, title: "Sistemas de protección: talud, apuntalamiento o escudo", minutes: 50,
   build: "Storyline",
   tagline: "La tierra no negocia. Escoge un sistema con el que no pueda discutir.",
@@ -22,7 +23,7 @@ COURSE.addModule({
   lessons: [
     /* ------------------------------------------------------------------ */
     { id: "m6-l1", title: "Cuándo se requiere protección", minutes: 10, blocks: [
-      { type: "hero", kicker: "Módulo 6 · Sistemas de protección", title: "Talud, apuntalamiento o escudo",
+      { type: "hero", media: "img_m6_hero", kicker: "Módulo 6 · Sistemas de protección", title: "Talud, apuntalamiento o escudo",
         text: "Cada zanja en Riverside recibe una de tres respuestas. Antes de explicarte nada, toma una decisión.",
         narration: "Módulo seis. Cada zanja en Riverside recibe una de tres respuestas: talud, apuntalamiento o escudo. Antes de explicarte nada, toma una decisión.",
         sb: { visual: "Foto: escudo de zanja en una excavación de servicios con talud, cuadrilla con todo su equipo de protección personal.", search: "trench box excavation utility crew" } },
@@ -305,6 +306,8 @@ COURSE.addModule({
           { front: "\"Menos de 5 pies, sin protección, sin excepciones.\"", back: "A menos de 5 pies, decide tu revisión. Cualquier señal de derrumbe y se protege.", verdict: "myth", cite: "1926.652(a)(1)(ii)" }
         ],
         narration: "¿Mito o verdad de campo? Voltea cada tarjeta." },
+
+      { type: "image", media: "img_box_rigged", size: "inline", caption: "Amarrada en los puntos de izaje y lejos de la gente. Nadie se queda en una caja mientras la colocan, la levantan o la mueven verticalmente.", narration: "Bien amarrada, levantada sin nadie cerca. Y nadie está dentro de una caja mientras se mueve." },
 
       { type: "video", media: "vid_m6_box", caption: "Escudos de zanja: cómo colocarlos, moverlos y trabajar dentro de ellos (video en inglés).",
         watchFor: "Fíjate dónde se para la cuadrilla mientras levantan la caja, y cómo entran y salen.",

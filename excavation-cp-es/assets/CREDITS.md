@@ -19,6 +19,13 @@ No se encontró versión en español del mismo canal para vid_m1, vid_m4 ni vid_
 Todas las escenas, diagramas y avatares de personajes son ilustraciones originales hechas para este curso (Upchurch).
 Los personajes son composiciones ficticias.
 
-## Fotos
-Ninguna en la v1.0. Las fotos con licencia (dominio público / CC) quedan pendientes: el entorno de producción no pudo
-conectarse a Wikimedia Commons.
+## Fotos (Wikimedia Commons; revisadas por EPP: se rechazaron o recortaron las fotos con personas sin EPP completo)
+| id | archivo | autor | licencia | fuente |
+|---|---|---|---|---|
+| img_m3_hero | assets/img/m3-hero-excavator-street.jpg (recortada) | MTA Capital Construction Mega Projects | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Excavation_for_a_trench_box_west_of_Queens_Boulevard._(CQ033,_08-16-2018)_(44048208672).jpg |
+| img_m4_hero | assets/img/m4-hero-ladder-spoil.jpg | NIOSH | Dominio público | https://commons.wikimedia.org/wiki/File:Trench_safety_-_ladder2_(9247869859).jpg |
+| img_m6_hero | assets/img/m6-hero-box-lowered.jpg | NIOSH | Dominio público | https://commons.wikimedia.org/wiki/File:Trench_safety_-_backhoe_lowering_trench_box_into_trench_(9247884221).jpg |
+| img_box_rigged | assets/img/box-rigged-lift.jpg | NIOSH | Dominio público | https://commons.wikimedia.org/wiki/File:Trench_safety_-_lifting_a_properly_rigged_trench_box_(9247877887).jpg |
+| img_trench_ladder | assets/img/trench-box-ladder.jpg (recortada) | NIOSH | Dominio público | https://commons.wikimedia.org/wiki/File:Trench_box.jpg |
+
+Los demás módulos usan las ilustraciones originales del curso (no se encontró una foto con licencia y EPP completo para marcas de servicios, pruebas de suelo o rescate).

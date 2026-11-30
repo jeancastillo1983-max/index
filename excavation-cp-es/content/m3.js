@@ -4,6 +4,7 @@
    Facts: docs/excavation-cp/BUILD-SPEC.md §7 (1926.651(a), (b), (d), (i)).
    ========================================================================== */
 COURSE.addModule({
+  hero: 'img_m3_hero',
   id: 'm3', num: 3, title: 'Antes del cucharón: servicios públicos, tráfico y la calle', minutes: 35,
   build: 'Rise + Storyline',
   tagline: 'Las marcas en el pavimento son un cálculo. Tu trabajo es convertirlas en un hecho.',
@@ -19,7 +20,7 @@ COURSE.addModule({
   lessons: [
     /* ------------------------------------------------------------------ */
     { id: 'm3-l1', title: 'El 811 y el ticket de localización', minutes: 12, blocks: [
-      { type: 'hero', kicker: 'Módulo 3 · Antes del cucharón', title: 'Servicios públicos, tráfico y la calle',
+      { type: 'hero', media: 'img_m3_hero', kicker: 'Módulo 3 · Antes del cucharón', title: 'Servicios públicos, tráfico y la calle',
         text: `El sábado es la conexión bajo Riverside Avenue. Once pies de profundidad, una tubería principal de la ciudad, un fin de semana de cierre de carril. Todo lo que sale mal ahí afuera empieza antes del primer cucharón.`,
         narration: `Módulo tres. El sábado es la conexión bajo Riverside Avenue. Once pies hasta una tubería principal de la ciudad, y un solo fin de semana de cierre de carril. Casi todo lo que sale mal ahí afuera empieza antes de que salga el primer cucharón de tierra.`,
         sb: { visual: 'Foto de trabajo en la calle: excavadora dentro de un cierre de carril, conos, cuadrilla con ropa de alta visibilidad.', search: 'street excavation lane closure excavator workers hi-vis', build: 'Rise: bloque Banner.' } },
