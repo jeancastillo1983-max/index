@@ -3,55 +3,55 @@
   "tasha": {
     "voice": "ef_dora",
     "speed": 0.9,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Narradora y líder de cuadrilla. Voz nativa en español: cálida, segura, la más clara (≈168 ppm, ≈171 Hz)."
   },
   "ray": {
     "voice": "em_santa",
     "speed": 0.82,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Capataz, 28 años en el oficio. Voz nativa, más grave y pausada (≈152 ppm)."
   },
   "marco": {
     "voice": "em_alex",
     "speed": 0.9,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Superintendente. Voz nativa, medida, de negocios (≈167 ppm)."
   },
   "dee": {
     "voice": "af_jessica",
     "speed": 0.95,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Aprendiz de segundo año. La voz más aguda (≈209 Hz), joven, claramente distinta de Tasha (≈171 ppm)."
   },
   "safety": {
     "voice": "am_eric",
     "speed": 0.92,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Jordan, gerente de seguridad. Firma las evaluaciones prácticas. Voz masculina más clara (≈157 Hz), ≈170 ppm."
   },
   "narrator": {
     "voice": "am_liam",
     "speed": 0.93,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Voz genérica de la cuadrilla, p. ej. el capataz del subcontratista (≈166 ppm)."
   },
   "nina": {
     "voice": "af_sarah",
     "speed": 1.05,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Capataz de vidriería (cancelería). Ágil y segura (≈189 Hz, ≈169 ppm)."
   },
   "vic": {
     "voice": "am_onyx",
     "speed": 0.95,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Capataz de electricistas. La voz más grave (≈84 Hz), deliberada (≈157 ppm)."
   },
   "owen": {
     "voice": "am_echo",
     "speed": 0.97,
-    "lang": "es",
+    "lang": "es-419",
     "note": "Técnico de la flota de renta. Amable y práctico (≈110 Hz, ≈167 ppm)."
   }
 }
