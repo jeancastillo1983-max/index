@@ -78,7 +78,7 @@
     var startX = edgeX - 0.9 * sc, endX = edgeX + 0.75 * sc;
 
     var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + HPX, class: 'dg dg-clear', role: 'img',
-      'aria-label': 'Fall clearance diagram: required ' + fmt(r.required) + ' ft, available ' + fmt(avail) + ' ft' });
+      'aria-label': FP.t('dg.clearAria', { r: fmt(r.required), a: fmt(avail) }) });
     svg.appendChild(s('rect', { class: 'dg-sky', x: 0, y: 0, width: W, height: HPX }));
     // grid every 2 ft
     var grid = s('g', { class: 'dg-grid' });
@@ -91,11 +91,11 @@
     if (r.required > avail) dangerG.appendChild(s('rect', { class: 'dg-overlap', x: edgeX - 10, y: slabY, width: 170, height: Math.max(2, Y(r.required) - slabY) }));
     svg.appendChild(dangerG);
     svg.appendChild(s('rect', { class: 'dg-slab', x: 0, y: slabY, width: W, height: 0.75 * sc }));
-    svg.appendChild(s('text', { class: 'dg-label', x: 12, y: slabY + 0.75 * sc + 15, text: 'Slab below · ' + fmt(avail) + ' ft down' }));
+    svg.appendChild(s('text', { class: 'dg-label', x: 12, y: slabY + 0.75 * sc + 15, text: FP.t('dg.slab', { n: fmt(avail) }) }));
     // Upper deck (walking surface)
     svg.appendChild(s('rect', { class: 'dg-deck', x: 0, y: Y(0), width: edgeX, height: 0.7 * sc }));
     svg.appendChild(s('rect', { class: 'dg-deck-edge', x: edgeX - 3, y: Y(0), width: 3, height: 0.7 * sc }));
-    svg.appendChild(s('text', { class: 'dg-label', x: 12, y: Y(0) + 0.7 * sc + 15, text: setup.surfaceLabel || 'Walking surface' }));
+    svg.appendChild(s('text', { class: 'dg-label', x: 12, y: Y(0) + 0.7 * sc + 15, text: setup.surfaceLabel || FP.t('dg.surface') }));
 
     // Anchor structure
     var ax = anchorX, ay = Y(-anchorH);
@@ -113,20 +113,20 @@
     }
     if (srl) svg.appendChild(s('rect', { class: 'dg-srl', x: ax - 11, y: ay - 2, width: 22, height: 26, rx: 7 }));
     svg.appendChild(s('circle', { class: 'dg-anchor', cx: ax, cy: ay, r: 6 }));
-    svg.appendChild(s('text', { class: 'dg-label dg-label-strong', x: anchorH === 0 && !srl ? ax + 26 : ax + 12, y: anchorH === 0 && !srl ? ay + 18 : ay - 8, text: (srl ? 'SRL · ' : 'Anchor · ') + (anchorH === 0 ? 'foot level' : fmt(anchorH) + ' ft up') }));
+    svg.appendChild(s('text', { class: 'dg-label dg-label-strong', x: anchorH === 0 && !srl ? ax + 26 : ax + 12, y: anchorH === 0 && !srl ? ay + 18 : ay - 8, text: (srl ? FP.t('dg.srl') : FP.t('dg.anchor')) + (anchorH === 0 ? FP.t('dg.footLevel') : FP.t('dg.ftUp', { n: fmt(anchorH) })) }));
 
     // Required clearance line
     var reqY = Y(r.required);
     svg.appendChild(s('line', { class: 'dg-req', x1: edgeX - 20, x2: W - 8, y1: reqY, y2: reqY }));
-    svg.appendChild(s('text', { class: 'dg-label dg-req-label', x: edgeX + 4, y: reqY + (r.required > avail ? 16 : -6), text: 'Needed ' + fmt(r.required) + ' ft' }));
+    svg.appendChild(s('text', { class: 'dg-label dg-req-label', x: edgeX + 4, y: reqY + (r.required > avail ? 16 : -6), text: FP.t('dg.needed', { n: fmt(r.required) }) }));
 
     // Dimension stack (starts at the D-ring's starting height)
     var stackX = 462, segs = [
-      { k: 'FF', v: r.freeFall, c: 'ff', t: 'free fall' + (r.freeFallOk ? '' : ' ✕') },
-      { k: 'DD', v: DD, c: 'dd', t: 'decel' },
-      { k: 'HS', v: HS, c: 'hs', t: 'stretch' },
-      { k: 'H', v: H, c: 'h', t: 'to feet' },
-      { k: 'SM', v: SM, c: 'sm', t: 'margin' }
+      { k: 'FF', v: r.freeFall, c: 'ff', t: FP.t('dg.freeFall') + (r.freeFallOk ? '' : ' ✕') },
+      { k: 'DD', v: DD, c: 'dd', t: FP.t('dg.decel') },
+      { k: 'HS', v: HS, c: 'hs', t: FP.t('dg.stretch') },
+      { k: 'H', v: H, c: 'h', t: FP.t('dg.toFeet') },
+      { k: 'SM', v: SM, c: 'sm', t: FP.t('dg.margin') }
     ];
     var stack = s('g', { class: 'dg-stack' });
     var yy = -H;
@@ -207,19 +207,19 @@
     function X(ft) { return px + ft * sc; }
     function Yf(ft) { return py + ft * sc; }
     var deckY = v + H;                                 // feet level (ft below anchor)
-    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + HPX, class: 'dg dg-swing', role: 'img', 'aria-label': 'Swing fall diagram' });
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + HPX, class: 'dg dg-swing', role: 'img', 'aria-label': FP.t('dg.swingAria') });
     svg.appendChild(s('rect', { class: 'dg-sky', x: 0, y: 0, width: W, height: HPX }));
     // building face: floor edge band + columns
     svg.appendChild(s('rect', { class: 'dg-face', x: 0, y: Yf(deckY), width: W, height: HPX - Yf(deckY) }));
     svg.appendChild(s('rect', { class: 'dg-deck', x: 0, y: Yf(deckY), width: W, height: 0.8 * sc }));
     var col = s('rect', { class: 'dg-column', x: 0, y: Yf(deckY) + 0.8 * sc, width: 0.9 * sc, height: HPX });
     svg.appendChild(col);
-    svg.appendChild(s('text', { class: 'dg-label', x: W - 10, y: Yf(deckY) - 8, 'text-anchor': 'end', text: 'Roof / deck edge' }));
+    svg.appendChild(s('text', { class: 'dg-label', x: W - 10, y: Yf(deckY) - 8, 'text-anchor': 'end', text: FP.t('dg.roofEdge') }));
     // anchor post
     svg.appendChild(s('rect', { class: 'dg-column', x: X(-0.25), y: Yf(-0.6), width: 0.5 * sc, height: Yf(deckY) - Yf(-0.6) }));
     svg.appendChild(s('rect', { class: 'dg-srl', x: X(0) - 11, y: Yf(0) - 4, width: 22, height: 24, rx: 7 }));
     svg.appendChild(s('circle', { class: 'dg-anchor', cx: X(0), cy: Yf(0), r: 6 }));
-    svg.appendChild(s('text', { class: 'dg-label dg-label-strong', x: X(0) + 14, y: Yf(0) - 8, text: 'Anchor + SRL' }));
+    svg.appendChild(s('text', { class: 'dg-label dg-label-strong', x: X(0) + 14, y: Yf(0) - 8, text: FP.t('dg.anchorSrl') }));
     var arc = s('path', { class: 'dg-arc' });
     var line = s('line', { class: 'dg-line is-srl' });
     var dropLabel = s('text', { class: 'dg-label dg-label-strong', x: 0, y: 0 });
@@ -249,7 +249,7 @@
       arc.setAttribute('d', 'M' + X(p0.x) + ' ' + Yf(p0.y) + ' A' + (g.R * sc) + ' ' + (g.R * sc) + ' 0 0 1 ' + X(p1.x) + ' ' + Yf(p1.y));
       ghost.setAttribute('transform', 'translate(' + (X(d) + 0.42 * sc) + ' ' + Yf(deckY) + ') scale(' + sc + ')');
       dropLabel.setAttribute('x', X(p1.x) + 36); dropLabel.setAttribute('y', Yf((v + g.R) / 2) + 4);
-      dropLabel.textContent = '+' + fmt(g.drop) + ' ft swing drop';
+      dropLabel.textContent = FP.t('dg.swingDrop', { n: fmt(g.drop) });
       drawMan(a0, g.R);
       impact.setAttribute('r', 0);
       return g;
