@@ -27,8 +27,8 @@ the project name *Riverside Medical Office*, US number format, "Table 1" names i
 (R7Ig2uGkHXU). The other 8 have no Spanish version on their channel and say "(video en inglés)".
 Details and poster decisions: `silica-cp-es/dev/videos.txt`.
 
-## Voices (Kokoro-82M, lang `es`)
-| Character | Voice | Note |
+## Voices (Kokoro-82M, lang `es-419`)
+| Character | Voice (lang es-419, Latin-American) | Note |
 |---|---|---|
 | Tasha (narrator) | `ef_dora` (native) | ≈172 Hz, ≈170 wpm |
 | Ray | `em_santa` (native) | slower, weathered |

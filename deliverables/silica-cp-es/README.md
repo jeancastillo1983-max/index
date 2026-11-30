@@ -10,7 +10,7 @@ Notes on the translation: `docs/silica-cp-es/README.md`. Preview: https://claude
 | `Silica-CP-ES_Storyboard.docx` | Spanish storyboard: 96 screens, narration, logic, build notes, all 45 exam items with keys |
 | `powerpoint/Silica-CP-ES_M1…M4_*.pptx` | Spanish facilitator decks (55/53/39/44 slides, same as English) |
 | `job-aids/*.pdf` | Spanish job aids, 2 pages each (Table 1 card keeps the English Table 1 names) |
-| `Silica-CP-ES_Narration-MP3.zip` | 117 Spanish narration clips (25.5 min, Kokoro lang es), named by storyboard screen code |
+| `Silica-CP-ES_Narration-MP3.zip` | 117 Spanish narration clips (25.5 min, Kokoro lang es-419, Latin-American), named by storyboard screen code |
 | `Silica-CP-ES_Voice-Auditions.zip` | 4 candidate voices per character speaking Spanish |
 
 Before launch: bilingual qualified-person review; legal review of the certificate and sign-off wording; native-speaker
