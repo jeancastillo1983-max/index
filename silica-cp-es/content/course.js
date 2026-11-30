@@ -23,6 +23,9 @@
       certificate: 'Persona Competente en Sílice: componente de conocimientos completado. Este certificado confirma únicamente que se completó la capacitación en línea. El titular no queda designado como persona competente conforme a 29 CFR 1926.1153(g)(4) hasta que se firme la verificación en campo del empleador y el empleador le otorgue la autoridad para tomar medidas correctivas inmediatas para eliminar o reducir al mínimo los peligros de la sílice cristalina respirable.',
       disclaimer: 'Riverside Medical Office y todos los personajes de este curso son composiciones ficticias. No se nombra ningún incidente ni empresa reales. Este curso cubre solo los requisitos federales de OSHA; los planes estatales pueden ser diferentes.',
       filePrefix: 'Silica-CP-ES',      // deliverable file names (tools/paths.js)
+      certPrefix: 'SILICA',
+      certStandards: '29 CFR 1926.1153 · 1926.1153(g)(4)',
+      passNote: 'Siguiente paso: tu gerente de seguridad hace contigo la verificación en campo en la obra (tareas de la Tabla 1, el plan escrito, la limpieza, el acceso y una charla con la cuadrilla).',
       examMinutes: 10,
       fieldVerification: [
         ['Recorre una tarea activa con sílice y la relaciona con su renglón de la Tabla 1: controles puestos y funcionando, y el respirador correcto para la duración del turno', 'Módulo 2'],

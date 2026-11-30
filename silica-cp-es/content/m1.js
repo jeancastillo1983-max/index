@@ -3,262 +3,263 @@
    Course orientation + why respirable crystalline silica matters, PEL/AL,
    scope, and the competent person's job under 1926.1153(g)(4).
    Voice: Tasha, the designated silica competent person, first person, peer to peer.
+   Spanish edition (silica-cp-es).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm1', num: 1, title: 'The dust you can\'t see', minutes: 15,
-  build: 'Rise + Storyline',
-  tagline: 'The cloud you can see is the big stuff. The dust that hurts you is the part you can\'t.',
-  hero: 'img_m1_hero',
+  id: "m1", num: 1, title: "El polvo que no ves", minutes: 15,
+  build: "Rise + Storyline",
+  tagline: "La nube que ves es lo grueso. El polvo que te hace daño es el que no ves.",
+  hero: "img_m1_hero",
   objectives: [
-    'Explain how respirable crystalline silica harms workers (silicosis, lung cancer, COPD, kidney disease, TB risk) and why you can\'t judge exposure by looking.',
-    'State the permissible exposure limit (50 µg/m³) and action level (25 µg/m³) as 8-hour time-weighted averages, and when the standard applies.',
-    'Describe the competent person\'s role: frequent and regular inspections of job sites, materials and equipment to implement the written exposure control plan, with authority to take prompt corrective measures.'
+    "Explicar cómo la sílice cristalina respirable daña a los trabajadores (silicosis, cáncer de pulmón, EPOC, enfermedad renal, riesgo de tuberculosis) y por qué no puedes juzgar la exposición a simple vista.",
+    "Decir el límite de exposición permisible (50 µg/m³) y el nivel de acción (25 µg/m³) como promedios ponderados en el tiempo de 8 horas, y cuándo aplica la norma.",
+    "Describir el papel de la persona competente: inspecciones frecuentes y regulares de las obras, los materiales y el equipo para poner en práctica el plan escrito de control de exposición, con autoridad para tomar medidas correctivas inmediatas."
   ],
-  citations: ['29 CFR 1926.1153(a)', '29 CFR 1926.1153(b)', '29 CFR 1926.1153(c)', '29 CFR 1926.1153(d)', '29 CFR 1926.1153(g)(4)', '29 CFR 1926.1153(i)(1)'],
+  citations: ["29 CFR 1926.1153(a)", "29 CFR 1926.1153(b)", "29 CFR 1926.1153(c)", "29 CFR 1926.1153(d)", "29 CFR 1926.1153(g)(4)", "29 CFR 1926.1153(i)(1)"],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l1', title: 'Decide first: what\'s in the air at 7:05', minutes: 6, blocks: [
-      { type: 'hero', kicker: 'Module 1 · The dust you can\'t see', title: 'What\'s in the air at 7:05',
-        text: 'Riverside, Level 1. The core rig is running, the floor looks clean. Before I tell you anything, make a call.',
-        media: 'img_m1_hero',
-        narration: 'Welcome back to Riverside. Level one, five after seven. The core rig is running and the floor looks clean. Before I tell you anything, I want you to make a call.',
-        sb: { visual: 'Full-bleed photo: concrete cutting or core drilling with water, worker in full PPE.', search: 'concrete core drilling water construction worker', build: 'Rise: Cover page + Banner block with image overlay.' } },
+    { id: "m1-l1", title: "Decide primero: ¿qué hay en el aire a las 7:05?", minutes: 6, blocks: [
+      { type: "hero", kicker: "Módulo 1 · El polvo que no ves", title: "¿Qué hay en el aire a las 7:05?",
+        text: "Riverside, Nivel 1. El taladro sacanúcleos está trabajando y el piso se ve limpio. Antes de decirte nada, toma una decisión.",
+        media: "img_m1_hero",
+        narration: "Bienvenido de nuevo a Riverside. Nivel uno, las siete y cinco de la mañana. El taladro sacanúcleos está trabajando y el piso se ve limpio. Antes de decirte nada, quiero que tomes una decisión.",
+        sb: { visual: "Foto a sangre completa: corte o perforación de concreto con agua, trabajador con todo su equipo de protección personal.", search: "concrete core drilling water construction worker", build: "Rise: página de portada + bloque de banner con imagen superpuesta." } },
 
-      { type: 'quote', speaker: 'tasha', mood: 'calm',
-        text: 'I\'m Tasha. Lead hand, and the silica competent person on this job. That means the written plan is mine to run, every day, on the floor.',
-        narration: 'I\'m Tasha. Lead hand, and the silica competent person on this job. That means the written plan is mine to run, every day, on the floor.' },
+      { type: "quote", speaker: "tasha", mood: "calm",
+        text: "Soy Tasha. Líder de cuadrilla y la persona competente en sílice de esta obra. O sea, el plan escrito me toca a mí hacerlo funcionar, todos los días, en el piso.",
+        narration: "Soy Tasha. Líder de cuadrilla y la persona competente en sílice de esta obra. O sea, el plan escrito me toca a mí hacerlo funcionar, todos los días, en el piso." },
 
-      { type: 'mcq', id: 'm1-q-decide',
-        question: 'Sal\'s core rig is running wet. Twenty feet away, Dee is sweeping up yesterday\'s grinding dust with a push broom. The air looks clear. Is anyone over the action level?',
+      { type: "mcq", id: "m1-q-decide",
+        question: "El taladro sacanúcleos de Sal está trabajando en húmedo. A 20 pies, Dee está barriendo con una escoba el polvo del esmerilado de ayer. El aire se ve limpio. ¿Alguien está por encima del nivel de acción?",
         options: [
-          { text: 'No. The air looks clear, so exposure is low.', correct: false, fb: 'That\'s the trap. The dust that hurts you is too small to see. Clear-looking air proves nothing.' },
-          { text: 'Only Sal. He\'s the one cutting concrete.', correct: false, fb: 'Sal\'s running water at the bit, which is his Table 1 control. Dee\'s dry broom is the bigger question.' },
-          { text: 'You can\'t tell by looking. But dry sweeping is a red flag I\'d fix right now.', correct: true, fb: 'Right. You can\'t see respirable dust. You can see the practices that make it, and dry sweeping is one of them.' }
+          { text: "No. El aire se ve limpio, así que la exposición es baja.", correct: false, fb: "Esa es la trampa. El polvo que te hace daño es demasiado fino para verlo. Que el aire se vea limpio no prueba nada." },
+          { text: "Solo Sal. Él es el que está cortando concreto.", correct: false, fb: "Sal trae agua en la broca, que es su control de la Tabla 1. La escoba en seco de Dee es la pregunta más grande." },
+          { text: "No se puede saber a simple vista. Pero barrer en seco es una señal de alerta que yo arreglaría ahorita.", correct: true, fb: "Correcto. El polvo respirable no se ve. Lo que sí ves son las prácticas que lo generan, y barrer en seco es una de ellas." }
         ],
-        explain: 'Exposure is measured, or controlled by following Table 1. Your eyes can\'t measure it. What you can do is spot the practices that put dust in the air, like dry sweeping, and fix them.',
-        cite: '1926.1153(f)(1)',
-        narration: 'Here\'s your call. Sal\'s core rig is running wet. Twenty feet away, Dee is sweeping yesterday\'s grinding dust with a push broom. The air looks clear. Is anybody over the action level?',
-        sb: { visual: 'Small illustration or photo of a clean-looking slab with a broom; three answer buttons.', search: 'worker sweeping concrete floor broom', build: 'Storyline: pick-one, unscored, feedback layer per option. Rise alternative: Knowledge Check block (multiple choice).' } },
+        explain: "La exposición se mide, o se controla siguiendo la Tabla 1. Tus ojos no la pueden medir. Lo que sí puedes hacer es detectar las prácticas que echan polvo al aire, como barrer en seco, y corregirlas.",
+        cite: "1926.1153(f)(1)",
+        narration: "Te toca decidir. El taladro sacanúcleos de Sal está trabajando en húmedo. A veinte pies, Dee está barriendo con escoba el polvo del esmerilado de ayer. El aire se ve limpio. ¿Alguien está por encima del nivel de acción?",
+        sb: { visual: "Ilustración pequeña o foto de una losa que se ve limpia con una escoba; tres botones de respuesta.", search: "worker sweeping concrete floor broom", build: "Storyline: escoger una opción, sin calificación, capa de retroalimentación por opción. Alternativa en Rise: bloque Knowledge Check (opción múltiple)." } },
 
-      { type: 'text', heading: 'Why I asked',
-        body: ['Most of us learned to judge dust by the cloud. If you could see it, you dealt with it. If you couldn\'t, you were fine.',
-               'Silica turned that upside down. The particles that do the damage are the ones you <b>can\'t</b> see. So we manage the work, not the look of the air.'],
-        narration: 'Most of us learned to judge dust by the cloud. If you could see it, you dealt with it. If you couldn\'t, you were fine. Silica turns that upside down. The particles that do the damage are the ones you can\'t see. So we manage the work, not the look of the air.' },
+      { type: "text", heading: "Por qué te pregunté",
+        body: ["Casi todos aprendimos a juzgar el polvo por la nube. Si lo veías, hacías algo. Si no lo veías, estabas bien.",
+               "La sílice le dio la vuelta a eso. Las partículas que hacen el daño son las que <b>no</b> ves. Por eso controlamos el trabajo, no cómo se ve el aire."],
+        narration: "Casi todos aprendimos a juzgar el polvo por la nube. Si lo veías, hacías algo. Si no lo veías, estabas bien. La sílice le da la vuelta a eso. Las partículas que hacen el daño son las que no ves. Por eso controlamos el trabajo, no cómo se ve el aire." },
 
-      { type: 'charintro', characters: ['tasha', 'ray', 'dee', 'marco', 'safety', 'sal', 'wes'],
-        narration: 'Meet the crew. Me, Tasha, running the silica plan. Ray, our foreman, twenty-eight years in, who has cut a lot of concrete dry. Dee, our second-year apprentice, who ends up sweeping after everybody. Marco, our super, juggling the owner and the schedule. Jordan, our safety manager, who owns the written plan and the respirator program. Sal, the concrete cutter, who is proud of his water setup. And Wes, the flooring sub\'s foreman, who needs that slab ground and dry, yesterday.',
-        sb: { visual: 'Seven character cards with illustrated avatars, name, role, one line each.', search: 'construction worker portrait hard hat', build: 'Rise: Flashcard grid or Image & Text x7. Storyline: character states for each.' } },
+      { type: "charintro", characters: ["tasha", "ray", "dee", "marco", "safety", "sal", "wes"],
+        narration: "Te presento a la cuadrilla. Yo, Tasha, a cargo del plan de sílice. Ray, nuestro capataz, con veintiocho años en el oficio, que ha cortado mucho concreto en seco. Dee, nuestra aprendiz de segundo año, a la que siempre le toca barrer detrás de todos. Marco, nuestro superintendente, que lidia con el dueño y con el calendario. Jordan, nuestro gerente de seguridad, responsable del plan escrito y del programa de respiradores. Sal, el cortador de concreto, muy orgulloso de su sistema de agua. Y Wes, el capataz del subcontratista de pisos, que necesita esa losa esmerilada y seca para ayer.",
+        sb: { visual: "Siete tarjetas de personajes con avatares ilustrados, nombre, puesto y una línea cada una.", search: "construction worker portrait hard hat", build: "Rise: cuadrícula de Flashcards o Image & Text x7. Storyline: estados de personaje para cada uno." } },
 
-      { type: 'quote', speaker: 'ray', mood: 'pushback',
-        text: 'Forty years of concrete dust between me and my old man, and we\'re both fine. Now there\'s a plan for sweeping?',
-        narration: 'Forty years of concrete dust between me and my old man, and we\'re both fine. Now there\'s a plan for sweeping?' },
+      { type: "quote", speaker: "ray", mood: "pushback",
+        text: "Entre mi viejo y yo llevamos cuarenta años tragando polvo de concreto, y estamos bien los dos. ¿Y ahora hay un plan para barrer?",
+        narration: "Entre mi viejo y yo llevamos cuarenta años tragando polvo de concreto, y estamos bien los dos. ¿Y ahora hay un plan para barrer?" },
 
-      { type: 'callout', variant: 'note', title: 'Follow the thread',
-        body: 'Ray says he\'s fine. Notice how often he stops on the stairs. His story runs through all four modules, and so do the chances somebody has to say something.',
-        narration: 'Ray says he\'s fine. Watch how often he stops to catch his breath on the stairs. His story runs through all four modules.' },
+      { type: "callout", variant: "note", title: "Sigue la historia",
+        body: "Ray dice que está bien. Fíjate cuántas veces se detiene en las escaleras. Su historia sigue en los cuatro módulos, y también las oportunidades que alguien tiene para decirle algo.",
+        narration: "Ray dice que está bien. Fíjate cuántas veces se detiene en las escaleras a recuperar el aire. Su historia sigue en los cuatro módulos." },
 
-      { type: 'coursemap',
-        narration: 'Here\'s the map. Four short modules and a ten-minute exam, about seventy-five minutes in all. The course bookmarks where you stop, so you can do a module at lunch and pick up the next one tomorrow.',
-        sb: { visual: 'Riverside project timeline: modules as phases of the job.', search: 'construction schedule timeline', build: 'Rise: Process or Timeline block generated from the module list.' } },
+      { type: "coursemap",
+        narration: "Este es el mapa. Cuatro módulos cortos y un examen de diez minutos, unos setenta y cinco minutos en total. El curso guarda dónde te quedaste, así que puedes hacer un módulo a la hora de la comida y seguir con el siguiente mañana.",
+        sb: { visual: "Calendario del proyecto Riverside: los módulos como fases de la obra.", search: "construction schedule timeline", build: "Rise: bloque Process o Timeline generado a partir de la lista de módulos." } },
 
-      { type: 'process', title: 'How this course works',
+      { type: "process", title: "Cómo funciona este curso",
         steps: [
-          { title: 'Decide first', body: 'Most lessons open with a call. You\'ll miss some on purpose. The miss is where it sticks.' },
-          { title: 'See the rule behind it', body: 'After you decide, you see why. Citations show up as receipts, not lectures.' },
-          { title: 'Take something Monday', body: 'Every module ends with something for the floor: the Table 1 card, an inspection checklist, words for a hard conversation.' },
-          { title: 'Prove it on site', body: 'Fifteen exam questions, then Jordan watches you do it for real before you\'re designated.' }
+          { title: "Decide primero", body: "Casi todas las lecciones empiezan con una decisión. Algunas las vas a fallar a propósito. El error es lo que hace que se te quede." },
+          { title: "Ve la regla detrás", body: "Después de decidir, ves el porqué. Las citas aparecen como comprobantes, no como sermones." },
+          { title: "Llévate algo para el lunes", body: "Cada módulo termina con algo para la obra: la tarjeta de la Tabla 1, una lista de verificación para inspecciones, palabras para una conversación difícil." },
+          { title: "Demuéstralo en la obra", body: "Quince preguntas de examen, y luego Jordan te ve hacerlo de verdad antes de que te designen." }
         ],
-        narration: 'Every module runs the same way. Decide first. See the rule behind it. Take something you can use Monday. Then prove it on a real site.',
-        sb: { build: 'Rise: Process block, 4 steps.' } },
+        narration: "Todos los módulos funcionan igual. Primero decides. Luego ves la regla detrás. Te llevas algo que puedas usar el lunes. Y al final lo demuestras en una obra de verdad.",
+        sb: { build: "Rise: bloque Process, 4 pasos." } },
 
-      { type: 'callout', variant: 'warning', title: 'The certificate is not the designation',
-        body: 'Passing this course covers the knowledge part. You become the competent person when your employer designates you and gives you authority to take prompt corrective measures, after Jordan signs your field verification.',
-        cite: '1926.1153(b); 1926.1153(g)(4)',
-        narration: 'One thing up front. Passing this course covers the knowledge part. You become the competent person when your employer designates you and gives you the authority to fix things on the spot, after your safety manager signs off on you in the field.' },
+      { type: "callout", variant: "warning", title: "El certificado no es la designación",
+        body: "Aprobar este curso cubre la parte de conocimientos. Te conviertes en la persona competente cuando tu empleador te designa y te da autoridad para tomar medidas correctivas inmediatas, después de que Jordan firme tu verificación en campo.",
+        cite: "1926.1153(b); 1926.1153(g)(4)",
+        narration: "Una cosa desde el principio. Aprobar este curso cubre la parte de conocimientos. Te conviertes en la persona competente cuando tu empleador te designa y te da la autoridad para corregir las cosas en el momento, después de que tu gerente de seguridad te apruebe en campo." },
 
-      { type: 'testout', id: 'm1-testout-basics', title: 'You probably already know this',
-        text: 'The next lesson covers what silica does to the body. If you\'ve been the silica CP before, get all three right and skip it.',
-        skips: ['m1-l2'],
+      { type: "testout", id: "m1-testout-basics", title: "Esto probablemente ya lo sabes",
+        text: "La siguiente lección explica lo que la sílice le hace al cuerpo. Si ya has sido la persona competente en sílice, contesta bien las tres y sáltala.",
+        skips: ["m1-l2"],
         questions: [
-          { question: 'The OSHA permissible exposure limit for respirable crystalline silica in construction is…', options: [
-            { text: '50 µg/m³ as an 8-hour time-weighted average', correct: true, fb: 'Right. The action level is half that: 25 µg/m³.' },
-            { text: '25 µg/m³ as an 8-hour time-weighted average', correct: false, fb: '25 is the action level. The PEL is 50.' },
-            { text: '100 µg/m³ as a 15-minute limit', correct: false, fb: 'No. The PEL is 50 µg/m³ averaged over 8 hours.' }] },
-          { question: 'The silica competent person must be able to identify existing and ______ hazards, and have authority to take prompt corrective measures.', options: [
-            { text: 'foreseeable', correct: true, fb: 'Right. Tomorrow\'s dust is part of the job.' },
-            { text: 'reported', correct: false, fb: 'Not just reported ones. You go find them.' },
-            { text: 'measured', correct: false, fb: 'You don\'t need a sample to see a dry saw. Existing and foreseeable.' }] },
-          { question: 'Which disease is NOT one of the effects silica training has to cover?', options: [
-            { text: 'Hearing loss', correct: true, fb: 'Right. Noise does that. Silica hits the lungs, the immune system and the kidneys, and causes cancer.' },
-            { text: 'Kidney effects', correct: false, fb: 'Kidney effects are on the list, along with cancer, lung effects and immune system effects.' },
-            { text: 'Lung cancer', correct: false, fb: 'Cancer is on the list. Silica is a known cause of lung cancer.' }] }
+          { question: "El límite de exposición permisible de OSHA para la sílice cristalina respirable en la construcción es…", options: [
+            { text: "50 µg/m³ como promedio ponderado en el tiempo de 8 horas", correct: true, fb: "Correcto. El nivel de acción es la mitad: 25 µg/m³." },
+            { text: "25 µg/m³ como promedio ponderado en el tiempo de 8 horas", correct: false, fb: "25 es el nivel de acción. El PEL es 50." },
+            { text: "100 µg/m³ como límite de 15 minutos", correct: false, fb: "No. El PEL es 50 µg/m³ promediado en 8 horas." }] },
+          { question: "La persona competente en sílice debe poder identificar peligros existentes y ______, y tener autoridad para tomar medidas correctivas inmediatas.", options: [
+            { text: "previsibles", correct: true, fb: "Correcto. El polvo de mañana también es parte del trabajo." },
+            { text: "reportados", correct: false, fb: "No solo los que te reportan. Tú sales a buscarlos." },
+            { text: "medidos", correct: false, fb: "No necesitas una muestra para ver una sierra cortando en seco. Existentes y previsibles." }] },
+          { question: "¿Cuál enfermedad NO es uno de los efectos que tiene que cubrir la capacitación sobre sílice?", options: [
+            { text: "Pérdida del oído", correct: true, fb: "Correcto. Eso lo causa el ruido. La sílice ataca los pulmones, el sistema inmunológico y los riñones, y causa cáncer." },
+            { text: "Efectos en los riñones", correct: false, fb: "Los efectos en los riñones están en la lista, junto con el cáncer, los efectos en los pulmones y en el sistema inmunológico." },
+            { text: "Cáncer de pulmón", correct: false, fb: "El cáncer está en la lista. La sílice es una causa conocida de cáncer de pulmón." }] }
         ],
-        narration: 'If you\'ve been the silica competent person before, take these three. Get them all right and you can skip the next lesson.',
-        sb: { build: 'Storyline: 3-question quiz; on 100% set M1_TestOut = true and mark lesson m1-l2 complete. Rise: Knowledge Check x3 + Continue button with conditional (Storyline block).' } },
+        narration: "Si ya has sido la persona competente en sílice, contesta estas tres. Si las contestas todas bien, te puedes saltar la siguiente lección.",
+        sb: { build: "Storyline: cuestionario de 3 preguntas; con 100 % poner M1_TestOut = true y marcar la lección m1-l2 como completa. Rise: Knowledge Check x3 + botón Continuar con condición (bloque de Storyline)." } },
 
-      { type: 'continue', label: 'What the dust does' }
+      { type: "continue", label: "Lo que hace el polvo" }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l2', title: 'What the dust does', minutes: 5, blocks: [
-      { type: 'text', heading: 'Where it comes from',
-        body: ['Concrete, block, brick, mortar, stone and tile all contain crystalline silica. The rock is harmless on the slab.',
-               'Cut, core, grind, drill or chip it, and you make <b>respirable</b> dust: particles small enough to get past your nose and throat and settle deep in your lungs.'],
-        narration: 'Concrete, block, brick, mortar, stone and tile all contain crystalline silica. Sitting there on the slab, it\'s harmless. Cut it, core it, grind it, drill it or chip it, and you make respirable dust. Particles small enough to get past your nose and throat and settle deep in your lungs.' },
+    { id: "m1-l2", title: "Lo que hace el polvo", minutes: 5, blocks: [
+      { type: "text", heading: "De dónde viene",
+        body: ["El concreto, el block, el ladrillo, el mortero, la piedra y la loseta contienen sílice cristalina. Ahí en la losa, la piedra no hace daño.",
+               "Córtala, perfórala, esmerílala, taládrala o cincélala, y generas polvo <b>respirable</b>: partículas tan pequeñas que pasan la nariz y la garganta y se quedan en lo profundo de los pulmones."],
+        narration: "El concreto, el block, el ladrillo, el mortero, la piedra y la loseta contienen sílice cristalina. Ahí en la losa, no hace daño. Córtala, perfórala, esmerílala, taládrala o cincélala, y generas polvo respirable. Partículas tan pequeñas que pasan la nariz y la garganta y se quedan en lo profundo de los pulmones." },
 
-      { type: 'art', src: 'assets/art/m1-dust-size.svg',
-        alt: 'Size comparison: a grain of beach sand next to a respirable dust particle too small to see.',
-        caption: 'OSHA: respirable particles are at least 100 times smaller than ordinary sand you\'d find on a beach or playground.',
-        narration: 'Look at the scale. OSHA puts it this way: respirable particles are at least a hundred times smaller than ordinary beach sand. The cloud you can see is mostly the big stuff falling out. The part that hurts you hangs in the air, and you can\'t see it.',
-        sb: { visual: 'Flat illustration assets/art/m1-dust-size.svg: sand grain vs respirable particle (at least 100x smaller).', search: 'sand grain dust particle size comparison', build: 'Rise: Image block (full width) with caption.' } },
+      { type: "art", src: "assets/art/m1-dust-size.svg",
+        alt: "Comparación de tamaño: un grano de arena de playa junto a una partícula de polvo respirable demasiado pequeña para verla.",
+        caption: "OSHA: las partículas respirables son por lo menos 100 veces más pequeñas que la arena común de una playa o de un parque.",
+        narration: "Fíjate en la escala. OSHA lo dice así: las partículas respirables son por lo menos cien veces más pequeñas que la arena común de playa. La nube que ves es casi todo lo grueso, que va cayendo. Lo que te hace daño se queda flotando en el aire, y no lo ves.",
+        sb: { visual: "Ilustración plana assets/art/m1-dust-size.svg: grano de arena vs partícula respirable (por lo menos 100 veces más pequeña).", search: "sand grain dust particle size comparison", build: "Rise: bloque Image (ancho completo) con pie de foto." } },
 
-      { type: 'callout', variant: 'tip', title: 'The dust you can\'t see',
-        body: 'A clear room after a cut doesn\'t mean clean air. Judge the controls, not the haze: water reaching the blade, a shroud on the tool, a vacuum pulling, nobody sweeping dry.',
-        narration: 'A clear room after a cut doesn\'t mean clean air. So don\'t judge the haze. Judge the controls. Water reaching the blade. A shroud on the tool. A vacuum that\'s actually pulling. Nobody sweeping dry.' },
+      { type: "callout", variant: "tip", title: "El polvo que no ves",
+        body: "Un cuarto que se ve limpio después de un corte no quiere decir que el aire esté limpio. Juzga los controles, no la neblina: agua llegando al disco, una cubierta en la herramienta, una aspiradora jalando, nadie barriendo en seco.",
+        narration: "Un cuarto que se ve limpio después de un corte no quiere decir que el aire esté limpio. Así que no juzgues la neblina. Juzga los controles. Agua llegando al disco. Una cubierta en la herramienta. Una aspiradora que de verdad esté jalando. Nadie barriendo en seco." },
 
-      { type: 'tabs',
+      { type: "tabs",
         items: [
-          { title: 'Silicosis', body: ['Dust scars the lungs. Breathing gets harder, and it doesn\'t heal. No cure; it can disable and kill.', 'Usually it shows up after 10 or more years. Heavy exposure can do it in 5 to 10, or even months.', '<b>What you do:</b> stop the dust at the tool, every cut.'] },
-          { title: 'Lung cancer', body: ['Silica causes lung cancer. Smoking on top of it stacks the risk.', '<b>What you do:</b> controls on every task, and respirators where Table 1 says.'] },
-          { title: 'COPD', body: ['Chronic obstructive pulmonary disease: a cough that won\'t quit, getting winded on the stairs, a breathing problem that keeps getting worse.', '<b>What you do:</b> take the cough seriously. It\'s what medical surveillance is for.'] },
-          { title: 'Kidneys', body: ['Silica exposure is linked to kidney disease. It\'s the one nobody on the crew expects.', '<b>What you do:</b> make sure training covers it. It\'s on the required list.'] },
-          { title: 'TB risk', body: ['Silica exposure raises the risk of tuberculosis. That\'s why the medical exam includes a TB test.', '<b>What you do:</b> explain the exam to your crew, so nobody dodges it.'] }
+          { title: "Silicosis", body: ["El polvo deja cicatrices en los pulmones. Cada vez cuesta más respirar, y no se cura. No tiene cura; puede dejarte incapacitado y matarte.", "Normalmente aparece después de 10 años o más. Una exposición fuerte la puede causar en 5 a 10 años, o hasta en meses.", "<b>Lo que haces tú:</b> parar el polvo en la herramienta, en cada corte."] },
+          { title: "Cáncer de pulmón", body: ["La sílice causa cáncer de pulmón. Si además fumas, el riesgo se suma.", "<b>Lo que haces tú:</b> controles en cada tarea, y respiradores donde lo diga la Tabla 1."] },
+          { title: "EPOC", body: ["Enfermedad pulmonar obstructiva crónica: una tos que no se quita, quedarte sin aire en las escaleras, un problema para respirar que va empeorando.", "<b>Lo que haces tú:</b> toma en serio la tos. Para eso es la vigilancia médica."] },
+          { title: "Riñones", body: ["La exposición a la sílice está relacionada con la enfermedad renal. Es la que nadie en la cuadrilla se espera.", "<b>Lo que haces tú:</b> asegúrate de que la capacitación lo cubra. Está en la lista obligatoria."] },
+          { title: "Riesgo de TB", body: ["La exposición a la sílice aumenta el riesgo de tuberculosis. Por eso el examen médico incluye una prueba de TB.", "<b>Lo que haces tú:</b> explícale el examen a tu cuadrilla, para que nadie le saque la vuelta."] }
         ],
-        narration: 'Here\'s what it does, plainly. Silicosis scars the lungs, usually over ten years or more, faster with heavy exposure, and there\'s no cure. Silica causes lung cancer. It causes COPD, the cough that won\'t quit. It\'s linked to kidney disease. And it raises the risk of tuberculosis. Open each tab. Every one comes with something you can do about it.',
-        sb: { visual: 'Five tabs, simple icons (lungs, kidney, shield); no medical images.', search: 'lungs icon simple', build: 'Rise: Tabs block (5 tabs), each with health effect + "What you do".' } },
+        narration: "Esto es lo que hace, sin rodeos. La silicosis deja cicatrices en los pulmones, normalmente en diez años o más, más rápido con exposición fuerte, y no tiene cura. La sílice causa cáncer de pulmón. Causa EPOC, la tos que no se quita. Está relacionada con la enfermedad renal. Y aumenta el riesgo de tuberculosis. Abre cada pestaña. Cada una trae algo que tú puedes hacer.",
+        sb: { visual: "Cinco pestañas, íconos sencillos (pulmones, riñón, escudo); sin imágenes médicas.", search: "lungs icon simple", build: "Rise: bloque Tabs (5 pestañas), cada una con el efecto en la salud + \"Lo que haces tú\"." } },
 
-      { type: 'callout', variant: 'receipt', title: 'The receipt', cite: '1926.1153(i)(1)',
-        body: 'Your hazard communication training has to cover at least cancer, lung effects, immune system effects and kidney effects. If your crew only hears "it\'s bad for your lungs," the talk is incomplete.',
-        narration: 'Your hazard communication training has to cover at least four things: cancer, lung effects, immune system effects and kidney effects. If your crew only hears it\'s bad for your lungs, the talk isn\'t finished.' },
+      { type: "callout", variant: "receipt", title: "El comprobante", cite: "1926.1153(i)(1)",
+        body: "Tu capacitación de comunicación de peligros tiene que cubrir por lo menos el cáncer, los efectos en los pulmones, los efectos en el sistema inmunológico y los efectos en los riñones. Si tu cuadrilla solo oye \"es malo para los pulmones\", la plática está incompleta.",
+        narration: "Tu capacitación de comunicación de peligros tiene que cubrir por lo menos cuatro cosas: el cáncer, los efectos en los pulmones, los efectos en el sistema inmunológico y los efectos en los riñones. Si tu cuadrilla solo oye que es malo para los pulmones, la plática no está completa." },
 
-      { type: 'stats',
+      { type: "stats",
         items: [
-          { value: '2.3 million', label: 'U.S. workers exposed to respirable crystalline silica on the job', source: 'OSHA' },
-          { value: '2 million', label: 'of them are construction workers', source: 'OSHA Fact Sheet FS-3681' },
-          { value: '600,000+', label: 'workplaces where those construction workers are exposed', source: 'OSHA Fact Sheet FS-3681' }
+          { value: "2.3 millones", label: "de trabajadores en EE. UU. expuestos a la sílice cristalina respirable en el trabajo", source: "OSHA" },
+          { value: "2 millones", label: "de ellos son trabajadores de la construcción", source: "Hoja informativa FS-3681 de OSHA" },
+          { value: "600,000+", label: "lugares de trabajo donde esos trabajadores de la construcción están expuestos", source: "Hoja informativa FS-3681 de OSHA" }
         ],
-        note: 'Most of the people exposed work where we work. The controls that make those numbers are known, cheap, and already on most of our tools.',
-        narration: 'About two point three million workers are exposed to silica on the job, and about two million of them work in construction. That\'s us, on more than six hundred thousand worksites. The controls only protect anybody if somebody on site runs them.',
-        sb: { visual: 'Three stat tiles, numbers count up.', search: 'construction concrete dust statistics icons', build: 'Rise: Statement block or three-column Image & Text; numbers from OSHA silica pages and Fact Sheet FS-3681.' } },
+        note: "La mayoría de la gente expuesta trabaja donde trabajamos nosotros. Los controles que bajan esos números ya se conocen, son baratos y ya vienen en casi todas nuestras herramientas.",
+        narration: "Unos dos punto tres millones de trabajadores están expuestos a la sílice en el trabajo, y unos dos millones de ellos trabajan en la construcción. Esos somos nosotros, en más de seiscientos mil lugares de trabajo. Los controles solo protegen a alguien si alguien en la obra los hace funcionar.",
+        sb: { visual: "Tres recuadros de estadísticas, los números van subiendo.", search: "construction concrete dust statistics icons", build: "Rise: bloque Statement o Image & Text de tres columnas; números de las páginas de sílice de OSHA y de la hoja informativa FS-3681." } },
 
-      { type: 'quote', speaker: 'ray', mood: 'worried',
-        text: 'It\'s the cold. Everybody\'s got a cough this time of year.',
-        narration: 'It\'s the cold. Everybody\'s got a cough this time of year.' },
+      { type: "quote", speaker: "ray", mood: "worried",
+        text: "Es el frío. En esta época del año todo el mundo anda con tos.",
+        narration: "Es el frío. En esta época del año todo el mundo anda con tos." },
 
-      { type: 'cards', mode: 'myth', title: 'Myth or field truth?',
+      { type: "cards", mode: "myth", title: "¿Mito o verdad de campo?",
         cards: [
-          { front: '"If I can\'t see the dust, it\'s fine."', verdict: 'myth',
-            back: 'Backwards. The respirable particles are the ones you can\'t see. Judge the controls, not the haze.' },
-          { front: '"Outside, the wind takes care of it."', verdict: 'myth',
-            back: 'Wind moves dust, often onto the next guy. Table 1 still calls for water or a vac outdoors, and a respirator for some tasks.', cite: '1926.1153(c)(1)' },
-          { front: '"Wet cutting means no respirator, ever."', verdict: 'myth',
-            back: 'Depends on the row. A handheld saw with water indoors still needs APF 10. Check Table 1 for the tool, the place and the hours.', cite: '1926.1153(c)(1) Table 1' },
-          { front: '"The dust mask from the truck is a respirator."', verdict: 'myth',
-            back: 'A respirator here means one used under a respiratory protection program: medical evaluation, fit test, training.', cite: '1926.1153(e); 1910.134' },
-          { front: '"Only sandblasters get silicosis."', verdict: 'myth',
-            back: 'Cutting, coring, grinding, chipping and tuckpointing concrete and masonry all make respirable silica. That\'s our everyday work.' },
-          { front: '"Short jobs don\'t count."', verdict: 'myth',
-            back: 'Short tasks add up. Several Table 1 tasks over four hours in a shift move every one of them to the more-than-4-hours column.', cite: '1926.1153(c)(3)' },
-          { front: '"Controls at the tool beat a respirator."', verdict: 'truth',
-            back: 'Water or a shroud and vac stops dust for everyone nearby. A respirator protects one person, if it fits.' }
+          { front: "\"Si no veo el polvo, no pasa nada.\"", verdict: "myth",
+            back: "Es al revés. Las partículas respirables son las que no ves. Juzga los controles, no la neblina." },
+          { front: "\"Afuera, el viento se lo lleva.\"", verdict: "myth",
+            back: "El viento mueve el polvo, muchas veces hacia el de al lado. La Tabla 1 igual exige agua o aspiradora afuera, y respirador en algunas tareas.", cite: "1926.1153(c)(1)" },
+          { front: "\"Si cortas en húmedo, nunca necesitas respirador.\"", verdict: "myth",
+            back: "Depende del renglón. Una sierra portátil con agua en interiores igual necesita APF 10. Revisa la Tabla 1 según la herramienta, el lugar y las horas.", cite: "1926.1153(c)(1) Table 1" },
+          { front: "\"La mascarilla contra polvo de la troca es un respirador.\"", verdict: "myth",
+            back: "Aquí, un respirador es uno que se usa dentro de un programa de protección respiratoria: evaluación médica, prueba de ajuste, capacitación.", cite: "1926.1153(e); 1910.134" },
+          { front: "\"Solo a los que hacen chorro de arena les da silicosis.\"", verdict: "myth",
+            back: "Cortar, perforar, esmerilar, cincelar y rejuntar concreto y mampostería generan sílice respirable. Ese es nuestro trabajo de todos los días." },
+          { front: "\"Los trabajos cortos no cuentan.\"", verdict: "myth",
+            back: "Las tareas cortas se van sumando. Si varias tareas de la Tabla 1 pasan de cuatro horas en un turno, todas pasan a la columna de más de 4 horas.", cite: "1926.1153(c)(3)" },
+          { front: "\"Los controles en la herramienta son mejores que un respirador.\"", verdict: "truth",
+            back: "El agua, o una cubierta con aspiradora, para el polvo para todos los que están cerca. Un respirador protege a una sola persona, si le queda bien." }
         ],
-        narration: 'Myth or field truth. You\'ve heard every one of these on a jobsite. Flip each card.',
-        sb: { visual: 'Seven flip cards; front = claim in quotes, back = verdict stamp + why + cite chip.', search: 'n/a', build: 'Rise: Flashcard grid (7 cards). Storyline: flip states.' } },
+        narration: "Mito o verdad de campo. Todas estas las has oído en alguna obra. Voltea cada tarjeta.",
+        sb: { visual: "Siete tarjetas que se voltean; frente = la frase entre comillas, reverso = sello con el veredicto + el porqué + chip de la cita.", search: "n/a", build: "Rise: cuadrícula de Flashcards (7 tarjetas). Storyline: estados de volteo." } },
 
-      { type: 'video', media: 'vid_m1',
-        caption: 'Silica hazards in construction.',
-        watchFor: 'Watch for how little visible dust it takes. Then watch what the controls look like on the tool.',
-        narration: 'Watch for how little visible dust it takes, and what the controls look like right on the tool.',
-        sb: { visual: 'Embedded YouTube video with poster and caption.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed block (YouTube). Storyline alternative: Web Object.' } },
+      { type: "video", media: "vid_m1",
+        caption: "Peligros de la sílice en la construcción (video en inglés).",
+        watchFor: "Fíjate qué poquito polvo visible hace falta. Luego fíjate cómo se ven los controles en la herramienta.",
+        narration: "Fíjate qué poquito polvo visible hace falta, y cómo se ven los controles directamente en la herramienta.",
+        sb: { visual: "Video de YouTube incrustado con imagen de portada y pie de foto.", search: "n/a (web video)", build: "Rise: Multimedia > bloque Embed (YouTube). Alternativa en Storyline: Web Object." } },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check', input: true,
-        body: 'Who on your crew coughs the most in the morning? What task were they on yesterday, and was it wet, vacuumed, or dry?',
-        narration: 'Think about your own crew. Who coughs the most in the morning? What were they doing yesterday, and was it wet, vacuumed, or dry? Jot it down. Nobody sees it but you.' }
+      { type: "callout", variant: "field-check", title: "Revisión en campo", input: true,
+        body: "¿Quién de tu cuadrilla tose más en las mañanas? ¿En qué tarea estuvo ayer, y era en húmedo, con aspiradora o en seco?",
+        narration: "Piensa en tu propia cuadrilla. ¿Quién tose más en las mañanas? ¿Qué estuvo haciendo ayer, y era en húmedo, con aspiradora o en seco? Anótalo. Nadie lo ve más que tú." }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l3', title: 'Your job as the competent person', minutes: 4, blocks: [
-      { type: 'mcq', id: 'm1-q-scope',
-        question: 'Dee is mixing one small bag of mortar for a patch, outdoors, a few minutes a week. Wes says, "The silica rule covers anything with concrete in it." Is he right?',
+    { id: "m1-l3", title: "Tu trabajo como persona competente", minutes: 4, blocks: [
+      { type: "mcq", id: "m1-q-scope",
+        question: "Dee está mezclando una bolsa chica de mortero para un resane, afuera, unos minutos a la semana. Wes dice: \"La regla de sílice cubre todo lo que tenga concreto\". ¿Tiene razón?",
         options: [
-          { text: 'Yes. Any task with silica-containing material is covered.', correct: false, fb: 'Close, but there\'s a carve-out: exposure that stays below 25 µg/m³ under any foreseeable conditions.' },
-          { text: 'Not if exposure will stay below 25 µg/m³ under any foreseeable conditions.', correct: true, fb: 'Right. OSHA names mixing small amounts of mortar or concrete as a task expected to stay below that line.' },
-          { text: 'No. The rule only covers cutting and grinding.', correct: false, fb: 'Coring, drilling, chipping, sweeping and more can all put silica in the air. The test is the exposure, not the tool.' }
+          { text: "Sí. Cualquier tarea con material que contenga sílice está cubierta.", correct: false, fb: "Casi, pero hay una excepción: la exposición que se queda por debajo de 25 µg/m³ en cualquier condición previsible." },
+          { text: "No, si la exposición se va a quedar por debajo de 25 µg/m³ en cualquier condición previsible.", correct: true, fb: "Correcto. OSHA menciona mezclar cantidades pequeñas de mortero o concreto como una tarea que se espera que se quede por debajo de esa línea." },
+          { text: "No. La regla solo cubre cortar y esmerilar.", correct: false, fb: "Perforar, taladrar, cincelar, barrer y más pueden echar sílice al aire. Lo que cuenta es la exposición, no la herramienta." }
         ],
-        explain: 'The standard covers all occupational exposure to respirable crystalline silica in construction, except where exposure will remain below 25 µg/m³ as an 8-hour TWA under any foreseeable conditions.',
-        cite: '1926.1153(a)',
-        narration: 'Decide first. Is Wes right?',
-        sb: { build: 'Storyline: pick-one, unscored, feedback layer per option. Rise: Knowledge Check block.' } },
+        explain: "La norma cubre toda la exposición ocupacional a la sílice cristalina respirable en la construcción, excepto cuando la exposición se quede por debajo de 25 µg/m³ como TWA de 8 horas en cualquier condición previsible.",
+        cite: "1926.1153(a)",
+        narration: "Decide primero. ¿Tiene razón Wes?",
+        sb: { build: "Storyline: escoger una opción, sin calificación, capa de retroalimentación por opción. Rise: bloque Knowledge Check." } },
 
-      { type: 'table', title: 'Two numbers to know',
-        headers: ['', 'Level', 'What it means for you'],
+      { type: "table", title: "Dos números que tienes que saber",
+        headers: ["", "Nivel", "Qué significa para ti"],
         rows: [
-          ['Action level', '25 µg/m³, 8-hr TWA', 'The scope line. Below it under any foreseeable conditions, the rule doesn\'t apply. At or above it, monitoring obligations kick in on the assessment route.'],
-          ['Permissible exposure limit (PEL)', '50 µg/m³, 8-hr TWA', 'Nobody goes over it, measured as if they weren\'t wearing a respirator.']
+          ["Nivel de acción", "25 µg/m³, TWA de 8 h", "La línea del alcance. Si queda por debajo en cualquier condición previsible, la regla no aplica. En ese nivel o arriba, en la ruta de evaluación empiezan las obligaciones de monitoreo."],
+          ["Límite de exposición permisible (PEL)", "50 µg/m³, TWA de 8 h", "Nadie lo pasa, y se mide como si no trajeran respirador."]
         ],
-        note: 'µg/m³ = micrograms per cubic meter of air. A TWA averages exposure over an 8-hour day.',
-        narration: 'Two numbers. The action level is twenty-five micrograms per cubic meter, averaged over eight hours. The permissible exposure limit is fifty. And exposure is counted as if the worker weren\'t wearing a respirator. The respirator is backup, not the measurement.',
-        sb: { build: 'Rise: Table block.' } },
+        note: "µg/m³ = microgramos por metro cúbico de aire. Un TWA promedia la exposición durante una jornada de 8 horas.",
+        narration: "Dos números. El nivel de acción es veinticinco microgramos por metro cúbico, promediado en ocho horas. El límite de exposición permisible es cincuenta. Y la exposición se cuenta como si el trabajador no trajera respirador. El respirador es el respaldo, no la medida.",
+        sb: { build: "Rise: bloque Table." } },
 
-      { type: 'tabs',
+      { type: "tabs",
         items: [
-          { title: 'Existing', body: ['What\'s putting dust in the air <b>right now</b>.', 'Dee\'s dry broom. A saw with the water line kinked. A shop vac on a grinder shroud.'] },
-          { title: 'Foreseeable', body: ['What will put dust in the air <b>later today or tomorrow</b>.', 'The flooring sub starts grinding at noon. The tuckpointers move to the wall with the clinic\'s air intake.'] },
-          { title: 'Prompt corrective measures', body: ['Fix it <b>now</b>, or stop the exposure until it\'s fixed.', 'Swap the broom for a HEPA vac. Reconnect the water. Move the electrician out of the drift.'] }
+          { title: "Existentes", body: ["Lo que está echando polvo al aire <b>ahorita</b>.", "La escoba en seco de Dee. Una sierra con la manguera del agua doblada. Una aspiradora común (shop vac) en la cubierta de una esmeriladora."] },
+          { title: "Previsibles", body: ["Lo que va a echar polvo al aire <b>más tarde hoy o mañana</b>.", "El subcontratista de pisos empieza a esmerilar al mediodía. Los del rejuntado se pasan al muro donde está la toma de aire de la clínica."] },
+          { title: "Medidas correctivas inmediatas", body: ["Corrígelo <b>ya</b>, o para la exposición hasta que esté corregido.", "Cambia la escoba por una aspiradora HEPA. Vuelve a conectar el agua. Saca al electricista de donde le llega el polvo."] }
         ],
-        narration: 'The definition of a competent person has three parts. You can spot existing hazards. You can spot foreseeable ones, the dust that\'s coming this afternoon. And you have the authority to fix them promptly. Open each tab.',
-        sb: { build: 'Rise: Tabs block (3 tabs).' } },
+        narration: "La definición de persona competente tiene tres partes. Puedes detectar los peligros existentes. Puedes detectar los previsibles, el polvo que viene esta tarde. Y tienes la autoridad para corregirlos de inmediato. Abre cada pestaña.",
+        sb: { build: "Rise: bloque Tabs (3 pestañas)." } },
 
-      { type: 'callout', variant: 'receipt', title: 'The receipt', cite: '1926.1153(b); 1926.1153(g)(4)',
-        body: 'Your employer designates a competent person to make <b>frequent and regular inspections of job sites, materials and equipment</b> to implement the written exposure control plan. That\'s the job: walk, look, fix.',
-        narration: 'Here\'s the receipt. Your employer designates a competent person to make frequent and regular inspections of job sites, materials and equipment, to implement the written exposure control plan. That\'s the job. Walk, look, fix.' },
+      { type: "callout", variant: "receipt", title: "El comprobante", cite: "1926.1153(b); 1926.1153(g)(4)",
+        body: "Tu empleador designa a una persona competente para hacer <b>inspecciones frecuentes y regulares de las obras, los materiales y el equipo</b> para poner en práctica el plan escrito de control de exposición. Ese es el trabajo: recorrer, revisar, corregir.",
+        narration: "Aquí está el comprobante. Tu empleador designa a una persona competente para hacer inspecciones frecuentes y regulares de las obras, los materiales y el equipo, para poner en práctica el plan escrito de control de exposición. Ese es el trabajo. Recorrer, revisar, corregir." },
 
-      { type: 'process', title: 'Two ways to comply, one plan',
+      { type: "process", title: "Dos formas de cumplir, un solo plan",
         steps: [
-          { title: 'Route 1: Table 1', body: 'Match the task to its row. Fully and properly use the listed controls and respirator. No air sampling needed for that task. <cite>1926.1153(c)</cite>' },
-          { title: 'Route 2: Exposure assessment', body: 'Task not on Table 1, or controls not fully used? Keep exposure at or below the PEL and assess it with sampling or objective data. <cite>1926.1153(d)</cite>' },
-          { title: 'Either way: the written plan', body: 'Tasks, controls, housekeeping, and how you restrict access. You\'re the one who makes it real on the floor. <cite>1926.1153(g)</cite>' }
+          { title: "Ruta 1: Tabla 1", body: "Busca el renglón de la tarea. Cumple completa y correctamente los controles y el respirador que indica. No hace falta muestreo del aire para esa tarea. <cite>1926.1153(c)</cite>" },
+          { title: "Ruta 2: Evaluación de la exposición", body: "¿La tarea no está en la Tabla 1, o los controles no se cumplen completos? Mantén la exposición en el PEL o por debajo, y evalúala con muestreo o datos objetivos. <cite>1926.1153(d)</cite>" },
+          { title: "En los dos casos: el plan escrito", body: "Tareas, controles, limpieza y cómo restringes el acceso. Tú eres quien lo hace realidad en la obra. <cite>1926.1153(g)</cite>" }
         ],
-        narration: 'There are two ways to comply. Route one is Table 1: match the task to its row and fully use the listed controls and respirator. Route two is an exposure assessment, for tasks that aren\'t on the table or when the controls aren\'t fully used. Either way, there\'s a written plan, and you\'re the one who makes it real on the floor. Module two is all Table 1.',
-        sb: { build: 'Rise: Process block, 3 steps.' } },
+        narration: "Hay dos formas de cumplir. La ruta uno es la Tabla uno: busca el renglón de la tarea y cumple completos los controles y el respirador que indica. La ruta dos es una evaluación de la exposición, para tareas que no están en la tabla o cuando los controles no se cumplen completos. En los dos casos hay un plan escrito, y tú eres quien lo hace realidad en la obra. El módulo dos es todo sobre la Tabla uno.",
+        sb: { build: "Rise: bloque Process, 3 pasos." } },
 
-      { type: 'reflect', id: 'm1-gut-dry',
-        prompt: 'Gut check: What\'s one dusty habit on your site that everybody just accepts?',
-        placeholder: 'Only you see this. Be specific: the task, the tool, who.',
-        narration: 'Gut check. Only you will see this. What\'s one dusty habit on your site that everybody just accepts? Be specific.',
-        sb: { build: 'Storyline text-entry (variable GutCheck_M1), ungraded; or Rise open-ended Knowledge Check.' } },
+      { type: "reflect", id: "m1-gut-dry",
+        prompt: "Pregúntate: ¿qué costumbre polvosa hay en tu obra que todos simplemente aceptan?",
+        placeholder: "Solo tú ves esto. Sé específico: la tarea, la herramienta, quién.",
+        narration: "Pregúntate. Solo tú vas a ver esto. ¿Qué costumbre polvosa hay en tu obra que todos simplemente aceptan? Sé específico.",
+        sb: { build: "Entrada de texto en Storyline (variable GutCheck_M1), sin calificación; o Knowledge Check abierto en Rise." } },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: 'Ask Jordan, or whoever owns it, for your site\'s written exposure control plan. Find your name in it, and the three dustiest tasks this week. If either is missing, that\'s your first fix.',
-        narration: 'Monday. Ask your safety manager for the site\'s written exposure control plan. Find your name in it. Find the three dustiest tasks you\'ve got this week. If either one is missing, that\'s your first fix.' }
+      { type: "callout", variant: "monday", title: "Para el lunes",
+        body: "Pídele a Jordan, o a quien sea responsable, el plan escrito de control de exposición de tu obra. Busca tu nombre en él, y las tres tareas más polvosas de esta semana. Si falta alguna de las dos cosas, esa es tu primera corrección.",
+        narration: "Para el lunes. Pídele a tu gerente de seguridad el plan escrito de control de exposición de la obra. Busca tu nombre en él. Busca las tres tareas más polvosas que tienes esta semana. Si falta cualquiera de las dos cosas, esa es tu primera corrección." }
     ] }
   ],
 
-  kc: { title: 'Knowledge check: the dust you can\'t see', questions: [
-    { id: 'm1-kc1', question: 'Right after Sal finishes a cut, the room looks clear. What does that tell you about respirable silica exposure?', options: [
-      { text: 'Nothing. Respirable particles are too small to see.', correct: true, fb: 'Right. Judge the controls, not the haze.' },
-      { text: 'Exposure is below the action level.', correct: false, fb: 'Clear air isn\'t a measurement. The harmful fraction is invisible.' },
-      { text: 'The dust has settled, so it\'s safe to dry sweep.', correct: false, fb: 'Dry sweeping puts it right back in the air. Use wet methods or a HEPA vac.' }],
-      explain: 'Respirable crystalline silica is the fine fraction that reaches deep into the lungs and can\'t be seen. You manage exposure with controls (Table 1) or by assessment, never by eye.',
-      cite: '1926.1153(b); 1926.1153(c)' },
-    { id: 'm1-kc2', question: 'What are the action level and the PEL for respirable crystalline silica in construction?', options: [
-      { text: 'Action level 25 µg/m³; PEL 50 µg/m³; both 8-hour TWAs', correct: true, fb: 'Right.' },
-      { text: 'Action level 50 µg/m³; PEL 100 µg/m³; both 8-hour TWAs', correct: false, fb: 'Those are double. 25 and 50.' },
-      { text: 'Action level 25 µg/m³; PEL 50 µg/m³; both 15-minute limits', correct: false, fb: 'Right numbers, wrong averaging time: they\'re 8-hour time-weighted averages.' }],
-      explain: 'Action level 25 µg/m³ and PEL 50 µg/m³, each as an 8-hour time-weighted average, measured as if no respirator were worn.',
-      cite: '1926.1153(b); 1926.1153(d)(1)' },
-    { id: 'm1-kc3', question: 'Which best describes the silica competent person\'s job under the standard?', options: [
-      { text: 'Frequent and regular inspections of job sites, materials and equipment to implement the written exposure control plan', correct: true, fb: 'Right, with authority to take prompt corrective measures.' },
-      { text: 'Writing the respiratory protection program and running fit tests', correct: false, fb: 'That\'s the respirator program under 1910.134. Useful to know, but not the CP\'s defined job.' },
-      { text: 'Taking air samples every shift', correct: false, fb: 'Sampling is part of the assessment route, not the CP\'s defined duty.' }],
-      explain: 'The employer designates a competent person to make frequent and regular inspections of job sites, materials and equipment to implement the written exposure control plan.',
-      cite: '1926.1153(g)(4)' },
-    { id: 'm1-kc4', question: 'Which list matches what silica hazard communication training must cover at a minimum?', options: [
-      { text: 'Cancer, lung effects, immune system effects, kidney effects', correct: true, fb: 'Right. All four.' },
-      { text: 'Lung effects only', correct: false, fb: 'Lungs are the big one, but cancer, immune system and kidney effects are required too.' },
-      { text: 'Silicosis, hearing loss, skin irritation', correct: false, fb: 'Hearing loss and skin irritation aren\'t on the silica list.' }],
-      explain: 'The hazard communication program must address at least cancer, lung effects, immune system effects and kidney effects.',
-      cite: '1926.1153(i)(1)' }
+  kc: { title: "Repaso de conocimientos: el polvo que no ves", questions: [
+    { id: "m1-kc1", question: "Justo cuando Sal termina un corte, el cuarto se ve limpio. ¿Qué te dice eso sobre la exposición a la sílice respirable?", options: [
+      { text: "Nada. Las partículas respirables son demasiado pequeñas para verlas.", correct: true, fb: "Correcto. Juzga los controles, no la neblina." },
+      { text: "La exposición está por debajo del nivel de acción.", correct: false, fb: "Que el aire se vea limpio no es una medición. La parte dañina no se ve." },
+      { text: "El polvo ya se asentó, así que se puede barrer en seco.", correct: false, fb: "Barrer en seco lo vuelve a echar al aire. Usa métodos húmedos o una aspiradora HEPA." }],
+      explain: "La sílice cristalina respirable es la fracción fina que llega a lo profundo de los pulmones y no se ve. La exposición se controla con controles (Tabla 1) o con una evaluación, nunca a simple vista.",
+      cite: "1926.1153(b); 1926.1153(c)" },
+    { id: "m1-kc2", question: "¿Cuáles son el nivel de acción y el PEL para la sílice cristalina respirable en la construcción?", options: [
+      { text: "Nivel de acción 25 µg/m³; PEL 50 µg/m³; los dos como TWA de 8 horas", correct: true, fb: "Correcto." },
+      { text: "Nivel de acción 50 µg/m³; PEL 100 µg/m³; los dos como TWA de 8 horas", correct: false, fb: "Esos son el doble. Son 25 y 50." },
+      { text: "Nivel de acción 25 µg/m³; PEL 50 µg/m³; los dos como límites de 15 minutos", correct: false, fb: "Los números están bien, pero el tiempo de promedio no: son promedios ponderados en el tiempo de 8 horas." }],
+      explain: "Nivel de acción de 25 µg/m³ y PEL de 50 µg/m³, cada uno como promedio ponderado en el tiempo de 8 horas, medidos como si no se usara respirador.",
+      cite: "1926.1153(b); 1926.1153(d)(1)" },
+    { id: "m1-kc3", question: "¿Qué describe mejor el trabajo de la persona competente en sílice según la norma?", options: [
+      { text: "Inspecciones frecuentes y regulares de las obras, los materiales y el equipo para poner en práctica el plan escrito de control de exposición", correct: true, fb: "Correcto, con autoridad para tomar medidas correctivas inmediatas." },
+      { text: "Escribir el programa de protección respiratoria y hacer las pruebas de ajuste", correct: false, fb: "Eso es el programa de respiradores bajo 1910.134. Es bueno saberlo, pero no es el trabajo definido de la persona competente." },
+      { text: "Tomar muestras de aire en cada turno", correct: false, fb: "El muestreo es parte de la ruta de evaluación, no la obligación definida de la persona competente." }],
+      explain: "El empleador designa a una persona competente para hacer inspecciones frecuentes y regulares de las obras, los materiales y el equipo para poner en práctica el plan escrito de control de exposición.",
+      cite: "1926.1153(g)(4)" },
+    { id: "m1-kc4", question: "¿Qué lista corresponde a lo que la capacitación de comunicación de peligros sobre sílice tiene que cubrir como mínimo?", options: [
+      { text: "Cáncer, efectos en los pulmones, efectos en el sistema inmunológico, efectos en los riñones", correct: true, fb: "Correcto. Los cuatro." },
+      { text: "Solo efectos en los pulmones", correct: false, fb: "Los pulmones son lo principal, pero también se exigen el cáncer y los efectos en el sistema inmunológico y en los riñones." },
+      { text: "Silicosis, pérdida del oído, irritación de la piel", correct: false, fb: "La pérdida del oído y la irritación de la piel no están en la lista de la sílice." }],
+      explain: "El programa de comunicación de peligros tiene que cubrir por lo menos el cáncer, los efectos en los pulmones, los efectos en el sistema inmunológico y los efectos en los riñones.",
+      cite: "1926.1153(i)(1)" }
   ] }
 });
