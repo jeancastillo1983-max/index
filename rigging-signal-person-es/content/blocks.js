@@ -20,45 +20,45 @@
   /* Angle-of-choke reduction, fraction of the CHOKER rating (OSHA sling guidance, Fig. 2): [min angle, factor] */
   var CHOKE_ANGLE = [[0, 0.49], [30, 0.62], [60, 0.74], [90, 0.87], [121, 1.00]];
   var MIN_ANGLE = 30;                                                         // don't rig legs flatter than 30° from horizontal
-  var KIND = { wire: 'wire rope', chain: 'alloy chain', web: 'synthetic web', round: 'synthetic roundsling' };
+  var KIND = { wire: 'eslinga de cable de acero', chain: 'eslinga de cadena de aleación', web: 'eslinga sintética de banda (reata)', round: 'eslinga redonda sintética' };
   var HITCH = {
-    vertical: { name: 'Vertical', short: 'Single leg straight up' },
-    choker: { name: 'Choker', short: 'Wrapped and choked through itself' },
-    basket: { name: 'Basket, legs vertical', short: 'Cradled, both legs straight up' },
-    'basket-angle': { name: 'Basket at an angle', short: 'Cradled, legs angled' },
-    bridle: { name: '2-leg bridle', short: 'Two slings, legs angled' }
+    vertical: { name: 'Vertical', short: 'Un solo ramal, recto hacia arriba' },
+    choker: { name: 'De ahorque (choker)', short: 'Rodea la carga y se estrangula sobre sí misma' },
+    basket: { name: 'Canasta, ramales verticales', short: 'La carga en cuna, ambos ramales rectos hacia arriba' },
+    'basket-angle': { name: 'Canasta en ángulo', short: 'La carga en cuna, ramales en ángulo' },
+    bridle: { name: 'Brida de 2 ramales', short: 'Dos eslingas, ramales en ángulo' }
   };
   var HITCH_ORDER = ['vertical', 'choker', 'basket', 'basket-angle', 'bridle'];
 
   /* The 19 standard hand signals of Appendix A to Subpart CC of Part 1926 (the "Standard Method", required by 1926.1419(c);
      chart posted per 1926.1422). Descriptions paraphrase the Appendix A captions (docs/rigging-signal-person/facts-subpart-cc.md). */
   var SIG = {
-    'stop': ['Stop', 'Arm extended horizontally to the side, palm down, swing the arm back and forth.'],
-    'emergency-stop': ['Emergency stop', 'Both arms extended horizontally to the sides, palms down, swing the arms back and forth.'],
-    'hoist': ['Hoist', 'Upper arm out to the side, forearm and index finger pointing straight up; hand and finger make small circles.'],
-    'raise-boom': ['Raise boom', 'Arm extended horizontally to the side, thumb up, other fingers closed.'],
-    'swing': ['Swing', 'Arm extended horizontally; index finger points in the direction the boom is to swing.'],
-    'retract-boom': ['Retract telescoping boom', 'Both hands in front at waist level, thumbs pointing at each other, other fingers closed.'],
-    'raise-boom-lower-load': ['Raise the boom and lower the load', 'Arm extended to the side, thumb up; fingers open and close for as long as load movement is wanted.'],
-    'dog-everything': ['Dog everything', 'Hands held together at waist level.'],
-    'lower': ['Lower', 'Arm and index finger pointing down; hand and finger make small circles.'],
-    'lower-boom': ['Lower boom', 'Arm extended horizontally to the side, thumb down, other fingers closed.'],
-    'extend-boom': ['Extend telescoping boom', 'Both hands in front at waist level, thumbs pointing outward, other fingers closed.'],
-    'travel': ['Travel / tower travel', 'All fingers pointing up, arm extended horizontally out and back in a pushing motion in the direction of travel.'],
-    'lower-boom-raise-load': ['Lower the boom and raise the load', 'Arm extended to the side, thumb down; fingers open and close for as long as load movement is wanted.'],
-    'move-slowly': ['Move slowly', 'One hand placed in front of the hand giving the action signal.'],
-    'whipline': ['Use auxiliary hoist (whipline)', 'Arm bent at the elbow, forearm vertical; tap the elbow with the other hand, then give the regular signal.'],
-    'travel-both-tracks': ['Crawler travel, both tracks', 'Rotate fists around each other in front of the body: away from the body for forward, toward the body for backward.'],
-    'main-hoist': ['Use main hoist', 'Tap the top of the head with a hand, then give the regular signal.'],
-    'travel-one-track': ['Crawler travel, one track', 'Raise a fist to show the track to lock; rotate the other fist in front of the body in the direction the other track is to travel.'],
-    'trolley-travel': ['Trolley travel', 'Palm up, fingers closed, thumb pointing in the direction of motion; jerk the hand horizontally that way.']
+    'stop': ['Parar', 'Brazo extendido horizontalmente hacia el lado, palma hacia abajo; mueve el brazo hacia adelante y hacia atrás.'],
+    'emergency-stop': ['Parada de emergencia', 'Ambos brazos extendidos horizontalmente hacia los lados, palmas hacia abajo; mueve los brazos hacia adelante y hacia atrás.'],
+    'hoist': ['Izar (subir la carga)', 'Brazo hacia el lado, antebrazo y dedo índice apuntando recto hacia arriba; la mano y el dedo hacen pequeños círculos.'],
+    'raise-boom': ['Subir la pluma', 'Brazo extendido horizontalmente hacia el lado, pulgar hacia arriba, los demás dedos cerrados.'],
+    'swing': ['Girar', 'Brazo extendido horizontalmente; el dedo índice apunta hacia donde debe girar la pluma.'],
+    'retract-boom': ['Retraer la pluma telescópica', 'Ambas manos al frente a la altura de la cintura, pulgares apuntando uno hacia el otro, los demás dedos cerrados.'],
+    'raise-boom-lower-load': ['Subir la pluma y bajar la carga', 'Brazo extendido hacia el lado, pulgar hacia arriba; los dedos se abren y se cierran mientras se quiera mover la carga.'],
+    'dog-everything': ['Asegurar todo', 'Manos juntas a la altura de la cintura.'],
+    'lower': ['Bajar (la carga)', 'Brazo y dedo índice apuntando hacia abajo; la mano y el dedo hacen pequeños círculos.'],
+    'lower-boom': ['Bajar la pluma', 'Brazo extendido horizontalmente hacia el lado, pulgar hacia abajo, los demás dedos cerrados.'],
+    'extend-boom': ['Extender la pluma telescópica', 'Ambas manos al frente a la altura de la cintura, pulgares apuntando hacia afuera, los demás dedos cerrados.'],
+    'travel': ['Desplazar / desplazar la torre', 'Todos los dedos hacia arriba; el brazo se extiende horizontalmente y regresa con un movimiento de empuje en la dirección del desplazamiento.'],
+    'lower-boom-raise-load': ['Bajar la pluma y subir la carga', 'Brazo extendido hacia el lado, pulgar hacia abajo; los dedos se abren y se cierran mientras se quiera mover la carga.'],
+    'move-slowly': ['Mover despacio', 'Una mano colocada frente a la mano que da la señal de acción.'],
+    'whipline': ['Usar el malacate auxiliar (whipline)', 'Brazo doblado en el codo, antebrazo vertical; toca el codo con la otra mano y luego da la señal normal.'],
+    'travel-both-tracks': ['Desplazar con orugas, ambas orugas', 'Gira los puños uno alrededor del otro frente al cuerpo: alejándolos del cuerpo para avanzar, hacia el cuerpo para retroceder.'],
+    'main-hoist': ['Usar el malacate principal', 'Tócate la parte de arriba de la cabeza con la mano y luego da la señal normal.'],
+    'travel-one-track': ['Desplazar con orugas, una oruga', 'Levanta un puño para indicar la oruga que se bloquea; gira el otro puño frente al cuerpo en la dirección en que debe avanzar la otra oruga.'],
+    'trolley-travel': ['Desplazar el carro', 'Palma hacia arriba, dedos cerrados, pulgar apuntando en la dirección del movimiento; mueve la mano horizontalmente hacia ese lado con un tirón corto.']
   };
   COURSE.signals = COURSE.signals || {};
   Object.keys(SIG).forEach(function (id) {
     COURSE.signals[id] = COURSE.signals[id] || { id: id, name: SIG[id][0], how: SIG[id][1], art: 'assets/art/sig-' + id + '.svg' };
   });
-  COURSE.signals['emergency-stop'].note = 'Anyone aware of a safety problem can give it, and the operator obeys it (1926.1419(j), 1926.1417(y)).';
-  COURSE.signals['stop'].note = 'Obey a stop signal from anyone.';
+  COURSE.signals['emergency-stop'].note = 'Cualquier persona que note un problema de seguridad puede darla, y el operador la obedece (1926.1419(j), 1926.1417(y)).';
+  COURSE.signals['stop'].note = 'El operador obedece la señal de parar, venga de quien venga.';
 
   /* ------------------------------------------------------------ pure math (shared by player, storyboard, deck) */
   function rad(d) { return d * Math.PI / 180; }
@@ -85,13 +85,13 @@
       case 'choker': {
         var base = sling.choker || V * CHOKER[kind], ca = task && task.chokeAngle, cf = chokeFactor(ca);
         out.cap = base * cf;
-        out.formula = (sling.choker ? 'tag choker rating ' + comma(sling.choker) : 'V × ' + CHOKER[kind].toFixed(2) + ' (choker)') + (ca != null ? ' × ' + cf.toFixed(2) + ' (choke angle ' + ca + '°)' : '');
+        out.formula = (sling.choker ? 'capacidad de ahorque de la etiqueta ' + comma(sling.choker) : 'V × ' + CHOKER[kind].toFixed(2) + ' (ahorque)') + (ca != null ? ' × ' + cf.toFixed(2) + ' (ángulo de ahorque ' + ca + '°)' : '');
         break;
       }
       case 'basket': out.cap = 2 * V * dd; out.formula = '2 × V' + (dd < 1 ? ' × ' + dd.toFixed(2) + ' (D/d)' : ''); break;
       case 'basket-angle': out.cap = 2 * V * Math.sin(rad(a)) * dd; out.formula = '2 × V × sin ' + a + '° (' + Math.sin(rad(a)).toFixed(3) + ')' + (dd < 1 ? ' × ' + dd.toFixed(2) + ' (D/d)' : ''); break;
       case 'bridle': out.cap = 2 * V * Math.sin(rad(a)); out.formula = '2 × V × sin ' + a + '° (' + Math.sin(rad(a)).toFixed(3) + ')'; break;
-      default: out.cap = V; out.formula = 'V (vertical rated load)';
+      default: out.cap = V; out.formula = 'V (capacidad nominal vertical)';
     }
     return out;
   }
@@ -102,76 +102,76 @@
   function sigName(id) { return (COURSE.signals[id] || { name: id }).name; }
   function roundIds(r) { return r.signals || [r.signal]; }
   BT.slingcalc = {
-    label: 'Sling angle calculator', required: ['id', 'load'], interactive: true,
+    label: 'Calculadora del ángulo de eslinga', required: ['id', 'load'], interactive: true,
     storyboard: function (b) {
       var on = [], logic = [], legs = b.legs || 2;
       if (b.title) on.push('<b>' + b.title + '</b>');
       if (b.intro) on.push(b.intro);
-      on.push('Load ' + comma(b.load) + ' lb · ' + legs + '-leg' + (b.slingLabel ? ' · ' + b.slingLabel : '') + (b.wll ? ' · rated load per leg (vertical) ' + comma(b.wll) + ' lb' : ''));
-      logic.push('Variables: W = ' + b.load + ', Legs = ' + legs + ', Carry = ' + Math.min(legs, b.carryLegs || 2) + ', Angle (slider 15–90°, start ' + (b.angle || 60) + '°), WLL = ' + (b.wll || '—') + '.');
-      logic.push('Factor = 1 / sin(Angle). Tension per leg = W / Carry × Factor. Horizontal per leg = Tension × cos(Angle). Legs and readout turn red when Tension > WLL or Angle < 30°.');
-      [90, 60, 45, 30].forEach(function (a) { var m = slingMath(b.load, legs, a, b.carryLegs); logic.push(a + '° → factor ' + m.factor.toFixed(3) + ' → ' + comma(m.tension) + ' lb per leg'); });
-      if (b.predict) { var p = Object.assign({ load: b.load, legs: legs, angle: b.angle || 60 }, b.predict), pm = slingMath(p.load, p.legs, p.angle, b.carryLegs); logic.push('Predict first: learner types the tension per leg at ' + p.angle + '° (answer ' + comma(pm.tension) + ' lb, ±3 %). Slider unlocks after Check.'); }
-      (b.presets || []).forEach(function (p) { logic.push('Preset button "' + p.label + '" → Angle = ' + p.angle + '°.'); });
-      logic.push('Completes when the prediction is checked' + ((b.presets || []).length ? ', or every preset has been tried' : ', or on the first slider move') + '.');
-      if (b.explain) logic.push('Explain: ' + b.explain);
-      if (b.cite) logic.push('Cite: <cite>' + b.cite + '</cite>');
+      on.push('Carga ' + comma(b.load) + ' lb · ' + legs + ' ramales' + (b.slingLabel ? ' · ' + b.slingLabel : '') + (b.wll ? ' · capacidad nominal por ramal (vertical) ' + comma(b.wll) + ' lb' : ''));
+      logic.push('Variables: W (carga) = ' + b.load + ', Ramales = ' + legs + ', Cargan = ' + Math.min(legs, b.carryLegs || 2) + ', Ángulo (control deslizante 15–90°, inicia en ' + (b.angle || 60) + '°), WLL = ' + (b.wll || '—') + '.');
+      logic.push('Factor = 1 / sen(Ángulo). Tensión por ramal = W / Cargan × Factor. Fuerza horizontal por ramal = Tensión × cos(Ángulo). Los ramales y la lectura se ponen en rojo cuando Tensión > WLL o Ángulo < 30°.');
+      [90, 60, 45, 30].forEach(function (a) { var m = slingMath(b.load, legs, a, b.carryLegs); logic.push(a + '° → factor ' + m.factor.toFixed(3) + ' → ' + comma(m.tension) + ' lb por ramal'); });
+      if (b.predict) { var p = Object.assign({ load: b.load, legs: legs, angle: b.angle || 60 }, b.predict), pm = slingMath(p.load, p.legs, p.angle, b.carryLegs); logic.push('Primero predice: el participante escribe la tensión por ramal a ' + p.angle + '° (respuesta ' + comma(pm.tension) + ' lb, ±3 %). El control deslizante se desbloquea después de Revisar.'); }
+      (b.presets || []).forEach(function (p) { logic.push('Botón predefinido "' + p.label + '" → Ángulo = ' + p.angle + '°.'); });
+      logic.push('Se completa cuando se revisa la predicción' + ((b.presets || []).length ? ', o cuando se han probado todos los botones predefinidos' : ', o al primer movimiento del control deslizante') + '.');
+      if (b.explain) logic.push('Explicación: ' + b.explain);
+      if (b.cite) logic.push('Cita: <cite>' + b.cite + '</cite>');
       return { on: on, logic: logic };
     },
     deck: function (b) {
-      var legs = b.legs || 2, rows = [90, 60, 45, 30].map(function (a) { var m = slingMath(b.load, legs, a, b.carryLegs); return a + '° from horizontal → factor ' + m.factor.toFixed(3) + ' → ' + comma(m.tension) + ' lb per leg' + (b.wll && m.tension > b.wll ? '  (over the ' + comma(b.wll) + ' lb sling)' : ''); });
-      return [{ title: b.title || 'Sling angle and tension', bullets: ['Load ' + comma(b.load) + ' lb on a ' + legs + '-leg bridle' + (b.wll ? '; each leg rated ' + comma(b.wll) + ' lb vertical' : '')].concat(rows).concat(['Tension per leg = load ÷ legs carrying × (1 ÷ sin angle). Never rig below 30°.']),
-        notes: 'FACILITATE: ask the room to predict the tension at 30° before you show the table. ' + (b.explain ? 'WHY: ' + FP_strip(b.explain) : '') + (b.cite ? '\nCITE: ' + b.cite : '') }];
+      var legs = b.legs || 2, rows = [90, 60, 45, 30].map(function (a) { var m = slingMath(b.load, legs, a, b.carryLegs); return a + '° desde la horizontal → factor ' + m.factor.toFixed(3) + ' → ' + comma(m.tension) + ' lb por ramal' + (b.wll && m.tension > b.wll ? '  (excede la eslinga de ' + comma(b.wll) + ' lb)' : ''); });
+      return [{ title: b.title || 'Ángulo de eslinga y tensión', bullets: ['Carga de ' + comma(b.load) + ' lb en una brida de ' + legs + ' ramales' + (b.wll ? '; cada ramal con capacidad nominal de ' + comma(b.wll) + ' lb en vertical' : '')].concat(rows).concat(['Tensión por ramal = carga ÷ ramales que cargan × (1 ÷ sen del ángulo). Nunca aparejes por debajo de 30°.']),
+        notes: 'FACILITAR: pide al grupo que prediga la tensión a 30° antes de mostrar la tabla. ' + (b.explain ? 'POR QUÉ: ' + FP_strip(b.explain) : '') + (b.cite ? '\nCITA: ' + b.cite : '') }];
     }
   };
   BT.hitchselect = {
-    label: 'Hitch & capacity selector', required: ['id', 'sling', 'tasks'], interactive: true,
+    label: 'Selector de enganche y capacidad', required: ['id', 'sling', 'tasks'], interactive: true,
     storyboard: function (b) {
       var on = [], logic = [], s = b.sling || {};
       if (b.title) on.push('<b>' + b.title + '</b>');
       if (b.intro) on.push(b.intro);
-      on.push('Sling: ' + (s.label || KIND[s.kind] || '') + ' · vertical rated load V = ' + comma(s.vertical) + ' lb');
-      logic.push('Hitch buttons (each with a small diagram): ' + HITCH_ORDER.map(function (k) { return HITCH[k].name; }).join(' · ') + '.');
-      logic.push('Capacity: vertical = V; choker = tag choker rating (or V × ' + CHOKER[s.kind || 'wire'] + ') × angle-of-choke factor (>120° 1.00, 90–120° 0.87, 60–89° 0.74, 30–59° 0.62, <30° 0.49); basket (vertical legs) = 2V; basket or bridle at angle = 2V × sin(angle); wire rope basket × D/d efficiency when D and d are given.');
+      on.push('Eslinga: ' + (s.label || KIND[s.kind] || '') + ' · capacidad nominal vertical V = ' + comma(s.vertical) + ' lb');
+      logic.push('Botones de enganche (cada uno con un pequeño diagrama): ' + HITCH_ORDER.map(function (k) { return HITCH[k].name; }).join(' · ') + '.');
+      logic.push('Capacidad: vertical = V; de ahorque = capacidad de ahorque de la etiqueta (o V × ' + CHOKER[s.kind || 'wire'] + ') × factor del ángulo de ahorque (>120° 1.00, 90–120° 0.87, 60–89° 0.74, 30–59° 0.62, <30° 0.49); canasta (ramales verticales) = 2V; canasta o brida en ángulo = 2V × sen(ángulo); canasta de cable de acero × eficiencia D/d cuando se dan D y d.');
       (b.tasks || []).forEach(function (t, i) {
-        on.push('<b>Task ' + (i + 1) + ':</b> ' + t.prompt + ' (load ' + comma(t.load) + ' lb' + (t.angle ? ', ' + t.angle + '°' : '') + (t.D ? ', D/d ' + t.D + '/' + t.d : '') + (t.chokeAngle != null ? ', choke angle ' + t.chokeAngle + '°' : '') + ')');
-        logic.push('Task ' + (i + 1) + ' → best: ' + HITCH[t.best].name + (t.ok && t.ok.length ? ' (also accepted: ' + t.ok.map(function (k) { return HITCH[k].name; }).join(', ') + ')' : '') + '; capacity ' + comma(hitchCap(t.best, s, t).cap) + ' lb vs load ' + comma(t.load) + ' lb. Feedback: ' + (t.fb || ''));
+        on.push('<b>Tarea ' + (i + 1) + ':</b> ' + t.prompt + ' (carga ' + comma(t.load) + ' lb' + (t.angle ? ', ' + t.angle + '°' : '') + (t.D ? ', D/d ' + t.D + '/' + t.d : '') + (t.chokeAngle != null ? ', ángulo de ahorque ' + t.chokeAngle + '°' : '') + ')');
+        logic.push('Tarea ' + (i + 1) + ' → la mejor: ' + HITCH[t.best].name + (t.ok && t.ok.length ? ' (también se acepta: ' + t.ok.map(function (k) { return HITCH[k].name; }).join(', ') + ')' : '') + '; capacidad ' + comma(hitchCap(t.best, s, t).cap) + ' lb contra carga de ' + comma(t.load) + ' lb. Retroalimentación: ' + (t.fb || ''));
       });
-      logic.push('Each pick shows the math and a good/poor verdict; Next task; completes after the last task. Score = tasks right.');
-      if (b.cite) logic.push('Cite: <cite>' + b.cite + '</cite>');
+      logic.push('Cada elección muestra el cálculo y un veredicto bueno/deficiente; Siguiente tarea; se completa después de la última tarea. Puntaje = tareas correctas.');
+      if (b.cite) logic.push('Cita: <cite>' + b.cite + '</cite>');
       return { on: on, logic: logic };
     },
     deck: function (b) {
       var s = b.sling || {};
       return (b.tasks || []).map(function (t, i) {
         var c = hitchCap(t.best, s, t);
-        return { title: (b.title || 'Pick the hitch') + ' · ' + (i + 1) + '/' + b.tasks.length,
-          bullets: [t.prompt, 'Load: ' + comma(t.load) + ' lb' + (t.angle ? ' · sling angle ' + t.angle + '°' : '') + (t.D ? ' · D/d ' + t.D + ' in / ' + t.d + ' in' : ''), 'Sling: ' + (s.label || KIND[s.kind]) + ', vertical rated load ' + comma(s.vertical) + ' lb', 'Which hitch? Vertical · Choker · Basket · Basket at angle · 2-leg bridle'],
-          notes: 'ANSWER: ' + HITCH[t.best].name + ' — capacity ' + c.formula + ' = ' + comma(c.cap) + ' lb vs ' + comma(t.load) + ' lb. ' + FP_strip(t.fb || '') + (b.cite ? '\nCITE: ' + b.cite : '') };
+        return { title: (b.title || 'Elige el enganche') + ' · ' + (i + 1) + '/' + b.tasks.length,
+          bullets: [t.prompt, 'Carga: ' + comma(t.load) + ' lb' + (t.angle ? ' · ángulo de eslinga ' + t.angle + '°' : '') + (t.D ? ' · D/d ' + t.D + ' pulg. / ' + t.d + ' pulg.' : ''), 'Eslinga: ' + (s.label || KIND[s.kind]) + ', capacidad nominal vertical ' + comma(s.vertical) + ' lb', '¿Qué enganche? Vertical · De ahorque · Canasta · Canasta en ángulo · Brida de 2 ramales'],
+          notes: 'RESPUESTA: ' + HITCH[t.best].name + ' — capacidad ' + c.formula + ' = ' + comma(c.cap) + ' lb contra ' + comma(t.load) + ' lb. ' + FP_strip(t.fb || '') + (b.cite ? '\nCITA: ' + b.cite : '') };
       });
     }
   };
   BT.signals = {
-    label: 'Hand signals', required: ['id', 'rounds'], interactive: true,
+    label: 'Señales manuales', required: ['id', 'rounds'], interactive: true,
     storyboard: function (b) {
       var on = [], logic = [];
       if (b.title) on.push('<b>' + b.title + '</b>');
       if (b.intro) on.push(b.intro);
-      logic.push(b.mode === 'perform' ? 'Perform mode: situation prompt → learner taps the figure tile(s) in order (4–6 tiles). Multi-signal rounds must be tapped in sequence.' : 'Identify mode: figure shown large → learner picks the signal name from 4 options.');
+      logic.push(b.mode === 'perform' ? 'Modo dar la señal: se plantea una situación → el participante toca la(s) figura(s) en orden (4–6 figuras). En las rondas de varias señales hay que tocarlas en secuencia.' : 'Modo identificar: se muestra la figura en grande → el participante elige el nombre de la señal entre 4 opciones.');
       (b.rounds || []).forEach(function (r, i) {
         var ids = roundIds(r);
-        on.push('<b>Round ' + (i + 1) + ':</b> ' + (r.prompt || (b.mode === 'perform' ? 'Give: ' + ids.map(sigName).join(' + ') : 'Figure: assets/art/sig-' + ids[0] + '.svg')));
-        logic.push('Round ' + (i + 1) + ' answer: ' + ids.map(sigName).join(' then ') + ' — ' + ids.map(function (id) { return (COURSE.signals[id] || {}).how || ''; }).join(' / ') + (r.options ? ' · options: ' + r.options.map(sigName).join(', ') : ''));
+        on.push('<b>Ronda ' + (i + 1) + ':</b> ' + (r.prompt || (b.mode === 'perform' ? 'Da la señal: ' + ids.map(sigName).join(' + ') : 'Figura: assets/art/sig-' + ids[0] + '.svg')));
+        logic.push('Respuesta de la ronda ' + (i + 1) + ': ' + ids.map(sigName).join(' y luego ') + ' — ' + ids.map(function (id) { return (COURSE.signals[id] || {}).how || ''; }).join(' / ') + (r.options ? ' · opciones: ' + r.options.map(sigName).join(', ') : ''));
       });
-      logic.push('Score shown at the end; Try again reshuffles. Completes after the last round.');
+      logic.push('El puntaje se muestra al final; Intentar otra vez vuelve a barajar. Se completa después de la última ronda.');
       return { on: on, logic: logic };
     },
     deck: function (b) {
       return (b.rounds || []).map(function (r, i) {
         var ids = roundIds(r);
-        return { title: (b.title || 'Hand signals') + ' · ' + (i + 1) + '/' + b.rounds.length,
-          bullets: b.mode === 'perform' ? [r.prompt || 'Give the signal', 'Stand up and give it. Partner checks against the chart.'] : ['Facilitator gives the signal (or shows figure sig-' + ids[0] + '). Room names it.'],
-          notes: 'ANSWER: ' + ids.map(function (id) { return sigName(id) + ' — ' + ((COURSE.signals[id] || {}).how || ''); }).join(' THEN ') + (b.explain ? '\n' + FP_strip(b.explain) : '') + '\nCITE: 29 CFR 1926.1419(c), Appendix A to Subpart CC; chart posted per 1926.1422' };
+        return { title: (b.title || 'Señales manuales') + ' · ' + (i + 1) + '/' + b.rounds.length,
+          bullets: b.mode === 'perform' ? [r.prompt || 'Da la señal', 'Ponte de pie y dala. Tu compañero la revisa contra la tabla.'] : ['El facilitador da la señal (o muestra la figura sig-' + ids[0] + '). El grupo dice su nombre.'],
+          notes: 'RESPUESTA: ' + ids.map(function (id) { return sigName(id) + ' — ' + ((COURSE.signals[id] || {}).how || ''); }).join(' Y LUEGO ') + (b.explain ? '\n' + FP_strip(b.explain) : '') + '\nCITA: 29 CFR 1926.1419(c), Apéndice A de la Subparte CC; tabla colocada según 1926.1422' };
       });
     }
   };
@@ -227,7 +227,7 @@
     ctx = ctx || {};
     var done = false; try { done = ctx.isComplete ? !!ctx.isComplete() : false; } catch (e) { /* */ }
     var titleId = FP.uid('ix-t');
-    var doneChip = h('span', { class: 'ix-done-chip', hidden: !done }, 'Completed');
+    var doneChip = h('span', { class: 'ix-done-chip', hidden: !done }, 'Completado');
     var body = h('div', { class: 'ix-body' }), live = h('div', { class: 'ix-sr', 'aria-live': 'polite' });
     var el = h('section', { class: 'ix ix--' + type, 'aria-labelledby': titleId, 'data-block': b.id || '' },
       h('header', { class: 'ix-head' },
@@ -250,7 +250,7 @@
     return w.firstChild;
   }
   /* Signal figure: the drawn SVG, or a neutral placeholder if it isn't there yet */
-  var PLACEHOLDER = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Signal figure (art pending)"><rect width="400" height="400" fill="#DCE8F2"/><circle cx="200" cy="110" r="38" fill="#C69472" stroke="#22303C" stroke-width="3"/><path d="M158 100 Q200 50 242 100 Z" fill="#F4F6F7" stroke="#22303C" stroke-width="3"/><path d="M150 160 h100 l10 120 h-120 z" fill="#C6E23A" stroke="#22303C" stroke-width="3"/><path d="M160 280 v90 M240 280 v90" stroke="#4A5B6C" stroke-width="22"/><text x="200" y="390" text-anchor="middle" font-family="Arial" font-size="16" fill="#4A5B6C">figure pending</text></svg>';
+  var PLACEHOLDER = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Figura de la señal (ilustración pendiente)"><rect width="400" height="400" fill="#DCE8F2"/><circle cx="200" cy="110" r="38" fill="#C69472" stroke="#22303C" stroke-width="3"/><path d="M158 100 Q200 50 242 100 Z" fill="#F4F6F7" stroke="#22303C" stroke-width="3"/><path d="M150 160 h100 l10 120 h-120 z" fill="#C6E23A" stroke="#22303C" stroke-width="3"/><path d="M160 280 v90 M240 280 v90" stroke="#4A5B6C" stroke-width="22"/><text x="200" y="390" text-anchor="middle" font-family="Arial" font-size="16" fill="#4A5B6C">figura pendiente</text></svg>';
   function sigImg(id, alt) {
     var s = COURSE.signals[id] || {};
     var img = h('img', { src: s.art || '', alt: alt == null ? (s.name || '') : alt, loading: 'lazy' });
@@ -261,13 +261,13 @@
 
   /* ================================================================ SLINGCALC */
   FP.register('slingcalc', function (b, ctx) {
-    var S = shell(b, ctx, 'slingcalc', 'Sling angle math');
+    var S = shell(b, ctx, 'slingcalc', 'Cálculo del ángulo de eslinga');
     var legs = b.legs || 2, W = b.load || 0, wll = b.wll || 0, carry = b.carryLegs || 2;
     var cur = { angle: b.angle || 60 };
     var fig = h('div', { class: 'rsp-fig' }), readout = h('div'), panel = h('div', { class: 'rsp-side' }), out = h('div', { 'aria-live': 'polite' });
     S.body.appendChild(h('div', { class: 'ix-clear-chips' },
-      h('span', { class: 'ix-pill', text: 'Load ' + comma(W) + ' lb' }), h('span', { class: 'ix-pill', text: legs + '-leg' + (legs > 2 ? ' (rate on ' + Math.min(legs, carry) + ' legs)' : '') }),
-      b.slingLabel ? h('span', { class: 'ix-pill', text: b.slingLabel }) : null, wll ? h('span', { class: 'ix-pill', text: 'Rated ' + comma(wll) + ' lb per leg (vertical)' }) : null));
+      h('span', { class: 'ix-pill', text: 'Carga ' + comma(W) + ' lb' }), h('span', { class: 'ix-pill', text: legs + ' ramales' + (legs > 2 ? ' (calcula con ' + Math.min(legs, carry) + ' ramales)' : '') }),
+      b.slingLabel ? h('span', { class: 'ix-pill', text: b.slingLabel }) : null, wll ? h('span', { class: 'ix-pill', text: 'Capacidad nominal ' + comma(wll) + ' lb por ramal (vertical)' }) : null));
     S.body.appendChild(h('div', { class: 'rsp-grid' }, fig, h('div', { class: 'rsp-side' }, panel, readout)));
     S.body.appendChild(out);
 
@@ -296,14 +296,14 @@
         s += '<rect x="' + x + '" y="' + (p[1] - 13) + '" width="' + tw + '" height="24" rx="5" class="rsp-tag' + (bad && !hide ? ' is-bad' : '') + '"/><text x="' + (x + tw / 2) + '" y="' + (p[1] + 4) + '" text-anchor="middle" class="rsp-svg-text">' + t + '</text>';
       });
       fig.innerHTML = '';
-      fig.appendChild(svgEl('0 0 400 275', s, 'Two sling legs from the hook to the load at ' + a + ' degrees from horizontal' + (hide ? '' : '; ' + comma(m.tension) + ' pounds per leg')));
+      fig.appendChild(svgEl('0 0 400 275', s, 'Dos ramales de eslinga del gancho a la carga a ' + a + ' grados desde la horizontal' + (hide ? '' : '; ' + comma(m.tension) + ' libras por ramal')));
       if (hide) { readout.innerHTML = ''; return m; }
-      var rows = [['Load angle factor (1 ÷ sin ' + a + '°)', m.factor.toFixed(3), ''], ['Legs carrying', String(m.n), ''],
-        ['Tension per leg', comma(m.tension) + ' lb', bad ? 'bad' : 'good'], ['Horizontal pull per leg', comma(m.horizontal) + ' lb', '']];
-      if (wll) rows.push(['Sling rated load (vertical)', comma(wll) + ' lb', '']);
+      var rows = [['Factor de ángulo de carga (1 ÷ sen ' + a + '°)', m.factor.toFixed(3), ''], ['Ramales que cargan', String(m.n), ''],
+        ['Tensión por ramal', comma(m.tension) + ' lb', bad ? 'bad' : 'good'], ['Jalón horizontal por ramal', comma(m.horizontal) + ' lb', '']];
+      if (wll) rows.push(['Capacidad nominal de la eslinga (vertical)', comma(wll) + ' lb', '']);
       readout.innerHTML = '';
       readout.appendChild(h('table', { class: 'ix-readout' }, h('tbody', null, rows.map(function (x) { return h('tr', { class: x[2] ? 'is-' + x[2] : '' }, h('th', { scope: 'row', text: x[0] }), h('td', null, h('b', { text: x[1] }))); }))));
-      var verdict = a < MIN_ANGLE ? ['bad', 'Below 30°. Don\'t rig it.'] : (wll && m.tension > wll ? ['bad', 'Exceeds the sling\'s rated load.'] : (a < 45 ? ['ok', 'Works on paper. Tension is climbing fast.'] : ['good', 'Within the rated load.']));
+      var verdict = a < MIN_ANGLE ? ['bad', 'Menos de 30°. No lo aparejes así.'] : (wll && m.tension > wll ? ['bad', 'Excede la capacidad nominal de la eslinga.'] : (a < 45 ? ['ok', 'En papel funciona. La tensión sube rápido.'] : ['good', 'Dentro de la capacidad nominal.']));
       readout.appendChild(h('p', { class: 'ix-verdict is-' + verdict[0], text: verdict[1] }));
       return m;
     }
@@ -312,14 +312,14 @@
     function sliderBlock() {
       var id = FP.uid('rsp-ang');
       sliderVal = h('b', { text: cur.angle + '°' });
-      slider = h('input', { type: 'range', id: id, min: 15, max: 90, step: 1, value: cur.angle, class: 'ix-range', 'aria-valuetext': cur.angle + ' degrees from horizontal',
+      slider = h('input', { type: 'range', id: id, min: 15, max: 90, step: 1, value: cur.angle, class: 'ix-range', 'aria-valuetext': cur.angle + ' grados desde la horizontal',
         on: { input: function () { setAngle(+slider.value); } } });
-      return h('div', { class: 'ix-slider' }, h('label', { for: id }, 'Sling angle from horizontal ', sliderVal), slider);
+      return h('div', { class: 'ix-slider' }, h('label', { for: id }, 'Ángulo de eslinga desde la horizontal ', sliderVal), slider);
     }
     function setAngle(a, fromPreset) {
-      cur.angle = a; slider.value = a; sliderVal.textContent = a + '°'; slider.setAttribute('aria-valuetext', a + ' degrees from horizontal');
+      cur.angle = a; slider.value = a; sliderVal.textContent = a + '°'; slider.setAttribute('aria-valuetext', a + ' grados desde la horizontal');
       var m = draw(a);
-      S.say(a + ' degrees: factor ' + m.factor.toFixed(3) + ', ' + comma(m.tension) + ' pounds per leg');
+      S.say(a + ' grados: factor ' + m.factor.toFixed(3) + ', ' + comma(m.tension) + ' libras por ramal');
       if (!b.predict) {
         if (!presets.length) S.done({ explored: true });
         else if (fromPreset) { tried[fromPreset] = 1; if (Object.keys(tried).length >= presets.length) S.done({ explored: true }); }
@@ -334,7 +334,7 @@
           var el = btn(p.label || (p.angle + '°'), 'is-small' + (tried[i] ? ' is-tried' : ''), function () { el.classList.add('is-tried'); setAngle(p.angle, String(i)); });
           row.appendChild(el);
         });
-        panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: 'Try each' }), row));
+        panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: 'Prueba cada uno' }), row));
       }
       draw(cur.angle);
     }
@@ -343,25 +343,25 @@
       cur.angle = p.angle;
       var m = draw(p.angle, true);
       var num = h('input', { type: 'number', inputmode: 'numeric', min: 0, step: 1, id: FP.uid('rsp-pred'), class: 'ix-input', style: 'width:11ch' });
-      var check = btn('Check', 'is-primary', run, { disabled: true });
+      var check = btn('Revisar', 'is-primary', run, { disabled: true });
       num.addEventListener('input', function () { check.disabled = num.value === ''; });
       num.addEventListener('keydown', function (e) { if (e.key === 'Enter' && num.value !== '') run(); });
       panel.innerHTML = '';
-      panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: 'Predict first' }),
-        h('label', { for: num.id, text: 'Tension in each leg at ' + p.angle + '° (lb)' }), h('div', { class: 'ix-input-row' }, num, h('span', { text: 'lb' })),
-        h('p', { class: 'ix-formula', html: 'load ÷ legs carrying × (1 ÷ sin angle)' }), h('div', { class: 'ix-actions' }, check)));
+      panel.appendChild(h('div', { class: 'ix-step' }, h('p', { class: 'ix-step-n', text: 'Primero predice' }),
+        h('label', { for: num.id, text: 'Tensión en cada ramal a ' + p.angle + '° (lb)' }), h('div', { class: 'ix-input-row' }, num, h('span', { text: 'lb' })),
+        h('p', { class: 'ix-formula', html: 'carga ÷ ramales que cargan × (1 ÷ sen del ángulo)' }), h('div', { class: 'ix-actions' }, check)));
       function run() {
         var g = parseFloat(num.value), ok = Math.abs(g - m.tension) <= m.tension * 0.03;
         check.disabled = true; num.disabled = true;
         explore();
         out.innerHTML = '';
-        out.appendChild(feedback(ok ? 'good' : 'bad', ok ? 'Right: ' + comma(m.tension) + ' lb per leg' : 'Not quite: it\'s ' + comma(m.tension) + ' lb per leg',
-          (ok ? '' : comma(W) + ' ÷ ' + m.n + ' × ' + m.factor.toFixed(3) + ' = ' + comma(m.tension) + ' lb. ') + (b.explain || 'Now drag the slider and watch the legs flatten.'), b.cite));
-        S.say(ok ? 'Correct.' : 'Not quite. ' + comma(m.tension) + ' pounds per leg.');
+        out.appendChild(feedback(ok ? 'good' : 'bad', ok ? 'Correcto: ' + comma(m.tension) + ' lb por ramal' : 'No exactamente: son ' + comma(m.tension) + ' lb por ramal',
+          (ok ? '' : comma(W) + ' ÷ ' + m.n + ' × ' + m.factor.toFixed(3) + ' = ' + comma(m.tension) + ' lb. ') + (b.explain || 'Ahora arrastra el control deslizante y fíjate cómo se aplanan los ramales.'), b.cite));
+        S.say(ok ? 'Correcto.' : 'No exactamente. ' + comma(m.tension) + ' libras por ramal.');
         S.done({ predicted: g, answer: r0(m.tension), correct: ok });
       }
     }
-    if (b.predict) predict(); else { explore(); if (b.explain) out.appendChild(feedback('note', 'Why it matters', b.explain, b.cite)); }
+    if (b.predict) predict(); else { explore(); if (b.explain) out.appendChild(feedback('note', 'Por qué importa', b.explain, b.cite)); }
     return S.root;
   });
 
@@ -379,19 +379,19 @@
     return svgEl('0 0 120 96', hook + load + p, '');
   }
   FP.register('hitchselect', function (b, ctx) {
-    var S = shell(b, ctx, 'hitchselect', 'Pick the hitch');
+    var S = shell(b, ctx, 'hitchselect', 'Elige el enganche');
     var sl = b.sling || { kind: 'wire', vertical: 0 }, tasks = b.tasks || [];
     var stage = h('div', { class: 'ix-body' });
-    S.body.appendChild(h('div', { class: 'ix-clear-chips' }, h('span', { class: 'ix-pill', text: sl.label || ('1 ' + KIND[sl.kind]) }), h('span', { class: 'ix-pill', text: 'Vertical rated load ' + comma(sl.vertical) + ' lb' })));
+    S.body.appendChild(h('div', { class: 'ix-clear-chips' }, h('span', { class: 'ix-pill', text: sl.label || ('1 ' + KIND[sl.kind]) }), h('span', { class: 'ix-pill', text: 'Capacidad nominal vertical ' + comma(sl.vertical) + ' lb' })));
     S.body.appendChild(stage);
     var i, score;
     function start() { i = 0; score = 0; show(); }
     function show() {
       var t = tasks[i]; stage.innerHTML = '';
       var good = [t.best].concat(t.ok || []), out = h('div', { 'aria-live': 'polite' });
-      stage.appendChild(h('div', { class: 'rsp-task' }, h('p', { class: 'rsp-count', text: 'Task ' + (i + 1) + ' of ' + tasks.length }), h('p', { html: t.prompt }),
-        h('p', { class: 'rsp-math', text: 'Load ' + comma(t.load) + ' lb' + (t.angle ? ' · sling angle ' + t.angle + '°' : '') + (t.D ? ' · bends around D = ' + t.D + ' in, sling d = ' + t.d + ' in' : '') + (t.chokeAngle != null ? ' · choke angle ' + t.chokeAngle + '°' : '') })));
-      var grid = h('div', { class: 'rsp-hitches', role: 'group', 'aria-label': 'Hitches' });
+      stage.appendChild(h('div', { class: 'rsp-task' }, h('p', { class: 'rsp-count', text: 'Tarea ' + (i + 1) + ' de ' + tasks.length }), h('p', { html: t.prompt }),
+        h('p', { class: 'rsp-math', text: 'Carga ' + comma(t.load) + ' lb' + (t.angle ? ' · ángulo de eslinga ' + t.angle + '°' : '') + (t.D ? ' · se dobla sobre D = ' + t.D + ' pulg., eslinga d = ' + t.d + ' pulg.' : '') + (t.chokeAngle != null ? ' · ángulo de ahorque ' + t.chokeAngle + '°' : '') })));
+      var grid = h('div', { class: 'rsp-hitches', role: 'group', 'aria-label': 'Enganches' });
       (t.hitches || HITCH_ORDER).forEach(function (k) {
         var el = h('button', { type: 'button', class: 'rsp-hitch', on: { click: function () { pick(k, el); } } }, hitchSvg(k), h('span', { text: HITCH[k].name }), h('small', { text: HITCH[k].short }));
         grid.appendChild(el);
@@ -405,18 +405,18 @@
         else { var bi = (t.hitches || HITCH_ORDER).indexOf(t.best); if (bi > -1) grid.children[bi].classList.add('is-good'); }
         var bc = hitchCap(t.best, sl, t);
         out.appendChild(feedback(right ? 'good' : (enough ? 'ok' : 'bad'),
-          HITCH[k].name + ': ' + comma(c.cap) + ' lb ' + (enough ? '≥' : '<') + ' ' + comma(t.load) + ' lb load',
-          [c.formula + ' = ' + comma(c.cap) + ' lb.' + (c.dd < 1 && /basket/.test(k) ? ' D/d ' + (t.D / t.d).toFixed(1) + ':1 → ' + Math.round(c.dd * 100) + ' % (approximate, per a manufacturer chart — use your sling maker\'s chart).' : ''),
-            (right ? '' : 'Best: ' + HITCH[t.best].name + ' (' + comma(bc.cap) + ' lb). ') + (t.fb || '')], b.cite));
-        S.say((right ? 'Good pick. ' : 'Not the best pick. ') + HITCH[k].name + ' holds ' + comma(c.cap) + ' pounds.');
-        out.appendChild(h('div', { class: 'ix-actions' }, i < tasks.length - 1 ? btn('Next task', 'is-primary', function () { i++; show(); }) : btn('See results', 'is-primary', finish)));
+          HITCH[k].name + ': ' + comma(c.cap) + ' lb ' + (enough ? '≥' : '<') + ' carga de ' + comma(t.load) + ' lb',
+          [c.formula + ' = ' + comma(c.cap) + ' lb.' + (c.dd < 1 && /basket/.test(k) ? ' D/d ' + (t.D / t.d).toFixed(1) + ':1 → ' + Math.round(c.dd * 100) + ' % (aproximado, según la tabla de un fabricante; usa la tabla del fabricante de tu eslinga).' : ''),
+            (right ? '' : 'La mejor: ' + HITCH[t.best].name + ' (' + comma(bc.cap) + ' lb). ') + (t.fb || '')], b.cite));
+        S.say((right ? 'Buena elección. ' : 'No es la mejor elección. ') + HITCH[k].name + ' aguanta ' + comma(c.cap) + ' libras.');
+        out.appendChild(h('div', { class: 'ix-actions' }, i < tasks.length - 1 ? btn('Siguiente tarea', 'is-primary', function () { i++; show(); }) : btn('Ver resultados', 'is-primary', finish)));
       }
     }
     function finish() {
       stage.innerHTML = '';
-      stage.appendChild(feedback(score === tasks.length ? 'good' : (score >= tasks.length / 2 ? 'ok' : 'bad'), score + ' of ' + tasks.length + ' hitches right', b.explain || '', b.cite));
-      stage.appendChild(h('div', { class: 'ix-actions' }, btn('Try again', 'is-ghost', start)));
-      S.say('You got ' + score + ' of ' + tasks.length + '.');
+      stage.appendChild(feedback(score === tasks.length ? 'good' : (score >= tasks.length / 2 ? 'ok' : 'bad'), score + ' de ' + tasks.length + ' enganches correctos', b.explain || '', b.cite));
+      stage.appendChild(h('div', { class: 'ix-actions' }, btn('Intentar otra vez', 'is-ghost', start)));
+      S.say('Acertaste ' + score + ' de ' + tasks.length + '.');
       S.done({ score: score, of: tasks.length });
     }
     if (tasks.length) start();
@@ -425,31 +425,31 @@
 
   /* ================================================================ SIGNALS */
   FP.register('signals', function (b, ctx) {
-    var S = shell(b, ctx, 'signals', b.mode === 'perform' ? 'Give the signal' : 'Name the signal');
+    var S = shell(b, ctx, 'signals', b.mode === 'perform' ? 'Da la señal' : 'Nombra la señal');
     var rounds = b.rounds || [], all = Object.keys(COURSE.signals), stage = h('div', { class: 'ix-body' });
     S.body.appendChild(stage);
     var i, score, order;
     function start() { i = 0; score = 0; order = b.shuffle === false ? rounds.slice() : shuffle(rounds); show(); }
     function distractors(ids, n) { return shuffle(all.filter(function (x) { return ids.indexOf(x) < 0; })).slice(0, Math.max(0, n)); }
-    function next(out) { out.appendChild(h('div', { class: 'ix-actions' }, i < order.length - 1 ? btn('Next', 'is-primary', function () { i++; show(); }) : btn('See score', 'is-primary', finish))); }
+    function next(out) { out.appendChild(h('div', { class: 'ix-actions' }, i < order.length - 1 ? btn('Siguiente', 'is-primary', function () { i++; show(); }) : btn('Ver puntaje', 'is-primary', finish))); }
     function show() {
       var r = order[i], ids = roundIds(r), out = h('div', { 'aria-live': 'polite' });
       stage.innerHTML = '';
-      stage.appendChild(h('p', { class: 'rsp-count', text: 'Round ' + (i + 1) + ' of ' + order.length }));
+      stage.appendChild(h('p', { class: 'rsp-count', text: 'Ronda ' + (i + 1) + ' de ' + order.length }));
       var howFb = ids.map(function (id) { var s = COURSE.signals[id] || {}; return '<b>' + s.name + ':</b> ' + (s.how || '') + (s.note ? ' ' + s.note : ''); });
       if (b.mode === 'perform') {
-        stage.appendChild(h('div', { class: 'rsp-task' }, h('p', { html: r.prompt || ('Give: ' + ids.map(sigName).join(', then ')) }),
-          ids.length > 1 ? h('p', { class: 'rsp-math', text: 'Tap ' + ids.length + ' signals, in order.' }) : null));
+        stage.appendChild(h('div', { class: 'rsp-task' }, h('p', { html: r.prompt || ('Da la señal: ' + ids.map(sigName).join(', y luego ')) }),
+          ids.length > 1 ? h('p', { class: 'rsp-math', text: 'Toca ' + ids.length + ' señales, en orden.' }) : null));
         var opts = r.options ? r.options.slice() : ids.concat(distractors(ids, Math.max(4, Math.min(6, ids.length + 4)) - ids.length));
         opts.forEach(function (x) { if (opts.indexOf(x) !== opts.lastIndexOf(x)) opts.splice(opts.lastIndexOf(x), 1); });
         ids.forEach(function (x) { if (opts.indexOf(x) < 0) opts.push(x); });
         opts = shuffle(opts);
-        var seq = [], tiles = h('div', { class: 'rsp-tiles', role: 'group', 'aria-label': 'Signal figures' });
+        var seq = [], tiles = h('div', { class: 'rsp-tiles', role: 'group', 'aria-label': 'Figuras de señales' });
         opts.forEach(function (id) {
-          var el = h('button', { type: 'button', class: 'rsp-tile', 'aria-label': 'Signal figure ' + (opts.indexOf(id) + 1), on: { click: function () { tap(id, el); } } }, sigImg(id, ''));
+          var el = h('button', { type: 'button', class: 'rsp-tile', 'aria-label': 'Figura de señal ' + (opts.indexOf(id) + 1), on: { click: function () { tap(id, el); } } }, sigImg(id, ''));
           tiles.appendChild(el);
         });
-        var clear = btn('Clear', 'is-ghost is-small', function () { seq = []; Array.prototype.forEach.call(tiles.children, function (t) { var n = t.querySelector('.rsp-tile-n'); if (n) n.parentNode.removeChild(n); t.disabled = false; }); });
+        var clear = btn('Borrar', 'is-ghost is-small', function () { seq = []; Array.prototype.forEach.call(tiles.children, function (t) { var n = t.querySelector('.rsp-tile-n'); if (n) n.parentNode.removeChild(n); t.disabled = false; }); });
         stage.appendChild(tiles);
         if (ids.length > 1) stage.appendChild(h('div', { class: 'ix-actions' }, clear));
         stage.appendChild(out);
@@ -465,14 +465,14 @@
             t.appendChild(h('span', { text: sigName(id2) }));
             if (ids.indexOf(id2) > -1) t.classList.add('is-good'); else if (seq.indexOf(id2) > -1) t.classList.add('is-bad');
           });
-          out.appendChild(feedback(ok ? 'good' : 'bad', ok ? 'That\'s the signal' : 'Not that one. It\'s ' + ids.map(sigName).join(', then '), howFb.concat(r.fb ? [r.fb] : []), r.cite || '1926.1419(c) · Appendix A'));
-          S.say(ok ? 'Correct.' : 'Not quite. ' + ids.map(sigName).join(' then '));
+          out.appendChild(feedback(ok ? 'good' : 'bad', ok ? 'Esa es la señal' : 'Esa no. Es ' + ids.map(sigName).join(', y luego '), howFb.concat(r.fb ? [r.fb] : []), r.cite || '1926.1419(c) · Appendix A'));
+          S.say(ok ? 'Correcto.' : 'No exactamente. ' + ids.map(sigName).join(' y luego '));
           next(out);
         };
       } else {
         var id = ids[0];
-        stage.appendChild(h('div', { class: 'rsp-grid' }, h('div', { class: 'rsp-sigfig' }, sigImg(id, 'Signal figure to identify')),
-          h('div', { class: 'rsp-side' }, r.prompt ? h('p', { html: r.prompt }) : h('p', { text: 'What is this signal telling the operator?' }), names = h('div', { class: 'rsp-names', role: 'group', 'aria-label': 'Signal names' }))));
+        stage.appendChild(h('div', { class: 'rsp-grid' }, h('div', { class: 'rsp-sigfig' }, sigImg(id, 'Figura de la señal que debes identificar')),
+          h('div', { class: 'rsp-side' }, r.prompt ? h('p', { html: r.prompt }) : h('p', { text: '¿Qué le está indicando esta señal al operador?' }), names = h('div', { class: 'rsp-names', role: 'group', 'aria-label': 'Nombres de señales' }))));
         var names, choices = shuffle(r.options ? r.options.slice() : [id].concat(distractors([id], 3)));
         if (choices.indexOf(id) < 0) choices[0] = id, choices = shuffle(choices);
         choices.forEach(function (c) {
@@ -484,8 +484,8 @@
           var ok = c === id; if (ok) score++;
           Array.prototype.forEach.call(names.children, function (x, k) { x.disabled = true; if (choices[k] === id) x.classList.add('is-good'); });
           if (!ok) el.classList.add('is-bad');
-          out.appendChild(feedback(ok ? 'good' : 'bad', ok ? 'Right: ' + sigName(id) : 'It\'s ' + sigName(id), howFb.concat(r.fb ? [r.fb] : []), r.cite || '1926.1419(c) · Appendix A'));
-          S.say(ok ? 'Correct.' : 'It is ' + sigName(id));
+          out.appendChild(feedback(ok ? 'good' : 'bad', ok ? 'Correcto: ' + sigName(id) : 'Es ' + sigName(id), howFb.concat(r.fb ? [r.fb] : []), r.cite || '1926.1419(c) · Appendix A'));
+          S.say(ok ? 'Correcto.' : 'Es ' + sigName(id));
           next(out);
         };
       }
@@ -494,8 +494,8 @@
       stage.innerHTML = '';
       var n = order.length;
       stage.appendChild(h('p', { class: 'rsp-score', text: score + ' / ' + n }));
-      stage.appendChild(feedback(score === n ? 'good' : (score >= n * 0.7 ? 'ok' : 'bad'), score === n ? 'Clean run' : 'Run it again until it\'s automatic', b.explain || 'Keep the hand-signal chart in your pocket and on the crane.', b.cite));
-      stage.appendChild(h('div', { class: 'ix-actions' }, btn('Try again', 'is-ghost', start)));
+      stage.appendChild(feedback(score === n ? 'good' : (score >= n * 0.7 ? 'ok' : 'bad'), score === n ? 'Sin un solo error' : 'Repítelo hasta que te salga en automático', b.explain || 'Trae la tabla de señales manuales en el bolsillo y tenla en la grúa.', b.cite));
+      stage.appendChild(h('div', { class: 'ix-actions' }, btn('Intentar otra vez', 'is-ghost', start)));
       S.done({ score: score, of: n });
     }
     if (rounds.length) start();

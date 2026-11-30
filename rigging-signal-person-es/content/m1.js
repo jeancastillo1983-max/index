@@ -5,251 +5,252 @@
    CP's daily inspection (1926.251(a)(6)); how the CP differs from operator,
    qualified rigger, signal person, qualified evaluator and lift director;
    the operator's authority (1926.1418) and anyone's stop (1417(y), 1419(j)).
+   Spanish edition (rigging-signal-person-es).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm1', num: 1, title: 'The competent person on a lift: your authority and your duty', minutes: 25,
+  id: 'm1', num: 1, title: 'La persona competente en un izaje: tu autoridad y tu deber', minutes: 25,
   build: 'Rise + Storyline',
-  tagline: 'Seeing it is half the job. Being allowed to fix it is the other half.',
+  tagline: 'Verlo es la mitad del trabajo. Tener permiso para corregirlo es la otra mitad.',
   hero: 'img_m1_hero',
   objectives: [
-    'Apply the two-part competent person test to a lift: identify existing and predictable hazards, and take prompt corrective measures.',
-    'Tell what the competent person owns on a lift from what the operator, qualified rigger, signal person, qualified evaluator and lift director own.',
-    'Use the stop: the operator\'s authority to refuse a load, anyone\'s stop or emergency stop, and your authority to correct the hazard.'
+    'Aplicar a un izaje la prueba de dos partes de la persona competente: identificar peligros existentes y previsibles, y tomar medidas correctivas de inmediato.',
+    'Distinguir lo que le toca a la persona competente en un izaje de lo que les toca al operador, al aparejador calificado, al señalero, al evaluador calificado y al director del izaje.',
+    'Usar la parada: la autoridad del operador para rechazar una carga, la parada o parada de emergencia que cualquiera puede dar, y tu autoridad para corregir el peligro.'
   ],
   citations: ['1926.32(f)', '1926.251(a)(6)', '1926.1401', '1926.1418', '1926.1417(y)', '1926.1417(n)', '1926.1419(a)', '1926.1419(h)', '1926.1419(j)', '1926.1421(a)', '1926.1425(a)', '1926.1425(c)(3)', '1926.1428(a)'],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l1', title: 'What makes you the competent person', minutes: 9, blocks: [
-      { type: 'hero', kicker: 'Module 1', title: 'Your authority and your duty',
-        text: `Five people at Riverside know a lot about cranes. Only some of them meet the definition of a competent person. Decide before I tell you the rule.`,
+    { id: 'm1-l1', title: 'Qué te hace la persona competente', minutes: 9, blocks: [
+      { type: 'hero', kicker: 'Módulo 1', title: 'Tu autoridad y tu deber',
+        text: `Cinco personas en Riverside saben mucho de grúas. Solo algunas cumplen la definición de persona competente. Decide antes de que te diga la regla.`,
         media: 'img_m1_hero',
-        narration: `Everybody on a lift thinks they know who's in charge of the rigging. Usually it's whoever's been there longest. Let's test that. You decide first, then I'll show you the rule.`,
-        sb: { visual: 'Photo: crew around a load on the ground, crane behind; everyone in full PPE.', search: 'crane rigging crew steel', build: 'Rise: Banner block.' } },
+        narration: `Todos en un izaje creen saber quién manda en los aparejos. Casi siempre es el que lleva más tiempo ahí. Vamos a ponerlo a prueba. Tú decides primero, y luego te enseño la regla.`,
+        sb: { visual: 'Foto: cuadrilla alrededor de una carga en el suelo, la grúa atrás; todos con su equipo de protección personal completo.', search: 'crane rigging crew steel', build: 'Rise: bloque de banner.' } },
 
-      { type: 'sort', id: 'm1-sort-cp', title: 'Who meets the definition?',
-        prompt: `Read each person. Do they meet OSHA's definition of a competent person for rigging and lifts on this job?`,
+      { type: 'sort', id: 'm1-sort-cp', title: '¿Quién cumple la definición?',
+        prompt: `Lee cada persona. ¿Cumple la definición de OSHA de persona competente para aparejos e izajes en esta obra?`,
         buckets: [
-          { id: 'yes', label: 'Meets the definition' },
-          { id: 'no', label: 'Missing a piece' }
+          { id: 'yes', label: 'Cumple la definición' },
+          { id: 'no', label: 'Le falta una parte' }
         ],
         items: [
-          { text: `<b>Tasha</b>, lead hand. Spots rigging hazards now and coming, and the company has authorized her to tag out gear and stop picks.`, bucket: 'yes', fb: `Both parts: she can identify the hazards, and she's authorized to correct them promptly.` },
-          { text: `<b>Ray</b>, foreman. 28 years; sees every rigging problem on the lot. As foreman he can stop his crew. Lets the walkway picks ride.`, bucket: 'yes', fb: `Surprise: Ray meets both parts. That's why the walkway picks are his problem too. Capability plus authority means duty.` },
-          { text: `<b>Dee</b>, apprentice. Will yell when she sees a frayed sling. No say over anyone's work; still learning what's coming.`, bucket: 'no', fb: `Spotting a frayed sling is a start. She lacks the authority, and the eye for predictable hazards. Yet.` },
-          { text: `<b>Marco</b>, superintendent. Authority over everything on site. Admits he couldn't tell a cut sling from a good one.`, bucket: 'no', fb: `All authority, no capability for this hazard. Both parts are required.` },
-          { text: `<b>Andre</b>, qualified signal person. Knows every hand signal cold. Has no say over the rigging or the crew.`, bucket: 'no', fb: `Qualified to signal isn't the same as competent to run the rigging. Different role, different test.` }
+          { text: `<b>Tasha</b>, líder de cuadrilla. Detecta los peligros de aparejos de ahora y los que vienen, y la empresa la autorizó a etiquetar fuera de servicio el equipo y detener maniobras.`, bucket: 'yes', fb: `Las dos partes: puede identificar los peligros y tiene autoridad para corregirlos de inmediato.` },
+          { text: `<b>Ray</b>, capataz. 28 años; ve cada problema de aparejos en el lote. Como capataz puede detener a su cuadrilla. Deja pasar las maniobras sobre el pasillo.`, bucket: 'yes', fb: `Sorpresa: Ray cumple las dos partes. Por eso las maniobras sobre el pasillo también son su problema. Capacidad más autoridad es igual a deber.` },
+          { text: `<b>Dee</b>, aprendiz. Va a gritar si ve una eslinga deshilachada. No tiene voz sobre el trabajo de nadie; todavía está aprendiendo a ver lo que viene.`, bucket: 'no', fb: `Detectar una eslinga deshilachada es un comienzo. Le falta la autoridad, y el ojo para los peligros previsibles. Por ahora.` },
+          { text: `<b>Marco</b>, superintendente. Tiene autoridad sobre todo en la obra. Admite que no distinguiría una eslinga cortada de una buena.`, bucket: 'no', fb: `Toda la autoridad, sin capacidad para este peligro. Se necesitan las dos partes.` },
+          { text: `<b>Andre</b>, señalero calificado. Se sabe todas las señales manuales de memoria. No tiene voz sobre los aparejos ni sobre la cuadrilla.`, bucket: 'no', fb: `Estar calificado para dar señales no es lo mismo que ser competente para manejar los aparejos. Otro papel, otra prueba.` }
         ],
-        narration: `Read each one carefully. One of these is going to surprise you.`,
-        sb: { visual: 'Five character cards (Tasha, Ray, Dee, Marco, Andre avatars) dragged into two columns.', search: 'construction workers portraits hard hat', build: 'Storyline drag-and-drop: 5 items, 2 targets; feedback layer per item; Ray card triggers a "twist" layer.' } },
+        narration: `Lee cada una con cuidado. Una de estas te va a sorprender.`,
+        sb: { visual: 'Cinco tarjetas de personajes (avatares de Tasha, Ray, Dee, Marco y Andre) que se arrastran a dos columnas.', search: 'construction workers portraits hard hat', build: 'Storyline: arrastrar y soltar, 5 elementos, 2 destinos; capa de retroalimentación por elemento; la tarjeta de Ray activa una capa de "giro".' } },
 
-      { type: 'text', heading: 'The two-part test',
-        body: [`A competent person is <b>capable of identifying existing and predictable hazards</b> and is <b>authorized to take prompt corrective measures</b> to eliminate them. <cite>1926.32(f)</cite>`,
-               `Both parts. Knowing without authority is just noticing. Authority without knowing is just rank.`],
-        narration: `Here's the rule. Two parts. You can identify existing and predictable hazards. And you're authorized to take prompt corrective measures to eliminate them. Ray has both. That's why "I just let it ride" doesn't work for Ray. It won't work for you either.` },
+      { type: 'text', heading: 'La prueba de dos partes',
+        body: [`Una persona competente es <b>capaz de identificar peligros existentes y previsibles</b> y está <b>autorizada para tomar medidas correctivas de inmediato</b> para eliminarlos. <cite>1926.32(f)</cite>`,
+               `Las dos partes. Saber sin autoridad es solo darse cuenta. Autoridad sin saber es solo rango.`],
+        narration: `Esta es la regla. Dos partes. Puedes identificar peligros existentes y previsibles. Y tienes autoridad para tomar medidas correctivas de inmediato para eliminarlos. Ray tiene las dos. Por eso "yo lo dejo pasar" no le sirve a Ray. A ti tampoco te va a servir.` },
 
       { type: 'tabs',
         items: [
-          { title: 'Existing', body: [`What's wrong <b>right now</b>.`, `A web sling with a cut edge. No tag on a chain. Dee standing under the rebar while Ray hooks it.`] },
-          { title: 'Predictable', body: [`What's going to be wrong <b>later today</b>.`, `Gusts building by noon. The RTU landing where Nico can't see the hook. The walkway filling up at 10:00 when the drywall crew shows up.`] },
-          { title: 'Prompt corrective measures', body: [`Fix it <b>now</b>, or stop the pick until it's fixed.`, `Tag out the sling and swap it. Clear the walkway. Add a signal person. "I'll bring it up Thursday" isn't prompt.`] }
+          { title: 'Existentes', body: [`Lo que está mal <b>ahorita</b>.`, `Una eslinga de banda con el borde cortado. Una cadena sin etiqueta. Dee parada debajo de la varilla mientras Ray la engancha.`] },
+          { title: 'Previsibles', body: [`Lo que va a estar mal <b>más tarde hoy</b>.`, `Ráfagas que aumentan para el mediodía. La unidad de techo aterrizando donde Nico no ve el gancho. El pasillo llenándose a las 10:00, cuando llega la cuadrilla de tablaroca.`] },
+          { title: 'Medidas correctivas de inmediato', body: [`Corrígelo <b>ya</b>, o detén la maniobra hasta que esté corregido.`, `Etiqueta fuera de servicio la eslinga y cámbiala. Despeja el pasillo. Agrega un señalero. "Lo comento el jueves" no es de inmediato.`] }
         ],
-        narration: `Predictable is the word people skip. Anybody can see a cut sling. A competent person sees the walkway that's going to be full at ten, and reroutes the pick before then.`,
-        sb: { build: 'Rise: Tabs block (3 tabs).' } },
+        narration: `Previsible es la palabra que la gente se salta. Cualquiera ve una eslinga cortada. Una persona competente ve el pasillo que va a estar lleno a las diez, y cambia la ruta de la maniobra antes.`,
+        sb: { build: 'Rise: bloque Tabs (3 pestañas).' } },
 
-      { type: 'callout', variant: 'receipt', title: 'Your daily duty',
-        body: `Each day before use, a competent person designated by the employer inspects every sling and all its fastenings and attachments. Damaged or defective slings come out of service immediately. More checks during use when conditions call for it.`,
+      { type: 'callout', variant: 'receipt', title: 'Tu deber diario',
+        body: `Cada día antes de usarlas, una persona competente designada por el empleador inspecciona cada eslinga y todas sus sujeciones y accesorios. Las eslingas dañadas o defectuosas se retiran de servicio de inmediato. Hay más revisiones durante el uso cuando las condiciones lo piden.`,
         cite: '1926.251(a)(6)',
-        narration: `This is the one rigging duty the rule hands to you by name. Every day, before use, you inspect the slings and hardware. If it's damaged, it's out. Not after this pick. Immediately.` },
+        narration: `Este es el único deber de aparejos que la regla te da a ti por nombre. Todos los días, antes de usarlas, inspeccionas las eslingas y los herrajes. Si están dañados, fuera. No después de esta maniobra. De inmediato.` },
 
-      { type: 'dialogue', title: 'Marco gets it, sort of',
+      { type: 'dialogue', title: 'Marco lo entiende, más o menos',
         lines: [
-          { speaker: 'marco', text: `So if we designate you, you can stop my crane?` },
-          { speaker: 'tasha', text: `Bev runs the crane. If I see a rigging or lift-zone hazard I can't fix fast, I can stop the pick until it's fixed.` },
-          { speaker: 'marco', text: `And if I don't give you that?` },
-          { speaker: 'tasha', text: `Then I'm not the competent person. I'm just the person who noticed.` }
+          { speaker: 'marco', text: `¿O sea que si te designamos, puedes parar mi grúa?` },
+          { speaker: 'tasha', text: `Bev maneja la grúa. Si veo un peligro de aparejos o en la zona del izaje que no puedo corregir rápido, puedo detener la maniobra hasta que se corrija.` },
+          { speaker: 'marco', text: `¿Y si no te doy eso?` },
+          { speaker: 'tasha', text: `Entonces no soy la persona competente. Solo soy la que se dio cuenta.` }
         ],
-        narration: `Then I'm not the competent person. I'm just the person who noticed. Hold onto that line.`,
-        sb: { visual: 'Marco with radio and Tasha with clipboard at the crane mats; crane behind.', search: 'construction supervisor talking foreman', build: 'Storyline dialogue sim, 4 lines, Next button; Marco state "pushback" → "thinking".' } },
+        narration: `Entonces no soy la persona competente. Solo soy la que se dio cuenta. Quédate con esa frase.`,
+        sb: { visual: 'Marco con radio y Tasha con tabla con clip junto a los tapetes de la grúa; la grúa atrás.', search: 'construction supervisor talking foreman', build: 'Storyline: simulación de diálogo, 4 líneas, botón Siguiente; estado de Marco "pushback" → "thinking".' } },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `Who on your job does the daily sling inspection today? Were they designated by name? If you don't know, ask before the next pick.`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `¿Quién hace hoy la inspección diaria de eslingas en tu obra? ¿Lo designaron por nombre? Si no sabes, pregunta antes de la próxima maniobra.`,
         input: true,
-        narration: `Quick one. On your job, who actually inspects the slings each morning? Were they designated, or did it just fall to whoever showed up first?` },
+        narration: `Una rápida. En tu obra, ¿quién inspecciona de verdad las eslingas cada mañana? ¿Lo designaron, o simplemente le tocó al primero que llegó?` },
 
-      { type: 'continue', label: 'Next: six roles, one lift' }
+      { type: 'continue', label: 'Siguiente: seis papeles, un izaje' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l2', title: 'Six roles, one lift', minutes: 8, blocks: [
+    { id: 'm1-l2', title: 'Seis papeles, un izaje', minutes: 8, blocks: [
       { type: 'mcq', id: 'm1-q-andre',
-        question: `Andre shows up for the RTU pick. Marco says, "You're the competent person. Check him out on hand signals before he signals Bev." What do you do?`,
+        question: `Andre llega para la maniobra de la unidad de techo. Marco te dice: "Tú eres la persona competente. Evalúalo en las señales manuales antes de que le dé señales a Bev". ¿Qué haces?`,
         options: [
-          { text: `Run him through all 19 signals and sign off if he gets them right.`, correct: false, fb: `That's an evaluation. A qualified evaluator does that, with an oral or written test and a practical test.` },
-          { text: `Confirm his signal person qualification documentation is on site and lists hand signals, then set the signal plan with him and Bev.`, correct: true, fb: `Right. You check the paperwork and the plan. You don't evaluate him.` },
-          { text: `Take his word. He's done this for years.`, correct: false, fb: `Years help, but the documentation has to be available at the site before he signals.` }
+          { text: `Le pides las 19 señales y lo apruebas si las hace bien.`, correct: false, fb: `Eso es una evaluación. La hace un evaluador calificado, con un examen oral o escrito y una prueba práctica.` },
+          { text: `Confirmas que su documentación de calificación como señalero esté en la obra e incluya las señales manuales, y luego armas el plan de señales con él y con Bev.`, correct: true, fb: `Correcto. Revisas los papeles y el plan. No lo evalúas tú.` },
+          { text: `Le crees. Lleva años haciendo esto.`, correct: false, fb: `Los años ayudan, pero la documentación tiene que estar disponible en la obra antes de que dé señales.` }
         ],
-        explain: `Before a signal person signals, the employer makes sure a qualified evaluator found them qualified, and keeps that documentation at the site, listing each type of signaling. Your job is to confirm it's there.`,
+        explain: `Antes de que un señalero dé señales, el empleador se asegura de que un evaluador calificado lo haya encontrado calificado, y mantiene esa documentación en la obra, con cada tipo de señal que puede dar. Tu trabajo es confirmar que esté ahí.`,
         cite: '1926.1428(a)',
-        narration: `Decide first. Marco just handed you a job. Is it yours?`,
-        sb: { build: 'Storyline: pick-one, feedback layers, unscored. Andre and Marco avatars on the base layer.' } },
+        narration: `Decide primero. Marco te acaba de pasar un trabajo. ¿Te toca a ti?`,
+        sb: { build: 'Storyline: elegir una opción, capas de retroalimentación, sin calificación. Avatares de Andre y Marco en la capa base.' } },
 
       { type: 'labeled', src: 'assets/art/dg-roles.svg',
-        alt: 'Diagram of a pick: operator in the crane cab, qualified rigger at the load, signal person in the operator\'s view, two tag-line holders, and a lift director near the crane.',
+        alt: 'Diagrama de una maniobra: el operador en la cabina de la grúa, el aparejador calificado en la carga, el señalero a la vista del operador, dos personas con cabos guía y un director del izaje cerca de la grúa.',
         markers: [
-          { x: 19, y: 50, title: 'Operator (Bev)', body: `Runs the crane and its limits. Can stop and refuse a load until a qualified person says it's safe. <cite>1926.1418</cite>` },
-          { x: 48, y: 36, title: 'Qualified rigger (Ray, Tasha)', body: `Meets the qualified-person criteria for this rigging; the employer judges it. Required when anyone works in the fall zone. <cite>1926.1425(c)(3)</cite>` },
-          { x: 80, y: 50, title: 'Signal person (Andre)', body: `The one voice to Bev when she can't see the load or her view is blocked. <cite>1926.1419(a)</cite>` },
-          { x: 34, y: 86, title: 'Tag lines (Dee)', body: `Controls spin and swing. Never wraps the line around a hand.` },
-          { x: 90, y: 86, title: 'Lift director (if there is one)', body: `Not defined in the rule, but named as a party to agreeing on signals before the lift. <cite>1926.1421(a)</cite>` },
-          { x: 62, y: 70, title: 'You: the competent person', body: `Inspect the gear daily, check the plan, own the lift zone, stop what's unsafe. <cite>1926.32(f)</cite>` }
+          { x: 19, y: 50, title: 'Operador (Bev)', body: `Maneja la grúa y sus límites. Puede detener y rechazar una carga hasta que una persona calificada diga que es seguro. <cite>1926.1418</cite>` },
+          { x: 48, y: 36, title: 'Aparejador calificado (Ray, Tasha)', body: `Cumple los criterios de persona calificada para estos aparejos; lo juzga el empleador. Se requiere cuando alguien trabaja en la zona de caída de la carga. <cite>1926.1425(c)(3)</cite>` },
+          { x: 80, y: 50, title: 'Señalero (Andre)', body: `La única voz hacia Bev cuando ella no ve la carga o tiene la vista bloqueada. <cite>1926.1419(a)</cite>` },
+          { x: 34, y: 86, title: 'Cabos guía (Dee)', body: `Controla el giro y el balanceo de la carga. Nunca se enrolla el cabo en la mano.` },
+          { x: 90, y: 86, title: 'Director del izaje (si lo hay)', body: `La regla no lo define, pero lo nombra como una de las partes que acuerdan las señales antes del izaje. <cite>1926.1421(a)</cite>` },
+          { x: 62, y: 70, title: 'Tú: la persona competente', body: `Inspeccionas el equipo cada día, revisas el plan, te haces cargo de la zona del izaje y detienes lo que no es seguro. <cite>1926.32(f)</cite>` }
         ],
-        caption: `Tap each role. One person can wear two hats. Nobody skips a hat.`,
-        narration: `Tap through the lift. Bev in the cab. The qualified rigger at the load. Andre where Bev can see him. Dee on the tag line. A lift director on planned lifts. And you, watching all of it.`,
-        sb: { visual: 'Roles diagram (assets/art/dg-roles.svg) with 6 markers; the competent-person marker sits over the lift zone.', search: 'crane lift crew roles diagram', build: 'Rise: Labeled Graphic, 6 markers.' } },
+        caption: `Toca cada papel. Una persona puede tener dos sombreros. Nadie se salta un sombrero.`,
+        narration: `Recorre el izaje tocando cada papel. Bev en la cabina. El aparejador calificado en la carga. Andre donde Bev lo puede ver. Dee en el cabo guía. Un director del izaje en las maniobras planeadas. Y tú, vigilando todo.`,
+        sb: { visual: 'Diagrama de papeles (assets/art/dg-roles.svg) con 6 marcadores; el marcador de la persona competente está sobre la zona del izaje.', search: 'crane lift crew roles diagram', build: 'Rise: gráfico con etiquetas (Labeled Graphic), 6 marcadores.' } },
 
-      { type: 'sort', id: 'm1-sort-roles', title: 'Whose job is it?',
-        prompt: `Tap a duty, then tap the role that owns it.`,
+      { type: 'sort', id: 'm1-sort-roles', title: '¿A quién le toca?',
+        prompt: `Toca un deber y luego toca el papel al que le corresponde.`,
         buckets: [
-          { id: 'cp', label: 'Competent person' },
-          { id: 'op', label: 'Operator' },
-          { id: 'rig', label: 'Qualified rigger' },
-          { id: 'sig', label: 'Signal person' },
-          { id: 'eval', label: 'Qualified evaluator' },
-          { id: 'ld', label: 'Lift director' }
+          { id: 'cp', label: 'Persona competente' },
+          { id: 'op', label: 'Operador' },
+          { id: 'rig', label: 'Aparejador calificado' },
+          { id: 'sig', label: 'Señalero' },
+          { id: 'eval', label: 'Evaluador calificado' },
+          { id: 'ld', label: 'Director del izaje' }
         ],
         items: [
-          { text: 'Inspects the slings and hardware each day before use and pulls damaged ones', bucket: 'cp', fb: `The designated competent person. <cite>1926.251(a)(6)</cite>` },
-          { text: 'Sees the walkway filling up and reroutes the pick before it does', bucket: 'cp', fb: `Predictable hazard, prompt corrective measure. <cite>1926.32(f)</cite>` },
-          { text: 'Refuses the pick until a qualified person says the wind problem is handled', bucket: 'op', fb: `The operator's authority to stop and refuse. <cite>1926.1418</cite>` },
-          { text: 'Rigs the curtain-wall panel so it can\'t slip while Nico makes the connection', bucket: 'rig', fb: `Fall-zone work needs a qualified rigger. <cite>1926.1425(c)(3)</cite>` },
-          { text: 'Gives hand signals when the RTU is out of the operator\'s view', bucket: 'sig', fb: `Required when the point of operation isn't in full view. <cite>1926.1419(a)</cite>` },
-          { text: 'Gives the written or oral test and the practical test, and documents the result', bucket: 'eval', fb: `Third party or the employer's own. Not you. <cite>1926.1428(a)</cite>` },
-          { text: 'Agrees on the voice signals with the operator and signal person before a planned lift', bucket: 'ld', fb: `If there is one. <cite>1926.1421(a)</cite>` }
+          { text: 'Inspecciona las eslingas y los herrajes cada día antes de usarlos y retira los dañados', bucket: 'cp', fb: `La persona competente designada. <cite>1926.251(a)(6)</cite>` },
+          { text: 'Ve que el pasillo se va a llenar y cambia la ruta de la maniobra antes de que pase', bucket: 'cp', fb: `Peligro previsible, medida correctiva de inmediato. <cite>1926.32(f)</cite>` },
+          { text: 'Rechaza la maniobra hasta que una persona calificada diga que el problema del viento está resuelto', bucket: 'op', fb: `La autoridad del operador para detener y rechazar. <cite>1926.1418</cite>` },
+          { text: 'Arma el aparejo del panel de muro cortina para que no se resbale mientras Nico hace la conexión', bucket: 'rig', fb: `El trabajo en la zona de caída de la carga necesita un aparejador calificado. <cite>1926.1425(c)(3)</cite>` },
+          { text: 'Da señales manuales cuando la unidad de techo está fuera de la vista del operador', bucket: 'sig', fb: `Se requiere cuando el punto de operación no está a la vista completa. <cite>1926.1419(a)</cite>` },
+          { text: 'Aplica el examen escrito u oral y la prueba práctica, y documenta el resultado', bucket: 'eval', fb: `Un tercero o alguien del propio empleador. Tú no. <cite>1926.1428(a)</cite>` },
+          { text: 'Acuerda las señales de voz con el operador y el señalero antes de un izaje planeado', bucket: 'ld', fb: `Si lo hay. <cite>1926.1421(a)</cite>` }
         ],
-        narration: `Sort these duties. Watch for the one people usually hand to the competent person by mistake.`,
-        sb: { visual: 'Seven duty chips, six role buckets with avatars (Tasha, Bev, Ray, Andre, Jordan as evaluator stand-in, Marco as lift director).', search: 'n/a', build: 'Storyline: drag-and-drop, 7 drag items, 6 drop targets, feedback per item; Submit after all placed.' } },
+        narration: `Ordena estos deberes. Fíjate en el que la gente casi siempre le pasa por error a la persona competente.`,
+        sb: { visual: 'Siete fichas de deberes y seis grupos de papeles con avatares (Tasha, Bev, Ray, Andre, Jordan en lugar del evaluador, Marco como director del izaje).', search: 'n/a', build: 'Storyline: arrastrar y soltar, 7 elementos, 6 destinos, retroalimentación por elemento; botón Enviar cuando todos estén colocados.' } },
 
-      { type: 'table', title: 'What you check for each role',
-        headers: ['Role', 'How they get there', 'What you check as the competent person'],
+      { type: 'table', title: 'Qué revisas de cada papel',
+        headers: ['Papel', 'Cómo se llega ahí', 'Qué revisas como persona competente'],
         rows: [
-          ['<b>Operator</b>', 'The employer qualifies the operator for the crane.', 'She has a real weight and the plan. Back her stop, every time.'],
-          ['<b>Qualified rigger</b>', 'Meets the qualified-person criteria. No federal card; the employer judges it for the loads.', 'Who is qualified for which tasks, especially fall-zone rigging.'],
-          ['<b>Signal person</b>', 'Qualified evaluator: oral or written test plus a practical test, documented.', 'The documentation is on site and lists the signal types. You don\'t evaluate.'],
-          ['<b>Qualified evaluator</b>', 'Third party, or the employer\'s own person.', 'That an evaluation exists. You aren\'t one by being the CP.'],
-          ['<b>Lift director</b>', 'Assigned on planned lifts, if there is one.', 'Who it is, and that signals were agreed before the lift.']
+          ['<b>Operador</b>', 'El empleador califica al operador para la grúa.', 'Que tenga un peso real y el plan. Respalda su parada, siempre.'],
+          ['<b>Aparejador calificado</b>', 'Cumple los criterios de persona calificada. No hay tarjeta federal; el empleador lo juzga según las cargas.', 'Quién está calificado y para qué tareas, sobre todo los aparejos en la zona de caída de la carga.'],
+          ['<b>Señalero</b>', 'Evaluador calificado: examen oral o escrito más una prueba práctica, documentados.', 'Que la documentación esté en la obra e incluya los tipos de señales. Tú no evalúas.'],
+          ['<b>Evaluador calificado</b>', 'Un tercero, o una persona del propio empleador.', 'Que exista una evaluación. No eres evaluador por ser la persona competente.'],
+          ['<b>Director del izaje</b>', 'Se asigna en izajes planeados, si lo hay.', 'Quién es, y que las señales se acordaron antes del izaje.']
         ],
-        note: `One person can hold two roles, like Tasha as competent person and qualified rigger. Each role still has to be met on its own.`,
-        narration: `Here's the cheat sheet. For every other role on the lift, your job isn't to be them. It's to check they're in place.` },
+        note: `Una persona puede tener dos papeles, como Tasha: persona competente y aparejador calificado. Aun así, cada papel tiene que cumplirse por separado.`,
+        narration: `Aquí está tu hoja de referencia rápida. Para cada uno de los otros papeles del izaje, tu trabajo no es ser ellos. Es revisar que estén en su lugar.` },
 
-      { type: 'callout', variant: 'receipt', title: 'Two roles, two ways in',
-        body: [`<b>Signal person:</b> a qualified evaluator, an oral or written test plus a practical test, documentation at the site.`,
-               `<b>Qualified rigger:</b> meets the qualified-person criteria. No federal card; your employer judges it for the loads on the job.`],
+      { type: 'callout', variant: 'receipt', title: 'Dos papeles, dos caminos',
+        body: [`<b>Señalero:</b> un evaluador calificado, un examen oral o escrito más una prueba práctica, y la documentación en la obra.`,
+               `<b>Aparejador calificado:</b> cumple los criterios de persona calificada. No hay tarjeta federal; tu empleador lo juzga según las cargas de la obra.`],
         cite: '1926.1428(a), (c)(5) · 1926.1401',
-        narration: `Two roles people mix up. The signal person needs a qualified evaluator and paperwork on site. The qualified rigger carries no federal card. The employer decides. Neither comes with being the competent person.` },
+        narration: `Dos papeles que la gente confunde. El señalero necesita un evaluador calificado y papeles en la obra. El aparejador calificado no lleva tarjeta federal. Lo decide el empleador. Ninguno de los dos viene incluido con ser la persona competente.` },
 
-      { type: 'continue', label: 'Next: who owns the stop' }
+      { type: 'continue', label: 'Siguiente: a quién le toca la parada' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm1-l3', title: 'Who owns the stop', minutes: 8, blocks: [
-      { type: 'text', heading: 'Decide first',
-        body: `Gusts are building. Marco wants two more curtain-wall panels set before lunch. Bev says no. You're the competent person. Whose side are you on, and what do you do next?`,
-        narration: `Wind is gusting. Marco wants two more panels before lunch. Bev says no. You're the competent person. Before you watch it play out, decide what you do.` },
+    { id: 'm1-l3', title: 'A quién le toca la parada', minutes: 8, blocks: [
+      { type: 'text', heading: 'Decide primero',
+        body: `Las ráfagas van en aumento. Marco quiere colocar dos paneles más de muro cortina antes de la comida. Bev dice que no. Tú eres la persona competente. ¿De qué lado estás, y qué haces después?`,
+        narration: `Hay ráfagas de viento. Marco quiere dos paneles más antes de la comida. Bev dice que no. Tú eres la persona competente. Antes de ver cómo se desarrolla, decide qué haces.` },
 
-      { type: 'dialogue', title: 'East lot, 11:20 a.m.',
+      { type: 'dialogue', title: 'Lote este, 11:20 a. m.',
         lines: [
-          { speaker: 'marco', text: `Two panels, Bev. Fifteen minutes. The glazers are standing around on my dime.` },
-          { speaker: 'bev', text: `That panel is a sail. I'm not flying it in these gusts until somebody who knows the numbers says it's okay.` },
-          { speaker: 'marco', text: `Tasha, you're the competent person. Tell her it's fine.` },
-          { speaker: 'tasha', text: `Bev's stop stands. I'm calling the pick off until we check the crane's wind limits against the panel. Glazers can prep the next bay.` },
-          { speaker: 'marco', text: `And if the numbers say it's in?` },
-          { speaker: 'tasha', text: `Then we fly it, and Bev's the one who says go.` }
+          { speaker: 'marco', text: `Dos paneles, Bev. Quince minutos. Los vidrieros están parados y yo los estoy pagando.` },
+          { speaker: 'bev', text: `Ese panel es una vela. No lo subo con estas ráfagas hasta que alguien que sepa los números diga que está bien.` },
+          { speaker: 'marco', text: `Tasha, tú eres la persona competente. Dile que está bien.` },
+          { speaker: 'tasha', text: `La parada de Bev se respeta. Suspendo la maniobra hasta que revisemos los límites de viento de la grúa contra el panel. Los vidrieros pueden preparar el siguiente tramo.` },
+          { speaker: 'marco', text: `¿Y si los números dicen que sí se puede?` },
+          { speaker: 'tasha', text: `Entonces lo subimos, y la que dice "adelante" es Bev.` }
         ],
-        narration: `Listen for how I back Bev and still give Marco a way to say yes.`,
-        sb: { visual: 'Bev in the cab door, Marco with radio, Tasha with clipboard; panel on the ground behind.', search: 'crane operator talking supervisor', build: 'Storyline dialogue sim, Next button, 6 lines; Marco state "pushback" → "thinking".' } },
+        narration: `Fíjate en cómo respaldo a Bev y aun así le doy a Marco una manera de llegar al sí.`,
+        sb: { visual: 'Bev en la puerta de la cabina, Marco con radio, Tasha con tabla con clip; el panel en el suelo atrás.', search: 'crane operator talking supervisor', build: 'Storyline: simulación de diálogo, botón Siguiente, 6 líneas; estado de Marco "pushback" → "thinking".' } },
 
-      { type: 'callout', variant: 'receipt', title: 'Two authorities, same direction',
-        body: [`<b>Bev:</b> with a safety concern, the operator can stop and refuse a load until a qualified person decides safety is assured. <cite>1926.1418</cite>`,
-               `<b>You:</b> the competent person adjusts the equipment or operations for wind. <cite>1926.1417(n)</cite> You never use your authority to overrule a stop.`],
-        narration: `Bev's authority to refuse holds until a qualified person says it's safe. Not until somebody yells louder. And the rule hands wind adjustments to the competent person. Your authority adds to her stop. It never overrides it.` },
+      { type: 'callout', variant: 'receipt', title: 'Dos autoridades, en la misma dirección',
+        body: [`<b>Bev:</b> si tiene una preocupación de seguridad, el operador puede detener y rechazar una carga hasta que una persona calificada determine que la seguridad está asegurada. <cite>1926.1418</cite>`,
+               `<b>Tú:</b> la persona competente ajusta el equipo o las operaciones por el viento. <cite>1926.1417(n)</cite> Nunca usas tu autoridad para anular una parada.`],
+        narration: `La autoridad de Bev para rechazar se mantiene hasta que una persona calificada diga que es seguro. No hasta que alguien grite más fuerte. Y la regla le da los ajustes por viento a la persona competente. Tu autoridad se suma a su parada. Nunca la anula.` },
 
-      { type: 'cards', mode: 'plain', title: 'Four kinds of stop',
+      { type: 'cards', mode: 'plain', title: 'Cuatro tipos de parada',
         cards: [
-          { front: `Bev refuses the lift`, back: `Operator's authority. Holds until a qualified person says safety is assured.`, cite: '1926.1418' },
-          { front: `Dee throws a stop signal`, back: `Anyone who sees a safety problem gives a stop or emergency stop. The operator obeys it, whoever gives it.`, cite: '1926.1417(y)' },
-          { front: `Only one person signals`, back: `One signal person at a time. The exception is a stop, which anyone can give.`, cite: '1926.1419(h), (j)' },
-          { front: `You call the pick off`, back: `Your prompt corrective measure: stop the pick, fix the hazard, then restart. That's what designation means.`, cite: '1926.32(f)' }
+          { front: `Bev rechaza el izaje`, back: `Autoridad del operador. Se mantiene hasta que una persona calificada diga que la seguridad está asegurada.`, cite: '1926.1418' },
+          { front: `Dee da la señal de parar`, back: `Cualquiera que vea un problema de seguridad da la señal de parar o de parada de emergencia. El operador la obedece, sin importar quién la dé.`, cite: '1926.1417(y)' },
+          { front: `Solo una persona da señales`, back: `Un solo señalero a la vez. La excepción es la parada, que cualquiera puede dar.`, cite: '1926.1419(h), (j)' },
+          { front: `Tú suspendes la maniobra`, back: `Tu medida correctiva de inmediato: detener la maniobra, corregir el peligro y luego reanudar. Eso es lo que significa la designación.`, cite: '1926.32(f)' }
         ],
-        narration: `Four kinds of stop. Bev refusing. Anyone throwing a stop signal. The one-voice rule, whose only exception is the stop. And yours: calling the pick off until it's fixed.`,
-        sb: { build: 'Rise: Flashcards block, 4 cards.' } },
+        narration: `Cuatro tipos de parada. Bev rechazando. Cualquiera dando la señal de parar. La regla de una sola voz, cuya única excepción es la parada. Y la tuya: suspender la maniobra hasta que esté corregido.`,
+        sb: { build: 'Rise: bloque Flashcards, 4 tarjetas.' } },
 
       { type: 'quote', speaker: 'dee', mood: 'worried',
-        text: `What if I throw a stop and I'm wrong? Ray will never let me hear the end of it.`,
-        narration: `Dee's worry is the real reason stops don't get called.` },
+        text: `¿Y si doy la señal de parar y me equivoco? Ray me lo va a echar en cara para siempre.`,
+        narration: `La preocupación de Dee es la verdadera razón por la que no se piden paradas.` },
       { type: 'quote', speaker: 'tasha', mood: 'calm',
-        text: `A wrong stop costs thirty seconds. A missed one costs somebody. Throw it, and I'll back you every time.`,
-        narration: `As the competent person, backing the stop out loud is part of the job. If the crew sees you back it, they'll throw it.` },
+        text: `Una parada equivocada cuesta treinta segundos. Una que no se da le cuesta a alguien. Dala, y yo te respaldo siempre.`,
+        narration: `Como persona competente, respaldar la parada en voz alta es parte del trabajo. Si la cuadrilla ve que la respaldas, la van a dar.` },
 
       { type: 'quote', speaker: 'ray', mood: 'proud',
-        text: `Twenty-eight years, never dropped one. When the walkway's busy, just swing it over them. It's up for a second.`,
-        narration: `Ray says this a lot. Hold onto it. We'll come back to it in Module 6.` },
+        text: `Veintiocho años y nunca se me ha caído una. Cuando el pasillo está lleno, pásala por encima de ellos. Solo está arriba un segundo.`,
+        narration: `Ray dice esto seguido. Acuérdate. Vamos a volver a esto en el Módulo 6.` },
 
-      { type: 'cards', mode: 'myth', title: 'Myth or field truth?',
+      { type: 'cards', mode: 'myth', title: '¿Mito o verdad de campo?',
         cards: [
-          { front: `"Now that I'm the competent person, I can signal the crane."`, verdict: 'myth',
-            back: `Signaling takes a qualified evaluator's tests and documentation. Designation doesn't include it.`, cite: '1926.1428(a)' },
-          { front: `"As competent person, I sign off our signal persons."`, verdict: 'myth',
-            back: `A qualified evaluator does that. You confirm the documentation is on site.`, cite: '1926.1428(a)' },
-          { front: `"I've got a rigging card from a class, so I'm a qualified rigger."`, verdict: 'myth',
-            back: `A class helps. Your employer still decides whether you're qualified for the loads on this job.`, cite: '1926.1401' },
-          { front: `"The daily sling inspection is the competent person's job."`, verdict: 'truth',
-            back: `Each day before use, by a competent person designated by the employer.`, cite: '1926.251(a)(6)' },
-          { front: `"If the load is only up for a second, it's fine to be under it."`, verdict: 'myth',
-            back: `A second is all a sling needs. Route loads so nobody is under them, or clear the area first.`, cite: '1926.1425(a)' }
+          { front: `"Ahora que soy la persona competente, puedo darle señales a la grúa."`, verdict: 'myth',
+            back: `Para dar señales se necesitan las pruebas y la documentación de un evaluador calificado. La designación no lo incluye.`, cite: '1926.1428(a)' },
+          { front: `"Como persona competente, yo apruebo a nuestros señaleros."`, verdict: 'myth',
+            back: `Eso lo hace un evaluador calificado. Tú confirmas que la documentación esté en la obra.`, cite: '1926.1428(a)' },
+          { front: `"Tengo una tarjeta de aparejos de un curso, así que soy aparejador calificado."`, verdict: 'myth',
+            back: `Un curso ayuda. Aun así, tu empleador decide si estás calificado para las cargas de esta obra.`, cite: '1926.1401' },
+          { front: `"La inspección diaria de eslingas es trabajo de la persona competente."`, verdict: 'truth',
+            back: `Cada día antes de usarlas, por una persona competente designada por el empleador.`, cite: '1926.251(a)(6)' },
+          { front: `"Si la carga solo está arriba un segundo, no pasa nada si estás debajo."`, verdict: 'myth',
+            back: `Un segundo es todo lo que necesita una eslinga. Pasa las cargas por donde nadie esté debajo, o despeja el área primero.`, cite: '1926.1425(a)' }
         ],
-        narration: `Call each one before you flip it. The ones you miss are the ones your crew believes too.`,
-        sb: { visual: 'Five flip cards: quote front, MYTH / FIELD TRUTH stamp on back.', search: 'construction workers talking', build: 'Rise: Flashcards block (5). Storyline: card states Normal/Flipped.' } },
+        narration: `Decide cada una antes de voltearla. Las que fallas son las mismas que tu cuadrilla también cree.`,
+        sb: { visual: 'Cinco tarjetas que se voltean: la frase al frente, sello de MITO / VERDAD DE CAMPO atrás.', search: 'construction workers talking', build: 'Rise: bloque Flashcards (5). Storyline: estados de tarjeta Normal/Flipped.' } },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `On your last pick, did everyone know they could stop it? Did the competent person back a stop out loud, or did somebody get ribbed for it?`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `En tu última maniobra, ¿todos sabían que podían detenerla? ¿La persona competente respaldó una parada en voz alta, o alguien recibió burlas por pedirla?`,
         input: true,
-        narration: `Think about your last pick. When somebody called a stop, what happened to them afterward?` },
+        narration: `Piensa en tu última maniobra. Cuando alguien pidió una parada, ¿qué le pasó después?` },
 
-      { type: 'callout', variant: 'monday', title: 'Monday: say it at the pre-lift',
-        body: `Open your next pre-lift meeting with two sentences: "Anybody sees anything, throw a stop. Bev stops for anyone, and I'll back you." Then confirm the signal person's documentation is on site before the first pick.`,
-        narration: `Monday, two sentences at the pre-lift. Anybody sees anything, throw a stop. I'll back you. Then check the signal person's paperwork before the first pick.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes: dilo en la reunión antes del izaje',
+        body: `Empieza tu próxima reunión antes del izaje con dos frases: "Si alguien ve algo, que dé la señal de parar. Bev se detiene por cualquiera, y yo te respaldo". Luego confirma que la documentación del señalero esté en la obra antes de la primera maniobra.`,
+        narration: `El lunes, dos frases en la reunión antes del izaje. Si alguien ve algo, que dé la señal de parar. Yo te respaldo. Luego revisa los papeles del señalero antes de la primera maniobra.` }
     ] }
   ],
 
-  kc: { title: 'Knowledge check: Module 1', questions: [
-    { question: `You're the rigging competent person. Ray's crew is about to fly rebar over a walkway full of drywall hands. Ray says, "It's up for a second." What do you do?`,
+  kc: { title: 'Repaso de conocimientos: Módulo 1', questions: [
+    { question: `Eres la persona competente en aparejos. La cuadrilla de Ray está a punto de pasar varilla por encima de un pasillo lleno de trabajadores de tablaroca. Ray dice: "Solo está arriba un segundo". ¿Qué haces?`,
       options: [
-        { text: `Let it go. Ray is the foreman and it's his crew.`, correct: false, fb: `Seeing it and letting it ride is exactly what the definition rules out.` },
-        { text: `Stop the pick until the walkway is cleared or the load is rerouted, then restart.`, correct: true, fb: `Prompt corrective measures. That's what you're authorized for.` },
-        { text: `Write it up for the Thursday safety meeting.`, correct: false, fb: `Not prompt. The load flies in two minutes.` }
+        { text: `Lo dejas pasar. Ray es el capataz y es su cuadrilla.`, correct: false, fb: `Verlo y dejarlo pasar es exactamente lo que la definición descarta.` },
+        { text: `Detienes la maniobra hasta que se despeje el pasillo o se cambie la ruta de la carga, y luego reanudas.`, correct: true, fb: `Medidas correctivas de inmediato. Para eso tienes autoridad.` },
+        { text: `Lo anotas para la reunión de seguridad del jueves.`, correct: false, fb: `Eso no es de inmediato. La carga sube en dos minutos.` }
       ],
-      explain: `A competent person identifies existing and predictable hazards and is authorized to take prompt corrective measures to eliminate them. Route loads so nobody is under them.`, cite: '1926.32(f); 1926.1425(a)' },
-    { question: `A laborer who isn't the signal person gives an emergency stop. Bev should:`,
+      explain: `Una persona competente identifica peligros existentes y previsibles y tiene autoridad para tomar medidas correctivas de inmediato para eliminarlos. Pasa las cargas por donde nadie esté debajo.`, cite: '1926.32(f); 1926.1425(a)' },
+    { question: `Un ayudante que no es el señalero da la señal de parada de emergencia. Bev debe:`,
       options: [
-        { text: `Ignore it; only the signal person signals.`, correct: false, fb: `Stop and emergency stop are the exception.` },
-        { text: `Obey it and stop.`, correct: true, fb: `Whoever gives it.` },
-        { text: `Finish the swing, then stop.`, correct: false, fb: `Stop now, not after.` }
+        { text: `Ignorarla; solo el señalero da señales.`, correct: false, fb: `La parada y la parada de emergencia son la excepción.` },
+        { text: `Obedecerla y detenerse.`, correct: true, fb: `La dé quien la dé.` },
+        { text: `Terminar el giro y luego detenerse.`, correct: false, fb: `Se detiene ya, no después.` }
       ],
-      explain: `Anyone aware of a safety problem gives a stop or emergency stop, and the operator obeys it no matter who gives it.`, cite: '1926.1417(y); 1926.1419(j)' },
-    { question: `Bev refuses a pick over a wind concern. Marco tells you, the competent person, to overrule her. Until when can she hold?`,
+      explain: `Cualquiera que se dé cuenta de un problema de seguridad da la señal de parar o de parada de emergencia, y el operador la obedece sin importar quién la dé.`, cite: '1926.1417(y); 1926.1419(j)' },
+    { question: `Bev rechaza una maniobra por el viento. Marco te dice a ti, la persona competente, que anules su decisión. ¿Hasta cuándo puede ella mantener la parada?`,
       options: [
-        { text: `Until the competent person tells her to go.`, correct: false, fb: `Your authority backs a stop. It doesn't override it.` },
-        { text: `Until a qualified person determines that safety has been assured.`, correct: true, fb: `That's the rule.` },
-        { text: `Fifteen minutes, then she must resume.`, correct: false, fb: `There's no time limit.` }
+        { text: `Hasta que la persona competente le diga que siga.`, correct: false, fb: `Tu autoridad respalda una parada. No la anula.` },
+        { text: `Hasta que una persona calificada determine que la seguridad está asegurada.`, correct: true, fb: `Esa es la regla.` },
+        { text: `Quince minutos, y luego tiene que reanudar.`, correct: false, fb: `No hay límite de tiempo.` }
       ],
-      explain: `The operator has authority to stop and refuse to handle loads until a qualified person has determined that safety has been assured.`, cite: '1926.1418' },
-    { question: `A new signal person arrives for the afternoon picks. As the competent person, what's your part?`,
+      explain: `El operador tiene autoridad para detener y negarse a manejar cargas hasta que una persona calificada determine que la seguridad está asegurada.`, cite: '1926.1418' },
+    { question: `Llega un señalero nuevo para las maniobras de la tarde. Como persona competente, ¿qué te toca a ti?`,
       options: [
-        { text: `Give them a practical test on the hand signals.`, correct: false, fb: `That's a qualified evaluator's job, not yours.` },
-        { text: `Confirm their qualification documentation is available at the site and lists the type of signaling they'll use.`, correct: true, fb: `Right. Check it's there; don't evaluate.` },
-        { text: `Nothing. Signal persons are the operator's business.`, correct: false, fb: `The paperwork has to be on site before they signal. You check.` }
+        { text: `Hacerle una prueba práctica de las señales manuales.`, correct: false, fb: `Eso le toca a un evaluador calificado, no a ti.` },
+        { text: `Confirmar que su documentación de calificación esté disponible en la obra e incluya el tipo de señales que va a usar.`, correct: true, fb: `Correcto. Revisa que esté ahí; no lo evalúes.` },
+        { text: `Nada. Los señaleros son asunto del operador.`, correct: false, fb: `Los papeles tienen que estar en la obra antes de que dé señales. Tú lo revisas.` }
       ],
-      explain: `The employer keeps the signal person's documentation, from a qualified evaluator, available at the site, listing each type of signaling the person is qualified for.`, cite: '1926.1428(a)' }
+      explain: `El empleador mantiene disponible en la obra la documentación del señalero, emitida por un evaluador calificado, con cada tipo de señal para la que está calificado.`, cite: '1926.1428(a)' }
   ] }
 });

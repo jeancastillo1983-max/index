@@ -3,135 +3,136 @@
    Objectives: why the rigging competent person decides how most lifts end;
    how designation works (this knowledge course + the safety manager's field
    verification + the employer's grant of authority, 1926.32(f)).
+   Spanish edition (rigging-signal-person-es).
    ========================================================================== */
 COURSE.addModule({
-  id: 'm0', num: 0, title: 'Start here: why you, why now', minutes: 10,
+  id: 'm0', num: 0, title: 'Empieza aquí: por qué tú, por qué ahora', minutes: 10,
   build: 'Rise',
-  tagline: 'You\'ve been named the one who sees it first and stops it fastest.',
+  tagline: 'Te nombraron a ti: el que lo ve primero y lo detiene más rápido.',
   hero: 'img_m0_hero',
   objectives: [
-    'Explain why the rigging competent person is the last check before the hook moves.',
-    'Describe how designation works: this knowledge course, the safety manager\'s field verification, and the employer\'s grant of authority to take prompt corrective measures.'
+    'Explicar por qué la persona competente en aparejos es la última revisión antes de que se mueva el gancho.',
+    'Describir cómo funciona la designación: este curso de conocimientos, la verificación en campo del gerente de seguridad y la autoridad que te da el empleador para tomar medidas correctivas de inmediato.'
   ],
   citations: ['1926.32(f)', '1926.251(a)(6)', '1926.1428(a)', '1926.1401'],
   kc: false,
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l1', title: 'Why you, on every lift', minutes: 5, blocks: [
-      { type: 'hero', kicker: 'Module 0 · Start here', title: 'Why you, why now',
-        text: `You've been named the rigging competent person. You see the hazard first, and you're allowed to fix it. Ten minutes on what that means.`,
+    { id: 'm0-l1', title: 'Por qué tú, en cada izaje', minutes: 5, blocks: [
+      { type: 'hero', kicker: 'Módulo 0 · Empieza aquí', title: 'Por qué tú, por qué ahora',
+        text: `Te nombraron persona competente en aparejos. Tú ves el peligro primero, y tienes permiso para arreglarlo. Diez minutos sobre lo que eso significa.`,
         media: 'img_m0_hero',
-        narration: `Welcome back to Riverside. Somebody looked at this crew and decided you're the one who checks the rigging and runs the lift zone. Let's talk about why that matters, and why it's you.`,
-        sb: { visual: 'Full-bleed photo: mobile crane picking steel on a frame, crew clear of the load, full PPE.', search: 'mobile crane steel beam lift construction', build: 'Rise: Cover page + Banner block with image overlay.' } },
+        narration: `Bienvenido otra vez a Riverside. Alguien miró a esta cuadrilla y decidió que tú eres quien revisa los aparejos y controla la zona del izaje. Hablemos de por qué eso importa, y de por qué te toca a ti.`,
+        sb: { visual: 'Foto a sangre completa: grúa móvil izando acero en una estructura, la cuadrilla lejos de la carga, con todo su equipo de protección personal.', search: 'mobile crane steel beam lift construction', build: 'Rise: página de portada + bloque de banner con imagen superpuesta.' } },
 
       { type: 'quote', speaker: 'ray', mood: 'pushback',
-        text: `I've hung more iron than this course has slides. Hook it, tag it, fly it.`,
-        narration: `That's Ray, our foreman. Twenty-eight years. He's not wrong about the iron.` },
+        text: `He colgado más acero que diapositivas tiene este curso. Engánchalo, ponle el cabo guía y súbelo.`,
+        narration: `Ese es Ray, nuestro capataz. Veintiocho años. En lo del acero no se equivoca.` },
       { type: 'quote', speaker: 'tasha', mood: 'calm',
-        text: `Hook it, tag it, fly it. And somebody checks the gear, the weight, and who's under it, every day. Now that somebody is me.`,
-        narration: `I'm Tasha, lead hand, and I just got named the rigging competent person on this job. I'll walk you through it. Ray has the hands. This course is about the calls.` },
+        text: `Engánchalo, ponle el cabo guía y súbelo. Y alguien revisa el equipo, el peso y quién está debajo, todos los días. Ahora ese alguien soy yo.`,
+        narration: `Soy Tasha, líder de cuadrilla, y me acaban de nombrar persona competente en aparejos en esta obra. Te voy a guiar. Ray tiene las manos. Este curso trata de las decisiones.` },
 
       { type: 'poll', id: 'm0-poll-stop',
-        question: `Be honest. In the last month, how many picks did you watch go that you'd have stopped if it were your call?`,
+        question: `Sé honesto. En el último mes, ¿cuántas maniobras viste salir que tú habrías detenido si la decisión fuera tuya?`,
         options: [
-          { label: 'None', pct: 11 },
-          { label: 'One or two', pct: 38 },
-          { label: 'Most weeks, a few', pct: 35 },
-          { label: 'More than I can count', pct: 16 }
+          { label: 'Ninguna', pct: 11 },
+          { label: 'Una o dos', pct: 38 },
+          { label: 'Unas cuantas casi cada semana', pct: 35 },
+          { label: 'Más de las que puedo contar', pct: 16 }
         ],
-        note: `Scripted peer results for this course. Most new competent persons land in the middle. Every one of those picks held. That time.`,
-        narration: `Pick the true one, not the good-looking one. Nobody sees your answer but you.`,
-        sb: { visual: 'Four large tap targets; bar chart animates in after the choice.', search: 'construction foreman thinking crane', build: 'Storyline: freeform pick-one, unscored. Results layer shows static bars 11/38/35/16. Variable Poll_M0 kept for the M8 debrief.' } },
+        note: `Resultados de compañeros preparados para este curso. La mayoría de las personas competentes nuevas cae en el medio. Todas esas maniobras aguantaron. Esa vez.`,
+        narration: `Escoge la verdadera, no la que se ve bien. Nadie ve tu respuesta más que tú.`,
+        sb: { visual: 'Cuatro botones grandes para tocar; después de elegir aparece una gráfica de barras animada.', search: 'construction foreman thinking crane', build: 'Storyline: elegir una opción de forma libre, sin calificación. La capa de resultados muestra barras fijas 11/38/35/16. Se guarda la variable Poll_M0 para el repaso final del M8.' } },
 
-      { type: 'text', heading: 'What goes wrong on a lift',
-        body: [`Loads rarely drop because the crane is weak. They drop because the weight was a guess, the angle was flat, the sling was cut, two people signaled, or someone stood under it.`,
-               `Every one of those can be caught on the ground, before the hook moves. That's your job now.`],
-        narration: `When a pick goes bad, it's rarely the crane. It's a guessed weight, a flat angle, a cut sling, or somebody underneath. All of it is catchable on the ground.` },
+      { type: 'text', heading: 'Qué sale mal en un izaje',
+        body: [`Las cargas casi nunca se caen porque la grúa sea débil. Se caen porque el peso fue un cálculo al tanteo, el ángulo estaba muy plano, la eslinga estaba cortada, dos personas dieron señales o alguien se paró debajo.`,
+               `Todo eso se puede detectar en el suelo, antes de que se mueva el gancho. Ese es tu trabajo ahora.`],
+        narration: `Cuando una maniobra sale mal, casi nunca es la grúa. Es un peso adivinado, un ángulo muy plano, una eslinga cortada o alguien debajo. Todo eso se puede detectar en el suelo.` },
 
-      { type: 'text', heading: 'Why the competent person matters on a lift',
-        body: [`Each day before use, a <b>competent person designated by the employer</b> inspects every sling and its fastenings, and pulls damaged ones out of service immediately. <cite>1926.251(a)(6)</cite>`,
-               `You also see the hazards that are coming, not just the ones in front of you, and you're authorized to fix them fast. <cite>1926.32(f)</cite>`],
-        narration: `Two things set you apart. You do the daily sling inspection. And you see what's coming, with the authority to fix it first.` },
+      { type: 'text', heading: 'Por qué importa la persona competente en un izaje',
+        body: [`Cada día antes de usarlas, una <b>persona competente designada por el empleador</b> inspecciona cada eslinga y sus sujeciones, y retira de servicio de inmediato las que estén dañadas. <cite>1926.251(a)(6)</cite>`,
+               `Además ves los peligros que vienen, no solo los que tienes enfrente, y tienes autoridad para corregirlos rápido. <cite>1926.32(f)</cite>`],
+        narration: `Dos cosas te hacen diferente. Tú haces la inspección diaria de las eslingas. Y ves lo que viene, con la autoridad para corregirlo primero.` },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check',
-        body: `Think of the last pick on your job. Who inspected the slings that morning? Who knew the weight? Who would have stopped it, and did they know they could?`,
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo',
+        body: `Piensa en la última maniobra en tu obra. ¿Quién inspeccionó las eslingas esa mañana? ¿Quién sabía el peso? ¿Quién la habría detenido, y sabía que podía hacerlo?`,
         input: true,
-        narration: `Take a second. Not the textbook answer. The last pick you actually saw.` },
+        narration: `Tómate un segundo. No la respuesta del libro. La última maniobra que de verdad viste.` },
 
       { type: 'video', media: 'vid_m0',
-        caption: `A short look at crane and rigging hazards from a credible safety source.`,
-        watchFor: `Count how many problems a competent person on the ground could have caught before the lift.`,
-        narration: `Watch this one and keep a count. How many of these problems could someone on the ground have caught before the hook moved?`,
-        sb: { visual: 'Embedded YouTube video with poster and caption.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed block (YouTube). Storyline: Web Object.' } },
+        caption: `Un video corto sobre los peligros de grúas y aparejos, de una fuente de seguridad confiable (video en inglés).`,
+        watchFor: `Cuenta cuántos problemas pudo haber detectado una persona competente en el suelo antes del izaje.`,
+        narration: `Mira este video y lleva la cuenta. ¿Cuántos de estos problemas pudo haber detectado alguien en el suelo antes de que se moviera el gancho?`,
+        sb: { visual: 'Video de YouTube incrustado con imagen de portada y pie de foto.', search: 'n/a (web video)', build: 'Rise: Multimedia > bloque Embed (YouTube). Storyline: objeto web.' } },
 
-      { type: 'continue', label: 'Meet the crew' }
+      { type: 'continue', label: 'Conoce a la cuadrilla' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm0-l2', title: 'The crew, the job, the path to designation', minutes: 5, blocks: [
+    { id: 'm0-l2', title: 'La cuadrilla, la obra y el camino a la designación', minutes: 5, blocks: [
       { type: 'mcq', id: 'm0-q-designated',
-        question: `Gut check. You pass this course's final exam on Friday. When are you the rigging competent person at Riverside?`,
+        question: `Pregunta rápida. Pasas el examen final de este curso el viernes. ¿Cuándo eres la persona competente en aparejos en Riverside?`,
         options: [
-          { text: `Friday afternoon. The certificate makes it official.`, correct: false, fb: `Not yet. The certificate covers the knowledge part only.` },
-          { text: `After Jordan signs your field verification on live lifts and the company gives you authority to take prompt corrective measures.`, correct: true, fb: `Right. Knowledge, then proof on a real lift, then authority.` },
-          { text: `As soon as Bev, the operator, says you know your stuff.`, correct: false, fb: `Bev's trust matters on the lift, but designation is the employer's call.` }
+          { text: `El viernes en la tarde. El certificado lo hace oficial.`, correct: false, fb: `Todavía no. El certificado cubre solo la parte de conocimientos.` },
+          { text: `Cuando Jordan firme tu verificación en campo en izajes reales y la empresa te dé autoridad para tomar medidas correctivas de inmediato.`, correct: true, fb: `Correcto. Conocimientos, luego la prueba en un izaje real, luego la autoridad.` },
+          { text: `En cuanto Bev, la operadora, diga que sabes lo que haces.`, correct: false, fb: `La confianza de Bev importa en el izaje, pero la designación la decide el empleador.` }
         ],
-        explain: `A competent person can identify existing and predictable hazards and is authorized to take prompt corrective measures. This course builds the first part. Your employer grants the second, after the field verification.`,
+        explain: `Una persona competente puede identificar peligros existentes y previsibles, y tiene autoridad para tomar medidas correctivas de inmediato. Este curso construye la primera parte. Tu empleador te da la segunda, después de la verificación en campo.`,
         cite: '1926.32(f)',
-        narration: `Before I explain how designation works, take a guess.`,
-        sb: { build: 'Storyline: pick-one, feedback layer per option, unscored. Rise: Knowledge Check block.' } },
+        narration: `Antes de explicarte cómo funciona la designación, adivina.`,
+        sb: { build: 'Storyline: elegir una opción, capa de retroalimentación por opción, sin calificación. Rise: bloque Knowledge Check.' } },
 
-      { type: 'text', heading: 'Riverside, lift season',
-        body: [`Steel is topping out. Next come roof steel, a 6,800 lb rooftop unit, curtain-wall panels on every floor, and rebar bundles every morning.`,
-               `A 90-ton mobile crane on the east lot. A 13.8 kV line along River Road. Two weeks behind.`],
-        narration: `Riverside is in lift season. Roof steel, a rooftop unit, curtain wall, rebar. One crane, a power line on River Road, and two weeks behind.` },
+      { type: 'text', heading: 'Riverside, temporada de izajes',
+        body: [`La estructura de acero está por terminar. Luego vienen el acero del techo, una unidad de techo de 6,800 libras, paneles de muro cortina en cada piso y atados de varilla cada mañana.`,
+               `Una grúa móvil de 90 toneladas en el lote este. Una línea de 13.8 kV a lo largo de River Road. Dos semanas de atraso.`],
+        narration: `Riverside está en temporada de izajes. Acero del techo, una unidad de techo, muro cortina, varilla. Una grúa, una línea eléctrica en River Road y dos semanas de atraso.` },
 
       { type: 'charintro', characters: ['tasha', 'ray', 'dee', 'marco', 'safety', 'bev', 'andre', 'nico'],
-        narration: `Meet the crew. Ray, foreman. Dee, our apprentice on the tag lines. Marco, superintendent. Jordan, safety manager, who signs my field verification. Bev in the crane seat. Andre, our qualified signal person. And Nico, connecting steel up top.`,
-        sb: { visual: 'Eight character cards with illustrated avatars, name, role, one line.', search: 'construction worker portrait hard hat', build: 'Rise: Flashcard grid or Image & Text ×8. Storyline: character states.' } },
+        narration: `Conoce a la cuadrilla. Ray, capataz. Dee, nuestra aprendiz en los cabos guía. Marco, superintendente. Jordan, gerente de seguridad, que firma mi verificación en campo. Bev en el asiento de la grúa. Andre, nuestro señalero calificado. Y Nico, conectando acero allá arriba.`,
+        sb: { visual: 'Ocho tarjetas de personajes con avatares ilustrados, nombre, puesto y una línea.', search: 'construction worker portrait hard hat', build: 'Rise: cuadrícula de tarjetas (Flashcard) o Image & Text ×8. Storyline: estados de los personajes.' } },
 
       { type: 'quote', speaker: 'bev', mood: 'calm',
-        text: `I can't see what you see down there. Check it before it gets to me, and give me one clear voice.`,
-        narration: `Bev counts on the ground to catch what she can't see from the seat. That's you now.` },
+        text: `Yo no veo lo que tú ves allá abajo. Revísalo antes de que me llegue, y dame una sola voz clara.`,
+        narration: `Bev cuenta con que en el suelo detecten lo que ella no ve desde el asiento. Ahora esa eres tú.` },
 
-      { type: 'process', title: 'How you become the rigging competent person',
+      { type: 'process', title: 'Cómo llegas a ser la persona competente en aparejos',
         steps: [
-          { title: '1. Learn it here', body: `Weights, angles, rigging approval, daily inspection, signals, the lift zone, leading the crew. This course is the knowledge half.` },
-          { title: '2. Field verification', body: `Jordan watches you do eight things on live lifts, like the daily inspection and a stop, and marks each observed, pass or redo, with a date and signature.` },
-          { title: '3. Authority from your employer', body: `The company authorizes you to take prompt corrective measures: tag out gear, change the plan, stop the pick. <cite>1926.32(f)</cite>` },
-          { title: 'What it doesn\'t make you', body: `Not a signal person: that takes a qualified evaluator's tests. <cite>1926.1428(a)</cite> Not automatically a qualified rigger: the employer judges that separately. <cite>1926.1401</cite>` }
+          { title: '1. Apréndelo aquí', body: `Pesos, ángulos, aprobación de aparejos, inspección diaria, señales, la zona del izaje y cómo dirigir a la cuadrilla. Este curso es la mitad de conocimientos.` },
+          { title: '2. Verificación en campo', body: `Jordan te observa hacer ocho cosas en izajes reales, como la inspección diaria y una parada, y marca cada una como observada, aprobada o por repetir, con fecha y firma.` },
+          { title: '3. Autoridad de tu empleador', body: `La empresa te autoriza a tomar medidas correctivas de inmediato: etiquetar fuera de servicio el equipo, cambiar el plan, detener la maniobra. <cite>1926.32(f)</cite>` },
+          { title: 'Lo que no te hace', body: `No te hace señalero: eso requiere las pruebas de un evaluador calificado. <cite>1926.1428(a)</cite> No te hace aparejador calificado de forma automática: eso lo juzga el empleador por separado. <cite>1926.1401</cite>` }
         ],
-        narration: `Three steps. Learn it here. Jordan verifies it on live lifts. The company gives you authority. And it doesn't make you a signal person or a qualified rigger.`,
-        sb: { build: 'Rise: Process block, 4 steps, icon per step.' } },
+        narration: `Tres pasos. Lo aprendes aquí. Jordan lo verifica en izajes reales. La empresa te da la autoridad. Y nada de eso te hace señalero ni aparejador calificado.`,
+        sb: { build: 'Rise: bloque Process, 4 pasos, un ícono por paso.' } },
 
       { type: 'coursemap',
-        narration: `Here's the map. Eight modules and a final exam, about four and a half hours. The course bookmarks where you stop, so you can do a module at lunch.`,
-        sb: { visual: 'Riverside lift-season timeline: modules as phases of the job.', search: 'construction schedule timeline', build: 'Rise: Timeline/Process block generated from the module list.' } },
+        narration: `Aquí está el mapa. Ocho módulos y un examen final, unas cuatro horas y media. El curso guarda dónde te quedaste, así que puedes hacer un módulo a la hora de la comida.`,
+        sb: { visual: 'Línea de tiempo de la temporada de izajes en Riverside: los módulos como fases de la obra.', search: 'construction schedule timeline', build: 'Rise: bloque Timeline/Process generado a partir de la lista de módulos.' } },
 
       { type: 'accordion',
         items: [
-          { title: 'Time and bookmarking', body: `About 4.5 hours in 10 parts. Modules run 10 to 35 minutes. The course remembers where you stopped.` },
-          { title: 'Knowledge checks', body: `Practice questions at the end of Modules 1 to 7. Not graded. Feedback tells you why and shows the rule.` },
-          { title: 'Final exam', body: `35 questions from Riverside. You need 80% overall <b>and all 7 critical items</b>, like stopping an unsafe pick and power-line clearance. 3 attempts.` },
-          { title: 'Field verification', body: `Eight items on live lifts, signed by your safety manager. The printable sign-off sheet is in the capstone module.` },
-          { title: 'What the certificate means', body: `It says you finished the knowledge part. It does <b>not</b> designate you. The signed field verification and your employer's grant of authority do.` }
+          { title: 'Tiempo y marcador', body: `Unas 4.5 horas en 10 partes. Los módulos duran de 10 a 35 minutos. El curso recuerda dónde te quedaste.` },
+          { title: 'Repasos de conocimientos', body: `Preguntas de práctica al final de los Módulos 1 a 7. No cuentan para la calificación. La retroalimentación te dice por qué y te muestra la regla.` },
+          { title: 'Examen final', body: `35 preguntas sobre Riverside. Necesitas 80% en total <b>y las 7 preguntas críticas</b>, como detener una maniobra insegura y la distancia a las líneas eléctricas. 3 intentos.` },
+          { title: 'Verificación en campo', body: `Ocho puntos en izajes reales, firmados por tu gerente de seguridad. La hoja de aprobación para imprimir está en el módulo final.` },
+          { title: 'Lo que significa el certificado', body: `Dice que terminaste la parte de conocimientos. <b>No</b> te designa. Te designan la verificación en campo firmada y la autoridad que te da tu empleador.` }
         ],
-        narration: `Open these when you want details. Read the last one twice.` },
+        narration: `Ábrelos cuando quieras los detalles. Lee el último dos veces.` },
 
-      { type: 'callout', variant: 'warning', title: 'The certificate is not the designation',
-        body: `You're the competent person when two things are true: you can identify existing and predictable hazards, and your employer has authorized you to correct them promptly. This course builds the first. The field verification and your employer grant the second.`,
+      { type: 'callout', variant: 'warning', title: 'El certificado no es la designación',
+        body: `Eres la persona competente cuando se cumplen dos cosas: puedes identificar peligros existentes y previsibles, y tu empleador te autorizó a corregirlos de inmediato. Este curso construye lo primero. La verificación en campo y tu empleador te dan lo segundo.`,
         cite: '1926.32(f)',
-        narration: `Passing a course doesn't make you competent. Seeing the hazards, and having the authority to fix them, does.` },
+        narration: `Pasar un curso no te hace competente. Ver los peligros, y tener la autoridad para corregirlos, sí.` },
 
       { type: 'reflect', id: 'm0-reflect-pick',
-        prompt: `What's one pick on your job right now you'd want to run differently once you're the competent person?`,
-        placeholder: `e.g. the rebar bundles we fly over the walkway every morning…`,
-        narration: `One gut check before we start. Private. Nobody sees it but you.` },
+        prompt: `¿Qué maniobra en tu obra ahora mismo te gustaría hacer diferente cuando seas la persona competente?`,
+        placeholder: `p. ej., los atados de varilla que pasamos por encima del pasillo cada mañana…`,
+        narration: `Una pregunta rápida antes de empezar. Es privada. Nadie la ve más que tú.` },
 
-      { type: 'callout', variant: 'monday', title: 'Before Monday',
-        body: `Ask your safety manager three things: who signs your field verification, what you'll be authorized to stop or tag out, and who on the crew is a qualified rigger for which tasks. Write the answers down.`,
-        narration: `Before Monday, ask your safety manager three questions. Who signs my field verification? What can I stop or tag out? And who's a qualified rigger for what?` }
+      { type: 'callout', variant: 'monday', title: 'Antes del lunes',
+        body: `Hazle tres preguntas a tu gerente de seguridad: quién firma tu verificación en campo, qué vas a tener autoridad para detener o etiquetar fuera de servicio, y quién en la cuadrilla es aparejador calificado y para qué tareas. Anota las respuestas.`,
+        narration: `Antes del lunes, hazle tres preguntas a tu gerente de seguridad. ¿Quién firma mi verificación en campo? ¿Qué puedo detener o etiquetar fuera de servicio? ¿Y quién es aparejador calificado y para qué?` }
     ] }
   ]
 });

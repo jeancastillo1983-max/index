@@ -7,109 +7,109 @@
    Facts: docs/rigging-signal-person/facts-subpart-cc.md §4, §5, §8.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm5', num: 5, title: 'Signals and communication on your lift', minutes: 25,
+  id: 'm5', num: 5, title: 'Señales y comunicación en tu izaje', minutes: 25,
   build: 'Storyline',
-  tagline: 'Bev can only move the hook as well as we talk to her. Setting that up is my job.',
+  tagline: 'Bev solo puede mover el gancho tan bien como le hablemos. Organizar eso es mi trabajo.',
   hero: 'img_m5_hero',
   objectives: [
-    'Recognize when a signal person is required: the load or its landing is out of the operator\'s full view, the view in the direction of travel is blocked, or site conditions call for one.',
-    'Confirm the signal person\'s qualification documentation is on site and lists the type of signaling used today.',
-    'Recognize the 19 Standard Method hand signals, including stop and emergency stop, and make sure the chart is posted.',
-    'Enforce one signal person at a time, anyone\'s stop, directions from the operator\'s view, the radio and voice protocol, and stop when communication is lost.'
+    'Reconocer cuándo se requiere un señalero: la carga o su punto de aterrizaje no está a plena vista del operador, la vista en la dirección de desplazamiento está bloqueada, o las condiciones de la obra lo piden.',
+    'Confirmar que la documentación de calificación del señalero está en la obra y menciona el tipo de señales que se usan hoy.',
+    'Reconocer las 19 señales manuales del método estándar, incluidas Parar y Parada de emergencia, y asegurarte de que la tabla esté publicada.',
+    'Hacer cumplir un solo señalero a la vez, que cualquiera puede dar la parada, las direcciones desde la vista del operador, el protocolo de radio y voz, y parar cuando se pierde la comunicación.'
   ],
   citations: ['29 CFR 1926.1419(a)', '29 CFR 1926.1419(c)', '29 CFR 1926.1419(f)', '29 CFR 1926.1419(h)', '29 CFR 1926.1419(j)', '29 CFR 1926.1419(k)',
     '29 CFR 1926.1419(m)', '29 CFR 1926.1420', '29 CFR 1926.1421', '29 CFR 1926.1422', '29 CFR 1926.1417(y)', '29 CFR 1926.1428(a)', 'Appendix A to Subpart CC'],
   jobAids: [
-    { title: 'Hand-signal chart', file: 'jobaids/hand-signal-chart.html', pdf: 'jobaids/pdf/hand-signal-chart.pdf',
-      desc: 'All 19 Standard Method signals with figures. Post it on the equipment or near the hoisting work.' }
+    { title: 'Tabla de señales manuales', file: 'jobaids/hand-signal-chart.html', pdf: 'jobaids/pdf/hand-signal-chart.pdf',
+      desc: 'Las 19 señales del método estándar, con figuras. Publícala en el equipo o cerca del trabajo de izaje.' }
   ],
   lessons: [
 
     /* ------------------------------------------------------------------ */
-    { id: 'm5-l1', title: 'When the operator can\'t see it', minutes: 10, blocks: [
-      { type: 'hero', kicker: 'Module 5 · Signals', title: 'Signals and communication on your lift',
-        text: 'Bev has 24 years in the seat. She still can\'t see through four floors of steel. Making sure someone can is on me.',
+    { id: 'm5-l1', title: 'Cuando el operador no lo puede ver', minutes: 10, blocks: [
+      { type: 'hero', kicker: 'Módulo 5 · Señales', title: 'Señales y comunicación en tu izaje',
+        text: 'Bev tiene 24 años en la cabina. Aun así no puede ver a través de cuatro pisos de acero. Asegurarme de que alguien sí pueda ver me toca a mí.',
         media: 'img_m5_hero',
-        narration: 'This module is about the conversation between the ground and the seat. Bev is as good an operator as I\'ve worked with, and she still can\'t see through four floors of steel. As the competent person, I make sure the right voice is set up before the hook moves.',
-        sb: { visual: 'Photo: signal person in full PPE in the operator\'s line of sight, crane behind.', search: 'crane signal person hand signals', build: 'Rise: Banner. Storyline scenes below embedded.' } },
+        narration: 'Este módulo trata de la conversación entre el suelo y la cabina. Bev es de las mejores operadoras con las que he trabajado, y aun así no puede ver a través de cuatro pisos de acero. Como persona competente, me aseguro de que la voz correcta esté lista antes de que se mueva el gancho.',
+        sb: { visual: 'Foto: señalero con todo su equipo de protección, en la línea de vista del operador, con la grúa atrás.', search: 'crane signal person hand signals', build: 'Rise: Banner. Escenas de Storyline incrustadas abajo.' } },
 
-      { type: 'scenario', id: 'm5-open', title: 'Decide first: Nico\'s beam at Level 4',
-        intro: 'East lot, 7:20 a.m. Bev is picking a W12×26 roof beam. Nico is waiting to connect it at Level 4, on the far side of the frame. You\'re Tasha, the competent person on this lift.',
+      { type: 'scenario', id: 'm5-open', title: 'Decide primero: la viga de Nico en el Nivel 4',
+        intro: 'Lote este, 7:20 a. m. Bev está izando una viga de techo W12×26. Nico espera para conectarla en el Nivel 4, del otro lado de la estructura. Tú eres Tasha, la persona competente en este izaje.',
         start: 'q',
-        narration: 'Decide first. Nico is waiting at Level 4, on the far side of the frame from Bev. Ray is on the ground near the crane. You\'re the competent person. What do you set up before the hook moves?',
-        sb: { visual: 'Art: crane on the east lot, beam rising; Nico at L4 behind columns, out of the cab\'s view.', search: 'ironworker connector steel beam crane', build: 'Storyline: one decision slide, three choices → feedback layer per choice → continue. Variable M5_Open.' },
+        narration: 'Decide primero. Nico espera en el Nivel 4, del otro lado de la estructura, lejos de Bev. Ray está en el suelo cerca de la grúa. Tú eres la persona competente. ¿Qué organizas antes de que se mueva el gancho?',
+        sb: { visual: 'Arte: grúa en el lote este, viga subiendo; Nico en el N4 detrás de las columnas, fuera de la vista de la cabina.', search: 'ironworker connector steel beam crane', build: 'Storyline: una diapositiva de decisión, tres opciones → capa de retroalimentación por opción → continuar. Variable M5_Open.' },
         nodes: {
-          q: { speaker: 'ray', text: '“Bev can see the beam come up. Nico can holler when it\'s close. We\'ve done it that way forever.” Once the beam passes Level 3 it\'s behind the frame, out of Bev\'s view.',
+          q: { speaker: 'ray', text: '“Bev puede ver la viga cuando sube. Nico le grita cuando esté cerca. Siempre lo hemos hecho así.” Cuando la viga pasa el Nivel 3, queda detrás de la estructura, fuera de la vista de Bev.',
             choices: [
-              { text: 'Put Andre where Bev can see him and he can see the landing, or on a tested radio. Check his documentation is on site first.', next: 'good', tone: 'good',
-                fb: 'Right. The landing is out of Bev\'s full view, so a signal person is required. You confirm the paperwork; you don\'t test him.', cite: '1926.1419(a)(1) · 1926.1428(a)(3)' },
-              { text: 'Let Nico wave her in himself from Level 4.', next: 'ok', tone: 'ok',
-                fb: 'Only if Nico is a qualified signal person with documentation on site, and Bev can actually see him. Behind the columns, she can\'t.', cite: '1926.1419(a) · 1926.1428(a)' },
-              { text: 'Ray\'s right. Bev\'s been doing this 24 years. She\'ll feel it.', next: 'bad', tone: 'bad',
-                fb: 'Experience doesn\'t see through steel. When the load or its landing is out of the operator\'s full view, a signal person is required.', cite: '1926.1419(a)(1)' }
+              { text: 'Poner a Andre donde Bev lo vea y él vea el punto de aterrizaje, o con un radio probado. Primero revisar que su documentación esté en la obra.', next: 'good', tone: 'good',
+                fb: 'Correcto. El punto de aterrizaje no está a plena vista de Bev, así que se requiere un señalero. Tú confirmas los papeles; no lo evalúas.', cite: '1926.1419(a)(1) · 1926.1428(a)(3)' },
+              { text: 'Dejar que Nico mismo le haga señas desde el Nivel 4.', next: 'ok', tone: 'ok',
+                fb: 'Solo si Nico es señalero calificado con su documentación en la obra, y Bev de verdad lo puede ver. Detrás de las columnas, no puede.', cite: '1926.1419(a) · 1926.1428(a)' },
+              { text: 'Ray tiene razón. Bev lleva 24 años en esto. Lo va a sentir.', next: 'bad', tone: 'bad',
+                fb: 'La experiencia no ve a través del acero. Cuando la carga o su punto de aterrizaje no está a plena vista del operador, se requiere un señalero.', cite: '1926.1419(a)(1)' }
             ] },
-          good: { end: true, outcome: 'good', title: 'One voice, in view',
-            text: 'Andre\'s documentation is in the site binder and lists radio. He goes up, tests the radio with Bev on the dedicated channel, and calls the beam in. Nico never has to holler.', cite: '1926.1420' },
-          ok: { end: true, outcome: 'ok', title: 'Close, but check two things',
-            text: 'Is Nico\'s signal person documentation on site? Can Bev see his hands from the cab? If either answer is no, use Andre or a radio.', cite: '1926.1428(a)(3)' },
-          bad: { end: true, outcome: 'bad', title: 'Blind pick',
-            text: 'The beam swings into a column at Level 4 and Nico has nowhere to go. Hollering isn\'t a signal system. I stop it and get a signal person in place first.', cite: '1926.1419(a)(1)' }
+          good: { end: true, outcome: 'good', title: 'Una sola voz, a la vista',
+            text: 'La documentación de Andre está en la carpeta de la obra y menciona radio. Él sube, prueba el radio con Bev en el canal dedicado y guía la viga. Nico nunca tiene que gritar.', cite: '1926.1420' },
+          ok: { end: true, outcome: 'ok', title: 'Casi, pero revisa dos cosas',
+            text: '¿Está en la obra la documentación de señalero de Nico? ¿Bev puede ver sus manos desde la cabina? Si alguna respuesta es no, usa a Andre o un radio.', cite: '1926.1428(a)(3)' },
+          bad: { end: true, outcome: 'bad', title: 'Izaje a ciegas',
+            text: 'La viga se balancea contra una columna en el Nivel 4 y Nico no tiene a dónde moverse. Gritar no es un sistema de señales. Lo paro y primero pongo a un señalero en su lugar.', cite: '1926.1419(a)(1)' }
         } },
 
-      { type: 'text', heading: 'Three times you need a signal person',
-        body: ['1. The <b>point of operation</b> (the load\'s travel, or the area near or at where it lands) isn\'t in the operator\'s full view.',
-          '2. The crane is <b>traveling</b> and the view in the direction of travel is blocked.',
-          '3. The operator or the person handling the load says one is needed for <b>site-specific safety</b> reasons.'],
-        narration: 'There are three triggers. The load or its landing is out of the operator\'s full view. The crane is traveling and can\'t see where it\'s going. Or the operator or the person handling the load says we need one. Any one is enough, and I check for all three when I plan the pick.',
-        sb: { visual: 'Three icons: eye with a wall, crane with obstructed path, hand raised.', search: 'crane operator view obstructed', build: 'Rise: Text block with numbered list. Cite 1926.1419(a)(1)–(3).' } },
+      { type: 'text', heading: 'Tres casos en que necesitas un señalero',
+        body: ['1. El <b>punto de operación</b> (el recorrido de la carga, o el área cerca o donde aterriza) no está a plena vista del operador.',
+          '2. La grúa se está <b>desplazando</b> y la vista en la dirección de desplazamiento está bloqueada.',
+          '3. El operador o la persona que maneja la carga dice que hace falta uno por razones de <b>seguridad propias de la obra</b>.'],
+        narration: 'Hay tres casos. La carga o su punto de aterrizaje no está a plena vista del operador. La grúa se está desplazando y no ve hacia dónde va. O el operador o la persona que maneja la carga dice que necesitamos uno. Con uno solo basta, y yo reviso los tres cuando planeo el izaje.',
+        sb: { visual: 'Tres íconos: ojo con una pared, grúa con el camino bloqueado, mano levantada.', search: 'crane operator view obstructed', build: 'Rise: Bloque de texto con lista numerada. Citar 1926.1419(a)(1)–(3).' } },
 
-      { type: 'sort', id: 'm5-need-sort', title: 'Signal person required?',
-        prompt: 'You\'re planning today\'s Riverside picks. Sort each one.',
-        buckets: [{ id: 'yes', label: 'Signal person required' }, { id: 'no', label: 'Not required by the rule' }],
+      { type: 'sort', id: 'm5-need-sort', title: '¿Se requiere señalero?',
+        prompt: 'Estás planeando los izajes de hoy en Riverside. Clasifica cada uno.',
+        buckets: [{ id: 'yes', label: 'Se requiere señalero' }, { id: 'no', label: 'La regla no lo exige' }],
         items: [
-          { text: 'Curtain-wall panel landing at Level 3, inside the slab edge, behind the frame from the cab', bucket: 'yes', fb: 'The landing is out of Bev\'s full view.' },
-          { text: 'Crane walking across the lot with the view blocked by a material trailer', bucket: 'yes', fb: 'Traveling with the view in the direction of travel obstructed.' },
-          { text: 'Rebar bundle set on the ground 40 ft in front of the cab, wide open view, nobody near', bucket: 'no', fb: 'Full view of the load and landing. Bev can still ask for a signal person any time.' },
-          { text: 'Bev says the wind gusts and the crowd at the gate make her want a signal person', bucket: 'yes', fb: 'The operator called it for site-specific safety. That\'s enough.' },
-          { text: 'Dee, on the tag line, says she can\'t see the landing and wants someone to call it', bucket: 'yes', fb: 'The person handling the load can call for one too.' }
+          { text: 'Panel de muro cortina que aterriza en el Nivel 3, dentro del borde de la losa, detrás de la estructura vista desde la cabina', bucket: 'yes', fb: 'El punto de aterrizaje no está a plena vista de Bev.' },
+          { text: 'Grúa que cruza el lote con la vista bloqueada por un tráiler de material', bucket: 'yes', fb: 'Se desplaza con la vista bloqueada en la dirección de desplazamiento.' },
+          { text: 'Atado de varilla que se coloca en el suelo a 40 pies frente a la cabina, con vista despejada y nadie cerca', bucket: 'no', fb: 'Plena vista de la carga y del punto de aterrizaje. Bev igual puede pedir un señalero cuando quiera.' },
+          { text: 'Bev dice que por las ráfagas de viento y la gente en la entrada quiere un señalero', bucket: 'yes', fb: 'La operadora lo pidió por seguridad propia de la obra. Con eso basta.' },
+          { text: 'Dee, en el cabo guía, dice que no ve el punto de aterrizaje y quiere que alguien lo guíe', bucket: 'yes', fb: 'La persona que maneja la carga también puede pedir uno.' }
         ],
-        narration: 'Sort these five picks. Most need a signal person by rule. One doesn\'t, though Bev could still ask.',
-        sb: { visual: 'Two buckets; five text chips.', search: 'crane lift construction site', build: 'Storyline: drag and drop, 5 items, 2 targets; feedback layer per drop. Cite 1926.1419(a)(1)–(3) on each.' } },
+        narration: 'Clasifica estos cinco izajes. La mayoría necesita señalero por regla. Uno no, aunque Bev igual podría pedirlo.',
+        sb: { visual: 'Dos categorías; cinco fichas de texto.', search: 'crane lift construction site', build: 'Storyline: arrastrar y soltar, 5 elementos, 2 destinos; capa de retroalimentación por cada uno. Citar 1926.1419(a)(1)–(3) en cada uno.' } },
 
-      { type: 'callout', variant: 'receipt', title: 'Your check: the documentation, not a test',
-        body: 'I don\'t evaluate or qualify signal persons. A qualified evaluator does that. My check is simple: before anyone signals, their documentation is <b>on site</b> and lists the <b>type of signaling</b> they\'re qualified for, like hand or radio. Wrong type or no paper, they don\'t signal.',
+      { type: 'callout', variant: 'receipt', title: 'Tu revisión: la documentación, no un examen',
+        body: 'Yo no evalúo ni califico señaleros. Eso lo hace un evaluador calificado. Mi revisión es sencilla: antes de que alguien dé señales, su documentación está <b>en la obra</b> y menciona el <b>tipo de señales</b> para el que está calificado, como manuales o por radio. Tipo equivocado o sin papeles, no da señales.',
         cite: '1926.1428(a)',
-        narration: 'One point on qualification. I don\'t test signal persons. That\'s a qualified evaluator\'s job. What I check is that their documentation is on site and lists the type of signaling we\'re using today. No paper, or the wrong type, and they don\'t signal on my lift.' },
+        narration: 'Un punto sobre la calificación. Yo no les hago examen a los señaleros. Eso le toca a un evaluador calificado. Lo que yo reviso es que su documentación esté en la obra y mencione el tipo de señales que vamos a usar hoy. Sin papeles, o con el tipo equivocado, no dan señales en mi izaje.' },
 
-      { type: 'mcq', id: 'm5-mcq-who', question: 'Nico is a skilled connector but has no signal person documentation on site. He offers to signal Bev on the Level 4 pick. What\'s your call?',
+      { type: 'mcq', id: 'm5-mcq-who', question: 'Nico es un buen conector, pero no tiene documentación de señalero en la obra. Se ofrece a darle señales a Bev en el izaje del Nivel 4. ¿Qué decides?',
         options: [
-          { text: 'Fine, if Bev agrees.', correct: false, fb: 'Agreement doesn\'t replace qualification.' },
-          { text: 'No. Use Andre, whose documentation is on site and lists the signaling we\'re using. Nico can still give a stop.', correct: true, fb: 'Right. Paper on site first, then signals. Anyone can give a stop.' },
-          { text: 'Fine, after you watch him run a few signals.', correct: false, fb: 'You\'re not his evaluator. Check the documentation instead.' }
+          { text: 'Está bien, si Bev está de acuerdo.', correct: false, fb: 'Estar de acuerdo no reemplaza la calificación.' },
+          { text: 'No. Usa a Andre, que tiene su documentación en la obra y menciona las señales que vamos a usar. Nico igual puede dar la parada.', correct: true, fb: 'Correcto. Primero los papeles en la obra, después las señales. Cualquiera puede dar la parada.' },
+          { text: 'Está bien, después de verlo dar unas cuantas señales.', correct: false, fb: 'Tú no eres su evaluador. Mejor revisa la documentación.' }
         ],
-        explain: 'Before anyone gives signals, the employer makes sure they\'re qualified, with the documentation available at the site listing each type of signaling. Anyone can still give a stop.',
+        explain: 'Antes de que alguien dé señales, el empleador se asegura de que esté calificado, con la documentación disponible en la obra que menciona cada tipo de señales. Cualquiera puede dar la parada.',
         cite: '1926.1428(a)',
-        narration: 'Quick check. Nico wants to signal. What do you say?' }
+        narration: 'Repaso rápido. Nico quiere dar señales. ¿Qué le dices?' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm5-l2', title: 'The Standard Method', minutes: 8, blocks: [
-      { type: 'callout', variant: 'receipt', title: 'The Standard Method and the chart',
-        body: 'Crane hand signals are the <b>Standard Method</b>: the 19 signals in Appendix A. A different signal is allowed only when the Standard Method can\'t work or doesn\'t cover the operation, and it\'s agreed before the lift. The chart is posted on the crane or near the work.',
+    { id: 'm5-l2', title: 'El método estándar', minutes: 8, blocks: [
+      { type: 'callout', variant: 'receipt', title: 'El método estándar y la tabla',
+        body: 'Las señales manuales para grúas son el <b>método estándar</b>: las 19 señales del Apéndice A. Se permite otra señal solo cuando el método estándar no funciona o no cubre la operación, y se acuerda antes del izaje. La tabla se publica en la grúa o cerca del trabajo.',
         cite: '1926.1419(c) · 1926.1422 · Appendix A',
-        narration: 'Hand signals are the Standard Method, the nineteen in Appendix A. You only use another signal when the standard ones can\'t do the job, and everybody agrees on it before the lift. And the chart gets posted on the crane or near the work. I check that it\'s there.' },
+        narration: 'Las señales manuales son el método estándar, las diecinueve del Apéndice A. Solo usas otra señal cuando las estándar no sirven para el trabajo, y todos la acuerdan antes del izaje. Y la tabla se publica en la grúa o cerca del trabajo. Yo reviso que esté ahí.' },
 
-      { type: 'text', heading: 'Read them from Bev\'s seat',
-        body: 'I need to know these well enough to spot a wrong one. Good signals are big, clear and held long enough to read, against a plain background. Every direction is from <b>Bev\'s</b> point of view: "swing left" means her left. <cite>1926.1419(k)</cite>',
-        narration: 'I\'m not the one giving signals, but I have to know them well enough to catch a wrong one. Big, clear, held long enough to read. And every direction is from the operator\'s seat. Swing left means Bev\'s left, not yours.',
-        sb: { visual: 'Andre facing the cab, arm extended, crane in background.', search: 'crane hand signals construction', build: 'Rise: Text + image.' } },
+      { type: 'text', heading: 'Léelas desde la cabina de Bev',
+        body: 'Necesito conocerlas lo suficiente para detectar una equivocada. Las buenas señales son grandes, claras y se sostienen el tiempo suficiente para leerlas, contra un fondo sencillo. Toda dirección es desde el punto de vista de <b>Bev</b>: "girar a la izquierda" es a la izquierda de ella. <cite>1926.1419(k)</cite>',
+        narration: 'Yo no soy quien da las señales, pero tengo que conocerlas lo suficiente para agarrar una equivocada. Grandes, claras, sostenidas el tiempo suficiente para leerlas. Y toda dirección es desde la cabina del operador. Girar a la izquierda es a la izquierda de Bev, no a la tuya.',
+        sb: { visual: 'Andre de frente a la cabina, con el brazo extendido, grúa al fondo.', search: 'crane hand signals construction', build: 'Rise: Texto + imagen.' } },
 
       { type: 'video', media: 'vid_m5_signals',
-        watchFor: 'How long each signal is held, and where the signal person stands relative to the cab.',
-        narration: 'A short video on crane hand signals. Watch how long each signal is held, and where the signal person stands.' },
+        watchFor: 'Cuánto tiempo se sostiene cada señal, y dónde se para el señalero con respecto a la cabina.',
+        narration: 'Un video corto sobre las señales manuales para grúas. Fíjate cuánto tiempo se sostiene cada señal y dónde se para el señalero.' },
 
-      { type: 'signals', id: 'm5-sig-identify', mode: 'identify', title: 'Name it: all 19 signals',
-        intro: 'Here\'s every signal in Appendix A. Name each one. Some, like crawler and trolley travel, won\'t come up with our wheeled hydraulic crane.',
+      { type: 'signals', id: 'm5-sig-identify', mode: 'identify', title: 'Nómbralas: las 19 señales',
+        intro: 'Aquí está cada señal del Apéndice A. Nombra cada una. Algunas, como desplazar con orugas y desplazar el carro, no van a salir con nuestra grúa hidráulica de llantas.',
         rounds: [
           { signal: 'stop' }, { signal: 'emergency-stop' }, { signal: 'hoist' }, { signal: 'lower' },
           { signal: 'move-slowly' }, { signal: 'dog-everything' }, { signal: 'swing' }, { signal: 'raise-boom' },
@@ -117,127 +117,127 @@ COURSE.addModule({
           { signal: 'main-hoist' }, { signal: 'whipline' }, { signal: 'extend-boom' }, { signal: 'retract-boom' },
           { signal: 'travel' }, { signal: 'travel-both-tracks' }, { signal: 'travel-one-track' }, { signal: 'trolley-travel' }
         ],
-        explain: 'Stop is one arm; emergency stop is both arms. Same motion, palm down, back and forth.',
-        narration: 'All nineteen signals. Look at each figure and name it. Watch one arm versus two on the stops.',
-        sb: { visual: 'Figures sig-*.svg (Andre in full PPE), 4 name options per round.', search: 'crane hand signal chart', build: 'Storyline: 19 slides, figure + 4 radio buttons; correct/incorrect layers show the Appendix A description. Variable M5_SigScore.' } },
+        explain: 'Parar es un brazo; Parada de emergencia son los dos brazos. Mismo movimiento, palma hacia abajo, de un lado a otro.',
+        narration: 'Las diecinueve señales. Mira cada figura y nómbrala. Fíjate en un brazo contra dos brazos en las paradas.',
+        sb: { visual: 'Figuras sig-*.svg (Andre con todo su equipo de protección), 4 opciones de nombre por ronda.', search: 'crane hand signal chart', build: 'Storyline: 19 diapositivas, figura + 4 botones de opción; las capas de correcto/incorrecto muestran la descripción del Apéndice A. Variable M5_SigScore.' } },
 
-      { type: 'signals', id: 'm5-sig-perform', mode: 'perform', title: 'What should Andre give?',
-        intro: 'Read the situation. Tap the signal or signals Andre should give Bev, in order. If he gives something else, you\'d catch it.',
+      { type: 'signals', id: 'm5-sig-perform', mode: 'perform', title: '¿Qué señal debe dar Andre?',
+        intro: 'Lee la situación. Toca la señal o las señales que Andre le debe dar a Bev, en orden. Si da otra cosa, tú la detectarías.',
         rounds: [
-          { signals: ['move-slowly', 'hoist'], prompt: 'The RTU is just off the trailer. Bring it up, <b>slowly</b>, to check the balance.' },
-          { signals: ['emergency-stop'], prompt: 'A laborer just walked under the load. Stop everything, now.' },
-          { signals: ['main-hoist', 'lower'], prompt: 'Bev was on the whipline. Now the beam on the main hook comes down to Nico.' },
-          { signals: ['swing'], prompt: 'The curtain-wall panel needs to move toward the building, to Bev\'s right.' },
-          { signals: ['stop'], prompt: 'The beam is at Nico\'s height. Stop the hoist.' }
+          { signals: ['move-slowly', 'hoist'], prompt: 'La unidad de techo (RTU) acaba de salir del tráiler. Súbela, <b>despacio</b>, para revisar el balance.' },
+          { signals: ['emergency-stop'], prompt: 'Un ayudante acaba de pasar por debajo de la carga. Paren todo, ya.' },
+          { signals: ['main-hoist', 'lower'], prompt: 'Bev estaba en el malacate auxiliar. Ahora la viga del gancho principal baja hacia Nico.' },
+          { signals: ['swing'], prompt: 'El panel de muro cortina tiene que moverse hacia el edificio, a la derecha de Bev.' },
+          { signals: ['stop'], prompt: 'La viga está a la altura de Nico. Detén el izaje.' }
         ],
-        explain: 'Order matters: pick the line or the speed first, then the motion.',
-        narration: 'Five situations. Tap what Andre should give, in order. Some take two signals, like move slowly then hoist.',
-        sb: { visual: 'Situation text + 4–6 figure tiles.', search: 'crane signal person', build: 'Storyline: 5 slides; learner clicks figure tiles in order (sequence variable); feedback shows the correct sequence with Appendix A descriptions.' } },
+        explain: 'El orden importa: primero se escoge el malacate o la velocidad, después el movimiento.',
+        narration: 'Cinco situaciones. Toca lo que Andre debe dar, en orden. Algunas llevan dos señales, como mover despacio y luego izar.',
+        sb: { visual: 'Texto de la situación + 4–6 fichas de figuras.', search: 'crane signal person', build: 'Storyline: 5 diapositivas; el participante hace clic en las fichas en orden (variable de secuencia); la retroalimentación muestra la secuencia correcta con las descripciones del Apéndice A.' } },
 
-      { type: 'callout', variant: 'warning', title: 'Stop, emergency stop, and anyone\'s stop',
-        body: '<b>One arm</b>, palm down, back and forth is stop. <b>Both arms</b> is emergency stop. Anyone on site who sees a safety problem gives one, and Bev obeys it. I tell every crew member that at the pre-lift meeting.',
+      { type: 'callout', variant: 'warning', title: 'Parar, Parada de emergencia y la parada de cualquiera',
+        body: '<b>Un brazo</b>, palma hacia abajo, de un lado a otro, es Parar. <b>Los dos brazos</b> es Parada de emergencia. Cualquiera en la obra que vea un problema de seguridad da una, y Bev la obedece. Se lo digo a cada miembro de la cuadrilla en la reunión antes del izaje.',
         cite: 'Appendix A · 1926.1419(j) · 1926.1417(y)',
-        narration: 'Stop is one arm. Emergency stop is both arms. Anyone who sees a problem can give either one, and Bev will obey it. I say that out loud at every pre-lift meeting.' },
+        narration: 'Parar es un brazo. Parada de emergencia son los dos brazos. Cualquiera que vea un problema puede dar cualquiera de las dos, y Bev la va a obedecer. Lo digo en voz alta en cada reunión antes del izaje.' },
 
-      { type: 'callout', variant: 'field-check', title: 'Field check: is the chart posted?',
-        body: 'Walk to the crane today. Is the hand-signal chart on the machine, or posted where the hoisting happens? If not, print the one from this module and put it up.',
-        narration: 'Field check. Is the hand-signal chart on the crane or posted near the work? If it isn\'t, print the one from this module and put it up.' }
+      { type: 'callout', variant: 'field-check', title: 'Revisión en campo: ¿está publicada la tabla?',
+        body: 'Camina hoy hasta la grúa. ¿Está la tabla de señales manuales en la máquina, o publicada donde se hace el izaje? Si no, imprime la de este módulo y ponla.',
+        narration: 'Revisión en campo. ¿Está la tabla de señales manuales en la grúa o publicada cerca del trabajo? Si no está, imprime la de este módulo y ponla.' }
     ] },
 
     /* ------------------------------------------------------------------ */
-    { id: 'm5-l3', title: 'Radio, voice, and one voice only', minutes: 7, blocks: [
+    { id: 'm5-l3', title: 'Radio, voz y una sola voz', minutes: 7, blocks: [
       { type: 'quote', speaker: 'bev', mood: 'serious',
-        text: 'Give me one voice, on one channel, in the same order every time. Two voices and I stop. Dead air and I stop.',
-        narration: 'Here\'s Bev at the six forty-five pre-lift meeting.' },
+        text: 'Denme una sola voz, en un solo canal, en el mismo orden cada vez. Si oigo dos voces, paro. Si hay silencio en el radio, paro.',
+        narration: 'Aquí está Bev en la reunión antes del izaje de las seis cuarenta y cinco.' },
 
       { type: 'accordion', items: [
-        { title: 'One voice at a time', body: 'Only one person signals the crane at a time. The only exception: anyone can give a stop. I name the signal person out loud. <cite>1926.1419(h)</cite>' },
-        { title: 'Radio: three musts', body: 'Test the radios on site before the lift. Use a dedicated channel. The operator receives hands-free. <cite>1926.1420</cite>' },
-        { title: 'Voice signals: agree first', body: 'Before the lift, the operator, signal person and lift director agree on the voice signals. Agree again if someone new joins, a signal changes, or the signals are confusing. <cite>1926.1421(a)</cite>' },
-        { title: 'Every voice signal, in order', body: '1. Function and direction ("hoist up"). 2. Distance and/or speed ("ten feet, slow"). 3. Function and stop ("hoist, stop"). Two cranes? Name the crane first. <cite>1926.1421(b)</cite> <cite>1926.1419(m)</cite>' }
+        { title: 'Una sola voz a la vez', body: 'Solo una persona le da señales a la grúa a la vez. La única excepción: cualquiera puede dar la parada. Yo nombro al señalero en voz alta. <cite>1926.1419(h)</cite>' },
+        { title: 'Radio: tres obligaciones', body: 'Prueba los radios en la obra antes del izaje. Usa un canal dedicado. El operador recibe con manos libres. <cite>1926.1420</cite>' },
+        { title: 'Señales de voz: primero se acuerdan', body: 'Antes del izaje, el operador, el señalero y el director del izaje acuerdan las señales de voz. Se vuelven a acordar si llega alguien nuevo, cambia una señal o las señales confunden. <cite>1926.1421(a)</cite>' },
+        { title: 'Cada señal de voz, en orden', body: '1. Función y dirección ("subir la carga"). 2. Distancia y/o velocidad ("diez pies, despacio"). 3. Función y parada ("izar, parar"). ¿Dos grúas? Nombra primero la grúa. <cite>1926.1421(b)</cite> <cite>1926.1419(m)</cite>' }
       ],
-        narration: 'Here\'s what I set up and listen for. One voice at a time. Radios tested on site, a dedicated channel, and the operator hands-free. Voice signals agreed before the lift. And every call in the same order: function and direction, then distance or speed, then function and stop.',
-        sb: { visual: 'Accordion; radio icon.', search: 'crane radio communication', build: 'Rise: Accordion (4).' } },
+        narration: 'Esto es lo que organizo y lo que escucho. Una sola voz a la vez. Radios probados en la obra, un canal dedicado y el operador con manos libres. Señales de voz acordadas antes del izaje. Y cada llamada en el mismo orden: función y dirección, luego distancia o velocidad, luego función y parada.',
+        sb: { visual: 'Acordeón; ícono de radio.', search: 'crane radio communication', build: 'Rise: Acordeón (4).' } },
 
-      { type: 'sequence', id: 'm5-voice-seq', title: 'Put Andre\'s radio call in order',
-        prompt: 'Andre is lowering the curtain-wall panel the last few feet to Level 3. Bev is one of two cranes on site. Order the call you should hear.',
+      { type: 'sequence', id: 'm5-voice-seq', title: 'Pon en orden la llamada de radio de Andre',
+        prompt: 'Andre está bajando el panel de muro cortina los últimos pies hasta el Nivel 3. La de Bev es una de dos grúas en la obra. Ordena la llamada que deberías oír.',
         items: [
-          '“Crane one.”',
-          '“Load down.”',
-          '“Five feet, slow.”',
-          '“Two feet… one foot…”',
-          '“Load down, stop.”'
+          '“Grúa uno.”',
+          '“Bajar la carga.”',
+          '“Cinco pies, despacio.”',
+          '“Dos pies… un pie…”',
+          '“Bajar la carga, parar.”'
         ],
-        fb: 'Name the crane if there\'s more than one, then function and direction, then distance or speed, then function and stop.',
-        narration: 'Put Andre\'s radio call in order. If it comes out jumbled on your lift, that\'s a re-brief.',
-        sb: { visual: 'Five radio-call strips to drag into order.', search: 'crane radio', build: 'Storyline: sequence drag; Check reveals order. Cite 1926.1421(b), 1926.1419(m).' } },
+        fb: 'Nombra la grúa si hay más de una, luego función y dirección, luego distancia o velocidad, luego función y parada.',
+        narration: 'Pon en orden la llamada de radio de Andre. Si en tu izaje sale revuelta, hay que volver a dar las instrucciones.',
+        sb: { visual: 'Cinco tiras con llamadas de radio para arrastrar en orden.', search: 'crane radio', build: 'Storyline: arrastrar en secuencia; Revisar muestra el orden. Citar 1926.1421(b), 1926.1419(m).' } },
 
-      { type: 'callout', variant: 'receipt', title: 'Lost communication = stop',
-        body: 'If the radio cuts out or Bev loses sight of the signal person, she safely stops. It stays stopped until communication is back and a proper signal is given and understood. I plan where Andre stands and make sure there\'s a spare battery.',
+      { type: 'callout', variant: 'receipt', title: 'Pérdida de comunicación = parar',
+        body: 'Si el radio se corta o Bev pierde de vista al señalero, ella para de forma segura. Todo sigue parado hasta que vuelve la comunicación y se da y se entiende una señal correcta. Yo planeo dónde se para Andre y me aseguro de que haya una batería de repuesto.',
         cite: '1926.1419(f)',
-        narration: 'If communication is lost, the operator safely stops. Nothing moves until they\'re talking again and a proper signal is understood. I plan where the signal person stands, and I make sure there\'s a spare battery.' },
+        narration: 'Si se pierde la comunicación, el operador para de forma segura. Nada se mueve hasta que vuelvan a comunicarse y se entienda una señal correcta. Yo planeo dónde se para el señalero y me aseguro de que haya una batería de repuesto.' },
 
-      { type: 'scenario', id: 'm5-mixup', title: 'Signal mix-up: the curtain-wall pick',
-        intro: 'Panel 3-14 is coming in to Level 3. Andre is the designated signal person on the deck. Ray is on the ground by the trailer. You\'re Tasha, the competent person.',
+      { type: 'scenario', id: 'm5-mixup', title: 'Confusión de señales: el izaje del muro cortina',
+        intro: 'El panel 3-14 viene llegando al Nivel 3. Andre es el señalero designado en la losa. Ray está en el suelo junto al tráiler. Tú eres Tasha, la persona competente.',
         start: 'a',
-        narration: 'Signal mix-up. Andre is the signal person for this pick. Ray is on the ground, and he\'s about to help. You\'re the competent person. Sort it out.',
-        sb: { visual: 'Scenario cards: Andre on L3 slab edge with radio; Ray on ground waving; Tasha by the crane; Bev in cab.', search: 'curtain wall panel crane installation', build: 'Storyline: branching, 2 decision points, 3 endings. Variable M5_MixUp.' },
+        narration: 'Confusión de señales. Andre es el señalero de este izaje. Ray está en el suelo y está por ponerse a ayudar. Tú eres la persona competente. Arréglalo.',
+        sb: { visual: 'Tarjetas del escenario: Andre en el borde de la losa del N3 con radio; Ray en el suelo haciendo señas; Tasha junto a la grúa; Bev en la cabina.', search: 'curtain wall panel crane installation', build: 'Storyline: ramificado, 2 puntos de decisión, 3 finales. Variable M5_MixUp.' },
         nodes: {
-          a: { speaker: 'bev', text: 'On the radio Andre says “load down, slow.” At the same time Ray, below, gives a big “swing” toward the building. Bev stops everything. “Who\'s got this load?”',
+          a: { speaker: 'bev', text: 'Por el radio Andre dice “bajar la carga, despacio.” Al mismo tiempo Ray, abajo, da una señal grande de “girar” hacia el edificio. Bev para todo. “¿Quién tiene esta carga?”',
             choices: [
-              { text: 'I get on the radio: “Andre has the load. Ray, hands down. Bev, wait for Andre.” Then a 60-second re-brief.', next: 'b', tone: 'good',
-                fb: 'One signal person at a time. Bev did exactly right by stopping when she got two.', cite: '1926.1419(h) · 1926.1419(g)' },
-              { text: 'Let Ray take it from here. He\'s got the better view of the trailer.', next: 'swap', tone: 'ok',
-                fb: 'Switching mid-lift without a re-brief is how mix-ups repeat. Can Ray see the landing at Level 3? Is his documentation on site?', cite: '1926.1419(h) · 1926.1428(a)' },
-              { text: 'Tell Bev to follow whichever signal is safer.', next: 'bad', tone: 'bad',
-                fb: 'You just asked the operator to guess. One voice. Always.', cite: '1926.1419(h)' }
+              { text: 'Me meto al radio: “Andre tiene la carga. Ray, baja las manos. Bev, espera a Andre.” Luego, un repaso de instrucciones de 60 segundos.', next: 'b', tone: 'good',
+                fb: 'Un solo señalero a la vez. Bev hizo exactamente lo correcto al parar cuando recibió dos.', cite: '1926.1419(h) · 1926.1419(g)' },
+              { text: 'Dejar que Ray siga desde aquí. Él ve mejor el tráiler.', next: 'swap', tone: 'ok',
+                fb: 'Cambiar a media maniobra sin volver a dar instrucciones es como se repiten las confusiones. ¿Ray puede ver el punto de aterrizaje en el Nivel 3? ¿Está su documentación en la obra?', cite: '1926.1419(h) · 1926.1428(a)' },
+              { text: 'Decirle a Bev que siga la señal que sea más segura.', next: 'bad', tone: 'bad',
+                fb: 'Acabas de pedirle al operador que adivine. Una sola voz. Siempre.', cite: '1926.1419(h)' }
             ] },
-          b: { speaker: 'ray', text: '“I was just helping. The panel was drifting toward the column.”',
+          b: { speaker: 'ray', text: '“Nomás estaba ayudando. El panel se iba hacia la columna.”',
             choices: [
-              { text: '“Then that\'s a stop, Ray. Anyone can stop it. Give it as a stop, not a swing.”', next: 'good', tone: 'good',
-                fb: 'Exactly. Anyone who sees a problem gives stop or emergency stop. Directing the load stays with one person.', cite: '1926.1419(j) · 1926.1417(y)' },
-              { text: '“Fine, just don\'t do it again.”', next: 'ok2', tone: 'ok',
-                fb: 'Ray\'s concern was real. Tell him what to do with it.' }
+              { text: '“Entonces eso es una parada, Ray. Cualquiera la puede parar. Dala como parada, no como giro.”', next: 'good', tone: 'good',
+                fb: 'Exacto. Cualquiera que vea un problema da Parar o Parada de emergencia. Dirigir la carga sigue siendo trabajo de una sola persona.', cite: '1926.1419(j) · 1926.1417(y)' },
+              { text: '“Está bien, nomás no lo vuelvas a hacer.”', next: 'ok2', tone: 'ok',
+                fb: 'La preocupación de Ray era real. Dile qué hacer con ella.' }
             ] },
-          swap: { end: true, outcome: 'ok', title: 'It worked, barely',
-            text: 'Ray waves it in, but he can\'t see the slab edge. The panel bumps the edge form. Next time: one designated signal person who can see the landing, and a re-brief before any change.', cite: '1926.1419(h)' },
-          good: { end: true, outcome: 'good', title: 'One voice, and everyone has the stop',
-            text: 'The re-brief takes a minute. Andre lands the panel. Ray now knows his move is the stop signal, not a direction. Bev says, “That\'s how I like it.”', cite: '1926.1419(h) · 1926.1419(j)' },
-          ok2: { end: true, outcome: 'ok', title: 'Panel landed, lesson half-learned',
-            text: 'The pick finishes, but Ray still thinks helping means signaling. I catch him at lunch: if you see a problem, give stop. Directions come from the signal person.', cite: '1926.1419(j)' },
-          bad: { end: true, outcome: 'bad', title: 'Two voices, one load',
-            text: 'Bev refuses to guess, as she should. The lift sits while everyone argues. I set it up right: one designated signal person, and everyone else has the stop.', cite: '1926.1419(h)' }
+          swap: { end: true, outcome: 'ok', title: 'Funcionó, apenas',
+            text: 'Ray lo guía, pero no puede ver el borde de la losa. El panel golpea la cimbra del borde. La próxima vez: un solo señalero designado que pueda ver el punto de aterrizaje, y un repaso de instrucciones antes de cualquier cambio.', cite: '1926.1419(h)' },
+          good: { end: true, outcome: 'good', title: 'Una sola voz, y todos tienen la parada',
+            text: 'El repaso toma un minuto. Andre coloca el panel. Ahora Ray sabe que lo suyo es la señal de parar, no una dirección. Bev dice: “Así me gusta.”', cite: '1926.1419(h) · 1926.1419(j)' },
+          ok2: { end: true, outcome: 'ok', title: 'Panel colocado, lección a medias',
+            text: 'El izaje se termina, pero Ray todavía cree que ayudar es dar señales. Lo agarro en el almuerzo: si ves un problema, da la parada. Las direcciones las da el señalero.', cite: '1926.1419(j)' },
+          bad: { end: true, outcome: 'bad', title: 'Dos voces, una carga',
+            text: 'Bev se niega a adivinar, como debe ser. El izaje se queda parado mientras todos discuten. Lo organizo bien: un solo señalero designado, y todos los demás tienen la parada.', cite: '1926.1419(h)' }
         } },
 
-      { type: 'callout', variant: 'monday', title: 'Monday: post the chart, name the voice',
-        body: 'Print the hand-signal chart and post it on the crane or near the work. Check the signal person\'s documentation is on site. At the pre-lift meeting, name the signal person out loud, test the radios with the operator, and remind everyone they all have the stop.',
-        narration: 'Monday. Post the chart. Check the signal person\'s paper is on site. Name them out loud at the pre-lift meeting, test the radios, and remind everyone they all have the stop.' },
+      { type: 'callout', variant: 'monday', title: 'Para el lunes: publica la tabla, nombra la voz',
+        body: 'Imprime la tabla de señales manuales y publícala en la grúa o cerca del trabajo. Revisa que la documentación del señalero esté en la obra. En la reunión antes del izaje, nombra al señalero en voz alta, prueba los radios con el operador y recuérdales a todos que todos tienen la parada.',
+        narration: 'Para el lunes. Publica la tabla. Revisa que los papeles del señalero estén en la obra. Nómbralo en voz alta en la reunión antes del izaje, prueba los radios y recuérdales a todos que todos tienen la parada.' },
 
-      { type: 'download', title: 'Hand-signal chart', desc: 'All 19 Standard Method signals, with stop and emergency stop up top.',
+      { type: 'download', title: 'Tabla de señales manuales', desc: 'Las 19 señales del método estándar, con Parar y Parada de emergencia arriba.',
         file: 'jobaids/hand-signal-chart.html', pdf: 'jobaids/pdf/hand-signal-chart.pdf' }
     ] }
   ],
 
-  kc: { title: 'Knowledge check', questions: [
-    { question: 'You\'re planning the curtain-wall pick. Panels land at Level 3 behind the frame, out of Bev\'s full view. What do you set up?', options: [
-      { text: 'A qualified signal person (hand signals in Bev\'s view, or radio)', correct: true, fb: 'Right: the point of operation is out of the operator\'s full view.' },
-      { text: 'Nothing, if Bev has done the pick before', correct: false, fb: 'Experience doesn\'t replace a view of the landing.' },
-      { text: 'A second operator in the cab', correct: false, fb: 'That doesn\'t give anyone a view of the landing.' }
-    ], explain: 'A signal person is required when the point of operation is not in full view of the operator.', cite: '1926.1419(a)(1)' },
-    { question: 'A new signal person shows up for the RTU pick, which will run on radio. What\'s your check as the competent person?', options: [
-      { text: 'Run them through all 19 signals yourself before the pick', correct: false, fb: 'Evaluating signal persons is a qualified evaluator\'s job, not yours.' },
-      { text: 'Confirm their qualification documentation is on site and lists radio signaling', correct: true, fb: 'Right. Documentation on site, listing the type of signaling.' },
-      { text: 'Ask Bev if she\'s comfortable with them', correct: false, fb: 'Comfort doesn\'t replace qualification.' }
-    ], explain: 'The employer keeps the signal person\'s documentation available at the site, listing each type of signaling they\'re qualified for.', cite: '1926.1428(a)(3)' },
-    { question: 'Mid-lift, Andre\'s radio goes dead. What should happen?', options: [
-      { text: 'Bev finishes the motion she was on', correct: false, fb: 'No. She stops.' },
-      { text: 'Bev safely stops until communication is back and a proper signal is given and understood', correct: true, fb: 'Right.' },
-      { text: 'Whoever is closest switches to hand signals', correct: false, fb: 'Only a qualified signal person she can see, after communication is reestablished.' }
-    ], explain: 'Lost communication means a safe stop until communication is reestablished and a proper signal is given and understood.', cite: '1926.1419(f)' },
-    { question: 'Ray sees the panel drifting toward a column while Andre is signaling. What do you expect Ray to do?', options: [
-      { text: 'Give a swing signal to steer it away', correct: false, fb: 'Only one person gives directions.' },
-      { text: 'Give stop (or emergency stop)', correct: true, fb: 'Right. Anyone can stop it, and Bev obeys.' },
-      { text: 'Nothing, it\'s Andre\'s lift', correct: false, fb: 'Anyone aware of a safety problem must alert with a stop.' }
-    ], explain: 'Only one person signals at a time, but anyone aware of a safety problem gives a stop or emergency stop, and the operator obeys.', cite: '1926.1419(h) · 1926.1419(j) · 1926.1417(y)' }
+  kc: { title: 'Repaso de conocimientos', questions: [
+    { question: 'Estás planeando el izaje del muro cortina. Los paneles aterrizan en el Nivel 3 detrás de la estructura, fuera de la plena vista de Bev. ¿Qué organizas?', options: [
+      { text: 'Un señalero calificado (señales manuales a la vista de Bev, o por radio)', correct: true, fb: 'Correcto: el punto de operación no está a plena vista del operador.' },
+      { text: 'Nada, si Bev ya ha hecho ese izaje antes', correct: false, fb: 'La experiencia no reemplaza la vista del punto de aterrizaje.' },
+      { text: 'Un segundo operador en la cabina', correct: false, fb: 'Eso no le da a nadie la vista del punto de aterrizaje.' }
+    ], explain: 'Se requiere un señalero cuando el punto de operación no está a plena vista del operador.', cite: '1926.1419(a)(1)' },
+    { question: 'Llega un señalero nuevo para el izaje de la RTU, que se va a hacer por radio. Como persona competente, ¿qué revisas?', options: [
+      { text: 'Hacerlo pasar tú mismo por las 19 señales antes del izaje', correct: false, fb: 'Evaluar señaleros es trabajo de un evaluador calificado, no tuyo.' },
+      { text: 'Confirmar que su documentación de calificación está en la obra y menciona señales por radio', correct: true, fb: 'Correcto. Documentación en la obra, con el tipo de señales.' },
+      { text: 'Preguntarle a Bev si se siente cómoda con él', correct: false, fb: 'Sentirse cómodo no reemplaza la calificación.' }
+    ], explain: 'El empleador mantiene la documentación del señalero disponible en la obra, con cada tipo de señales para el que está calificado.', cite: '1926.1428(a)(3)' },
+    { question: 'A media maniobra, el radio de Andre se muere. ¿Qué debe pasar?', options: [
+      { text: 'Bev termina el movimiento que estaba haciendo', correct: false, fb: 'No. Ella para.' },
+      { text: 'Bev para de forma segura hasta que vuelve la comunicación y se da y se entiende una señal correcta', correct: true, fb: 'Correcto.' },
+      { text: 'El que esté más cerca se cambia a señales manuales', correct: false, fb: 'Solo un señalero calificado que ella pueda ver, después de que se restablezca la comunicación.' }
+    ], explain: 'Perder la comunicación significa una parada segura hasta que se restablezca la comunicación y se dé y se entienda una señal correcta.', cite: '1926.1419(f)' },
+    { question: 'Ray ve que el panel se va hacia una columna mientras Andre da las señales. ¿Qué esperas que haga Ray?', options: [
+      { text: 'Dar una señal de girar para desviarlo', correct: false, fb: 'Solo una persona da direcciones.' },
+      { text: 'Dar Parar (o Parada de emergencia)', correct: true, fb: 'Correcto. Cualquiera puede pararlo, y Bev obedece.' },
+      { text: 'Nada, es el izaje de Andre', correct: false, fb: 'Cualquiera que vea un problema de seguridad debe avisar con una parada.' }
+    ], explain: 'Solo una persona da señales a la vez, pero cualquiera que vea un problema de seguridad da Parar o Parada de emergencia, y el operador obedece.', cite: '1926.1419(h) · 1926.1419(j) · 1926.1417(y)' }
   ] }
 });
