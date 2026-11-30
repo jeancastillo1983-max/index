@@ -10,230 +10,230 @@
    hand-off to the exam and the field verification sign-off.
    ========================================================================== */
 COURSE.addModule({
-  id: 'm8', num: 8, title: 'Capstone: one lift day as the competent person', minutes: 20,
+  id: 'm8', num: 8, title: 'Prueba final práctica: un día de izajes como persona competente', minutes: 20,
   build: 'Storyline',
-  tagline: 'Ten calls. One crane. Your authority.',
+  tagline: 'Diez decisiones. Una grúa. Tu autoridad.',
   hero: 'img_m8_hero',
   objectives: [
-    'Make the competent person\'s calls across one lift day: inspect and tag out, approve rigging, confirm signals, control the zone and stop unsafe picks.',
-    'Spot and rank the rigging and signaling hazards in a rooftop-unit set.'
+    'Tomar las decisiones de la persona competente durante un día de izajes: inspeccionar y etiquetar fuera de servicio, aprobar los aparejos, confirmar las señales, controlar la zona y detener los izajes inseguros.',
+    'Detectar y ordenar por gravedad los peligros de aparejos y señales en la colocación de una unidad de techo.'
   ],
   citations: ['29 CFR 1926.32(f)', '29 CFR 1926.251(a)(1), (a)(2)(iii), (a)(6)', '29 CFR 1926.1408(a)(2), (b), (e)', '29 CFR 1926.1417(w), (y)', '29 CFR 1926.1418',
               '29 CFR 1926.1419(f), (h), (j)', '29 CFR 1926.1420(a), (b)', '29 CFR 1926.1421(a)', '29 CFR 1926.1424(a)', '29 CFR 1926.1425(a), (b), (c), (d)', '29 CFR 1926.1428(a)', 'ASME B30.9', 'ASME B30.26'],
   kc: false,
   jobAids: [
-    { title: 'Field verification sign-off', file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf',
-      desc: 'The 8 tasks your safety manager watches you do on real lifts: observed / pass / redo, date, initials, signature and the employer\'s grant of authority.' }
+    { title: 'Hoja de firma de verificación en campo', file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf',
+      desc: 'Las 8 tareas que tu gerente de seguridad te ve hacer en izajes reales: observado / aprobado / repetir, fecha, iniciales, firma y la autorización que te da el empleador.' }
   ],
   lessons: [
 
-    { id: 'm8-l1', title: 'One lift day', minutes: 20, blocks: [
-      { type: 'hero', kicker: 'Module 8 · Capstone', title: 'One lift day as the competent person',
-        text: `Roof steel, rebar, a curtain-wall panel and the 6,800 lb rooftop unit. One crane, one day, and every call is yours.`,
+    { id: 'm8-l1', title: 'Un día de izajes', minutes: 20, blocks: [
+      { type: 'hero', kicker: 'Módulo 8 · Prueba final práctica', title: 'Un día de izajes como persona competente',
+        text: `Acero del techo, varilla, un panel de muro cortina y la unidad de techo de 6,800 libras. Una grúa, un día, y todas las decisiones son tuyas.`,
         media: 'img_m8_hero',
-        narration: `This is it. One full lift day at Riverside, and I'm the competent person on every pick. Roof steel, a rebar bundle, a curtain wall panel, and the sixty-eight hundred pound rooftop unit. Bev's in the seat, Andre's signaling, Ray's crew is rigging. Today you make my calls.`,
-        sb: { visual: 'Wide photo: mobile crane at a 4-story steel frame, late afternoon.', search: 'mobile crane steel building construction', build: 'Rise: Banner; Storyline capstone embedded below.' } },
+        narration: `Llegamos. Un día completo de izajes en Riverside, y yo soy la persona competente en cada maniobra. Acero del techo, un atado de varilla, un panel de muro cortina y la unidad de techo de seis mil ochocientas libras. Bev está en la cabina, Andre da las señales, la cuadrilla de Ray arma los aparejos. Hoy tú tomas mis decisiones.`,
+        sb: { visual: 'Foto amplia: grúa móvil junto a una estructura de acero de 4 pisos, al final de la tarde.', search: 'mobile crane steel building construction', build: 'Rise: Banner; prueba final práctica de Storyline incrustada abajo.' } },
 
-      { type: 'text', heading: 'How this works',
-        body: [`Ten calls, each one scored. A weak call doesn't end the day. It makes the next call harder, like a real lift day.`,
-               `At the end you get a scorecard: every decision, the reason, and the receipt.`],
-        narration: `Ten calls. Each one is scored. A weak call doesn't end the day, it just makes the next one harder, the way a real lift day goes. When you finish, the scorecard shows every decision, why it mattered, and the citation behind it.` },
+      { type: 'text', heading: 'Cómo funciona',
+        body: [`Diez decisiones, cada una con puntos. Una mala decisión no termina el día. Hace más difícil la siguiente, igual que en un día de izajes de verdad.`,
+               `Al final recibes una tarjeta de resultados: cada decisión, la razón y el comprobante.`],
+        narration: `Diez decisiones. Cada una tiene puntos. Una mala decisión no termina el día, solo hace más difícil la siguiente, como pasa en un día de izajes de verdad. Cuando termines, la tarjeta de resultados te muestra cada decisión, por qué importaba y la cita que la respalda.` },
 
       { type: 'charintro', characters: ['tasha', 'bev', 'andre', 'ray', 'nico', 'dee', 'marco'] },
 
-      { type: 'scenario', id: 'm8-capstone', title: 'Capstone: one lift day as the competent person', scored: true,
-        intro: `Tuesday at Riverside. 90-ton crane on the east lot. You're the designated rigging competent person. Make the calls.`,
+      { type: 'scenario', id: 'm8-capstone', title: 'Prueba final práctica: un día de izajes como persona competente', scored: true,
+        intro: `Martes en Riverside. Grúa de 90 toneladas en el lote este. Tú eres la persona competente en aparejos designada. Toma las decisiones.`,
         start: 'd1',
-        narration: `Six fifteen a.m. Bev's warming up the crane, the steel truck is at the gate, and the rigging is laid out on the mats waiting for me. Go.`,
-        sb: { visual: 'Reuses art: eq-web-no-tag.svg, eq-wr-kink.svg, scene-liftzone.svg (east lot steel pick), dg-hitch-bridle.svg, dg-swing-radius.svg, dg-fall-zone.svg, dg-power-line.svg, scene-roofset.svg (RTU landing). Time-of-day chip on each decision; score hidden until debrief.',
+        narration: `Seis y cuarto de la mañana. Bev está calentando la grúa, el camión del acero está en la entrada y los aparejos están tendidos en los tapetes, esperándome. Adelante.`,
+        sb: { visual: 'Reutiliza arte: eq-web-no-tag.svg, eq-wr-kink.svg, scene-liftzone.svg (izaje de acero en el lote este), dg-hitch-bridle.svg, dg-swing-radius.svg, dg-fall-zone.svg, dg-power-line.svg, scene-roofset.svg (aterrizaje de la RTU). Etiqueta de hora del día en cada decisión; los puntos se ocultan hasta el resumen.',
               search: 'rigging inspection construction; mobile crane pre-lift meeting; rooftop unit crane lift',
-              build: 'Storyline: one scene, ~15 slides. Number variable CapScore (+choice score). Text variables Area_Inspection, Area_Rigging, Area_Signals, Area_Zone, Area_Leadership for debrief. Consequence slides (d1x, d7x, d9x) reached only from weak choices. Debrief slide lists each decision with score, area and citation.' },
+              build: 'Storyline: una escena, ~15 diapositivas. Variable numérica CapScore (+puntos de la opción). Variables de texto Area_Inspection, Area_Rigging, Area_Signals, Area_Zone, Area_Leadership para el resumen. Las diapositivas de consecuencia (d1x, d7x, d9x) solo se alcanzan desde opciones débiles. La diapositiva de resumen lista cada decisión con puntos, área y cita.' },
         nodes: {
           d1: { speaker: 'dee', art: 'assets/art/eq-web-no-tag.svg',
-            text: `6:15 a.m. My daily inspection before anything gets used. Dee lays out today's rigging. One web sling has its tag torn off, "but it looks brand new." One wire rope sling has a kink near the eye.`,
+            text: `6:15 a. m. Mi inspección diaria antes de usar cualquier cosa. Dee tiende los aparejos de hoy. Una eslinga sintética de banda tiene la etiqueta arrancada, "pero se ve nuevecita". Una eslinga de cable de acero tiene una coca cerca del ojo.`,
             choices: [
-              { text: `Both out of service now: tag them "Do not use," move them off the mats, log it, and pull tagged replacements from the gang box.`, next: 'd2', tone: 'good', score: 10, area: 'Inspection', cite: '1926.251(a)(2)(iii); 1926.251(a)(6)',
-                fb: `My inspection, my call. No legible tag means no rated load, and a damaged sling comes out of service immediately. Off the mats so nobody grabs it.` },
-              { text: `Pull the kinked one. The web sling is clean, so use it on the light picks.`, next: 'd1x', tone: 'ok', score: 3, area: 'Inspection', cite: '1926.251(a)(2)(iii)',
-                fb: `Half right. "Light pick" assumes you know its rating. Without the tag, nobody does.` },
-              { text: `Ray's crew inspected their own gear. Initial the log and move on.`, next: 'd1x', tone: 'bad', score: 0, area: 'Inspection', cite: '1926.251(a)(6)',
-                fb: `The daily before-use inspection is done by the competent person the employer designated. That's me. Signing for a look I didn't take isn't an inspection.` }
+              { text: `Las dos fuera de servicio ya: etiquetarlas "No usar", sacarlas de los tapetes, anotarlo en el registro y sacar repuestos etiquetados de la caja de herramientas.`, next: 'd2', tone: 'good', score: 10, area: 'Inspección', cite: '1926.251(a)(2)(iii); 1926.251(a)(6)',
+                fb: `Mi inspección, mi decisión. Sin etiqueta legible no hay capacidad nominal, y una eslinga dañada sale de servicio de inmediato. Fuera de los tapetes para que nadie la agarre.` },
+              { text: `Retirar la que tiene la coca. La de banda está limpia, así que úsala en los izajes ligeros.`, next: 'd1x', tone: 'ok', score: 3, area: 'Inspección', cite: '1926.251(a)(2)(iii)',
+                fb: `Medio correcto. "Izaje ligero" supone que sabes su capacidad. Sin la etiqueta, nadie la sabe.` },
+              { text: `La cuadrilla de Ray inspeccionó su propio equipo. Pon tus iniciales en el registro y sigue.`, next: 'd1x', tone: 'bad', score: 0, area: 'Inspección', cite: '1926.251(a)(6)',
+                fb: `La inspección diaria antes de usar la hace la persona competente que designó el empleador. Esa soy yo. Firmar por una revisión que no hice no es una inspección.` }
             ] },
           d1x: { speaker: 'safety',
-            text: `8:30 a.m. Jordan walks the mats and finds the untagged web sling rigged on the next load. "You did the inspection today. Whose call was this?"`,
+            text: `8:30 a. m. Jordan recorre los tapetes y encuentra la eslinga de banda sin etiqueta armada en la siguiente carga. "Tú hiciste la inspección hoy. ¿De quién fue esta decisión?"`,
             choices: [
-              { text: `Mine. Land it, swap the sling, tag out the bad gear, re-inspect the rest, and brief the crew on why.`, next: 'd2', tone: 'ok', score: 4, area: 'Inspection', cite: '1926.251(a)(6); 1926.32(f)',
-                fb: `Owned and fixed. Prompt corrective measures. Catch it at 6:15 next time and it costs nothing.` },
-              { text: `It held fine. Keep going.`, next: 'd2', tone: 'bad', score: 0, area: 'Inspection', cite: '1926.251(a)(6)',
-                fb: `"It held" is luck, not a rating. Defective or untagged slings come out of service immediately.` }
+              { text: `Mía. Bajarla, cambiar la eslinga, etiquetar fuera de servicio el equipo malo, volver a inspeccionar lo demás y explicarle a la cuadrilla por qué.`, next: 'd2', tone: 'ok', score: 4, area: 'Inspección', cite: '1926.251(a)(6); 1926.32(f)',
+                fb: `Lo asumiste y lo arreglaste. Medidas correctivas rápidas. Agárralo a las 6:15 la próxima vez y no cuesta nada.` },
+              { text: `Aguantó bien. Sigan.`, next: 'd2', tone: 'bad', score: 0, area: 'Inspección', cite: '1926.251(a)(6)',
+                fb: `"Aguantó" es suerte, no una capacidad nominal. Las eslingas defectuosas o sin etiqueta salen de servicio de inmediato.` }
             ] },
 
           d2: { speaker: 'bev', art: 'assets/art/scene-liftzone.svg',
-            text: `6:45 a.m. Pre-lift meeting at the crane. Andre will signal out of Bev's view on radio. Bev leans out of the cab: "Who am I listening to, and is it on paper?" What do you settle first?`,
+            text: `6:45 a. m. Reunión antes del izaje junto a la grúa. Andre va a dar señales por radio, fuera de la vista de Bev. Bev se asoma de la cabina: "¿A quién voy a escuchar, y está en papel?" ¿Qué arreglas primero?`,
             choices: [
-              { text: `Confirm Andre's signal person documentation is on site and lists radio and hand signals, name him as the one voice, test the radios on the dedicated channel, and agree the voice signals with Bev.`, next: 'd3', tone: 'good', score: 10, area: 'Signals', cite: '1926.1428(a)(3); 1926.1420(a), (b); 1926.1421(a)',
-                fb: `I don't evaluate Andre. I check his paperwork is here and covers radio. Then one named voice, radios tested on site, signals agreed before the first pick.` },
-              { text: `Andre's done this for years. Name him and sort out the radios when the first load is up.`, next: 'd3', tone: 'ok', score: 3, area: 'Signals', cite: '1926.1428(a)(3); 1926.1420(a)',
-                fb: `Right person, missing receipts. His documentation has to be at the site, and radios get tested before operations, not under a hanging load.` },
-              { text: `Whoever's closest to the load signals. Everybody here knows the signals.`, next: 'd3', tone: 'bad', score: 0, area: 'Signals', cite: '1926.1419(h); 1926.1428(a)',
-                fb: `"Whoever's closest" is how two people end up signaling one crane, and none of them documented. One qualified signal person at a time, except stop.` }
+              { text: `Confirmar que la documentación de señalero de Andre está en la obra y menciona señales por radio y manuales, nombrarlo como la única voz, probar los radios en el canal dedicado y acordar las señales de voz con Bev.`, next: 'd3', tone: 'good', score: 10, area: 'Señales', cite: '1926.1428(a)(3); 1926.1420(a), (b); 1926.1421(a)',
+                fb: `Yo no evalúo a Andre. Reviso que sus papeles estén aquí y cubran radio. Luego, una sola voz nombrada, radios probados en la obra, señales acordadas antes del primer izaje.` },
+              { text: `Andre lleva años haciendo esto. Nómbralo y arreglen los radios cuando la primera carga esté arriba.`, next: 'd3', tone: 'ok', score: 3, area: 'Señales', cite: '1926.1428(a)(3); 1926.1420(a)',
+                fb: `La persona correcta, pero faltan comprobantes. Su documentación tiene que estar en la obra, y los radios se prueban antes de las operaciones, no con una carga colgando.` },
+              { text: `El que esté más cerca de la carga da las señales. Aquí todos conocen las señales.`, next: 'd3', tone: 'bad', score: 0, area: 'Señales', cite: '1926.1419(h); 1926.1428(a)',
+                fb: `"El que esté más cerca" es como terminan dos personas dándole señales a una grúa, y ninguna con documentación. Un solo señalero calificado a la vez, excepto la parada.` }
             ] },
 
           d3: { speaker: 'ray', art: 'assets/art/dg-hitch-bridle.svg',
-            text: `7:20 a.m. Ray brings me his plan for the roof beam: W12×26, 30 ft, about 780 lb. Two short slings, so the bridle legs sit at about 30° from horizontal. "Sign it. It's 780 pounds."`,
+            text: `7:20 a. m. Ray me trae su plan para la viga del techo: W12×26, 30 pies, unas 780 libras. Dos eslingas cortas, así que los ramales de la brida quedan a unos 30° desde la horizontal. "Fírmalo. Son 780 libras."`,
             choices: [
-              { text: `Not approved as drawn. Longer slings so the legs are 60° or steeper. At 30° each leg sees about 780 lb; at 60° about 450. Then I sign.`, next: 'd4', tone: 'good', score: 10, area: 'Load & rigging', cite: 'ASME B30.9; load angle factor 1/sin θ',
-                fb: `At 30° the factor is 2.0: each leg sees 390 × 2.0 = 780 lb. At 60° it's 390 × 1.155, about 450. I check the crew's numbers at the real angle.` },
-              { text: `Approve it if each sling tag says more than 390 lb.`, next: 'd4', tone: 'ok', score: 3, area: 'Load & rigging', cite: 'ASME B30.9',
-                fb: `390 is the load per leg only when the legs are vertical. At 30° each leg sees double that.` },
-              { text: `Sign it. Ray has rigged more beams than anyone here.`, next: 'd4', tone: 'bad', score: 0, area: 'Load & rigging', cite: '1926.251(a)(1)',
-                fb: `Experience doesn't change the angle. Low angles are how "light" picks overload slings.` }
+              { text: `No se aprueba así. Eslingas más largas para que los ramales queden a 60° o más. A 30° cada ramal carga unas 780 libras; a 60°, unas 450. Entonces firmo.`, next: 'd4', tone: 'good', score: 10, area: 'Carga y aparejos', cite: 'ASME B30.9; load angle factor 1/sin θ',
+                fb: `A 30° el factor es 2.0: cada ramal carga 390 × 2.0 = 780 libras. A 60° es 390 × 1.155, unas 450. Reviso los números de la cuadrilla al ángulo real.` },
+              { text: `Aprobarlo si la etiqueta de cada eslinga dice más de 390 libras.`, next: 'd4', tone: 'ok', score: 3, area: 'Carga y aparejos', cite: 'ASME B30.9',
+                fb: `390 es la carga por ramal solo cuando los ramales están verticales. A 30° cada ramal carga el doble.` },
+              { text: `Fírmalo. Ray ha aparejado más vigas que nadie aquí.`, next: 'd4', tone: 'bad', score: 0, area: 'Carga y aparejos', cite: '1926.251(a)(1)',
+                fb: `La experiencia no cambia el ángulo. Los ángulos bajos son la forma en que los izajes "ligeros" sobrecargan las eslingas.` }
             ] },
 
           d4: { speaker: 'ray',
-            text: `9:00 a.m. A bundle of #5 rebar for the Level 4 slab. Ray's plan: "Single basket hitch in the middle. Quick and done." Glaziers will be receiving near the landing.`,
+            text: `9:00 a. m. Un atado de varilla #5 para la losa del Nivel 4. El plan de Ray: "Un solo enganche de canasta en el centro. Rápido y listo." Los vidrieros van a estar recibiendo cerca del punto de aterrizaje.`,
             choices: [
-              { text: `Rejected. Two double-wrapped chokers, spaced, cinched tight, sized on the choker rating, tag line on, and rigged by one of our qualified riggers.`, next: 'd5', tone: 'good', score: 10, area: 'Load & rigging', cite: '1926.1425(c)(1), (c)(3); 1926.251(a)(1)',
-                fb: `A single basket lets loose bars slide out. Chokers bite the bundle at about 75–80 % of vertical. People in the fall zone means a qualified rigger rigs it.` },
-              { text: `One choker in the middle, rated well over the bundle weight. Approved.`, next: 'd5', tone: 'ok', score: 4, area: 'Load & rigging', cite: '1926.1425(c)(1)',
-                fb: `Rating's fine, but one pick point lets the bundle tip and bars can slide. Two chokers keep it level and tight.` },
-              { text: `Approve the basket. It's Ray's crew.`, next: 'd5', tone: 'bad', score: 0, area: 'Load & rigging', cite: '1926.1425(c)(1)',
-                fb: `Bars in a single basket can shift and slide out. Rig it so nothing can be displaced.` }
+              { text: `Rechazado. Dos enganches de ahorque con doble vuelta, separados, bien apretados, calculados con la capacidad de ahorque, con cabo guía, y armados por uno de nuestros aparejadores calificados.`, next: 'd5', tone: 'good', score: 10, area: 'Carga y aparejos', cite: '1926.1425(c)(1), (c)(3); 1926.251(a)(1)',
+                fb: `Una sola canasta deja que las varillas sueltas se salgan. Los enganches de ahorque aprietan el atado a cerca del 75–80 % de la capacidad vertical. Si hay gente en la zona de caída de la carga, lo arma un aparejador calificado.` },
+              { text: `Un enganche de ahorque en el centro, con capacidad muy por encima del peso del atado. Aprobado.`, next: 'd5', tone: 'ok', score: 4, area: 'Carga y aparejos', cite: '1926.1425(c)(1)',
+                fb: `La capacidad está bien, pero un solo punto de izaje deja que el atado se incline y las varillas se pueden deslizar. Dos enganches de ahorque lo mantienen nivelado y apretado.` },
+              { text: `Aprobar la canasta. Es la cuadrilla de Ray.`, next: 'd5', tone: 'bad', score: 0, area: 'Carga y aparejos', cite: '1926.1425(c)(1)',
+                fb: `Las varillas en una sola canasta se pueden mover y salir. Aparéjalo para que nada se pueda desplazar.` }
             ] },
 
           d5: { speaker: 'tasha', art: 'assets/art/dg-swing-radius.svg',
-            text: `9:45 a.m. My zone walk before the steel picks. The warning line behind the counterweight is down. Someone dropped it to let the steel truck in, and a laborer is stacking dunnage inside the swing radius.`,
+            text: `9:45 a. m. Mi recorrido de la zona antes de los izajes de acero. La línea de advertencia detrás del contrapeso está tirada. Alguien la bajó para dejar entrar al camión del acero, y un ayudante está apilando polines dentro del radio de giro.`,
             choices: [
-              { text: `Hold rotation. Get the laborer out, put the line back up, and tell Bev and the crew the area is closed while the upper swings.`, next: 'd6', tone: 'good', score: 10, area: 'Lift zone', cite: '1926.1424(a)(2), (a)(3)',
-                fb: `Swing-radius areas get marked and kept clear. I fix the barricade before the next swing, not after.` },
-              { text: `Tell the laborer to watch the counterweight and keep working.`, next: 'd6', tone: 'bad', score: 0, area: 'Lift zone', cite: '1926.1424(a)(2)(ii)',
-                fb: `Watching doesn't stop a crush. The line goes back up and the area stays closed.` },
-              { text: `Leave it for the truck. It's out in ten minutes.`, next: 'd6', tone: 'ok', score: 3, area: 'Lift zone', cite: '1926.1424(a)(2)(ii)',
-                fb: `Fine for the truck, if the crane doesn't swing. Close the gap or hold rotation until it's back up.` }
+              { text: `Detener el giro. Sacar al ayudante, volver a poner la línea y decirles a Bev y a la cuadrilla que el área está cerrada mientras gira la parte superior.`, next: 'd6', tone: 'good', score: 10, area: 'Zona de izaje', cite: '1926.1424(a)(2), (a)(3)',
+                fb: `Las áreas del radio de giro se marcan y se mantienen despejadas. Arreglo la barricada antes del siguiente giro, no después.` },
+              { text: `Decirle al ayudante que vigile el contrapeso y siga trabajando.`, next: 'd6', tone: 'bad', score: 0, area: 'Zona de izaje', cite: '1926.1424(a)(2)(ii)',
+                fb: `Vigilar no evita un aplastamiento. La línea se vuelve a poner y el área se queda cerrada.` },
+              { text: `Dejarla así por el camión. Sale en diez minutos.`, next: 'd6', tone: 'ok', score: 3, area: 'Zona de izaje', cite: '1926.1424(a)(2)(ii)',
+                fb: `Está bien por el camión, si la grúa no gira. Cierra el hueco o detén el giro hasta que la línea esté de nuevo arriba.` }
             ] },
 
           d6: { speaker: 'andre', art: 'assets/art/dg-fall-zone.svg',
-            text: `10:15 a.m. Curtain-wall panel, about 1,100 lb, going up the east face to Level 3. Two glaziers are working on Level 1 right under the hoisting path.`,
+            text: `10:15 a. m. Panel de muro cortina, unas 1,100 libras, subiendo por la cara este hasta el Nivel 3. Dos vidrieros trabajan en el Nivel 1 justo debajo de la ruta del izaje.`,
             choices: [
-              { text: `Hold the pick. Move the glaziers out of the fall zone, or route the panel around them. Only the people receiving it are under it at the landing.`, next: 'd7', tone: 'good', score: 10, area: 'Lift zone', cite: '1926.1425(a), (b), (d)',
-                fb: `Route loads away from people, and nobody in the fall zone except those hooking, guiding or receiving it.` },
-              { text: `Yell up so they know it's coming, then go.`, next: 'd7', tone: 'bad', score: 0, area: 'Lift zone', cite: '1926.1425(b)',
-                fb: `A warning doesn't change where the panel lands if a clip lets go. Clear the zone.` },
-              { text: `Swing it fast so it's over them for only a second.`, next: 'd7', tone: 'bad', score: 0, area: 'Lift zone', cite: '1926.1425(a)',
-                fb: `"Just a second" is Ray's line. Fast swings make the load harder to control, and the fall zone is still the fall zone.` }
+              { text: `Detener el izaje. Sacar a los vidrieros de la zona de caída de la carga, o llevar el panel por otra ruta. En el punto de aterrizaje, solo los que lo reciben quedan debajo.`, next: 'd7', tone: 'good', score: 10, area: 'Zona de izaje', cite: '1926.1425(a), (b), (d)',
+                fb: `Lleva las cargas lejos de la gente, y nadie en la zona de caída de la carga excepto los que la enganchan, la guían o la reciben.` },
+              { text: `Gritarles para que sepan que viene, y adelante.`, next: 'd7', tone: 'bad', score: 0, area: 'Zona de izaje', cite: '1926.1425(b)',
+                fb: `Un aviso no cambia dónde cae el panel si se suelta un clip. Despeja la zona.` },
+              { text: `Girarlo rápido para que esté encima de ellos solo un segundo.`, next: 'd7', tone: 'bad', score: 0, area: 'Zona de izaje', cite: '1926.1425(a)',
+                fb: `"Nomás un segundo" es la frase de Ray. Los giros rápidos hacen la carga más difícil de controlar, y la zona de caída sigue siendo la zona de caída.` }
             ] },
 
           d7: { speaker: 'andre',
-            text: `12:40 p.m. Andre is out of Bev's sight behind the frame, on radio. Halfway up with a beam, his radio goes dead. Dee starts waving at the cab.`,
+            text: `12:40 p. m. Andre está fuera de la vista de Bev detrás de la estructura, por radio. A medio camino con una viga, su radio se muere. Dee empieza a hacerle señas a la cabina.`,
             choices: [
-              { text: `Give Bev the stop. Nothing moves until radio contact is back, or Andre is in her view with hand signals, and she confirms she understands. Dee drops her arms.`, next: 'd8', tone: 'good', score: 10, area: 'Signals', cite: '1926.1419(f), (h), (j)',
-                fb: `Lost communication means the operator safely stops until it's restored and a proper signal is given and understood. Anyone can give the stop. Dee isn't the signal person.` },
-              { text: `Let Dee wave Bev on. She can see the beam.`, next: 'd7x', tone: 'bad', score: 0, area: 'Signals', cite: '1926.1419(f), (h)',
-                fb: `Dee isn't documented and Bev hasn't agreed anything with her. Stop until contact is back.` },
-              { text: `Bev finishes slowly from memory. It was nearly landed.`, next: 'd7x', tone: 'bad', score: 0, area: 'Signals', cite: '1926.1419(f)',
-                fb: `The operator can't see the landing. That's why there's a signal person. Stop, don't guess.` }
+              { text: `Darle la parada a Bev. Nada se mueve hasta que vuelva el contacto por radio, o Andre esté a su vista con señales manuales, y ella confirme que entiende. Dee baja los brazos.`, next: 'd8', tone: 'good', score: 10, area: 'Señales', cite: '1926.1419(f), (h), (j)',
+                fb: `Perder la comunicación significa que el operador para de forma segura hasta que se restablezca y se dé y se entienda una señal correcta. Cualquiera puede dar la parada. Dee no es la señalera.` },
+              { text: `Dejar que Dee le haga señas a Bev para seguir. Ella ve la viga.`, next: 'd7x', tone: 'bad', score: 0, area: 'Señales', cite: '1926.1419(f), (h)',
+                fb: `Dee no tiene documentación y Bev no ha acordado nada con ella. Paren hasta que vuelva el contacto.` },
+              { text: `Bev termina despacio de memoria. Ya casi estaba aterrizada.`, next: 'd7x', tone: 'bad', score: 0, area: 'Señales', cite: '1926.1419(f)',
+                fb: `La operadora no puede ver el punto de aterrizaje. Para eso hay un señalero. Para, no adivines.` }
             ] },
           d7x: { speaker: 'nico',
-            text: `12:42 p.m. The beam drifts into the column where Nico is connecting. He gets his hand back in time. Bev stops on her own.`,
+            text: `12:42 p. m. La viga se va contra la columna donde Nico está conectando. Alcanza a quitar la mano a tiempo. Bev para por su cuenta.`,
             choices: [
-              { text: `Stop everything. Fresh radio, test it on the channel, Andre moves where Bev can see him, and I talk to the crew before the next move.`, next: 'd8', tone: 'ok', score: 4, area: 'Signals', cite: '1926.1419(f); 1926.1420(a)',
-                fb: `Right fix, after a near miss. The stop should have come from me the second the radio died.` },
-              { text: `Nobody got hurt. Keep going.`, next: 'd8', tone: 'bad', score: 0, area: 'Signals', cite: '1926.1419(f)',
-                fb: `A near miss with a connector's hand is a stop, a fix and a talk. Not a shrug.` }
+              { text: `Parar todo. Radio nuevo, probarlo en el canal, Andre se mueve donde Bev lo vea, y hablo con la cuadrilla antes del siguiente movimiento.`, next: 'd8', tone: 'ok', score: 4, area: 'Señales', cite: '1926.1419(f); 1926.1420(a)',
+                fb: `El arreglo correcto, después de un casi accidente. La parada debió venir de mí en el segundo en que se murió el radio.` },
+              { text: `Nadie salió lastimado. Sigan.`, next: 'd8', tone: 'bad', score: 0, area: 'Señales', cite: '1926.1419(f)',
+                fb: `Un casi accidente con la mano de un conector es una parada, un arreglo y una plática. No un encogerse de hombros.` }
             ] },
 
           d8: { speaker: 'marco', art: 'assets/art/dg-power-line.svg',
-            text: `1:30 p.m. The last steel bundle lands on the north side, near River Road and the 13.8 kV line. Marco: "Bev's good. She'll watch it." The utility hasn't confirmed anything.`,
+            text: `1:30 p. m. El último atado de acero aterriza en el lado norte, cerca de River Road y la línea de 13.8 kV. Marco: "Bev es buena. Ella lo va a vigilar." La compañía eléctrica no ha confirmado nada.`,
             choices: [
-              { text: `Check if the boom, line or load could get within 20 ft. If so: warning line at 20 ft, a dedicated spotter in contact with Bev, nonconductive tag lines, and a quick meeting first. The line is energized.`, next: 'd9', tone: 'good', score: 10, area: 'Lift zone', cite: '1926.1408(a)(2), (b), (e)',
-                fb: `Up to 350 kV, it's 20 ft unless the utility gives the voltage for Table A. Assume energized. I plan the encroachment prevention before the pick.` },
-              { text: `Keep 10 ft. It's only 13.8 kV.`, next: 'd9', tone: 'ok', score: 3, area: 'Lift zone', cite: '1926.1408(a)(2)(iii), (c)',
-                fb: `Table A does allow 10 ft up to 50 kV, but only once the utility confirms the voltage. Until then, it's 20 ft.` },
-              { text: `Bev's got it. She's been doing this 24 years.`, next: 'd9', tone: 'bad', score: 0, area: 'Lift zone', cite: '1926.1408(b)',
-                fb: `Operators can't judge distance to a wire from the cab. The rule calls for a warning line plus a spotter or a device.` }
+              { text: `Revisar si la pluma, el cable o la carga podrían quedar a menos de 20 pies. Si es así: línea de advertencia a 20 pies, un observador dedicado en contacto con Bev, cabos guía no conductores y una reunión rápida primero. La línea está energizada.`, next: 'd9', tone: 'good', score: 10, area: 'Zona de izaje', cite: '1926.1408(a)(2), (b), (e)',
+                fb: `Hasta 350 kV, son 20 pies a menos que la compañía eléctrica dé el voltaje para la Tabla A. Supón que está energizada. Planeo cómo evitar la invasión de la distancia mínima antes del izaje.` },
+              { text: `Mantener 10 pies. Son solo 13.8 kV.`, next: 'd9', tone: 'ok', score: 3, area: 'Zona de izaje', cite: '1926.1408(a)(2)(iii), (c)',
+                fb: `La Tabla A sí permite 10 pies hasta 50 kV, pero solo cuando la compañía eléctrica confirma el voltaje. Hasta entonces, son 20 pies.` },
+              { text: `Bev lo tiene controlado. Lleva 24 años haciendo esto.`, next: 'd9', tone: 'bad', score: 0, area: 'Zona de izaje', cite: '1926.1408(b)',
+                fb: `Los operadores no pueden calcular la distancia a un cable desde la cabina. La regla pide una línea de advertencia más un observador o un dispositivo.` }
             ] },
 
           d9: { speaker: 'marco', art: 'assets/art/scene-roofset.svg',
-            text: `2:45 p.m. The rooftop unit is hooked up. The tag lines aren't rigged yet and the mechanical sub is billing standby. Marco: "We're two weeks behind. Skip the tag lines and get it on the curb."`,
+            text: `2:45 p. m. La unidad de techo ya está enganchada. Los cabos guía todavía no están puestos y el subcontratista mecánico está cobrando tiempo de espera. Marco: "Vamos dos semanas atrasados. Sáltate los cabos guía y ponla en la base."`,
             choices: [
-              { text: `"Five minutes, Marco." Tag lines on, nobody under it, then we fly it. Tell him what it costs if it spins into the screen wall.`, next: 'd10', tone: 'good', score: 10, area: 'Leadership', cite: '1926.32(f); 1926.1417(w); 1926.1425(b)',
-                fb: `Holding the line is the job the employer gave me. A spinning 6,800 lb unit is a hazard, and I'm authorized to correct it.` },
-              { text: `Fly it without tag lines, but slowly.`, next: 'd9x', tone: 'bad', score: 0, area: 'Leadership', cite: '1926.1417(w)',
-                fb: `Slow doesn't stop rotation on a wide unit in wind. Tag lines first.` },
-              { text: `Tell Marco it's his call. He's the superintendent.`, next: 'd9x', tone: 'bad', score: 0, area: 'Leadership', cite: '1926.32(f)',
-                fb: `The corrective measure is mine to take. Hand it off and the crew learns the schedule outranks me.` }
+              { text: `"Cinco minutos, Marco." Cabos guía puestos, nadie debajo, y entonces la subimos. Dile lo que cuesta si gira y pega contra el muro de la pantalla.`, next: 'd10', tone: 'good', score: 10, area: 'Liderazgo', cite: '1926.32(f); 1926.1417(w); 1926.1425(b)',
+                fb: `Mantenerme firme es el trabajo que me dio el empleador. Una unidad de 6,800 libras girando es un peligro, y tengo autoridad para corregirlo.` },
+              { text: `Subirla sin cabos guía, pero despacio.`, next: 'd9x', tone: 'bad', score: 0, area: 'Liderazgo', cite: '1926.1417(w)',
+                fb: `Despacio no evita que una unidad ancha gire con el viento. Primero los cabos guía.` },
+              { text: `Decirle a Marco que es su decisión. Él es el superintendente.`, next: 'd9x', tone: 'bad', score: 0, area: 'Liderazgo', cite: '1926.32(f)',
+                fb: `La medida correctiva me toca a mí. Si la paso a otro, la cuadrilla aprende que el calendario manda más que yo.` }
             ] },
           d9x: { speaker: 'dee',
-            text: `2:52 p.m. The unit starts turning at the curb. Dee reaches under the corner to line it up with the rails.`,
+            text: `2:52 p. m. La unidad empieza a girar sobre la base. Dee mete la mano debajo de la esquina para alinearla con los rieles.`,
             choices: [
-              { text: `"Hands off, step out." Stop the descent, rig tag lines, and guide it from outside. Then I tell Marco why we stopped.`, next: 'd10', tone: 'ok', score: 4, area: 'Leadership', cite: '1926.1425(b), (d); 1926.1417(w)',
-                fb: `Right fix, late. Nobody puts a hand under a suspended load. The five minutes would have been cheaper.` },
-              { text: `Tell her to be careful and keep going.`, next: 'd10', tone: 'bad', score: 0, area: 'Leadership', cite: '1926.1425(b)',
-                fb: `"Careful" doesn't hold up 6,800 lb. Get her out from under it.` }
+              { text: `"Quita las manos, hazte para atrás." Detener el descenso, poner cabos guía y guiarla desde afuera. Luego le explico a Marco por qué paramos.`, next: 'd10', tone: 'ok', score: 4, area: 'Liderazgo', cite: '1926.1425(b), (d); 1926.1417(w)',
+                fb: `El arreglo correcto, pero tarde. Nadie mete la mano debajo de una carga suspendida. Los cinco minutos habrían salido más baratos.` },
+              { text: `Decirle que tenga cuidado y seguir.`, next: 'd10', tone: 'bad', score: 0, area: 'Liderazgo', cite: '1926.1425(b)',
+                fb: `"Cuidado" no sostiene 6,800 libras. Sácala de debajo.` }
             ] },
 
           d10: { speaker: 'ray',
-            text: `4:10 p.m. Last pick. The wind is gusting and the tag lines are fighting the dunnage. Before anyone asks, Ray gives Bev the stop: "Not like this. Land it, we'll finish in the morning." Marco's on the radio.`,
+            text: `4:10 p. m. Último izaje. Hay ráfagas de viento y los cabos guía pelean contra los polines. Antes de que nadie diga nada, Ray le da la parada a Bev: "Así no. Bájala, terminamos en la mañana." Marco está en el radio.`,
             choices: [
-              { text: `Back Ray. Bev lands it, the crew secures it, and I tell Marco the plan: first pick tomorrow at 7.`, next: 'endgood', tone: 'good', score: 10, area: 'Leadership', cite: '1926.1418; 1926.1417(y)',
-                fb: `Anyone can give the stop, the operator obeys it, and the operator can refuse loads until safety is assured. Ray just did the job.` },
-              { text: `Wait for Marco to decide.`, next: 'endok', tone: 'ok', score: 3, area: 'Leadership', cite: '1926.1417(y)',
-                fb: `The stop doesn't wait for a superintendent. Back the stop, then call Marco.` },
-              { text: `Talk Ray out of it. It's one more pick.`, next: 'endbad', tone: 'bad', score: 0, area: 'Leadership', cite: '1926.1418; 1926.1417(y)',
-                fb: `You just taught the crew that a stop is negotiable. Next time nobody gives it.` }
+              { text: `Respaldar a Ray. Bev la baja, la cuadrilla la asegura y le digo a Marco el plan: primer izaje mañana a las 7.`, next: 'endgood', tone: 'good', score: 10, area: 'Liderazgo', cite: '1926.1418; 1926.1417(y)',
+                fb: `Cualquiera puede dar la parada, el operador la obedece y el operador puede rechazar cargas hasta que la seguridad esté asegurada. Ray acaba de hacer su trabajo.` },
+              { text: `Esperar a que Marco decida.`, next: 'endok', tone: 'ok', score: 3, area: 'Liderazgo', cite: '1926.1417(y)',
+                fb: `La parada no espera a un superintendente. Respalda la parada y luego llama a Marco.` },
+              { text: `Convencer a Ray de que no. Es un izaje más.`, next: 'endbad', tone: 'bad', score: 0, area: 'Liderazgo', cite: '1926.1418; 1926.1417(y)',
+                fb: `Le acabas de enseñar a la cuadrilla que una parada se puede negociar. La próxima vez nadie la da.` }
             ] },
 
-          endgood: { end: true, outcome: 'good', title: 'Day over. Everything landed. Everyone went home.',
-            text: `Ray called the stop himself, and you backed him. That's a crew that stops without you. Check your scorecard: anything below 10 is what to practice this week.`, cite: '1926.1417(y)' },
-          endok: { end: true, outcome: 'ok', title: 'Day over. The stop waited too long.',
-            text: `Everybody went home, but the last stop sat on a radio while the load fought the wind. Check your scorecard for the calls that cost points.`, cite: '1926.1418' },
-          endbad: { end: true, outcome: 'bad', title: 'Day over. The crew learned the wrong lesson.',
-            text: `A stop got talked down by the competent person. That's the habit that ends with someone under a load. Check your scorecard, then replay the day.`, cite: '1926.1417(y)' }
+          endgood: { end: true, outcome: 'good', title: 'Día terminado. Todo aterrizó. Todos se fueron a casa.',
+            text: `Ray dio la parada él solo, y tú lo respaldaste. Esa es una cuadrilla que para sin ti. Revisa tu tarjeta de resultados: todo lo que esté por debajo de 10 es lo que hay que practicar esta semana.`, cite: '1926.1417(y)' },
+          endok: { end: true, outcome: 'ok', title: 'Día terminado. La parada esperó demasiado.',
+            text: `Todos se fueron a casa, pero la última parada se quedó esperando en el radio mientras la carga peleaba contra el viento. Revisa en tu tarjeta de resultados las decisiones que te costaron puntos.`, cite: '1926.1418' },
+          endbad: { end: true, outcome: 'bad', title: 'Día terminado. La cuadrilla aprendió la lección equivocada.',
+            text: `La persona competente convenció a alguien de no dar una parada. Ese es el hábito que termina con alguien debajo de una carga. Revisa tu tarjeta de resultados y luego vuelve a jugar el día.`, cite: '1926.1417(y)' }
         } },
 
-      { type: 'callout', variant: 'note', title: 'Reading your scorecard',
-        body: `90 or more: you're running lifts like a competent person. 70–89: solid, with a gap or two. Under 70: replay it, then revisit the modules your scorecard flags.`,
-        narration: `How to read the scorecard. Ninety or better, you're running lifts the way a competent person should. Seventy to eighty-nine, solid with a gap or two. Under seventy, replay the day and go back to the areas it flags. That's what it's for.` },
+      { type: 'callout', variant: 'note', title: 'Cómo leer tu tarjeta de resultados',
+        body: `90 o más: estás manejando izajes como persona competente. 70–89: sólido, con uno o dos huecos. Menos de 70: vuelve a jugarlo y luego repasa los módulos que marca tu tarjeta.`,
+        narration: `Cómo leer la tarjeta de resultados. Noventa o más, estás manejando izajes como debe hacerlo una persona competente. De setenta a ochenta y nueve, sólido, con uno o dos huecos. Menos de setenta, vuelve a jugar el día y regresa a las áreas que marca. Para eso está.` },
 
-      { type: 'hotspot', id: 'm8-roofset', title: 'Last look: the rooftop unit set', scene: 'roofset', rank: true,
-        intro: `Before Bev brings the RTU down, I walk the roof. Find what's wrong with this set, then rank the three worst.`,
+      { type: 'hotspot', id: 'm8-roofset', title: 'Última revisión: la colocación de la unidad de techo', scene: 'roofset', rank: true,
+        intro: `Antes de que Bev baje la RTU, recorro el techo. Encuentra lo que está mal en esta colocación y luego ordena los tres peores.`,
         hazards: ['hand-under-rtu', 'shackle-bolt-pin', 'eyebolt-side-load', 'sling-sharp-edge', 'signal-no-view', 'rtu-no-tagline'],
-        narration: `One last walk before the unit comes down. It's my set to approve. Find what's wrong, then rank the three that could hurt someone worst.`,
-        sb: { visual: 'scene-roofset.svg: RTU over the curb on a spreader bar; 6 hazards, 2 decoys.', search: 'rooftop unit crane lift spreader bar', build: 'Storyline: hotspot slide, one layer per hazard; ranking drag layer after all found. Variable M8_HazardsFound.' } },
+        narration: `Un último recorrido antes de que baje la unidad. Esta colocación la apruebo yo. Encuentra lo que está mal y luego ordena los tres que podrían lastimar más gravemente a alguien.`,
+        sb: { visual: 'scene-roofset.svg: RTU sobre la base con un separador; 6 peligros, 2 distractores.', search: 'rooftop unit crane lift spreader bar', build: 'Storyline: diapositiva de zonas interactivas, una capa por peligro; capa de ordenar arrastrando después de encontrarlos todos. Variable M8_HazardsFound.' } },
 
-      { type: 'continue', label: 'Before you go' },
+      { type: 'continue', label: 'Antes de irte' },
 
       { type: 'quote', speaker: 'bev', mood: 'calm',
-        text: `I don't need a hero on the ground. I need somebody who checks the gear, keeps one clear voice, and stops it when it's wrong.`,
-        narration: `Bev gets the last word.` },
+        text: `No necesito un héroe en el suelo. Necesito a alguien que revise el equipo, mantenga una sola voz clara y lo pare cuando algo está mal.`,
+        narration: `Bev tiene la última palabra.` },
 
-      { type: 'commitment', id: 'm8-commitment', title: 'Your commitment card',
-        prompt: `What's the one thing you'll do differently on your next lift day as the competent person?`,
+      { type: 'commitment', id: 'm8-commitment', title: 'Tu tarjeta de compromiso',
+        prompt: `¿Qué es lo único que vas a hacer diferente en tu próximo día de izajes como persona competente?`,
         examples: [
-          `Inspect every sling myself before the first pick, and tag out anything without a tag.`,
-          `Check the sling angle on the crew's plan before I sign it.`,
-          `See the signal person's paperwork before the radio test.`,
-          `If the radio drops, I give the stop.`,
-          `Hold the line with Marco in one sentence: what's wrong and the fastest fix.`
+          `Inspeccionar yo cada eslinga antes del primer izaje, y etiquetar fuera de servicio todo lo que no tenga etiqueta.`,
+          `Revisar el ángulo de eslinga en el plan de la cuadrilla antes de firmarlo.`,
+          `Ver los papeles del señalero antes de la prueba de radio.`,
+          `Si se cae el radio, yo doy la parada.`,
+          `Mantenerme firme con Marco en una sola frase: qué está mal y cuál es el arreglo más rápido.`
         ],
-        narration: `One thing, not ten. What will you do differently on your next lift day as the competent person? Write it in your own words and save the card where you'll see it.`,
-        sb: { visual: 'Card preview in brand colors with learner text, name and date; download as PNG.', search: 'n/a', build: 'Storyline: text entry → variable Commitment; card layer shows it. Rise alt: text entry + downloadable template.' } },
+        narration: `Una cosa, no diez. ¿Qué vas a hacer diferente en tu próximo día de izajes como persona competente? Escríbelo con tus propias palabras y guarda la tarjeta donde la veas.`,
+        sb: { visual: 'Vista previa de la tarjeta con los colores de la marca, el texto del participante, su nombre y la fecha; se descarga como PNG.', search: 'n/a', build: 'Storyline: entrada de texto → variable Commitment; la capa de la tarjeta lo muestra. Alternativa en Rise: entrada de texto + plantilla descargable.' } },
 
-      { type: 'text', heading: "What's next: the final exam",
-        body: [`35 questions drawn from pools, mostly Riverside scenarios where you're the competent person. Pass with 80 % and all 7 critical items right. You get 3 attempts.`,
-               `Miss a critical item and the course reopens the module behind it before your next try.`],
-        narration: `Next is the final exam. Thirty-five questions, mostly scenarios like today, with you as the competent person. You need eighty percent and all seven critical items right: stopping an unsafe pick, sling angles, removing damaged gear, stopping when communication is lost, the fall zone, power-line clearance, and stopping work under schedule pressure. Three attempts.` },
+      { type: 'text', heading: "Lo que sigue: el examen final",
+        body: [`35 preguntas sacadas de bancos, en su mayoría escenarios de Riverside donde tú eres la persona competente. Apruebas con 80 % y las 7 preguntas críticas correctas. Tienes 3 intentos.`,
+               `Si fallas una pregunta crítica, el curso vuelve a abrir el módulo correspondiente antes de tu siguiente intento.`],
+        narration: `Lo que sigue es el examen final. Treinta y cinco preguntas, en su mayoría escenarios como los de hoy, contigo como persona competente. Necesitas ochenta por ciento y las siete preguntas críticas correctas: detener un izaje inseguro, ángulos de eslinga, retirar equipo dañado, parar cuando se pierde la comunicación, la zona de caída de la carga, la distancia a las líneas eléctricas y detener el trabajo bajo presión del calendario. Tres intentos.` },
 
-      { type: 'callout', variant: 'warning', title: 'The exam is not the designation',
-        body: `Passing earns a knowledge certificate. You're designated only after your safety manager signs the field verification and your employer grants authority to take prompt corrective measures. It doesn't make you a signal person or a qualified rigger. <cite>1926.32(f)</cite> <cite>1926.1428(a)</cite>`,
-        narration: `Important. Passing the exam gets you a certificate for the knowledge part. You're not the competent person until your safety manager watches you do the eight field items on real lifts, signs the sign-off, and your employer gives you the authority to fix what you find. And it doesn't make you a signal person or a qualified rigger.` },
+      { type: 'callout', variant: 'warning', title: 'El examen no es la designación',
+        body: `Aprobar te da un certificado de conocimientos. Quedas designado solo después de que tu gerente de seguridad firme la verificación en campo y tu empleador te dé autoridad para tomar medidas correctivas rápidas. No te convierte en señalero ni en aparejador calificado. <cite>1926.32(f)</cite> <cite>1926.1428(a)</cite>`,
+        narration: `Importante. Aprobar el examen te da un certificado por la parte de conocimientos. No eres la persona competente hasta que tu gerente de seguridad te vea hacer los ocho puntos de campo en izajes reales, firme la hoja, y tu empleador te dé la autoridad para corregir lo que encuentres. Y no te convierte en señalero ni en aparejador calificado.` },
 
-      { type: 'download', title: 'Field verification sign-off', desc: 'The 8 tasks your safety manager watches you do on real lifts: observed / pass / redo, with signature and the employer\'s grant of authority.',
+      { type: 'download', title: 'Hoja de firma de verificación en campo', desc: 'Las 8 tareas que tu gerente de seguridad te ve hacer en izajes reales: observado / aprobado / repetir, con firma y la autorización que te da el empleador.',
         file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' },
 
-      { type: 'callout', variant: 'monday', title: 'Monday',
-        body: `Do your commitment on the first pick of the day. Then ask Jordan to book your field verification on a live lift.`,
-        narration: `Monday. Do the thing on your commitment card on the first pick of the day. Then ask Jordan to book your field verification on a live lift. See you at the exam.` }
+      { type: 'callout', variant: 'monday', title: 'Para el lunes',
+        body: `Cumple tu compromiso en el primer izaje del día. Luego pídele a Jordan que programe tu verificación en campo en un izaje real.`,
+        narration: `Para el lunes. Haz lo de tu tarjeta de compromiso en el primer izaje del día. Luego pídele a Jordan que programe tu verificación en campo en un izaje real. Nos vemos en el examen.` }
     ] }
   ]
 });
