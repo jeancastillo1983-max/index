@@ -1,8 +1,8 @@
-# Credits — Aerial Lifts & MEWPs: Operator and Occupant Safety
+# Créditos — Plataformas Elevadoras Móviles de Personal (MEWP)
 
-Characters, scenes, equipment drawings and diagrams are original illustrations made for this course.
+Los personajes, las escenas, los dibujos de equipo y los diagramas son ilustraciones originales hechas para este curso. Edición en español: el texto dentro de las ilustraciones (m5-anchor-platform, m7-clearance, m8-ground-controls, m9-authorization-path, scene-boom-inspect) está traducido; los recortes m3-hero, m7-hero, m8-hero y lanyard-platform se regeneraron a partir de esas versiones.
 
-## Photos
+## Fotos
 
 | Id | File | Credit | License | Source |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Characters, scenes, equipment drawings and diagrams are original illustrations m
 | img_skylight | assets/img/skylight.jpg | Photo via Pexels | Pexels License (free to use) | https://www.pexels.com/photo/modern-industrial-skylight-design-in-warehouse-28990152/ |
 | img_toolbox_talk | assets/img/toolbox-talk.jpg | Photo: U.S. Department of Labor (public domain) / Wikimedia Commons | Public domain | https://commons.wikimedia.org/wiki/File:140604_DOL_DaytonaSafety_(14350398322).jpg |
 
-## Images cropped from course illustrations
+## Imágenes recortadas de las ilustraciones del curso
 
 - img_atrium_mep: assets/img/atrium-mep.jpg (from aerial-lifts-mewp/assets/art/scene-atrium.svg)
 - img_boom_articulating: assets/img/boom-articulating.jpg (from aerial-lifts-mewp/assets/art/mewp-boom-artic.svg)
@@ -40,7 +40,7 @@ Characters, scenes, equipment drawings and diagrams are original illustrations m
 - img_vertical_mast: assets/img/vertical-mast.jpg (from aerial-lifts-mewp/assets/art/mewp-mast-sp.svg)
 - img_wind_flag: assets/img/wind-flag.jpg (from aerial-lifts-mewp/assets/art/scene-northlot.svg)
 
-## Videos (embedded from YouTube, not downloaded; verified with the oEmbed endpoint)
+## Videos (insertados desde YouTube, no descargados; verificados con el endpoint oEmbed)
 
 | Id | Title | Channel | URL | Poster |
 |---|---|---|---|---|
