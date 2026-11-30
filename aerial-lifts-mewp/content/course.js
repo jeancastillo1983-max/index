@@ -26,6 +26,8 @@
       certPrefix: 'MEWP',
       certStandards: '29 CFR 1926.453 · 1926.451/.452(w)/.454 · 1926.21(b)(2) · ANSI/SAIA A92.20/.22/.24',
       passNote: 'Next: hands-on training, the practical evaluation with a qualified evaluator, and familiarization on each make and model before you operate.',
+      fieldKicker: 'Before you operate',
+      fieldNav: 'Practical evaluation',
       fieldTitle: 'Practical evaluation',
       fieldSub: 'Hands-on, on the machine you will run. Signed by a qualified evaluator.',
       fieldHero: 'img_boom_lift',
