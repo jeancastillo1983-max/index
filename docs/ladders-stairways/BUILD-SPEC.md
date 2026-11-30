@@ -1,4 +1,43 @@
-# Ladders & Stairways — Build Spec (course contract)
+# Ladders & Stairways Competent Person — Build Spec (course contract)
+
+# v2 (Nov 30 2026) — CLIENT CHANGE: competent person level
+
+The client redirected the course to **Ladders & Stairways Competent Person** (same folder, file prefix and preview URL).
+**This section overrides §1–§5, §10 and §11 below wherever they differ.** §6–§9 (characters, facts, scenes, art) still apply.
+
+**Learner = the competent person** (foreman / lead hand) who plans access, approves, corrects or stops the crew's use of ladders
+and stairways, inspects ladders, trains the crew (1926.1060) and keeps the record — not the worker climbing. Every lesson,
+scenario, sort, knowledge check and exam item is asked from that seat: "Do you approve this setup, send it back, or stop the
+work?" Keep the decide-first strategy, Tasha's first-person voice, ≤60 words per body, `<cite>` receipts, Monday deliverables.
+Tasha is the newly designated CP; Ray tests her authority; Nate (sub foreman) pushes schedule; Marco pushes the owner date.
+
+**Modules (75 min incl. exam 10):**
+| id | title | min | CP focus | Monday |
+|---|---|---|---|---|
+| m1 | Your authority and the access plan | 15 | 1926.32(f) existing + predictable hazards, authority for prompt corrective measures; access plan 1051(a) 19 in, (a)(1) spiral, (a)(2) double-cleat/two ladders at 25+ or two-way, (a)(3)–(4) clear access, (b) protection before work; selection call (duty rating, Type I or better = Upchurch policy*, nonconductive (b)(12)) | Access-plan card |
+| m2 | Auditing stairways | 15 | What the CP checks and when: temporary vs permanent, 1052(a)(1) landings, (a)(4) doors, (a)(5) pans secured, (a)(6)–(7) projections/slippery, (b)(1)–(3) pan stairs filled/temporary treads, (c)(1) rails at 4+ risers/>30 in, (c)(3) 36 in, (c)(6) 30–37 in, (c)(11) 3 in, (c)(12) landing guardrails; hotspot `stair` as audit | Stairway audit checklist |
+| m3 | Approve the setup, or send it back | 20 | Hotspot `ladders` as a CP walk with approve / send back / stop; 1:4, 3 ft or grab device, secured, footing, doorways, stepladder top, conductive near power; fixed ladders ≥24 ft (a)(19), (a)(18), (a)(24) 42 in; correcting a sub's crew | Access-plan card (setup approval side) |
+| m4 | Inspect, tag out, train and stop work | 15 | (b)(15) periodic + after any occurrence; (b)(16)–(17) tag "Do Not Use" and withdraw; (b)(18) repairs; inspection log; 1060(a)(1)(i)–(v) training by a CP, (b) retraining; the record; stop work under schedule pressure (Marco/Nate) | Inspection checklist + tag-out log; training record + talk |
+
+*Upchurch policy line "Type I or better on our jobs" stays, labeled in docs as **company policy for the client to confirm**.
+
+**Exam:** 15 of 45 (pools of 3), areas m1 3 · m2 4 · m3 5 · m4 3. Critical (3), all CP decisions: **x05** (m2) a stairway without
+required rails/unfilled pans is in use → close it/correct before use; **x09** (m3) approve or reject an extension-ladder setup to a
+landing (3 ft / grab device, 1:4, secured); **x14** (m4) defective ladder found → tag "Do Not Use", withdraw, log. Also cover:
+inspection after an occurrence, training must be by a CP (+ topics, retraining), stop/correct unsafe access by a sub under schedule
+pressure. Answer positions spread (balance()). Cites only from §7.
+
+**Field verification by the safety manager before designation (7 items in course.js meta.fieldVerification).**
+
+**Job aids (`ladders-stairways/jobaids/`):**
+| file | content |
+|---|---|
+| `access-plan-card.html` (replaces ladder-pocket-card) | Front: access plan for a work area (19 in, points of access, 25+/two-way, protection before work, ladder selection incl. duty table and policy line). Back: setup approval checks (1:4 table, 3 ft/grab device, secured, footing, doorways, power, stepladders, fixed ladders ≥24 ft) with approve / send back / stop. |
+| `stair-ladder-walk-checklist.html` → retitle **Stairway audit checklist** | CP audit of each stairway + corrective-action log. |
+| `ladder-pre-use-inspection.html` → retitle **CP ladder inspection checklist + tag-out log** | Periodic / after-occurrence inspection, tag-out steps, Do Not Use tag, inspection & tag-out log. |
+| `ladder-talk-training-record.html` | Crew training record (1060(a)(1)(i)–(v), trainer = CP) + 10-minute talk script + retraining triggers. |
+| `field-verification-signoff.html` (new) | One page: the 7 observed CP tasks, observed/pass/redo, date, safety manager + candidate signatures, employer authority statement (1926.32(f)). |
+
 
 Course folder `ladders-stairways/` · branch `claude/course-ladders-stairways` · `meta.filePrefix` `Ladders-Stairways`.
 Follows the reference contract in `docs/BUILD-SPEC.md` (block schema §2–§5, design §10) unless this file says otherwise.
