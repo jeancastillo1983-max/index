@@ -44,6 +44,7 @@ def main():
         for i, v in enumerate(voices):
             name = f"{who}_{chr(65 + i)}_{v}.mp3"
             lang = cast[who].get('lang', 'en-us')   # English pronunciation fixes apply to English lines only
+            lang = 'es-419' if lang == 'es' else lang   # espeak 'es' is Castilian; Latin-American Spanish for US crews
             samples, sr = kok.create(ba.spoken(LINES[who]) if lang == 'en-us' else LINES[who], voice=v, speed=speed, lang=lang)
             with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as t:
                 sf.write(t.name, samples, sr)
