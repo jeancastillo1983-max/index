@@ -1,0 +1,45 @@
+{
+  "_about": "Casting for the Spanish narration (Kokoro-82M, Apache-2.0, run offline by tools/build-audio.py with lang es). Native Spanish Kokoro voices: ef_dora, em_alex, em_santa. English voices (af_*/am_*) speak Spanish with lang es (espeak-ng Spanish phonemes) and are used where a third/fourth distinct voice is needed. Chosen from the audition pack (deliverables/fall-protection-cp-es/FallProtection-CP-ES_Voice-Auditions.zip). Speeds target about 150-170 words per minute.",
+  "tasha": {
+    "voice": "ef_dora",
+    "speed": 0.86,
+    "lang": "es",
+    "note": "Narradora y líder de cuadrilla. Voz nativa en español: cálida, segura, la más clara del elenco."
+  },
+  "ray": {
+    "voice": "em_santa",
+    "speed": 0.78,
+    "lang": "es",
+    "note": "Capataz, 28 años en el oficio. Voz nativa, más grave y pausada."
+  },
+  "marco": {
+    "voice": "em_alex",
+    "speed": 0.88,
+    "lang": "es",
+    "note": "Superintendente. Voz nativa, medida, de negocios."
+  },
+  "dee": {
+    "voice": "af_jessica",
+    "speed": 0.89,
+    "lang": "es",
+    "note": "Aprendiz de segundo año. Más joven y aguda, claramente distinta de Tasha."
+  },
+  "luis": {
+    "voice": "am_puck",
+    "speed": 0.88,
+    "lang": "es",
+    "note": "Sobreviviente de una caída. Tranquilo, pausado, reflexivo."
+  },
+  "safety": {
+    "voice": "em_alex",
+    "speed": 0.88,
+    "lang": "es",
+    "note": "Gerente de seguridad (sin líneas habladas por ahora)."
+  },
+  "narrator": {
+    "voice": "am_liam",
+    "speed": 0.92,
+    "lang": "es",
+    "note": "Voz genérica de la cuadrilla, p. ej. el capataz del subcontratista."
+  }
+}
