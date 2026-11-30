@@ -144,9 +144,9 @@ COURSE.addModule({
               build: "Arrastrar y soltar en Storyline: 10 elementos, 3 destinos, 2 intentos por elemento. Variable M2_RespFirstTry. Capa de retroalimentación por elemento con la cita del renglón. Alternativa en Rise: actividad de clasificación." } },
 
       { type: "callout", variant: "warning", title: "El respirador es parte del renglón",
-        body: "Si el renglón pide APF 10 y nadie lo trae puesto, estás fuera de la Tabla 1. Y un respirador solo cuenta dentro de un programa de protección respiratoria: evaluación médica, prueba de ajuste y capacitación. Una mascarilla de la troca no cuenta.",
+        body: "Si el renglón pide APF 10 y nadie lo trae puesto, estás fuera de la Tabla 1. Y un respirador solo cuenta dentro de un programa de protección respiratoria: evaluación médica, prueba de ajuste y capacitación. Una mascarilla de la camioneta no cuenta.",
         cite: "1926.1153(e); 1910.134",
-        narration: "El respirador es parte del renglón. Si el renglón pide APF diez y nadie lo trae puesto, estás fuera de la Tabla uno. Y un respirador solo cuenta dentro de un programa de protección respiratoria, con evaluación médica, prueba de ajuste y capacitación. Una mascarilla de la troca no cuenta." },
+        narration: "El respirador es parte del renglón. Si el renglón pide APF diez y nadie lo trae puesto, estás fuera de la Tabla uno. Y un respirador solo cuenta dentro de un programa de protección respiratoria, con evaluación médica, prueba de ajuste y capacitación. Una mascarilla de la camioneta no cuenta." },
 
       { type: "scenario", id: "m2-sc-dee-day", title: "El día largo de Dee",
         intro: "Hoy a Dee le toca el trabajo con polvo de la cuadrilla del contratista general. Hay tres decisiones que tomar. Todas tienen que ver con el renglón.",
@@ -194,8 +194,8 @@ COURSE.addModule({
     /* ------------------------------------------------------------------ */
     { id: "m2-l3", title: "Fuera de la tabla", minutes: 6, blocks: [
       { type: "quote", speaker: "wes", mood: "pushback",
-        text: "Mis muchachos llevan años esmerilando con la aspiradora que haya en la troca. La esmeriladora está en la Tabla 1. Estamos cubiertos.",
-        narration: "Mis muchachos llevan años esmerilando con la aspiradora que haya en la troca. La esmeriladora está en la Tabla uno. Estamos cubiertos." },
+        text: "Mis muchachos llevan años esmerilando con la aspiradora que haya en la camioneta. La esmeriladora está en la Tabla 1. Estamos cubiertos.",
+        narration: "Mis muchachos llevan años esmerilando con la aspiradora que haya en la camioneta. La esmeriladora está en la Tabla uno. Estamos cubiertos." },
 
       { type: "text", heading: "Estar en la tabla quiere decir cumplir todo",
         body: ["No basta con que la herramienta aparezca en la lista. El renglón solo te protege cuando está completa cada parte: el control correcto, con mantenimiento, cumpliendo las especificaciones y con el respirador puesto.",
