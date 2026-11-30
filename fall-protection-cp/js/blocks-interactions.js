@@ -325,7 +325,7 @@
       var nFound = hazards.filter(function (z) { return st.found[z.id] === 'found'; }).length;
       var secs = Math.round((Date.now() - st.t0) / 1000);
       var summary = feedback(nFound === hazards.length ? 'good' : (nFound >= hazards.length * 0.6 ? 'ok' : 'bad'),
-        FP.t('hs.summary', { n: nFound, m: hazards.length }) + (b.timeLimit ? ' · ' + mmss(secs) : ''),
+        FP.t('hs.summary', { n: nFound, m: hazards.length }) + (b.timeLimit ? FP.t('hs.timeIn', { t: mmss(secs) }) : ''),
         nFound === hazards.length ? FP.t('hs.clean') : FP.t('hs.missedText'));
       after.appendChild(summary);
       var result = { found: nFound, total: hazards.length, misses: st.misses, seconds: secs, revealed: st.revealed };
