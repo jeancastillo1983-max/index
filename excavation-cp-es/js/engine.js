@@ -277,7 +277,7 @@
       h('a', { class: 'rail-link rail-exam' + (activeId === 'exam' ? ' is-active' : '') + (!ex ? ' is-locked' : ''), href: '#exam' },
         FP.icon(S.e.p ? 'award' : ex ? 'flag' : 'lock', 18), h('span', null, FP.t('rail.exam')), h('span', { class: 'rl-min' }, S.e.p ? FP.t('rail.passed') : FP.t('unit.m', { n: COURSE.meta.examMinutes || 25 }))),
       S.e.p ? h('a', { class: 'rail-link' + (activeId === 'certificate' ? ' is-active' : ''), href: '#certificate' }, FP.icon('award', 18), h('span', null, FP.t('rail.certificate'))) : null,
-      h('a', { class: 'rail-link' + (activeId === 'verification' ? ' is-active' : ''), href: '#verification' }, FP.icon('shield', 18), h('span', null, FP.t('rail.verification'))),
+      h('a', { class: 'rail-link' + (activeId === 'verification' ? ' is-active' : ''), href: '#verification' }, FP.icon('shield', 18), h('span', null, (COURSE.meta || {}).fieldNav || FP.t('rail.verification'))),
       h('a', { class: 'rail-link' + (activeId === 'resources' ? ' is-active' : ''), href: '#resources' }, FP.icon('file', 18), h('span', null, FP.t('rail.resources'))),
       h('a', { class: 'rail-link' + (activeId === 'credits' ? ' is-active' : ''), href: '#credits' }, FP.icon('book', 18), h('span', null, FP.t('rail.credits')))));
   }
@@ -777,7 +777,7 @@
       list.forEach(function (j, i) { FP.renderBlock(Object.assign({}, j, { type: 'download' }), sec, m, null, 'res-' + m.id + '-' + i); });
       col.appendChild(sec);
     });
-    var fv = h('section', { class: 'mod-sec' }, h('p', { class: 'kicker' }, FP.t('res.designation')));
+    var fv = h('section', { class: 'mod-sec' }, h('p', { class: 'kicker' }, (COURSE.meta || {}).fieldKicker || FP.t('res.designation')));
     FP.renderBlock(Object.assign({ type: 'download', title: FP.t('res.fvTitle'), desc: FP.t('res.fvDesc'), file: 'jobaids/field-verification-signoff.html', pdf: 'jobaids/pdf/field-verification-signoff.pdf' }, (COURSE.meta || {}).fieldForm || {}), fv, null, null, 'res-fv');
     col.appendChild(fv);
     if (!any) col.appendChild(h('p', { class: 'muted' }, FP.t('res.empty')));
