@@ -51,7 +51,7 @@ for approvals or ask the user questions. Make sensible decisions, record them in
 1. **Scaffold:** `node tools/sync-engine.js <slug> --init`. Write `<slug>/content/course.js` from the reference
    (meta: title, subtitle, `filePrefix`, `examMinutes`, `fieldVerification` items, certificate wording, standards, audience,
    disclaimer; project; characters incl. new `look`s; `order` + `outline` with minutes).
-   Optional meta the player reads (all fall back to the reference course's wording): `lang` ('en'/'es'), `durationLabel`
+   Optional meta the player reads (all fall back to the reference course's wording): `lang` ('en'/'es'; Spanish narration uses `"lang": "es-419"` in voices.json), `durationLabel`
    (otherwise computed from `minutes`), `homeFacts`, `program`, `fieldNote`, `examFormats` (otherwise listed from the pool
    types), `passNote`, `certPrefix`, `certStandards`, `fieldTitle`/`fieldSub`/`fieldHero`/`fieldLead`, `fieldForm`
    ({ title, desc, file, pdf } for the sign-off download). Course-only interaction types go in `content/blocks.js`
