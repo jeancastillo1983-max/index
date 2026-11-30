@@ -48,7 +48,7 @@
     /* =====================================================================
        MODULE 1 — Your authority and the access plan (3 slots)
        ===================================================================== */
-    { id: 'x01', area: 'm1', critical: false, scenario: true, tag: 'autoridad de la PC', pool: [
+    { id: 'x01', area: 'm1', critical: false, scenario: true, tag: 'autoridad de la persona competente', pool: [
       mc('x01a', 'm1',
         'Ray le dice a Tasha: "Tú no puedes bajar a mi gente de esa escalera. Marco es el que paga." Tasha es la persona competente designada para escaleras de mano y escaleras fijas. ¿Qué autoridad tiene?',
         ['Puede señalarlo, pero solo Marco puede cambiar el armado',
@@ -326,7 +326,7 @@
         '1926.1053(b)(11); 1926.1053(b)(22); 1926.1053(b)(7); 1926.1053(b)(20)–(21)')
     ] },
 
-    { id: 'x12', area: 'm3', critical: false, scenario: true, tag: 'orden de revisión de la PC', pool: [
+    { id: 'x12', area: 'm3', critical: false, scenario: true, tag: 'orden de revisión de la persona competente', pool: [
       seq('x12a', 'm3',
         'Nate te pide que firmes la escalera de extensión de su cuadrilla al entrepiso. Pon tus revisiones en orden.',
         ['Revisa la escalera: etiqueta de clasificación de carga y sin defectos visibles',

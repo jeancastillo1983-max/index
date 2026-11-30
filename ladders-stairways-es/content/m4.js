@@ -18,7 +18,7 @@ COURSE.addModule({
   citations: ['29 CFR 1926.32(f)', '29 CFR 1926.1053(b)(15)', '29 CFR 1926.1053(b)(16)–(18)', '29 CFR 1926.1053(a)(8)', '29 CFR 1926.1053(a)(12)', '29 CFR 1926.1053(a)(18)–(19)', '29 CFR 1926.1053(a)(24)',
               '29 CFR 1926.501(b)(4)', '29 CFR 1926.1060(a)–(b)', 'ANSI A14 duty ratings'],
   jobAids: [
-    { title: 'Lista de inspección de escaleras de la PC + registro de etiquetado', file: 'jobaids/ladder-pre-use-inspection.html', pdf: 'jobaids/pdf/ladder-pre-use-inspection.pdf',
+    { title: 'Lista de inspección de escaleras de la persona competente + registro de etiquetado', file: 'jobaids/ladder-pre-use-inspection.html', pdf: 'jobaids/pdf/ladder-pre-use-inspection.pdf',
       desc: 'Tu inspección periódica y después de un suceso: cuándo retirar escaleras de tijera y de extensión, los cuatro pasos para etiquetar, una etiqueta "No usar" y el registro de inspección y etiquetado.' },
     { title: 'Registro de capacitación de la cuadrilla + charla de 10 minutos', file: 'jobaids/ladder-talk-training-record.html', pdf: 'jobaids/pdf/ladder-talk-training-record.pdf',
       desc: 'La charla que das como persona competente, con los cinco temas de 1926.1060, más el registro de capacitación y cuándo volver a capacitar.' },
@@ -339,7 +339,7 @@ COURSE.addModule({
         body: 'Haz tu inspección periódica del rack de escaleras y llena el registro. Da la charla de diez minutos en la reunión de las 6:30, ve a cada persona armar una escalera y llena los registros de capacitación. Trae contigo la hoja de verificación en campo para que tu gerente de seguridad firme las tareas conforme las haces.',
         narration: 'Para el lunes: haz tu inspección periódica del rack y llena el registro. Da la charla de diez minutos en la reunión de arranque, ve a cada persona armar una, y llena los registros de capacitación. Y trae contigo la hoja de verificación en campo, para que tu gerente de seguridad firme las tareas conforme las haces.' },
 
-      { type: 'download', title: 'Lista de inspección de escaleras de la PC + registro de etiquetado', desc: 'Inspección periódica y después de un suceso, cuándo retirar, los cuatro pasos para etiquetar, una etiqueta "No usar" y el registro.',
+      { type: 'download', title: 'Lista de inspección de escaleras de la persona competente + registro de etiquetado', desc: 'Inspección periódica y después de un suceso, cuándo retirar, los cuatro pasos para etiquetar, una etiqueta "No usar" y el registro.',
         file: 'jobaids/ladder-pre-use-inspection.html', pdf: 'jobaids/pdf/ladder-pre-use-inspection.pdf',
         narration: 'Descarga la lista de inspección y el registro de etiquetado.' },
       { type: 'download', title: 'Registro de capacitación de la cuadrilla + charla de 10 minutos', desc: 'La charla con los cinco temas de 1926.1060, el registro de capacitación y cuándo volver a capacitar.',

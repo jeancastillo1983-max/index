@@ -13,7 +13,7 @@ COURSE.addModule({
   tagline: 'Antes de que alguien suba, alguien ya decidió cómo va a subir. En esta obra, ese alguien eres tú.',
   hero: 'img_m1_hero',
   objectives: [
-    'Explicar el deber de la persona competente de identificar los peligros existentes y previsibles de escaleras de mano y escaleras fijas, y su autoridad para tomar medidas correctivas de inmediato.',
+    'Explicar el deber de la persona competente de identificar los peligros existentes y previsibles de escaleras de mano y escaleras fijas, y su autoridad para tomar medidas correctivas inmediatas.',
     'Planear el acceso a un área de trabajo: una escalera fija o de mano en cada desnivel de 19 pulgadas o más, suficiente acceso para el tamaño de la cuadrilla y el tráfico, un punto de acceso despejado y la protección puesta antes de empezar el trabajo.',
     'Tomar la decisión de selección para la cuadrilla: tipo de escalera, clasificación de carga contra la carga real y largueros no conductores cerca de equipo energizado.'
   ],
@@ -100,7 +100,7 @@ COURSE.addModule({
         skips: ['m1-l2'],
         questions: [
           { question: `Como persona competente, ¿qué peligros tienes que poder identificar?`, options: [
-            { text: 'Los peligros existentes y previsibles, con autoridad para tomar medidas correctivas de inmediato', correct: true, fb: 'Correcto. Las dos mitades: los ojos y la autoridad.' },
+            { text: 'Los peligros existentes y previsibles, con autoridad para tomar medidas correctivas inmediatas', correct: true, fb: 'Correcto. Las dos mitades: los ojos y la autoridad.' },
             { text: 'Solo los peligros que ya existen hoy en el piso', correct: false, fb: 'Los peligros previsibles también cuentan: el acceso de mañana, no solo el de hoy.' },
             { text: 'Los peligros que te señale el gerente de seguridad', correct: false, fb: 'Verlos es tu trabajo, no algo que te pasan.' }] },
           { question: `Tu plan de acceso le tiene que dar a la gente una escalera fija o de mano donde el desnivel sea de…`, options: [
@@ -121,7 +121,7 @@ COURSE.addModule({
     /* ------------------------------------------------------------------ */
     { id: 'm1-l2', title: 'Tu autoridad y el plan de acceso', minutes: 5, blocks: [
       { type: 'text', heading: 'Dos mitades de un mismo trabajo',
-        body: [`Una persona competente puede identificar los peligros <b>existentes y previsibles</b>, y tiene <b>autoridad para tomar medidas correctivas de inmediato</b> para eliminarlos.`,
+        body: [`Una persona competente puede identificar los peligros <b>existentes y previsibles</b>, y tiene <b>autoridad para tomar medidas correctivas inmediatas</b> para eliminarlos.`,
                `Ojos sin autoridad es un espectador. Autoridad sin ojos es adivinar. En esta obra tienes las dos. <cite>1926.32(f)</cite>`],
         narration: `Esto es lo que quiere decir el título. Puedes ver los peligros que hay ahorita y los que vienen. Y tienes autorización para corregirlos, de inmediato, sin pedir permiso primero. Ojos sin autoridad es un espectador. Autoridad sin ojos es adivinar.` },
 
@@ -258,7 +258,7 @@ COURSE.addModule({
 
       { type: 'cards', title: 'Mito o verdad de campo: la decisión de la persona competente', mode: 'myth',
         cards: [
-          { front: `"Si el gerente de seguridad no lo señaló, no me toca a mí."`, back: `Una persona competente identifica los peligros y tiene autoridad para tomar medidas correctivas de inmediato. Verlo y corregirlo es tu trabajo.`, verdict: 'myth', cite: '1926.32(f)' },
+          { front: `"Si el gerente de seguridad no lo señaló, no me toca a mí."`, back: `Una persona competente identifica los peligros y tiene autoridad para tomar medidas correctivas inmediatas. Verlo y corregirlo es tu trabajo.`, verdict: 'myth', cite: '1926.32(f)' },
           { front: `"Con menos de 25 personas, una escalera basta."`, back: `El tráfico en dos sentidos al mismo tiempo también exige una escalera de doble listón o una segunda escalera.`, verdict: 'myth', cite: '1926.1051(a)(2)' },
           { front: `"Dos escaleras cortas amarradas hacen una larga."`, back: `No, a menos que el fabricante las haya diseñado para unirse. Regrésalo y que traigan el largo correcto.`, verdict: 'myth', cite: '1926.1053(a)(7)' },
           { front: `"La fibra de vidrio es la decisión correcta cerca de tableros energizados."`, back: `Se requieren largueros no conductores donde el trabajador o la escalera pudieran tocar equipo energizado expuesto.`, verdict: 'truth', cite: '1926.1053(b)(12)' }
@@ -294,9 +294,9 @@ COURSE.addModule({
       { text: 'Lo apruebas cuando se pongan guantes de hule', correct: false, fb: 'El EPP no cambia la regla de la escalera.' }],
       explain: `Las escaleras deben tener largueros no conductores si se usan donde el empleado o la escalera pudieran tocar equipo eléctrico energizado expuesto.`, cite: '1926.1053(b)(12)' },
     { id: 'm1-kc4', question: `El superintendente te dice: "Tú eres la persona competente, pero cualquier cambio me lo consultas primero". ¿Qué te exige tener la definición de persona competente?`, options: [
-      { text: 'Autoridad para tomar medidas correctivas de inmediato, sin esperar a que alguien firme', correct: true, fb: 'Correcto. Corrígelo ya, y luego le dices a Marco lo que hiciste.' },
+      { text: 'Autoridad para tomar medidas correctivas inmediatas, sin esperar a que alguien firme', correct: true, fb: 'Correcto. Corrígelo ya, y luego le dices a Marco lo que hiciste.' },
       { text: 'Un título o un certificado profesional', correct: false, fb: 'Eso describe a una persona calificada, no a una persona competente.' },
       { text: 'Cinco años en el oficio', correct: false, fb: 'No hay años fijos. Capacidad más autoridad.' }],
-      explain: `Una persona competente es capaz de identificar peligros existentes y previsibles y tiene autorización para tomar medidas correctivas de inmediato para eliminarlos.`, cite: '1926.32(f)' }
+      explain: `Una persona competente es capaz de identificar peligros existentes y previsibles y tiene autorización para tomar medidas correctivas inmediatas para eliminarlos.`, cite: '1926.32(f)' }
   ] }
 });
