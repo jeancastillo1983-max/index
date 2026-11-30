@@ -26,7 +26,7 @@ names, *Riverside Medical Office*, US number format (6,800 libras; 13.8 kV).
 `vid_m0` → GR7nRnm-X8w, `vid_m6_powerline` → Wwk0rgBzOPI. 10 stay English (Crosby, Lift-All, Sims Crane and two
 OSHA recreations have no Spanish version): titles say "(video en inglés)". List: `rigging-signal-person-es/dev/videos-english.txt`.
 
-## Voices (Kokoro-82M, lang `es`)
+## Voices (Kokoro-82M, lang `es-419`: Latin-American pronunciation, "s" for c/z)
 | Character | Voice | |
 |---|---|---|
 | Tasha (narrator) | `ef_dora` (native) | warm, clearest voice |
