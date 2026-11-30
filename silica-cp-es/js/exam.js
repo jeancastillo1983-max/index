@@ -125,7 +125,7 @@
     if (paper) return takeView(col);
     if (st.p) {
       col.appendChild(card('award', FP.t('exam.passedTitle'), h('p', null, FP.t('exam.bestScore'), h('b', null, st.s + '%'), (C().meta || {}).passNote ? FP.t('exam.passedReady') + ' ' + C().meta.passNote : FP.t('exam.passedText')),
-        [h('a', { class: 'btn btn-primary', href: '#certificate' }, FP.icon('award', 18), FP.t('exam.viewCert')), h('a', { class: 'btn btn-quiet', href: '#verification' }, FP.t('rail.verification'), FP.icon('arrow-right', 16))], 'good'));
+        [h('a', { class: 'btn btn-primary', href: '#certificate' }, FP.icon('award', 18), FP.t('exam.viewCert')), h('a', { class: 'btn btn-quiet', href: '#verification' }, (C().meta || {}).fieldNav || FP.t('rail.verification'), FP.icon('arrow-right', 16))], 'good'));
       return;
     }
     if (st.a >= R.attempts) {
@@ -322,7 +322,7 @@
         h('h2', { class: 'h2' }, r.passed ? FP.t('exam.passed') : FP.t('exam.failed')),
         h('p', null, FP.t(r.critOk ? 'exam.critAll' : 'exam.crit', { k: r.crit.filter(function (x) { return x.ok; }).length, c: r.crit.length }) +
           (!r.critOk ? FP.t('exam.critFail') : '') + (r.score < r.R.pass * 100 ? FP.t('exam.needPct', { pct: Math.round(r.R.pass * 100) }) : '')),
-        r.passed ? h('div', { class: 'exam-actions' }, h('a', { class: 'btn btn-primary', href: '#certificate' }, FP.icon('award', 18), FP.t('exam.getCert')), h('a', { class: 'btn btn-quiet', href: '#verification' }, FP.t('exam.fvNext'), FP.icon('arrow-right', 16)))
+        r.passed ? h('div', { class: 'exam-actions' }, h('a', { class: 'btn btn-primary', href: '#certificate' }, FP.icon('award', 18), FP.t('exam.getCert')), h('a', { class: 'btn btn-quiet', href: '#verification' }, (C().meta || {}).fieldNav ? FP.t('cert.nextLabel', { label: C().meta.fieldNav }) : FP.t('exam.fvNext'), FP.icon('arrow-right', 16)))
           : r.attempts < r.R.attempts ? h('div', null, h('p', null, FP.t('exam.beforeAttempt', { n: r.attempts + 1 })), h('ul', { class: 'plain-list' }, r.missedAreas.map(function (a) { var m = eng.getModule(a); return h('li', null, m ? h('a', { href: '#' + a }, FP.t('mod.numTitle', { n: m.num, title: m.title })) : areaTitle(a)); })))
             : h('p', null, FP.t('exam.lastAttempt')))));
 
@@ -389,7 +389,7 @@
         h('div', null, h('span', null, FP.t('cert.score')), h('b', null, sample ? '—' : st.s + '%')),
         h('div', null, h('span', null, FP.t('cert.id')), h('b', { class: 'mono' }, sample ? ((C().meta || {}).certPrefix || 'FPCP') + '-SAMPLE' : st.id)),
         h('div', null, h('span', null, FP.t('cert.standards')), h('b', null, (C().meta || {}).certStandards || FP.t('cert.standardsList'))))));
-    var acts = [h('a', { class: 'btn btn-primary', href: '#verification' }, FP.icon('shield', 18), FP.t('cert.nextFv'))];
+    var acts = [h('a', { class: 'btn btn-primary', href: '#verification' }, FP.icon('shield', 18), (C().meta || {}).fieldNav ? FP.t('cert.nextLabel', { label: C().meta.fieldNav }) : FP.t('cert.nextFv'))];
     if (CFG.allowPrint !== false && typeof root.print === 'function') acts.push(h('button', { class: 'btn btn-quiet', on: { click: function () { root.print(); } } }, FP.icon('file', 16), FP.t('cert.print')));
     col.appendChild(h('div', { class: 'exam-actions' }, acts));
   }
@@ -398,7 +398,7 @@
   function renderVerification(host) {
     host.innerHTML = '';
     var fm = C().meta || {};
-    host.appendChild(band(FP.t('fv.kicker'), fm.fieldTitle || FP.t('fv.title'), fm.fieldSub || FP.t('fv.sub'), fm.fieldHero || 'img_m9_hero'));
+    host.appendChild(band(fm.fieldKicker || FP.t('fv.kicker'), fm.fieldTitle || FP.t('fv.title'), fm.fieldSub || FP.t('fv.sub'), fm.fieldHero || 'img_m9_hero'));
     var col = h('div', { class: 'col' });
     host.appendChild(col);
     var st = FP.store.get('fieldprep', {}) || {};

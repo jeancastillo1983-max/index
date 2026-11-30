@@ -53,7 +53,7 @@ for approvals or ask the user questions. Make sensible decisions, record them in
    disclaimer; project; characters incl. new `look`s; `order` + `outline` with minutes).
    Optional meta the player reads (all fall back to the reference course's wording): `lang` ('en'/'es'; Spanish narration uses `"lang": "es-419"` in voices.json), `durationLabel`
    (otherwise computed from `minutes`), `homeFacts`, `program`, `fieldNote`, `examFormats` (otherwise listed from the pool
-   types), `passNote`, `certPrefix`, `certStandards`, `fieldTitle`/`fieldSub`/`fieldHero`/`fieldLead`, `fieldForm`
+   types), `passNote`, `certPrefix`, `certStandards`, `fieldTitle`/`fieldSub`/`fieldHero`/`fieldLead`/`fieldKicker`/`fieldNav` (page kicker; menu and button label), `fieldForm`
    ({ title, desc, file, pdf } for the sign-off download). Course-only interaction types go in `content/blocks.js`
    (`FP.register` + `COURSE.blockTypes[type] = { label, required, interactive, deck(b), storyboard(b) }`); the loader,
    validator, decks and storyboard pick them up.

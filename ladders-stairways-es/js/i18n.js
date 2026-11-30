@@ -268,6 +268,7 @@
     'cert.standards': 'Standards',
     'cert.standardsList': '29 CFR 1926.32(f) · Subpart M · ANSI/ASSP Z359.2',
     'cert.nextFv': 'Next: field verification',
+    'cert.nextLabel': 'Next: {label}',
     'cert.print': 'Print certificate',
 
     /* field verification */
@@ -839,6 +840,7 @@
     'cert.standards': 'Normas',
     'cert.standardsList': '29 CFR 1926.32(f) · Subparte M · ANSI/ASSP Z359.2',
     'cert.nextFv': 'Siguiente: verificación en campo',
+    'cert.nextLabel': 'Siguiente: {label}',
     'cert.print': 'Imprimir el certificado',
 
     'fv.kicker': 'Designación',
