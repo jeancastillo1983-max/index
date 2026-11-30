@@ -251,7 +251,7 @@ COURSE.addModule({
         file: 'jobaids/pre-lift-checklist.html', pdf: 'jobaids/pdf/pre-lift-checklist.pdf' },
 
       { type: 'video', media: 'vid_m6_powerline',
-        caption: `Contacto de una grúa con una línea eléctrica aérea (video en inglés).`,
+        caption: `Contacto de una grúa con una línea eléctrica aérea.`,
         watchFor: `Cuenta las medidas de este módulo que faltaban antes del contacto.`,
         sb: { visual: 'Video de YouTube incrustado con imagen de portada.', search: 'n/a (web video)', build: 'Rise: Multimedia > Insertar (Embed).' } }
     ] }

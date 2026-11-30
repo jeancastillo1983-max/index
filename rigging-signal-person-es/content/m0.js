@@ -61,7 +61,7 @@ COURSE.addModule({
         narration: `Tómate un segundo. No la respuesta del libro. La última maniobra que de verdad viste.` },
 
       { type: 'video', media: 'vid_m0',
-        caption: `Un video corto sobre los peligros de grúas y aparejos, de una fuente de seguridad confiable (video en inglés).`,
+        caption: `Un video corto sobre los peligros de grúas y aparejos, de una fuente de seguridad confiable.`,
         watchFor: `Cuenta cuántos problemas pudo haber detectado una persona competente en el suelo antes del izaje.`,
         narration: `Mira este video y lleva la cuenta. ¿Cuántos de estos problemas pudo haber detectado alguien en el suelo antes de que se moviera el gancho?`,
         sb: { visual: 'Video de YouTube incrustado con imagen de portada y pie de foto.', search: 'n/a (web video)', build: 'Rise: Multimedia > bloque Embed (YouTube). Storyline: objeto web.' } },

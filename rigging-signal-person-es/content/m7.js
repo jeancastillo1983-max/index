@@ -339,7 +339,7 @@ COURSE.addModule({
         caption: `Cómo planear un izaje con grúa (video en inglés).`,
         watchFor: `Pon atención a quién confirma el peso de la carga, y a quién tiene la parada.`,
         narration: `Fíjate en dos cosas: quién confirma el peso de la carga, y quién tiene la parada.`,
-        sb: { visual: 'Video de YouTube incrustado con imagen de portada.', search: 'n/a (web video)', build: 'Rise: Multimedia > Embed.' } }
+        sb: { visual: 'Video de YouTube incrustado con imagen de portada.', search: 'n/a (web video)', build: 'Rise: Multimedia > Insertar (Embed).' } }
     ] }
   ],
 

@@ -105,7 +105,7 @@
       { id: 'm5', num: 5, title: 'Señales y comunicación en tu izaje', minutes: 25, build: 'Storyline' },
       { id: 'm6', num: 6, title: 'Controla la zona de izaje', minutes: 35, build: 'Storyline' },
       { id: 'm7', num: 7, title: 'Dirigir a la cuadrilla: planes, presión y detener el trabajo', minutes: 35, build: 'Rise + Storyline' },
-      { id: 'm8', num: 8, title: 'Cierre integrador: un día de izajes como persona competente', minutes: 20, build: 'Storyline' },
+      { id: 'm8', num: 8, title: 'Prueba final práctica: un día de izajes como persona competente', minutes: 20, build: 'Storyline' },
       { id: 'exam', num: 'Exam', title: 'Evaluación final', minutes: 20, build: 'LMS / Storyline quiz' }
     ],
 
