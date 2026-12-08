@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator Practical Evaluation — Aerial Lifts &amp; MEWPs</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .sheet { font-size: 8.6pt; }
+  .fv-ids { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 5px 14px; margin: 0 0 6px; }
+  .fv-ids label, .lbl { font: 700 7.3pt/1 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; }
+  .fv-ids .write { margin-top: 9px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 8.2pt; margin-top: 3px; }
+  .opts span { display: inline-flex; gap: 5px; align-items: center; }
+  .fv-note { font-size: 8.2pt; color: var(--muted); margin: 0 0 5px; }
+  table.fv { font-size: 8.2pt; margin-top: 2px; }
+  table.fv td { padding: 3px 5px; }
+  table.fv th.c, table.fv td.c { width: 0.5in; text-align: center; }
+  table.fv td.num { width: 0.22in; font: 800 10.5pt/1 var(--display); color: var(--orange); }
+  table.fv .item { font-weight: 700; color: var(--ink); display: block; margin-bottom: 1px; }
+  table.fv .see { color: var(--muted); font-size: 7.7pt; line-height: 1.32; }
+  table.fv .see b { color: var(--ink); font-weight: 600; }
+  table.fv td.date { width: 0.65in; }
+  table.fv td.date .write { min-height: 12px; margin-top: 12px; }
+  .comments { min-height: 0.45in; border: 1.5px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 8pt; color: var(--muted); }
+  .result { display: flex; gap: 16px; align-items: center; font-size: 8.8pt; margin: 6px 0 2px; flex-wrap: wrap; }
+  .result span { display: inline-flex; gap: 6px; align-items: center; }
+  .sig3 { display: grid; grid-template-columns: 1.6fr 1.2fr 0.8fr; gap: 14px; margin-top: 18px; }
+  .sig3 div { border-top: 1px solid var(--ink); padding-top: 3px; font-size: 7.8pt; color: var(--muted); }
+  table.fam { font-size: 8pt; }
+  table.fam th, table.fam td { padding: 4px 5px; vertical-align: top; }
+  table.fam td.c, table.fam th.c { width: 0.42in; text-align: center; }
+  table.fam td.w { height: 0.33in; }
+  table.fam th.rot { font-size: 7pt; line-height: 1.15; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  table.fv tr, table.fam tr, .sig3, .result, .comments, .box, .signblock { break-inside: avoid; page-break-inside: avoid; }
+  table thead { display: table-header-group; }
+  .p1 { zoom: .8; }
+  .page2 { break-before: page; page-break-before: always; }
+  h3 { margin: 8px 0 3px; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1: PRACTICAL EVALUATION ======================= -->
+<div class="sheet p1">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Aerial Lifts &amp; MEWPs · Step 3 of 4: practical evaluation</div>
+      <h1 class="ja-title">Operator Practical Evaluation</h1>
+      <p class="ja-sub">Completed by a qualified evaluator watching the trainee run a real MEWP. One form per MEWP group and type evaluated.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="fv-ids">
+    <div><label>Trainee name</label><span class="write"></span></div>
+    <div><label>Employer / crew</label><span class="write"></span></div>
+    <div><label>Online course passed (date)</label><span class="write"></span></div>
+    <div><label>MEWP make and model evaluated</label><span class="write"></span></div>
+    <div><label>Job site / location</label><span class="write"></span></div>
+    <div><label>Evaluation date</label><span class="write"></span></div>
+  </div>
+  <div class="two" style="margin-bottom:4px">
+    <div><span class="lbl">MEWP group (ANSI/SAIA A92.20)</span>
+      <div class="opts"><span><span class="tick"></span> A — platform stays inside the tipping lines (scissor, vertical mast)</span><span><span class="tick"></span> B — platform can reach beyond them (boom)</span></div></div>
+    <div><span class="lbl">MEWP type</span>
+      <div class="opts"><span><span class="tick"></span> 1 — travel stowed only</span><span><span class="tick"></span> 2 — elevated travel, chassis controls</span><span><span class="tick"></span> 3 — elevated travel, platform controls</span></div></div>
+  </div>
+
+  <p class="fv-note">Watch the trainee <b>do</b> each task on the machine, not describe it. Tick <b>Observed</b>, then <b>Pass</b> or <b>Redo</b>. Any Redo is repeated on another day before you sign. Items 2 and 9 are re-done for every new make and model (page 2).</p>
+
+  <table class="fv check">
+    <thead>
+      <tr><th>#</th><th>Task and what you should see</th><th class="c">Observed</th><th class="c">Pass</th><th class="c">Redo</th><th>Date / init.</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td>
+        <td><span class="item">Pre-start inspection and function test</span>
+          <span class="see"><b>Look for:</b> walks the machine in order (tires, leaks, structure, pins, decals, manual, guardrails and gate, anchors); tests ground and platform controls, emergency stop, tilt and overload alarms; tags out and reports a defect instead of running it. <cite>1926.453(b)(2)(i)</cite> <cite>A92.22</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">2</td>
+        <td><span class="item">Familiarization items on this machine</span>
+          <span class="see"><b>Look for:</b> finds the manual on board; names every control and indicator at platform and ground; shows the emergency stop, ground-control override and emergency lowering; reads the capacity, wind and slope ratings off the decals. <cite>A92.24</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">3</td>
+        <td><span class="item">Workplace risk assessment for a real task</span>
+          <span class="see"><b>Look for:</b> checks ground and slope, overhead structures and crush points, power lines, wind and weather, traffic and pedestrians, and the rescue plan before setting up; picks controls (mats, barricades, spotter, a different spot). <cite>A92.22</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">4</td>
+        <td><span class="item">Fall protection: harness fit and platform tie-off</span>
+          <span class="see"><b>Look for:</b> boom lift: full-body harness adjusted, lanyard to the manufacturer's platform anchor, never to the building or an adjacent structure; scissor lift: gate or chain closed, stays on the floor, never climbs the rails. <cite>1926.453(b)(2)(iii)–(v)</cite> <cite>1926.451(g)</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">5</td>
+        <td><span class="item">Load: people + tools + materials within rated capacity</span>
+          <span class="see"><b>Look for:</b> adds up the actual load and compares it to the decal (restricted vs. unrestricted; indoor vs. outdoor occupants; extension deck limit); keeps loads inside the rails. <cite>1926.453(b)(2)(vi)</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">6</td>
+        <td><span class="item">Travel and positioning course</span>
+          <span class="see"><b>Look for:</b> travels stowed with the boom cradled; uses the drive/steer direction arrows; slows on slopes and near edges, holes and curbs; elevated travel only if the machine is rated for it; brakes set and wheels chocked on an incline. <cite>1926.453(b)(2)(vii)–(viii), (xii)</cite> <cite>1926.452(w)(6)</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">7</td>
+        <td><span class="item">Approach to an overhead structure</span>
+          <span class="see"><b>Look for:</b> looks up before raising; approaches slowly with single functions; keeps head and hands inside the rails and clear of the controls' crush zone; knows how the secondary guarding (if fitted) stops the machine. <cite>A92.22</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">8</td>
+        <td><span class="item">Power-line distance</span>
+          <span class="see"><b>Look for:</b> treats every line as energized; keeps the whole machine, load and people at least 10 ft from lines up to 50 kV, more above; asks for the voltage in writing and a spotter when close. <cite>1926.416(a)(1)</cite> <cite>OSHA aerial-lift guidance</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">9</td>
+        <td><span class="item">Emergency lowering and the rescue plan</span>
+          <span class="see"><b>Look for:</b> brings the platform down from the ground controls (override) and with the manual/auxiliary lowering; explains who does what in the site rescue plan, including a worker suspended from a lanyard. <cite>1926.453(b)(2)(ix)</cite> <cite>A92.22</cite></span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+      <tr><td class="num">10</td>
+        <td><span class="item">Shutdown and securing</span>
+          <span class="see"><b>Look for:</b> stows the platform, parks on firm level ground away from traffic, sets the brake, removes the key, plugs in or fuels safely, reports any defect found during the shift.</span></td>
+        <td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="date"><span class="write"></span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="signblock">
+    <div class="comments">Comments, redo items and agreed dates:</div>
+    <div class="result">
+      <b>Result:</b>
+      <span><span class="tick"></span> Pass — authorized for the group/type above</span>
+      <span><span class="tick"></span> Redo required (see comments)</span>
+    </div>
+    <div class="sig3">
+      <div>Qualified evaluator signature</div>
+      <div>Printed name and qualification</div>
+      <div>Date</div>
+    </div>
+    <div class="sig3">
+      <div>Trainee signature</div>
+      <div>Employer representative (authorizes operation)</div>
+      <div>Date</div>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Authorization = online theory + hands-on training + this evaluation + familiarization on each model. <cite>1926.453(b)(2)(ii)</cite> <cite>1926.21(b)(2)</cite> <cite>1926.454</cite></span>
+    <span>MEWP-2026 · Practical Evaluation v1.0</span>
+  </div>
+</div>
+
+<!-- ======================= PAGE 2: FAMILIARIZATION RECORD ======================= -->
+<div class="sheet page2">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Aerial Lifts &amp; MEWPs · Step 4 of 4</div>
+      <h1 class="ja-title">Familiarization Record</h1>
+      <p class="ja-sub">Before anyone runs a make and model they have not used, someone who knows that machine walks them through it. One line per machine.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="fv-ids" style="grid-template-columns: 1.3fr 1fr 1fr">
+    <div><label>Operator name</label><span class="write"></span></div>
+    <div><label>Practical evaluation date (page 1)</label><span class="write"></span></div>
+    <div><label>Employer</label><span class="write"></span></div>
+  </div>
+
+  <div class="box" style="margin-bottom:6px">
+    <b>Cover all six for each machine:</b>
+    <b>①</b> manual on board and where it is stored ·
+    <b>②</b> every control and indicator, platform and ground ·
+    <b>③</b> safety devices: emergency stop, tilt and overload alarms, secondary guarding if fitted ·
+    <b>④</b> emergency lowering and ground-control override ·
+    <b>⑤</b> ratings off the decals: capacity (restricted/unrestricted, indoor/outdoor occupants), wind, slope ·
+    <b>⑥</b> features specific to this model (jib, extension deck, outriggers, drive enable).
+    Self-familiarization only if the employer authorizes it in writing. <cite>A92.24</cite> <cite>A92.22</cite>
+  </div>
+
+  <table class="fam check">
+    <thead>
+      <tr><th>Date</th><th>Make / model / serial</th><th>Group / type</th>
+        <th class="c rot">①</th><th class="c rot">②</th><th class="c rot">③</th><th class="c rot">④</th><th class="c rot">⑤</th><th class="c rot">⑥</th>
+        <th>Familiarized by (print / sign)</th><th>Operator initials</th></tr>
+    </thead>
+    <tbody>
+      <tr class="example" style="color:var(--blue)"><td>11/30/26</td><td>Example: 45-ft articulating boom, S/N on chassis plate</td><td>3B</td>
+        <td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td>Owen (rental tech) — jib and drive-enable shown</td><td>DM</td></tr>
+      <tr><td class="w"></td><td></td><td></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td></td><td></td></tr>
+      <tr><td class="w"></td><td></td><td></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td></td><td></td></tr>
+      <tr><td class="w"></td><td></td><td></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td></td><td></td></tr>
+      <tr><td class="w"></td><td></td><td></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td></td><td></td></tr>
+      <tr><td class="w"></td><td></td><td></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td></td><td></td></tr>
+      <tr><td class="w"></td><td></td><td></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td></td><td></td></tr>
+      <tr><td class="w"></td><td></td><td></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td class="c"><span class="tick"></span></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Occupant briefing (people who ride but don't operate)</h3>
+  <table class="fam">
+    <thead><tr><th>Date</th><th>Occupant name</th><th>Machine</th><th>Briefed on: fall protection on this machine · emergency stop · how to bring the platform down if the operator can't · stay on the floor, inside the rails</th><th>Briefed by</th></tr></thead>
+    <tbody>
+      <tr><td class="w"></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="w"></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="w"></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box navy" style="margin-top:8px">
+    <b>Retrain</b> after an accident or near miss, when you see unsafe operation, when the machine type or the site hazards change, or after a long time off the controls. <b>Keep records</b> as long as the training is valid; Upchurch keeps evaluation and familiarization records 4 years.
+  </div>
+
+  <div class="ja-foot">
+    <span>Keep with the operator's training record. A new make and model means a new line here before the key turns.</span>
+    <span>MEWP-2026 · Familiarization Record v1.0</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de riesgos del lugar de trabajo — Plataformas elevadoras (MEWP)</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .sheet { font-size: 8.6pt; zoom: .88; }
+  .ids { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 2px 14px; margin: 0 0 4px; }
+  .ids label, .lbl { font: 700 7.5pt/1 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; }
+  .ids .write { margin-top: 7px; }
+  .fill { color: var(--blue); font-weight: 600; font-size: 8.6pt; display: block; min-height: 14px; border-bottom: 1px solid var(--ink); padding-top: 2px; }
+  .ex td { color: var(--blue); font-weight: 600; }
+  h2 .n { display: inline-block; background: var(--orange); color: #fff; width: 18px; text-align: center; border-radius: 3px; margin-right: 6px; }
+  h2 { margin: 7px 0 4px; font-size: 11.5pt; }
+  table { font-size: 8.2pt; margin: 2px 0 4px; }
+  td { padding: 3px 6px; height: 13px; } th { padding: 4px 6px; }
+  table.equip td:first-child { width: 2.9in; }
+  td.c, th.c { width: 0.45in; text-align: center; }
+  .ja-head { margin-bottom: 8px; } .stripe { margin-bottom: 8px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 8.4pt; }
+  .opts span { display: inline-flex; gap: 5px; align-items: center; }
+  .tick.on { background: var(--blue); box-shadow: inset 0 0 0 2px #fff; }
+  ol.steps { margin: 2px 0 2px; padding-left: 16px; font-size: 8.2pt; line-height: 1.32; } ol.steps li { margin-bottom: 1px; }
+  .box { padding: 5px 8px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .example { color: var(--blue); }
+  table, .box, .two { break-inside: avoid; page-break-inside: avoid; }
+  .ja-foot { margin-top: 8px; }
+  .sheet:not(.ex) table.equip td { height: 34px; }
+  .sheet:not(.ex) .write { min-height: 18px; }
+</style></head><body>
+<div class="sheet">
+  <div class="ja-head"><div><div class="kicker">Plataformas elevadoras (MEWP) · Ayuda de trabajo del Módulo 4</div><h1 class="ja-title">Evaluación de riesgos del lugar de trabajo</h1><p class="ja-sub">Llénala en el lugar, antes de subir la plataforma. Repítela si cambia la tarea, la máquina, el clima o el terreno. <cite>ANSI/SAIA A92.22</cite> <cite>1926.453(b)(2)</cite></p></div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div></div>
+  <div class="stripe"></div>
+  <div class="ids"><div><label>Proyecto</label><span class="write"></span></div><div><label>Tarea / ubicación</label><span class="write"></span></div><div><label>Fecha / hora</label><span class="write"></span></div><div><label>MEWP marca / modelo / núm. de unidad</label><span class="write"></span></div><div><label>Grupo / tipo ANSI</label><span class="write"></span></div><div><label>Operador / ocupantes</label><span class="write"></span></div></div>
+  <h2><span class="n">1</span>Revisa cada peligro en el lugar</h2>
+  <table class="equip"><thead><tr><th>Peligro</th><th>Qué encontramos / qué haremos</th><th class="c">OK</th><th>Control puesto</th></tr></thead><tbody><tr><td>Terreno: firme, compactado, sin huecos, zanjas, relleno nuevo, tapas ni partes blandas</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Pendiente: medida, dentro de lo que dice la calcomanía (frenos puestos, calzas si hay inclinación)</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Arriba: estructura, marquesina, ductos, vigas — puntos de aplastamiento y atrapamiento</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Líneas eléctricas: voltaje (de la compañía eléctrica), distancia, todo lo que pueda alcanzarlas</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Viento y clima: pronóstico, ráfagas, lluvia, rayos, hielo; viento nominal del fabricante</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Carga: personas + herramientas + material contra la calcomanía de capacidad (restringida / sin restricción)</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Tráfico y gente abajo: zona de exclusión, barricadas, rutas de entrega</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Otros oficios y operaciones cerca (grúas, malacates, trabajo arriba)</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Protección contra caídas: barandales; arnés + cordón de restricción al anclaje de la plataforma (plumas)</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr><tr><td>Rescate: plan listo, persona en los controles de tierra, se sabe cómo bajar</td><td></td><td class="c"><i class="tick"></i></td><td></td></tr></tbody></table>
+  <div class="two">
+    <div><h2><span class="n">2</span>Para y vuelve a planear si…</h2><ol class="steps"><li>El terreno no aguanta la carga de las llantas o la pendiente pasa la calcomanía</li><li>Viento o ráfagas arriba del viento nominal; rayos</li><li>Algo energizado a menos de 10 pies de alcance (más arriba de 50 kV)</li><li>Carga arriba de la calcomanía de capacidad, o se activó el sensor de carga</li><li>Defecto en la inspección previa, o no hay plan de rescate</li></ol></div>
+    <div><h2><span class="n">3</span>Firmas</h2>
+      <span class="lbl">Evaluó (supervisor de MEWP)</span><span class="write"></span>
+      <span class="lbl" style="margin-top:5px">Operador informado (firma)</span><span class="write"></span>
+      <span class="lbl" style="margin-top:5px">Ocupantes informados: controles, paro de emergencia, amarre</span><span class="write"></span>
+      <span class="lbl" style="margin-top:5px">Volver a revisar (hora / motivo)</span><span class="write"></span></div>
+  </div>
+  <div class="ja-foot"><span>Usa las calcomanías y el manual de la máquina en la obra: los límites de pendiente, viento y capacidad cambian según el modelo. 10 pies es el mínimo para líneas de hasta 50 kV (guía de OSHA para plataformas elevadoras; 1926.416(a)); pide el voltaje a la compañía eléctrica.</span><span>MEWP-ES-2026 · Evaluación de riesgos v1.0</span></div>
+</div>
+
+<div class="sheet ex">
+  <div class="ja-head"><div><div class="kicker">Plataformas elevadoras (MEWP) · Ayuda de trabajo del Módulo 4 · <span class="example">Ejemplo llenado</span></div><h1 class="ja-title">Evaluación de riesgos: estacionamiento norte de Riverside</h1><p class="ja-sub">Solo de ejemplo. Riverside Medical Office es un proyecto ficticio que se usa en todo el curso.</p></div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div></div>
+  <div class="stripe"></div>
+  <div class="ids"><div><label>Proyecto</label><span class="fill">Riverside Medical Office</span></div><div><label>Tarea / ubicación</label><span class="fill">Colocar vidrios (IGU), fachada norte, ejes 2–3, nivel 3</span></div><div><label>Fecha / hora</label><span class="fill">Mar 6:45 a. m.</span></div><div><label>MEWP marca / modelo / núm. de unidad</label><span class="fill">Pluma telescópica de 60 pies, unidad B-2</span></div><div><label>Grupo / tipo ANSI</label><span class="fill">Grupo B, Tipo 3</span></div><div><label>Operador / ocupantes</label><span class="fill">Nina (operadora, sola: por la carga) · Ray en tierra</span></div></div>
+  <h2><span class="n">1</span>Revisa cada peligro en el lugar</h2>
+  <table class="equip"><thead><tr><th>Peligro</th><th>Qué encontramos / qué haremos</th><th class="c">OK</th><th>Control puesto</th></tr></thead><tbody><tr><td>Terreno: firme, compactado, sin huecos, zanjas, relleno nuevo, tapas ni partes blandas</td><td><span class="fill">Estacionamiento pavimentado. El relleno detrás de la banqueta nueva está blando por la lluvia: no te subas. Tapetes en la camioneta si hacen falta</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Se movió 12 pies al este, sobre pavimento</span></td></tr><tr><td>Pendiente: medida, dentro de lo que dice la calcomanía (frenos puestos, calzas si hay inclinación)</td><td><span class="fill">Pendiente de unos 4°; calcomanía máx. 5°. Colocada del lado bajo, indicador de nivel revisado</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Frenos puestos, calzas puestas</span></td></tr><tr><td>Arriba: estructura, marquesina, ductos, vigas — puntos de aplastamiento y atrapamiento</td><td><span class="fill">Acero de la marquesina de entrada sobre el eje 4. No subir bajo la marquesina; acercarse despacio, con señalero</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Señalera: Dee</span></td></tr><tr><td>Líneas eléctricas: voltaje (de la compañía eléctrica), distancia, todo lo que pueda alcanzarlas</td><td><span class="fill">13.2 kV en River Road, a unos 30 pies de la fachada. Toda la máquina a ≥ 10 pies; observador</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Línea marcada, observador asignado</span></td></tr><tr><td>Viento y clima: pronóstico, ráfagas, lluvia, rayos, hielo; viento nominal del fabricante</td><td><span class="fill">Calcomanía 28 mph. Pronóstico 15 mph, ráfagas cerca de 30 después de la 1 p. m. Parar el vidrio arriba del límite</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Revisar viento a las 12:30</span></td></tr><tr><td>Carga: personas + herramientas + material contra la calcomanía de capacidad (restringida / sin restricción)</td><td><span class="fill">Vidrio 280 lb + Nina 165 lb + ventosas 30 lb = 475 lb < 500 lb sin restricción. Andre se queda en tierra</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Carga leída en voz alta</span></td></tr><tr><td>Tráfico y gente abajo: zona de exclusión, barricadas, rutas de entrega</td><td><span class="fill">Ruta de entregas bajo la pluma. Conos + cadena alrededor del área de giro; entregas por la puerta sur</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Barricada puesta 6:50</span></td></tr><tr><td>Otros oficios y operaciones cerca (grúas, malacates, trabajo arriba)</td><td><span class="fill">Techadores arriba del eje 1 hasta las 10 a. m.: nada de trabajo debajo de ellos</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Acordado con el capataz de techos</span></td></tr><tr><td>Protección contra caídas: barandales; arnés + cordón de restricción al anclaje de la plataforma (plumas)</td><td><span class="fill">Nina con arnés, cordón corto al anclaje de la plataforma. Nunca al acero</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Revisado en la canasta</span></td></tr><tr><td>Rescate: plan listo, persona en los controles de tierra, se sabe cómo bajar</td><td><span class="fill">Plan de rescate archivado (fachada norte). Ray en los controles de tierra; pluma de respaldo B-1 lista</span></td><td class="c"><i class="tick on"></i></td><td><span class="fill">Plan revisado 6:40</span></td></tr></tbody></table>
+  <div class="two">
+    <div><h2><span class="n">2</span>Para y vuelve a planear si…</h2><ol class="steps"><li>El terreno no aguanta la carga de las llantas o la pendiente pasa la calcomanía</li><li>Viento o ráfagas arriba del viento nominal; rayos</li><li>Algo energizado a menos de 10 pies de alcance (más arriba de 50 kV)</li><li>Carga arriba de la calcomanía de capacidad, o se activó el sensor de carga</li><li>Defecto en la inspección previa, o no hay plan de rescate</li></ol></div>
+    <div><h2><span class="n">3</span>Firmas</h2>
+      <span class="lbl">Evaluó (supervisor de MEWP)</span><span class="fill">Tasha</span>
+      <span class="lbl" style="margin-top:5px">Operador informado (firma)</span><span class="fill">Nina</span>
+      <span class="lbl" style="margin-top:5px">Ocupantes informados: controles, paro de emergencia, amarre</span><span class="fill">n/a: operadora sola (Ray informado como respaldo en controles de tierra)</span>
+      <span class="lbl" style="margin-top:5px">Volver a revisar (hora / motivo)</span><span class="fill">12:30 revisar viento; después de cada movimiento</span></div>
+  </div>
+  <div class="ja-foot"><span>Usa las calcomanías y el manual de la máquina en la obra: los límites de pendiente, viento y capacidad cambian según el modelo. 10 pies es el mínimo para líneas de hasta 50 kV (guía de OSHA para plataformas elevadoras; 1926.416(a)); pide el voltaje a la compañía eléctrica.</span><span>MEWP-ES-2026 · Evaluación de riesgos v1.0</span></div>
+</div>
+</body></html>

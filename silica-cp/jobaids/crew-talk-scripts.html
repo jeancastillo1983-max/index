@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew Talk Scripts — Silica Competent Person</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 8px; }
+  .five div { border: 1.5px solid var(--navy); border-radius: 6px; padding: 6px 7px; font-size: 8.4pt; line-height: 1.35; }
+  .five b { display: block; font: 800 11pt/1 var(--display); text-transform: uppercase; color: var(--navy); margin-bottom: 3px; }
+  .five .n { color: var(--orange); }
+  .script { border: 1.5px solid var(--line); border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; break-inside: avoid; }
+  h2 { margin: 10px 0 5px; }
+  .script h3 { margin: 0 0 4px; color: var(--navy); }
+  .row { display: grid; grid-template-columns: 1.05in 1fr; gap: 2px 10px; font-size: 8.6pt; line-height: 1.36; }
+  .row .k { font: 700 8pt/1.5 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .say { font-weight: 600; }
+  .dont { color: var(--bad); }
+  .talk { display: grid; grid-template-columns: 0.9in 1fr 0.55in; gap: 0; font-size: 8.6pt; line-height: 1.38; border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .talk > div { padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  .talk .k { font: 800 10pt/1.2 var(--display); text-transform: uppercase; color: var(--navy); background: #F1F4F7; }
+  .talk .t { text-align: right; font: 700 9pt/1.2 var(--display); color: var(--orange); background: #F1F4F7; }
+  .talk > div:nth-last-child(-n+3) { border-bottom: 0; }
+  .signin { width: 100%; margin-top: 6px; }
+  .signin td { height: 20px; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Silica Competent Person · Module 4 job aid</div>
+      <h1 class="ja-title">Crew Talk Scripts</h1>
+      <p class="ja-sub">You implement the written exposure control plan and you're authorized to take prompt corrective measures. These are the words that make it stick. <cite>1926.1153(b)</cite> <cite>(g)(4)</cite></p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <h2>The five steps (in this order)</h2>
+  <div class="five">
+    <div><b><span class="n">1</span> Stop</b>Stop the dust first. "Hold up. Kill the grinder a sec."</div>
+    <div><b><span class="n">2</span> Say</b>What you see. "No shroud, and that cloud is drifting at the clinic."</div>
+    <div><b><span class="n">3</span> Why</b>Why it matters to <em>them</em>: their slab, their schedule, their crew's lungs.</div>
+    <div><b><span class="n">4</span> Fix</b>The Table 1 route that fits, with a time on it. "Extractors here in 20."</div>
+    <div><b><span class="n">5</span> Follow up</b>Come back, check the control is still working, say thanks.</div>
+  </div>
+
+  <div class="script">
+    <h3>The sub who refuses controls ("water wrecks my slab")</h3>
+    <div class="row">
+      <span class="k">They say</span><span>"We're grinding dry. Water wrecks my moisture numbers and I'm out of days."</span>
+      <span class="k">You say</span><span class="say">"You don't need water. Indoors, Table 1 puts a shroud and a dust collector on handheld grinders: 25 cfm per inch of wheel, a 99% filter, a cyclone or filter cleaning. Your slab stays dry. I can have two extractors here in 20 minutes."</span>
+      <span class="k">If they push</span><span class="say">"Then that grinder waits until the extractor's on. Everything else keeps going. Want me to get Jordan over to sort it out with you?"</span>
+      <span class="k">Don't say</span><span class="dont">"Your crew, your call." (Their dust lands on your crew and the clinic. The plan covers dust from other employers.) <cite>1926.1153(g)(1)(iv)</cite></span>
+    </div>
+  </div>
+
+  <div class="script">
+    <h3>The schedule push ("just today")</h3>
+    <div class="row">
+      <span class="k">They say</span><span>"Let them go today. We'll sort out vacs tomorrow. Owner walk is Thursday."</span>
+      <span class="k">You say</span><span class="say">"The clinic intakes face this bay and the owner said no dust. Dry grinding puts it in their air and in every duct we just hung. That's rework and an owner call before Thursday. Twenty minutes and it's done right."</span>
+      <span class="k">If they push</span><span class="say">"I'm not stopping the flooring. I'm stopping the dry grinding. Twenty minutes. I'll call you when they're running."</span>
+      <span class="k">Don't say</span><span class="dont">"OSHA says no." (Right rule, no fix. It stalls the job and the super stops calling you first.)</span>
+    </div>
+  </div>
+
+  <div class="script">
+    <h3>The beard and the respirator</h3>
+    <div class="row">
+      <span class="k">They say</span><span>"I've had this beard since '98. Not shaving it for a piece of rubber."</span>
+      <span class="k">You say</span><span class="say">"Nobody's asking you to. A tight-fitting mask can't seal over a beard, so it won't protect you. A loose-fitting hood PAPR needs no seal and covers APF 10 and 25. Let's get you one through Jordan."</span>
+      <span class="k">If they push</span><span class="say">"Until it's here, you run the tasks that don't need a respirator. Sal's wet coring needs none."</span>
+      <span class="k">Don't say</span><span class="dont">"Just pull the straps tighter." Facial hair in the seal means no tight-fitting facepiece. <cite>1910.134(g)(1)(i)</cite></span>
+    </div>
+  </div>
+
+  <div class="script">
+    <h3>The push broom (dry sweeping)</h3>
+    <div class="row">
+      <span class="k">They say</span><span>"I'm just sweeping up. It's how we've always done it."</span>
+      <span class="k">You say</span><span class="say">"Dry sweeping puts it right back in the air, and you're the one breathing it. HEPA vac first, then wet sweep what's left. Vac's by the gang box."</span>
+      <span class="k">Also</span><span class="say">No compressed air on clothes or surfaces unless it's used with a system that captures the dust cloud, or nothing else is feasible. <cite>1926.1153(f)(2)</cite></span>
+      <span class="k">Don't say</span><span class="dont">Nothing. Silence teaches the apprentice that the broom is fine. <cite>1926.1153(f)(1)</cite></span>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Your authority comes from your employer's designation under 1926.1153(g)(4). On multi-employer sites, know what your contract says about stop-work authority.</span>
+    <span>SILCP-2026 · Crew Talk Scripts v1.0</span>
+  </div>
+</div>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Silica Competent Person · Module 4 job aid</div>
+      <h1 class="ja-title">5-Minute Silica Toolbox Talk</h1>
+      <p class="ja-sub">Story, hazard, commitment. Read it out loud once before you give it. Say your name as the competent person.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="talk">
+    <div class="k">Open</div><div>"I'm the silica competent person on this site. If a control isn't working, you stop and call me." Name today's dust tasks: cutting, coring, drilling, grinding, tuckpointing.</div><div class="t">0:30</div>
+    <div class="k">Story</div><div>One real story from this site, 3 or 4 sentences. Example: Wes wanted to dry-grind because water would wreck his slab. Shrouds and real extractors kept his slab dry and the clinic clean.</div><div class="t">1:00</div>
+    <div class="k">Hazard</div><div>The dust you can't see does the damage: silicosis, lung cancer, COPD, kidney disease, years after the exposure. A clean-looking bay can still be over the limit. Feeling fine today tells you nothing.</div><div class="t">1:00</div>
+    <div class="k">Controls</div><div>Walk the Table 1 control for each task today: water reaching the blade or bit; shroud plus a dust extractor with a 99% filter and filter cleaning; respirator only where the plan calls for it, and only one you're fit tested and cleared for. No dry sweeping, no blowing off with air.</div><div class="t">1:00</div>
+    <div class="k">Commit</div><div>One specific thing, starting today. Example: "Before any cut, core or grind, check the water or the extractor. No control, no cut."</div><div class="t">0:30</div>
+    <div class="k">Ask</div><div>"Where on this site do you think the plan isn't working?" Then wait. Write down what you hear and follow up.</div><div class="t">1:00</div>
+  </div>
+
+  <h2>Pocket version</h2>
+  <div class="grid-2">
+    <div class="box"><b>Before the cut</b><br>Water on the blade? Extractor pulling? Filter rated 99% with filter cleaning? Hose intact? Right respirator for the hours?</div>
+    <div class="box"><b>After the cut</b><br>HEPA vac, then wet sweep. No push broom, no air hose. Boundary tape stays up until the dust is gone.</div>
+  </div>
+
+  <h2>Sign-in</h2>
+  <table class="signin check">
+    <thead><tr><th>#</th><th>Name</th><th>Company / trade</th><th>Signature</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td></tr>
+      <tr><td>7</td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td></tr>
+      <tr><td>9</td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="sig"><div>Given by (competent person)</div><div>Date / site</div></div>
+
+  <div class="ja-foot">
+    <span>A toolbox talk supports, but does not replace, the training each exposed worker needs under 1926.1153(i).</span>
+    <span>SILCP-2026 · Toolbox Talk v1.0</span>
+  </div>
+</div>
+</body>
+</html>

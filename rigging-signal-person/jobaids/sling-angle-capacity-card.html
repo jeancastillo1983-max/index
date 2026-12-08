@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sling Angle &amp; Capacity Card</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .card { display: flex; flex-direction: column; gap: 3px; }
+  .card .k { font: 700 6.5pt/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+  .card .f { font: 700 9pt/1.2 var(--mono); background: #F1F4F6; border-left: 3px solid var(--orange); padding: 3px 5px; }
+  .card table { font-size: 7pt; margin: 0; }
+  .card th { font-size: 7pt; padding: 2px 4px; }
+  .card td { padding: 2px 4px; }
+  .card ul { margin: 0; padding-left: 12px; }
+  .card li { margin: 0 0 1px; }
+  .hit { color: var(--bad); font-weight: 800; }
+  .ok { color: var(--good); font-weight: 800; }
+  .row { display: flex; justify-content: space-between; gap: 6px; }
+  .cards { gap: 0.1in 0.2in; }
+  .ja-head { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Modules 2 &amp; 3 · Job aid · Rigging &amp; Signal Person</div>
+      <h1 class="ja-title">Sling angle &amp; capacity card</h1>
+      <p class="ja-sub">Cut on the dashed lines. One in your wallet, one in the rigging box.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="cards">
+    <!-- 1 Formula -->
+    <div class="card">
+      <div class="k">Card 1 · The formula</div>
+      <h4>Tension in each leg</h4>
+      <div class="f">T = (W ÷ n) × factor</div>
+      <div><b>W</b> = load on the hook (object + spreader, slings, shackles) · <b>n</b> = legs carrying it</div>
+      <div><b>Factor</b> = 1 ÷ sin(angle), angle measured <b>from horizontal</b></div>
+      <div>3- or 4-leg bridle: figure it as if <b>only 2 legs</b> carry the load unless a qualified person says otherwise.</div>
+    </div>
+
+    <!-- 2 Factors -->
+    <div class="card">
+      <div class="k">Card 2 · Load angle factors</div>
+      <h4>Say it out loud before the hook moves</h4>
+      <table>
+        <tr><th>Angle</th><th>Factor</th><th>2-leg, 1,000 lb: each leg</th></tr>
+        <tr><td>90°</td><td>1.000</td><td>500 lb</td></tr>
+        <tr><td>60°</td><td>1.155</td><td>578 lb</td></tr>
+        <tr><td>50°</td><td>1.305</td><td>653 lb</td></tr>
+        <tr><td>45°</td><td>1.414</td><td>707 lb</td></tr>
+        <tr><td>30°</td><td>2.000</td><td class="hit">1,000 lb</td></tr>
+      </table>
+      <div><span class="hit">Never below 30°.</span> Get longer slings or a spreader bar.</div>
+    </div>
+
+    <!-- 3 Riverside RTU -->
+    <div class="card">
+      <div class="k">Card 3 · Worked example</div>
+      <h4>Riverside rooftop unit</h4>
+      <div>RTU 6,800 lb + spreader &amp; rigging 400 lb = <b>7,200 lb</b> · 2-leg wire rope bridle · each leg rated 5,000 lb</div>
+      <div class="f">60°: 3,600 × 1.155 = 4,158 lb</div>
+      <div>60° <span class="ok">OK</span> · 45°: 5,091 lb <span class="hit">OVER</span> · 30°: 7,200 lb <span class="hit">OVER</span></div>
+      <div>Same load, same slings. Only the angle changed.</div>
+    </div>
+
+    <!-- 4 Riverside panel -->
+    <div class="card">
+      <div class="k">Card 4 · Worked example</div>
+      <h4>Curtain-wall panel</h4>
+      <div>1,100 lb panel · 2-leg web bridle · each leg rated 1,000 lb vertical</div>
+      <div class="f">30°: 550 × 2.000 = 1,100 lb</div>
+      <div>30° <span class="hit">OVER</span> · 60°: 635 lb <span class="ok">OK</span></div>
+      <div>Unequal legs: the leg closer to the center of gravity (usually the shorter one) carries more. Size each leg for its share.</div>
+    </div>
+
+    <!-- 5 Hitches -->
+    <div class="card">
+      <div class="k">Card 5 · Hitches</div>
+      <h4>Read the tag for the hitch you use</h4>
+      <ul>
+        <li><b>Vertical:</b> the tag's vertical rating.</li>
+        <li><b>Choker:</b> the tag's choker rating, typically about 75% (wire rope) to 80% (chain, synthetic) of vertical.</li>
+        <li><b>Basket, legs vertical:</b> about 2× vertical, if D/d allows.</li>
+        <li><b>Basket or bridle at an angle:</b> × sin(angle). At 60°, 2 × V × 0.866.</li>
+      </ul>
+      <div>Never load rigging beyond its rated capacity. <cite>1926.251(a)(1)</cite></div>
+    </div>
+
+    <!-- 6 Choke angle + D/d -->
+    <div class="card">
+      <div class="k">Card 6 · Choke angle &amp; D/d</div>
+      <h4>Sharp chokes and tight bends cost capacity</h4>
+      <table>
+        <tr><th>Choke angle</th><th>&gt;120°</th><th>90–120°</th><th>60–89°</th><th>30–59°</th><th>0–29°</th></tr>
+        <tr><td>% of choker rating</td><td>100</td><td>87</td><td>74</td><td>62</td><td>49</td></tr>
+      </table>
+      <div><b>D/d</b> = diameter of what the sling bends around ÷ sling body diameter. Wire rope basket ratings assume <b>D/d ≥ 25</b>. Approx. efficiency: 25:1 100% · 10:1 86% · 8:1 84% · 4:1 75% · 1:1 50%. Use your sling maker's chart.</div>
+    </div>
+
+    <!-- 7 Weights -->
+    <div class="card">
+      <div class="k">Card 7 · Weights</div>
+      <h4>Rules of thumb (the tag or drawing wins)</h4>
+      <table>
+        <tr><td>Steel</td><td>490 lb/ft³ · 1 in plate ≈ 40.8 lb/ft²</td></tr>
+        <tr><td>W-shape beam</td><td>W12×26 = 26 lb/ft (30 ft = 780 lb)</td></tr>
+        <tr><td>Concrete</td><td>150 lb/ft³</td></tr>
+        <tr><td>Rebar #4 · #5 · #8</td><td>0.668 · 1.043 · 2.670 lb/ft</td></tr>
+        <tr><td>Water · aluminum · glass</td><td>62.4 · ≈165 · ≈162 lb/ft³</td></tr>
+      </table>
+    </div>
+
+    <!-- 8 Before the hook moves -->
+    <div class="card" style="background:#10161C;color:#fff;border-color:#10161C">
+      <div class="k" style="color:#FFC629">Card 8 · Before the hook moves</div>
+      <h4 style="color:#fff">Four questions</h4>
+      <div><b>1. What does it weigh?</b> Object + rigging. A real number.</div>
+      <div><b>2. Where is the CG?</b> Hook over it. Trial lift a few inches.</div>
+      <div><b>3. What's the angle?</b> 30° or more. Say the factor.</div>
+      <div><b>4. Is every piece rated for its share?</b> Tag on, legible, inspected today.</div>
+    </div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Factors per OSHA Guidance on Safe Sling Use; hitch, choke-angle and D/d values per ASME B30.9 and manufacturer guidance. Always follow the sling tag.</span>
+    <span>RSP-2026 · M2/M3</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de verificación antes del izaje — Persona Competente en Aparejos e Izaje</title>
+<link rel="stylesheet" href="jobaid.css">
+<style>
+  .meta { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.3fr; gap: 8px 12px; margin-bottom: 10px; font-size: 9pt; }
+  .meta label { display: block; color: var(--muted); font: 700 8pt/1 var(--display); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+  table.walk td:nth-child(2), table.walk th:nth-child(2),
+  table.walk td:nth-child(3), table.walk th:nth-child(3),
+  table.walk td:nth-child(4), table.walk th:nth-child(4) { width: 34px; text-align: center; }
+  table.walk { font-size: 9pt; margin-bottom: 0; }
+  table.walk td { padding: 2.6px 6px; line-height: 1.3; }
+  table.walk th { padding: 4px 6px; }
+  table.walk td.sec { background: #E7EDF3 !important; font: 800 9.5pt/1.1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }
+  h2 { margin: 9px 0 5px; }
+  table.log td { height: 24px; }
+  .small { font-size: 8.5pt; }
+  .fill { display: inline-block; min-width: 70px; border-bottom: 1px solid #9AA5AF; height: 12px; vertical-align: bottom; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Persona Competente en Aparejos e Izaje · Ayuda de trabajo · Módulos 6 y 7</div>
+      <h1 class="ja-title">Lista de verificación antes del izaje</h1>
+      <p class="ja-sub">Recórrela junto a la grúa, en voz alta y en orden. Todo lo marcado <b>Corregir</b> se corrige antes de que se mueva el gancho.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <div class="meta">
+    <div><label>Proyecto / izaje</label><span class="write"></span></div>
+    <div><label>Fecha</label><span class="write"></span></div>
+    <div><label>Hora</label><span class="write"></span></div>
+    <div><label>Grúa / operador</label><span class="write"></span></div>
+    <div style="grid-column: 1 / -1"><label>Persona competente (designada)</label><span class="write"></span></div>
+  </div>
+
+  <table class="walk">
+    <thead><tr><th>Revisión</th><th>OK</th><th>Corregir</th><th>N/A</th></tr></thead>
+    <tbody>
+      <tr><td class="sec" colspan="4">1 · La carga <cite>1926.1417(o)(3)</cite></td></tr>
+      <tr><td>Peso de una fuente o cálculo (submittal, etiqueta, plano) entregado al operador: carga <span class="fill"></span> lb + aparejos <span class="fill"></span> lb = carga en el gancho <span class="fill"></span> lb</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Centro de gravedad conocido; puntos de izaje sobre él para que la carga cuelgue nivelada</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>El operador confirmó la capacidad de la grúa a este radio y configuración</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">2 · Los aparejos <cite>1926.251(a)</cite></td></tr>
+      <tr><td>Eslingas y herrajes inspeccionados en este turno; cada pieza tiene etiqueta legible; equipo dañado retirado</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Enganche elegido y su capacidad nominal (con reducciones de ahorque / canasta) cubre la carga</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Ángulo de eslinga ≥ 30° desde la horizontal; tensión por ramal calculada (60° ×1.155 · 45° ×1.414 · 30° ×2.0)</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Protectores en bordes filosos; pernos de grillete (no tornillos); los pestillos del gancho cierran</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Cabo(s) guía donde el giro de la carga sea peligroso — no conductores cerca de líneas eléctricas <cite>1926.1417(w)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">3 · Ruta, zonas y líneas eléctricas <cite>1926.1424</cite> <cite>1926.1425</cite> <cite>1926.1408</cite></td></tr>
+      <tr><td>La ruta mantiene la carga lejos de la gente; área de descarga despejada, calzas listas, solo quienes reciben en la zona de caída</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Radio de giro del contrapeso con barricada; cuadrilla informada; "avísale al operador antes de entrar"</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Líneas eléctricas: ¿algo podría quedar a menos de 20 pies (hasta 350 kV) / 50 pies (hasta 1,000 kV)? Voltaje según la compañía eléctrica: <span class="fill"></span> kV. Considérala energizada hasta confirmar.</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Si es así: desenergizada y aterrizada, O línea de advertencia con banderas/barricada visible al operador + una de: alarma de proximidad, observador dedicado, advertencia de control de alcance, limitador de alcance, eslabón aislante</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Clima: viento y ráfagas comparados con los límites del fabricante para esta carga <cite>1926.1417(n)</cite></td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">4 · Señales y la parada <cite>1926.1419–1421</cite> <cite>1926.1428</cite></td></tr>
+      <tr><td>Un solo señalero nombrado: <span class="fill" style="min-width:120px"></span> · documentación de calificación en la obra, con los tipos de señales que se usan hoy (la PC revisa, no evalúa)</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Método acordado: manual (método estándar) · radio probado en canal dedicado, operador con manos libres · señales de voz acordadas</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Todos saben: <b>cualquiera</b> puede dar la señal de parar o de parada de emergencia, y el operador la obedece</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td>Pérdida de comunicación = el operador para de forma segura hasta que vuelva el contacto y se dé y entienda una señal</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+      <tr><td class="sec" colspan="4">5 · Izaje de prueba</td></tr>
+      <tr><td>Levanta unas pulgadas: carga nivelada, aparejos asentados, sin deslizamiento, los frenos sostienen. Si algo no está bien, bájala y corrígelo.</td><td><i class="tick"></i></td><td><i class="tick"></i></td><td><i class="tick"></i></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sheet">
+  <div class="ja-head">
+    <div>
+      <div class="kicker">Lista de verificación antes del izaje · reverso</div>
+      <h1 class="ja-title">Quién participa en este izaje</h1>
+      <p class="ja-sub">Firman todos los de la reunión. Si no estuviste en la reunión, no entras a la zona del izaje.</p>
+    </div>
+    <div class="brand"><img src="../assets/img/upchurch-logo.png" alt="Upchurch"></div>
+  </div>
+  <div class="stripe"></div>
+
+  <table class="log">
+    <thead><tr><th style="width:24px">#</th><th>Nombre</th><th style="width:26%">Función (persona competente, operador, señalero, aparejador calificado, cabo guía, observador…)</th><th style="width:24%">Firma</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td><td></td></tr>
+      <tr><td>6</td><td></td><td></td><td></td></tr>
+      <tr><td>7</td><td></td><td></td><td></td></tr>
+      <tr><td>8</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2" style="margin-top:10px">
+    <div class="box warn">
+      <h3>Detén el izaje si</h3>
+      <p class="small">Alguien está bajo la carga o en el radio de giro sin avisar · la carga podría entrar en la distancia de las líneas eléctricas sin observador ni línea de advertencia · una eslinga o grillete está dañado o sin etiqueta · el señalero pierde contacto visual o por radio · dos personas están dando señales · el viento sube más de lo previsto.</p>
+    </div>
+    <div class="box">
+      <h3>Patrón de señales de voz</h3>
+      <p class="small">1. Función + dirección ("Baja")<br>2. Distancia / velocidad ("diez pies… cinco… dos")<br>3. Función + parar ("Baja, para")<br>Las direcciones se dan desde la perspectiva del operador. <cite>1926.1419(k)</cite> <cite>1926.1421(b)</cite></p>
+    </div>
+  </div>
+
+  <h2>Notas / cambios durante el izaje</h2>
+  <table class="log">
+    <tbody>
+      <tr><td></td></tr><tr><td></td></tr><tr><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="sig">
+    <div>Firma de la persona competente (designada)</div>
+    <div>Fecha</div>
+  </div>
+
+  <div class="ja-foot">
+    <span>Riverside Medical Office es un proyecto ficticio de capacitación. Usa este formulario en tu propia obra.</span>
+    <span>29 CFR 1926 Subparte CC · 1926.251</span>
+  </div>
+</div>
+</body>
+</html>
